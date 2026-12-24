@@ -106,6 +106,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -1453,7 +1454,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                     modifier = Modifier.padding(bottom = 6.dp)
                 )
                 FlowSegmented(
-                    options = listOf(t("中文") to "zh-CN", "English" to "en-US"),
+                    options = listOf(t("中文") to "zh-CN", t("英语") to "en-US"),
                     selected = AppState.voiceLanguage,
                     enabled = !realtimeActive && !recordingActive,
                     onSelect = { value ->
@@ -2103,14 +2104,14 @@ private fun CaptureTile(icon: ImageVector, label: String, active: Boolean, enabl
     Surface(
         onClick = { haptics.tick(); onClick() },
         enabled = enabled,
-        modifier = modifier.height(76.dp).pressScale(interaction, pressedScale = 0.95f),
+        modifier = modifier.height(84.dp).pressScale(interaction, pressedScale = 0.95f),
         shape = MaterialTheme.shapes.small,
         color = bg,
         contentColor = fg,
         interactionSource = interaction
     ) {
         Column(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().padding(horizontal = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
@@ -2145,8 +2146,10 @@ private fun CaptureTile(icon: ImageVector, label: String, active: Boolean, enabl
                 label,
                 style = MaterialTheme.typography.labelMedium,
                 color = LocalContentColor.current,
-                modifier = Modifier.padding(top = 8.dp),
-                maxLines = 1
+                modifier = Modifier.padding(top = 6.dp),
+                maxLines = 2,
+                textAlign = TextAlign.Center,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }

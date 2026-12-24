@@ -321,7 +321,7 @@ fun SettingsPanel() {
         Text(t("语言"), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 4.dp))
         Text(t("选择界面显示语言，切换后需重启应用生效。"), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 12.dp))
         FlowSegmented(
-            options = listOf("简体中文" to LANG_ZH, "English" to LANG_EN),
+            options = listOf(t("中文") to LANG_ZH, t("英语") to LANG_EN),
             selected = lang,
             onSelect = { chooseLanguage(it) }
         )
