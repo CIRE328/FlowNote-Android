@@ -1,0 +1,22 @@
+*.iml
+.gradle/
+.idea/
+.kotlin/
+key/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.hprof
+
+# Gradle 生成的发布产物元数据（如 app/release/output-metadata.json）
+**/release/
+
+# WorkBuddy 本地项目数据
+.workbuddy-ai/

@@ -1,0 +1,596 @@
+package com.flownote.learning.model
+
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.media.MediaPlayer
+import android.net.Uri
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import com.flownote.learning.FlowNoteApp
+import com.google.android.gms.tasks.Task
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.TextRecognizer
+import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.util.Locale
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
+
+data class OcrResult(val success: Boolean, val text: String, val message: String)
+
+private suspend fun <T> Task<T>.awaitTask(): T = suspendCancellableCoroutine { cont ->
+    addOnSuccessListener { result -> if (cont.isActive) cont.resume(result) }
+    addOnFailureListener { e -> if (cont.isActive) cont.resumeWithException(e) }
+    addOnCanceledListener { if (cont.isActive) cont.cancel() }
+}
+
+object AICapabilityService {
+    private const val MAX_OCR_DIMENSION = 2048
+
+    @Volatile
+    private var ocrReady = false
+
+    @Volatile
+    private var ocrAvailable = true
+    private var recognizer: TextRecognizer? = null
+
+    private fun ensureOcr(): Boolean {
+        if (ocrReady) return true
+        if (!ocrAvailable) return false
+        return try {
+            recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
+            ocrReady = true
+            true
+        } catch (e: Throwable) {
+            ocrAvailable = false
+            false
+        }
+    }
+
+    fun isOcrAvailable(): Boolean = ocrAvailable && ocrReady
+
+    private fun localPath(uri: String): String = uri.removePrefix("file://")
+
+    private fun loadDownsampledBitmap(path: String): Bitmap? {
+        return try {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(path, bounds)
+            var sample = 1
+            val maxSide = maxOf(bounds.outWidth, bounds.outHeight)
+            while (maxSide / sample > MAX_OCR_DIMENSION) sample *= 2
+            val opts = BitmapFactory.Options().apply { inSampleSize = sample }
+            BitmapFactory.decodeFile(path, opts)
+        } catch (e: Throwable) {
+            null
+        }
+    }
+
+    private suspend fun recognizeBitmapLocal(bitmap: Bitmap): OcrResult? {
+        if (!ensureOcr()) return null
+        val client = recognizer ?: return null
+        return try {
+            val image = InputImage.fromBitmap(bitmap, 0)
+            val result = client.process(image).awaitTask()
+            val text = result.text ?: ""
+            OcrResult(true, text, t("识别成功"))
+        } catch (e: Throwable) {
+            // 单张图片识别失败属于瞬时/输入问题，不永久禁用端侧 OCR，交由本次云端兜底
+            null
+        }
+    }
+
+    private suspend fun cloudFallback(imagePath: String): OcrResult {
+        val config = LLMConfigService.load()
+        if (!LLMConfigService.ready(config)) {
+            return OcrResult(false, "", t("端侧 OCR 不可用：") + t("当前设备不支持端侧文字识别"))
+        }
+        val result = CloudLLMService.recognizeImageWithCloud(imagePath, config)
+        if (result.ok && result.content.isNotBlank()) {
+            return OcrResult(true, result.content, t("识别成功"))
+        }
+        val err = if (result.error.isNotEmpty()) result.error else t("当前设备不支持端侧文字识别")
+        return OcrResult(false, "", t("端侧 OCR 不可用：") + err)
+    }
+
+    /** 识别图片（uri 来自相机拍照 / 相册选图）中的文字：优先 ML Kit 端侧离线 OCR，不可用时走在线视觉大模型。 */
+    suspend fun recognizeImage(uri: String, directionDetection: Boolean = false): OcrResult = withContext(Dispatchers.IO) {
+        val path = localPath(uri)
+        val file = File(path)
+        if (!file.exists()) {
+            return@withContext OcrResult(false, "", t("端侧 OCR 不可用：") + t("读取文件失败"))
+        }
+        val bitmap = loadDownsampledBitmap(path)
+        if (bitmap != null) {
+            val local = recognizeBitmapLocal(bitmap)
+            bitmap.recycle()
+            if (local != null) return@withContext local
+        }
+        return@withContext cloudFallback(path)
+    }
+
+    /** 识别内存 Bitmap（供扫描件 PDF 逐页 OCR 使用）。 */
+    suspend fun recognizeBitmap(bitmap: Bitmap, directionDetection: Boolean = false): OcrResult {
+        val local = recognizeBitmapLocal(bitmap)
+        if (local != null) return local
+        // 端侧不可用：保存临时 JPEG 走在线视觉大模型
+        return try {
+            val ctx = FlowNoteApp.appContext
+            val tmp = File(ctx.cacheDir, "ocr_tmp_" + System.currentTimeMillis() + ".jpg")
+            tmp.outputStream().use { out -> bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out) }
+            val result = cloudFallback(tmp.absolutePath)
+            tmp.delete()
+            result
+        } catch (e: Throwable) {
+            OcrResult(false, "", t("端侧 OCR 不可用：") + t("当前设备不支持端侧文字识别"))
+        }
+    }
+}
+
+object TtsState {
+    const val IDLE = "idle"
+    const val SPEAKING = "speaking"
+    const val COMPLETED = "completed"
+    const val STOPPED = "stopped"
+    const val ERROR = "error"
+}
+
+private data class ChunkOutcome(val state: String, val message: String)
+
+class TtsReader {
+    private var engine: TextToSpeech? = null
+    private var engineReady = false
+    @Volatile
+    private var stateListener: ((String, String) -> Unit)? = null
+    @Volatile
+    private var pending: CompletableDeferred<ChunkOutcome>? = null
+    @Volatile
+    private var currentRequestId: String = ""
+    @Volatile
+    private var cancelled = false
+    @Volatile
+    private var speaking = false
+    @Volatile
+    private var generation = 0
+    private var requestSeq = 0
+    private var sessionToken = 0
+    private var initToken = 0
+    private var enginePromise: CompletableDeferred<TextToSpeech?>? = null
+    private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    private var lastLocale: Locale? = null
+
+    fun isSpeaking(): Boolean = speaking
+
+    private fun emit(state: String, message: String) {
+        stateListener?.invoke(state, message)
+    }
+
+    private suspend fun createEngineInstance(token: Int): TextToSpeech? {
+        val ctx = try {
+            FlowNoteApp.appContext
+        } catch (e: Throwable) {
+            return null
+        }
+        val deferred = CompletableDeferred<TextToSpeech?>()
+        var tts: TextToSpeech? = null
+        try {
+            tts = TextToSpeech(ctx) { status ->
+                if (status == TextToSpeech.SUCCESS) {
+                    val engine = tts
+                    if (engine != null) {
+                        engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                            override fun onStart(utteranceId: String?) {}
+                            override fun onDone(utteranceId: String?) {
+                                if (utteranceId != null && utteranceId == currentRequestId) {
+                                    resolvePending(TtsState.COMPLETED, "")
+                                }
+                            }
+
+                            @Deprecated("Deprecated in Java")
+                            override fun onError(utteranceId: String?) {
+                                if (utteranceId != null && utteranceId == currentRequestId) {
+                                    resolvePending(TtsState.ERROR, t("语音朗读失败"))
+                                }
+                            }
+
+                            override fun onError(utteranceId: String?, errorCode: Int) {
+                                if (utteranceId != null && utteranceId == currentRequestId) {
+                                    resolvePending(TtsState.ERROR, t("语音朗读出错（") + errorCode.toString() + "）")
+                                }
+                            }
+
+                            override fun onStop(utteranceId: String?, interrupted: Boolean) {
+                                if (utteranceId != null && utteranceId == currentRequestId) {
+                                    resolvePending(TtsState.STOPPED, "")
+                                }
+                            }
+                        })
+                        if (!deferred.isCompleted) deferred.complete(engine)
+                    } else if (!deferred.isCompleted) {
+                        deferred.complete(null)
+                    }
+                } else {
+                    if (!deferred.isCompleted) deferred.complete(null)
+                }
+            }
+        } catch (e: Throwable) {
+            return null
+        }
+        val result = withTimeoutOrNull(8000) { deferred.await() }
+        if (token != initToken) {
+            try {
+                result?.shutdown()
+            } catch (ignored: Exception) {
+            }
+            return null
+        }
+        if (result == null) {
+            try {
+                tts?.shutdown()
+            } catch (ignored: Exception) {
+            }
+            return null
+        }
+        engine = result
+        engineReady = true
+        return result
+    }
+
+    private suspend fun ensureEngine(): TextToSpeech? {
+        engine?.let { if (engineReady) return it }
+        enginePromise?.let { return it.await() }
+        initToken++
+        val token = initToken
+        val promise = CompletableDeferred<TextToSpeech?>()
+        enginePromise = promise
+        val created = createEngineInstance(token)
+        if (!promise.isCompleted) promise.complete(created)
+        if (enginePromise === promise) enginePromise = null
+        return created
+    }
+
+    private fun applyLanguage(tts: TextToSpeech, text: String) {
+        val hasCjk = text.any { it.code in 0x4E00..0x9FFF }
+        val desired = if (hasCjk) Locale.SIMPLIFIED_CHINESE else Locale.US
+        if (desired == lastLocale) return
+        try {
+            val res = tts.setLanguage(desired)
+            if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                tts.setLanguage(Locale.getDefault())
+            }
+            lastLocale = desired
+        } catch (e: Throwable) {
+        }
+    }
+
+    private fun resolvePending(state: String, message: String) {
+        val p = pending
+        pending = null
+        if (p != null && !p.isCompleted) p.complete(ChunkOutcome(state, message))
+    }
+
+    private suspend fun runChunk(tts: TextToSpeech, text: String): ChunkOutcome {
+        requestSeq++
+        val requestId = "tts_" + System.currentTimeMillis() + "_" + requestSeq
+        currentRequestId = requestId
+        val deferred = CompletableDeferred<ChunkOutcome>()
+        pending = deferred
+        applyLanguage(tts, text)
+        val res = tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, requestId)
+        if (res == TextToSpeech.ERROR) {
+            resolvePending(TtsState.ERROR, t("语音朗读启动失败"))
+        }
+        return withTimeoutOrNull(120000) { deferred.await() }
+            ?: ChunkOutcome(TtsState.ERROR, t("语音朗读超时"))
+    }
+
+    private suspend fun runQueue(tts: TextToSpeech, chunks: List<String>, gen: Int): Boolean {
+        for (chunk in chunks) {
+            if (generation != gen) return false
+            if (cancelled) {
+                if (generation == gen) {
+                    speaking = false
+                    emit(TtsState.STOPPED, "")
+                }
+                return false
+            }
+            val outcome = runChunk(tts, chunk)
+            if (generation != gen) return false
+            if (outcome.state == TtsState.ERROR) {
+                speaking = false
+                emit(TtsState.ERROR, outcome.message)
+                return false
+            }
+            if (outcome.state == TtsState.STOPPED || cancelled) {
+                speaking = false
+                emit(TtsState.STOPPED, "")
+                return false
+            }
+        }
+        if (generation != gen) return false
+        speaking = false
+        emit(TtsState.COMPLETED, "")
+        return true
+    }
+
+    suspend fun speak(text: String, onState: ((String, String) -> Unit)? = null): Boolean {
+        if (text.trim().isEmpty()) return false
+        if (speaking) stop()
+        val token = ++sessionToken
+        stateListener = onState
+        val tts = ensureEngine()
+        if (token != sessionToken) return false
+        if (tts == null) {
+            emit(TtsState.ERROR, t("当前设备不支持端侧语音朗读"))
+            return false
+        }
+        val chunks = splitChunks(text)
+        if (chunks.isEmpty()) return false
+        cancelled = false
+        speaking = true
+        generation++
+        val gen = generation
+        emit(TtsState.SPEAKING, "")
+        scope.launch { runQueue(tts, chunks, gen) }
+        return true
+    }
+
+    suspend fun speakAll(text: String, onState: ((String, String) -> Unit)? = null): Boolean {
+        if (text.trim().isEmpty()) return false
+        if (speaking) stop()
+        val token = ++sessionToken
+        stateListener = onState
+        val tts = ensureEngine()
+        if (token != sessionToken) return false
+        if (tts == null) {
+            emit(TtsState.ERROR, t("当前设备不支持端侧语音朗读"))
+            return false
+        }
+        val chunks = splitChunks(text)
+        if (chunks.isEmpty()) return false
+        cancelled = false
+        speaking = true
+        generation++
+        val gen = generation
+        emit(TtsState.SPEAKING, "")
+        return runQueue(tts, chunks, gen)
+    }
+
+    fun stop() {
+        val wasSpeaking = speaking
+        sessionToken++
+        cancelled = true
+        generation++
+        speaking = false
+        pending?.let { p ->
+            if (!p.isCompleted) p.complete(ChunkOutcome(TtsState.STOPPED, ""))
+        }
+        pending = null
+        try {
+            engine?.stop()
+        } catch (e: Throwable) {
+        }
+        if (wasSpeaking) emit(TtsState.STOPPED, "")
+    }
+
+    fun shutdown() {
+        stateListener = null
+        stop()
+        initToken++
+        enginePromise = null
+        try {
+            engine?.shutdown()
+        } catch (ignored: Throwable) {
+        }
+        engine = null
+        engineReady = false
+        scope.cancel()
+    }
+
+    companion object {
+        private const val TTS_MAX_CHUNK = 180
+
+        fun splitChunks(text: String): List<String> {
+            val chunks = ArrayList<String>()
+            val cleaned = text.replace("\r", "\n").trim()
+            if (cleaned.isEmpty()) return chunks
+            val sentences = ArrayList<String>()
+            val boundaries = "。！？!?；;\n"
+            var start = 0
+            for (i in cleaned.indices) {
+                if (boundaries.contains(cleaned[i])) {
+                    val seg = cleaned.substring(start, i + 1).trim()
+                    if (seg.isNotEmpty()) sentences.add(seg)
+                    start = i + 1
+                }
+            }
+            val tail = cleaned.substring(start).trim()
+            if (tail.isNotEmpty()) sentences.add(tail)
+            var current = ""
+            for (s in sentences) {
+                if (s.length > TTS_MAX_CHUNK) {
+                    if (current.isNotEmpty()) {
+                        chunks.add(current)
+                        current = ""
+                    }
+                    var p = 0
+                    while (p < s.length) {
+                        val piece = s.substring(p, minOf(s.length, p + TTS_MAX_CHUNK))
+                        if (piece.trim().isNotEmpty()) chunks.add(piece)
+                        p += TTS_MAX_CHUNK
+                    }
+                } else if (current.length + s.length > TTS_MAX_CHUNK) {
+                    chunks.add(current)
+                    current = s
+                } else {
+                    current += s
+                }
+            }
+            if (current.isNotEmpty()) chunks.add(current)
+            return chunks
+        }
+    }
+}
+
+/** 本地音频文件播放器：用于播放笔记附带的音频文件（如导入的讲座录音）。 */
+class AudioFilePlayer {
+    private var player: MediaPlayer? = null
+    private var playing = false
+    private var paused = false
+    private var generation = 0
+    private var onState: ((String, String) -> Unit)? = null
+
+    fun isPlaying(): Boolean = playing
+
+    fun isPaused(): Boolean = paused
+
+    fun currentPositionMs(): Int {
+        val p = player ?: return 0
+        if (!playing) return 0
+        return try {
+            p.currentPosition.coerceAtLeast(0)
+        } catch (e: Throwable) {
+            0
+        }
+    }
+
+    fun durationMs(): Int {
+        val p = player ?: return 0
+        if (!playing) return 0
+        return try {
+            p.duration.coerceAtLeast(0)
+        } catch (e: Throwable) {
+            0
+        }
+    }
+
+    fun seekTo(ms: Int): Boolean {
+        val p = player ?: return false
+        if (!playing) return false
+        return try {
+            val duration = p.duration
+            val target = if (duration > 0) ms.coerceIn(0, duration) else ms.coerceAtLeast(0)
+            p.seekTo(target)
+            true
+        } catch (e: Throwable) {
+            false
+        }
+    }
+
+    private fun release() {
+        val p = player
+        player = null
+        if (p != null) {
+            try {
+                p.release()
+            } catch (ignored: Throwable) {
+            }
+        }
+    }
+
+    fun stop() {
+        generation++
+        val wasPlaying = playing
+        val cb = onState
+        onState = null
+        playing = false
+        paused = false
+        release()
+        if (wasPlaying && cb != null) cb("stopped", "")
+    }
+
+    fun pause(): Boolean {
+        val p = player ?: return false
+        if (!playing || paused) return false
+        return try {
+            p.pause()
+            paused = true
+            onState?.invoke("paused", "")
+            true
+        } catch (e: Throwable) {
+            false
+        }
+    }
+
+    fun resume(): Boolean {
+        val p = player ?: return false
+        if (!playing || !paused) return false
+        return try {
+            p.start()
+            paused = false
+            onState?.invoke("resumed", "")
+            true
+        } catch (e: Throwable) {
+            false
+        }
+    }
+
+    fun play(uri: String, onState: (String, String) -> Unit): Boolean {
+        stop()
+        this.onState = onState
+        val gen = generation
+        paused = false
+        val path = uri.removePrefix("file://")
+        if (path.isEmpty()) {
+            onState("error", t("音频文件不存在"))
+            return false
+        }
+        val fail = { message: String ->
+            if (gen == generation) {
+                playing = false
+                paused = false
+                release()
+                val cb = this.onState
+                this.onState = null
+                cb?.invoke("error", message)
+            }
+        }
+        return try {
+            val file = File(path)
+            if (!file.exists() || file.length() <= 0) {
+                fail(t("音频文件为空或已失效"))
+                return false
+            }
+            val mp = MediaPlayer()
+            this.player = mp
+            playing = true
+            mp.setDataSource(path)
+            mp.setOnPreparedListener {
+                if (gen != generation || player !== mp) return@setOnPreparedListener
+                try {
+                    it.start()
+                } catch (e: Throwable) {
+                    fail(t("音频播放失败"))
+                }
+            }
+            mp.setOnCompletionListener {
+                if (gen != generation || player !== mp) return@setOnCompletionListener
+                playing = false
+                paused = false
+                release()
+                val cb = this.onState
+                this.onState = null
+                cb?.invoke("completed", "")
+            }
+            mp.setOnErrorListener { _, _, _ ->
+                if (gen == generation && player === mp) fail(t("音频播放失败，文件可能已失效"))
+                true
+            }
+            mp.prepareAsync()
+            true
+        } catch (e: Throwable) {
+            val msg = e.message?.takeIf { it.isNotEmpty() } ?: t("无法读取音频文件")
+            fail(t("音频播放失败：") + msg)
+            false
+        }
+    }
+}

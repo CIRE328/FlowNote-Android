@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FlowNote</string>
+    <string name="widget_label">复习提醒</string>
+    <string name="widget_title">FlowNote</string>
+    <string name="widget_tag_default">复习</string>
+    <string name="widget_due_default">张待复习</string>
+    <string name="widget_hint_default">点击继续学习 →</string>
+    <string name="widget_description">FlowNote 今日待复习数量，点击进入采集页</string>
+</resources>

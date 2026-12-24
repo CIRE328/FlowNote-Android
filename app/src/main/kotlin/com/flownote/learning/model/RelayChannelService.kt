@@ -1,0 +1,864 @@
+package com.flownote.learning.model
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothServerSocket
+import android.bluetooth.BluetoothSocket
+import android.content.Context
+import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.nsd.NsdManager
+import android.net.nsd.NsdServiceInfo
+import android.net.wifi.WifiManager
+import android.nfc.NdefMessage
+import android.nfc.NdefRecord
+import android.nfc.NfcAdapter
+import android.nfc.NfcManager
+import android.nfc.Tag
+import android.nfc.tech.IsoDep
+import android.nfc.tech.Ndef
+import android.nfc.tech.NdefFormatable
+import android.os.Build
+import androidx.core.content.ContextCompat
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
+import java.io.OutputStream
+import java.net.InetSocketAddress
+import java.net.ServerSocket
+import java.net.Socket
+import java.net.SocketTimeoutException
+import java.nio.ByteBuffer
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import kotlin.coroutines.resume
+
+data class RelayChannelResult(
+    val ok: Boolean,
+    val message: String,
+    val payload: String = "",
+    val peer: String = ""
+)
+
+data class WifiPeer(val name: String, val host: String, val port: Int)
+
+private fun readFullyBytes(input: InputStream, length: Int): ByteArray? {
+    val buf = ByteArray(length)
+    var off = 0
+    while (off < length) {
+        val n = input.read(buf, off, length - off)
+        if (n < 0) return null
+        off += n
+    }
+    return buf
+}
+
+/** 4 字节大端长度前缀 + UTF-8 载荷，避免依赖半关闭 EOF；帧非法/不完整时返回 null。 */
+internal fun readFramedText(input: InputStream): String? {
+    val header = readFullyBytes(input, 4) ?: return null
+    val len = ByteBuffer.wrap(header).int
+    if (len <= 0 || len > 4 * 1024 * 1024) return null
+    val body = readFullyBytes(input, len) ?: return null
+    return String(body, Charsets.UTF_8)
+}
+
+internal fun writeFramedText(out: OutputStream, payload: String) {
+    val bytes = payload.toByteArray(Charsets.UTF_8)
+    if (bytes.isEmpty() || bytes.size > 4 * 1024 * 1024) throw IllegalArgumentException("relay payload exceeds frame limit")
+    out.write(ByteBuffer.allocate(4).putInt(bytes.size).array())
+    out.write(bytes)
+    out.flush()
+}
+
+/** 读取有长度上限的单行 ACK，避免异常对端发送无换行超长流导致内存持续增长。 */
+internal fun readAckLine(input: InputStream, maxBytes: Int = 64): String? {
+    val out = java.io.ByteArrayOutputStream()
+    while (true) {
+        val b = input.read()
+        if (b < 0) return if (out.size() == 0) null else String(out.toByteArray(), Charsets.UTF_8)
+        if (b == '\n'.code) return String(out.toByteArray(), Charsets.UTF_8).trimEnd('\r')
+        if (b != '\r'.code) {
+            if (out.size() >= maxBytes) return null
+            out.write(b)
+        }
+    }
+}
+
+/** 为可能阻塞的 Socket 写/读确认增加看门狗：超时主动关闭 Socket，解除无限阻塞。 */
+internal suspend fun <T> withSocketDeadline(socket: Socket, timeoutMs: Long, block: () -> T): T? = coroutineScope {
+    val closer = launch {
+        delay(timeoutMs)
+        try {
+            socket.close()
+        } catch (ignored: Exception) {
+        }
+    }
+    try {
+        withTimeoutOrNull(timeoutMs + 1000L) {
+            runInterruptible(Dispatchers.IO) { block() }
+        }
+    } catch (e: Exception) {
+        null
+    } finally {
+        closer.cancel()
+    }
+}
+
+data class BtPeer(val name: String, val address: String)
+
+/**
+ * Wi-Fi 局域网接力通道（Android 原生 NsdManager 服务发现 + TCP Socket 传输）。
+ * 主机端在已连接的 Wi-Fi/热点局域网内注册 `_flownote._tcp.` 服务并等待连接；
+ * 客户端发现主机后发送接力包 JSON 并等待确认。无需外网、不经过云端。
+ */
+object WifiRelayChannel {
+    const val SERVICE_TYPE = "_flownote._tcp."
+    private val resolveMutex = Mutex()
+
+    @Volatile
+    private var activeServer: ServerSocket? = null
+
+    /** 页面销毁/切换时主动关闭监听 Socket，避免旧接收任务继续占用端口并静默接收。 */
+    fun cancelHost() {
+        try {
+            activeServer?.close()
+        } catch (ignored: Exception) {
+        }
+        activeServer = null
+    }
+
+    fun isWifiAvailable(context: Context): Boolean {
+        return try {
+            val cm = context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+                ?: return false
+            fun isWifiLike(caps: NetworkCapabilities?): Boolean =
+                caps != null && (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
+                    caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET))
+            val active = cm.activeNetwork
+            if (active != null && isWifiLike(cm.getNetworkCapabilities(active))) return true
+            // 移动数据可能作为默认网络，但本机仍连接着 Wi-Fi；遍历全部网络避免误判为“无 Wi-Fi”。
+            val networks = try {
+                cm.allNetworks
+            } catch (e: Exception) {
+                emptyArray()
+            }
+            for (n in networks) {
+                if (isWifiLike(cm.getNetworkCapabilities(n))) return true
+            }
+            false
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    fun isWifiEnabled(context: Context): Boolean {
+        return try {
+            val wm = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? android.net.wifi.WifiManager
+            wm?.isWifiEnabled == true || isWifiAvailable(context)
+        } catch (e: Exception) {
+            isWifiAvailable(context)
+        }
+    }
+
+    /** mDNS/NSD 依赖组播接收，需持有 MulticastLock 才不会被 Wi-Fi 芯片过滤；需要 CHANGE_WIFI_MULTICAST_STATE 权限。 */
+    @SuppressLint("WakelockTimeout")
+    private fun acquireMulticastLock(context: Context): WifiManager.MulticastLock? {
+        return try {
+            val wm = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager ?: return null
+            val lock = wm.createMulticastLock("flownote-nsd")
+            lock.setReferenceCounted(false)
+            lock.acquire()
+            lock
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun releaseMulticastLock(lock: WifiManager.MulticastLock?) {
+        try {
+            if (lock?.isHeld == true) lock.release()
+        } catch (e: Exception) {
+        }
+    }
+
+    suspend fun hostAndReceive(
+        context: Context,
+        timeoutMs: Long = 120000,
+        onStatus: (String) -> Unit = {}
+    ): RelayChannelResult = withContext(Dispatchers.IO) {
+        val appContext = context.applicationContext
+        if (!isWifiEnabled(appContext)) {
+            return@withContext RelayChannelResult(false, t("Wi-Fi 未开启，请先连接同一 Wi-Fi 或开启热点"))
+        }
+        var server: ServerSocket? = null
+        var nsdManager: NsdManager? = null
+        var regListener: NsdManager.RegistrationListener? = null
+        var multicastLock: WifiManager.MulticastLock? = null
+        try {
+            multicastLock = acquireMulticastLock(appContext)
+            server = ServerSocket(0)
+            activeServer = server
+            val port = server.localPort
+            val serviceName = "FlowNote-" + (Build.MODEL ?: "Android").take(12)
+            nsdManager = appContext.getSystemService(Context.NSD_SERVICE) as? NsdManager
+                ?: return@withContext RelayChannelResult(false, t("当前设备不支持局域网服务发现"))
+            val info = NsdServiceInfo().apply {
+                this.serviceName = serviceName
+                this.serviceType = SERVICE_TYPE
+                this.port = port
+            }
+            val registered = CompletableDeferred<Boolean>()
+            val listener = object : NsdManager.RegistrationListener {
+                override fun onServiceRegistered(serviceInfo: NsdServiceInfo) {
+                    if (!registered.isCompleted) registered.complete(true)
+                }
+
+                override fun onRegistrationFailed(serviceInfo: NsdServiceInfo, errorCode: Int) {
+                    if (!registered.isCompleted) registered.complete(false)
+                }
+
+                override fun onServiceUnregistered(serviceInfo: NsdServiceInfo) {}
+                override fun onUnregistrationFailed(serviceInfo: NsdServiceInfo, errorCode: Int) {}
+            }
+            regListener = listener
+            val registeredOk = try {
+                nsdManager.registerService(info, NsdManager.PROTOCOL_DNS_SD, listener)
+                withTimeoutOrNull(4000) { registered.await() } ?: false
+            } catch (e: Exception) {
+                false
+            }
+            if (!registeredOk) {
+                return@withContext RelayChannelResult(false, t("局域网服务注册失败，请重试"))
+            }
+            onStatus(t("正在等待附近的 FlowNote 设备连接（端口 {0}）…", port.toString()))
+            server.soTimeout = timeoutMs.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+            val socket: Socket = try {
+                server.accept()
+            } catch (e: SocketTimeoutException) {
+                return@withContext RelayChannelResult(false, t("等待 Wi-Fi 连接超时"))
+            } catch (e: Exception) {
+                return@withContext RelayChannelResult(false, t("Wi-Fi 接收已取消或失败：") + (e.message ?: ""))
+            }
+            socket.use { s ->
+                s.soTimeout = 15000
+                val payload = readFramedText(s.getInputStream())
+                if (payload == null) {
+                    try {
+                        s.getOutputStream().write("ERR\n".toByteArray(Charsets.UTF_8))
+                        s.getOutputStream().flush()
+                    } catch (e: Exception) {
+                    }
+                    return@use RelayChannelResult(
+                        false, t("接力数据接收不完整或格式异常"),
+                        peer = s.inetAddress?.hostAddress ?: ""
+                    )
+                }
+                try {
+                    s.getOutputStream().write("OK\n".toByteArray(Charsets.UTF_8))
+                    s.getOutputStream().flush()
+                } catch (e: Exception) {
+                }
+                RelayChannelResult(
+                    true, t("已通过 Wi-Fi 接收接力包"),
+                    payload = payload, peer = s.inetAddress?.hostAddress ?: ""
+                )
+            }
+        } catch (e: Exception) {
+            RelayChannelResult(false, t("Wi-Fi 接收失败：") + (e.message ?: ""))
+        } finally {
+            try {
+                if (nsdManager != null && regListener != null) nsdManager.unregisterService(regListener)
+            } catch (e: Exception) {
+            }
+            releaseMulticastLock(multicastLock)
+            if (activeServer === server) activeServer = null
+            try {
+                server?.close()
+            } catch (e: Exception) {
+            }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private suspend fun resolveService(nsd: NsdManager, service: NsdServiceInfo): WifiPeer? {
+        return suspendCancellableCoroutine { cont ->
+            try {
+                nsd.resolveService(service, object : NsdManager.ResolveListener {
+                    override fun onResolveFailed(serviceInfo: NsdServiceInfo, errorCode: Int) {
+                        if (cont.isActive) cont.resume(null)
+                    }
+
+                    override fun onServiceResolved(serviceInfo: NsdServiceInfo) {
+                        try {
+                            val host = if (Build.VERSION.SDK_INT >= 34) {
+                                serviceInfo.hostAddresses.firstOrNull()?.hostAddress
+                                    ?: serviceInfo.host?.hostAddress ?: ""
+                            } else {
+                                serviceInfo.host?.hostAddress ?: ""
+                            }
+                            if (host.isNotEmpty() && cont.isActive) {
+                                cont.resume(
+                                    WifiPeer(
+                                        serviceInfo.serviceName ?: "FlowNote",
+                                        host, serviceInfo.port
+                                    )
+                                )
+                            } else if (cont.isActive) {
+                                cont.resume(null)
+                            }
+                        } catch (e: Exception) {
+                            if (cont.isActive) cont.resume(null)
+                        }
+                    }
+                })
+            } catch (e: Exception) {
+                if (cont.isActive) cont.resume(null)
+            }
+        }
+    }
+
+    suspend fun discoverHosts(context: Context, timeoutMs: Long = 6000): List<WifiPeer> = withContext(Dispatchers.IO) {
+        val appContext = context.applicationContext
+        if (!isWifiAvailable(appContext)) return@withContext emptyList()
+        val nsd = appContext.getSystemService(Context.NSD_SERVICE) as? NsdManager ?: return@withContext emptyList()
+        val found = ConcurrentHashMap<String, WifiPeer>()
+        val jobs = java.util.concurrent.CopyOnWriteArrayList<kotlinx.coroutines.Job>()
+        var multicastLock: WifiManager.MulticastLock? = null
+        val listener = object : NsdManager.DiscoveryListener {
+            override fun onDiscoveryStarted(regType: String) {}
+            override fun onServiceFound(service: NsdServiceInfo) {
+                val type = service.serviceType ?: return
+                if (!type.contains("_flownote._tcp")) return
+                jobs.add(
+                    launch {
+                        resolveMutex.withLock {
+                            val peer = withTimeoutOrNull(2500) { resolveService(nsd, service) }
+                            if (peer != null) found[peer.name + "@" + peer.host] = peer
+                        }
+                    }
+                )
+            }
+
+            override fun onServiceLost(service: NsdServiceInfo) {
+                val lostName = service.serviceName ?: return
+                for (key in found.keys.toList()) {
+                    val peer = found[key] ?: continue
+                    if (peer.name == lostName) found.remove(key)
+                }
+            }
+
+            override fun onDiscoveryStopped(serviceType: String) {}
+            override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {
+                try {
+                    nsd.stopServiceDiscovery(this)
+                } catch (e: Exception) {
+                }
+            }
+
+            override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) {}
+        }
+        try {
+            multicastLock = acquireMulticastLock(appContext)
+            nsd.discoverServices(SERVICE_TYPE, NsdManager.PROTOCOL_DNS_SD, listener)
+            delay(timeoutMs)
+        } catch (e: Exception) {
+        } finally {
+            try {
+                nsd.stopServiceDiscovery(listener)
+            } catch (e: Exception) {
+            }
+            releaseMulticastLock(multicastLock)
+        }
+        // 等待已启动的解析协程在各自超时内完成后再返回结果
+        for (job in jobs) {
+            try {
+                job.join()
+            } catch (e: Exception) {
+            }
+        }
+        found.values.toList()
+    }
+
+    suspend fun sendTo(context: Context, peer: WifiPeer, payload: String, timeoutMs: Int = 15000): RelayChannelResult =
+        withContext(Dispatchers.IO) {
+            try {
+                Socket().use { socket ->
+                    socket.connect(InetSocketAddress(peer.host, peer.port), timeoutMs)
+                    socket.soTimeout = timeoutMs
+                    val ack = withSocketDeadline(socket, timeoutMs.toLong()) {
+                        writeFramedText(socket.getOutputStream(), payload)
+                        readAckLine(socket.getInputStream()) ?: ""
+                    } ?: ""
+                    if (ack == "OK") {
+                        RelayChannelResult(true, t("已通过 Wi-Fi 发送到 ") + peer.name, peer = peer.name)
+                    } else {
+                        RelayChannelResult(false, t("Wi-Fi 发送失败：") + t("对端未确认接收"), peer = peer.name)
+                    }
+                }
+            } catch (e: Exception) {
+                RelayChannelResult(false, t("Wi-Fi 发送失败：") + (e.message ?: ""))
+            }
+        }
+}
+
+/**
+ * 蓝牙经典 RFCOMM 接力通道（Android 原生 BluetoothAdapter / BluetoothSocket）。
+ * 接收端使用 listenUsingRfcommWithServiceRecord 等待已配对设备连接；发送端向已配对设备发起 RFCOMM 连接。
+ */
+object BluetoothRelayChannel {
+    private val SERVICE_UUID: UUID = UUID.fromString("8f0e7c1a-4b1e-4f5a-9d3c-6a2b7e8f9a10")
+    private const val SDP_NAME = "FlowNoteRelay"
+
+    @Volatile
+    private var activeServerSocket: BluetoothServerSocket? = null
+
+    /** 页面销毁/切换时主动关闭 RFCOMM 监听，避免旧任务阻塞并长期占用。 */
+    fun cancelReceive() {
+        try {
+            activeServerSocket?.close()
+        } catch (ignored: Exception) {
+        }
+        activeServerSocket = null
+    }
+
+    private fun hasBtConnect(context: Context): Boolean = try {
+        ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) ==
+            PackageManager.PERMISSION_GRANTED
+    } catch (e: Exception) {
+        false
+    }
+
+    /** 蓝牙 Socket 没有 soTimeout，用协程超时并在超时后主动关闭 Socket 解除阻塞。 */
+    private suspend fun <T> withTimeoutAndClose(socket: BluetoothSocket, timeoutMs: Long, block: () -> T): T? = coroutineScope {
+        val closer = launch {
+            delay(timeoutMs)
+            try {
+                socket.close()
+            } catch (ignored: Exception) {
+            }
+        }
+        try {
+            withTimeoutOrNull(timeoutMs) { runInterruptible(Dispatchers.IO) { block() } }
+        } catch (e: Exception) {
+            null
+        } finally {
+            closer.cancel()
+        }
+    }
+
+    private fun adapter(context: Context): BluetoothAdapter? {
+        return try {
+            (context.applicationContext.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager)?.adapter
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    fun isSupported(context: Context): Boolean = adapter(context) != null
+
+    fun isEnabled(context: Context): Boolean {
+        return try {
+            adapter(context)?.isEnabled == true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    fun localName(context: Context): String {
+        if (!hasBtConnect(context)) return ""
+        return try {
+            adapter(context)?.name ?: Build.MODEL ?: "Android"
+        } catch (e: SecurityException) {
+            ""
+        } catch (e: Exception) {
+            ""
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    fun bondedDevices(context: Context): List<BtPeer> {
+        if (!hasBtConnect(context)) return emptyList()
+        return try {
+            adapter(context)?.bondedDevices?.map { BtPeer(it.name ?: it.address, it.address) } ?: emptyList()
+        } catch (e: SecurityException) {
+            emptyList()
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    suspend fun listenAndReceive(
+        context: Context,
+        timeoutMs: Long = 120000,
+        onStatus: (String) -> Unit = {}
+    ): RelayChannelResult = withContext(Dispatchers.IO) {
+        val appContext = context.applicationContext
+        val bt = adapter(appContext)
+            ?: return@withContext RelayChannelResult(false, t("当前设备不支持蓝牙"))
+        if (!isEnabled(appContext)) return@withContext RelayChannelResult(false, t("蓝牙未开启，请先开启蓝牙"))
+        var server: BluetoothServerSocket? = null
+        try {
+            server = bt.listenUsingRfcommWithServiceRecord(SDP_NAME, SERVICE_UUID)
+            activeServerSocket = server
+            val name = localName(appContext)
+            onStatus(t("正在等待蓝牙配对设备连接（本机：{0}）…", name))
+            val accepted: BluetoothServerSocket = server
+            var timedOut = false
+            val closer = launch {
+                delay(timeoutMs)
+                timedOut = true
+                try {
+                    accepted.close()
+                } catch (ignored: Exception) {
+                }
+            }
+            val socket: BluetoothSocket? = try {
+                runInterruptible(Dispatchers.IO) { accepted.accept() }
+            } catch (e: Exception) {
+                null
+            } finally {
+                closer.cancel()
+            }
+            if (socket == null) {
+                return@withContext RelayChannelResult(
+                    false,
+                    if (timedOut) t("等待蓝牙连接超时") else t("蓝牙接收已取消或失败")
+                )
+            }
+            socket.use { s ->
+                val payload = withTimeoutAndClose(s, 15000) { readFramedText(s.inputStream) }
+                if (payload == null) {
+                    return@withContext RelayChannelResult(false, t("蓝牙接收失败：") + t("接力数据接收不完整或格式异常"))
+                }
+                try {
+                    s.outputStream.write("OK\n".toByteArray(Charsets.UTF_8))
+                    s.outputStream.flush()
+                } catch (e: Exception) {
+                }
+                val peer = try {
+                    s.remoteDevice?.name ?: s.remoteDevice?.address ?: ""
+                } catch (e: Exception) {
+                    ""
+                }
+                RelayChannelResult(true, t("已通过蓝牙接收接力包"), payload = payload, peer = peer)
+            }
+        } catch (e: SecurityException) {
+            RelayChannelResult(false, t("未获得蓝牙权限，请在系统设置中允许附近设备权限"))
+        } catch (e: Exception) {
+            RelayChannelResult(false, t("蓝牙接收失败：") + (e.message ?: ""))
+        } finally {
+            if (activeServerSocket === server) activeServerSocket = null
+            try {
+                server?.close()
+            } catch (e: Exception) {
+            }
+        }
+    }
+
+    suspend fun connectAndSend(
+        context: Context,
+        address: String,
+        payload: String,
+        timeoutMs: Long = 20000
+    ): RelayChannelResult = withContext(Dispatchers.IO) {
+        val appContext = context.applicationContext
+        val bt = adapter(appContext)
+            ?: return@withContext RelayChannelResult(false, t("当前设备不支持蓝牙"))
+        if (!isEnabled(appContext)) return@withContext RelayChannelResult(false, t("蓝牙未开启，请先开启蓝牙"))
+        try {
+            val device = bt.getRemoteDevice(address)
+            try {
+                if (bt.isDiscovering) bt.cancelDiscovery()
+            } catch (e: Exception) {
+            }
+            val socket = device.createRfcommSocketToServiceRecord(SERVICE_UUID)
+            try {
+                var timedOut = false
+                val connectCloser = launch {
+                    delay(timeoutMs)
+                    timedOut = true
+                    try {
+                        socket.close()
+                    } catch (ignored: Exception) {
+                    }
+                }
+                val connected = try {
+                    runInterruptible(Dispatchers.IO) { socket.connect() }
+                    true
+                } catch (e: Exception) {
+                    false
+                } finally {
+                    connectCloser.cancel()
+                }
+                if (!connected && !socket.isConnected) {
+                    try {
+                        socket.close()
+                    } catch (e: Exception) {
+                    }
+                    return@withContext RelayChannelResult(
+                        false,
+                        if (timedOut) t("蓝牙连接超时，请确认对端已开启蓝牙接收") else t("蓝牙连接失败，请确认对端已开启蓝牙接收")
+                    )
+                }
+                socket.use { s ->
+                    val ack = withTimeoutAndClose(s, timeoutMs) {
+                        writeFramedText(s.outputStream, payload)
+                        readAckLine(s.inputStream) ?: ""
+                    }
+                    val peerName = try {
+                        if (hasBtConnect(appContext)) device.name ?: address else address
+                    } catch (e: Exception) {
+                        address
+                    }
+                    if (ack == null) {
+                        RelayChannelResult(false, t("蓝牙发送失败：") + t("等待对端确认超时"), peer = peerName)
+                    } else if (ack == "OK") {
+                        RelayChannelResult(true, t("已通过蓝牙发送到 ") + peerName, peer = peerName)
+                    } else {
+                        RelayChannelResult(false, t("蓝牙发送失败：") + t("对端未确认接收"), peer = peerName)
+                    }
+                }
+            } catch (e: Exception) {
+                try {
+                    socket.close()
+                } catch (ignored: Exception) {
+                }
+                throw e
+            }
+        } catch (e: SecurityException) {
+            RelayChannelResult(false, t("未获得蓝牙权限，请在系统设置中允许附近设备权限"))
+        } catch (e: Exception) {
+            RelayChannelResult(false, t("蓝牙发送失败：") + (e.message ?: ""))
+        }
+    }
+
+}
+
+/**
+ * NFC 接力通道（Android 原生 NfcAdapter）：
+ *  - 发送：HCE（HostApduService）模拟 ISO-DEP 卡片，由对端读卡器模式分片读取；或把接力包写入 NFC 标签；
+ *  - 接收：enableReaderMode 读取 NDEF 标签 / 对端 HCE 卡片，或通过 ACTION_NDEF_DISCOVERED 拉起应用接收；
+ *  - NDEF 载荷超过 16KB 时自动降级为仅会话索引（完整内容请使用 Wi-Fi/蓝牙/系统分享）。
+ */
+object NfcRelayChannel {
+    const val MIME_TYPE = "application/vnd.flownote.relay"
+    const val MAX_PAYLOAD_BYTES = 16 * 1024
+
+    private fun adapter(context: Context): NfcAdapter? {
+        return try {
+            val manager = context.applicationContext.getSystemService(Context.NFC_SERVICE) as? NfcManager
+            manager?.defaultAdapter
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    fun isSupported(context: Context): Boolean = adapter(context) != null
+
+    fun isEnabled(context: Context): Boolean {
+        return try {
+            adapter(context)?.isEnabled == true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    fun buildNdefMessage(json: String): NdefMessage? {
+        val bytes = json.toByteArray(Charsets.UTF_8)
+        if (bytes.isEmpty() || bytes.size > MAX_PAYLOAD_BYTES) return null
+        val record = NdefRecord(
+            NdefRecord.TNF_MIME_MEDIA,
+            MIME_TYPE.toByteArray(Charsets.US_ASCII),
+            ByteArray(0),
+            bytes
+        )
+        return NdefMessage(arrayOf(record))
+    }
+
+    /** 根据载荷大小选择完整接力包或仅索引包（完整包超过 16KB 时强制降级为仅会话索引）。 */
+    fun payloadForPackage(pkg: RelayPackage): String {
+        val full = RelayService.toJson(pkg)
+        return if (RelayService.byteSize(full) <= MAX_PAYLOAD_BYTES) full else RelayService.toIndexJson(pkg)
+    }
+
+    fun parseNdefMessage(message: NdefMessage?): String? {
+        if (message == null) return null
+        // 只接受 FlowNote 自己写入的 MIME 记录，避免任意 NDEF 文本载荷被当作接力包自动解析。
+        for (record in message.records) {
+            val mime = String(record.type ?: ByteArray(0), Charsets.US_ASCII)
+            if (record.tnf == NdefRecord.TNF_MIME_MEDIA && mime == MIME_TYPE) {
+                return String(record.payload ?: ByteArray(0), Charsets.UTF_8)
+            }
+        }
+        return null
+    }
+
+    /** 发送端：通过 HCE（HostApduService）把接力包暴露给另一台设备的 NFC 读卡器模式读取。 */
+    fun enableHce(payload: String): Boolean {
+        return try {
+            FlowNoteHceService.activePayload = payload
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    fun disableHce() {
+        FlowNoteHceService.activePayload = ""
+    }
+
+    private fun readerFlags(): Int =
+        NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or
+            NfcAdapter.FLAG_READER_NFC_F or NfcAdapter.FLAG_READER_NFC_V
+
+    fun enableReader(activity: Activity, onPayload: (String) -> Unit): Boolean {
+        return try {
+            val nfc = adapter(activity) ?: return false
+            nfc.enableReaderMode(activity, { tag ->
+                try {
+                    var payload: String? = null
+                    val ndef = Ndef.get(tag)
+                    if (ndef != null) {
+                        try {
+                            ndef.connect()
+                            val msg = ndef.ndefMessage
+                            payload = parseNdefMessage(msg)
+                        } catch (e: Exception) {
+                        } finally {
+                            try {
+                                ndef.close()
+                            } catch (ignored: Exception) {
+                            }
+                        }
+                    }
+                    if (payload.isNullOrEmpty()) payload = readHce(tag)
+                    if (!payload.isNullOrEmpty()) onPayload(payload)
+                } catch (e: Exception) {
+                }
+            }, readerFlags(), null)
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    private fun endsWith9000(resp: ByteArray?): Boolean {
+        if (resp == null || resp.size < 2) return false
+        return (resp[resp.size - 2].toInt() and 0xFF) == 0x90 && (resp[resp.size - 1].toInt() and 0xFF) == 0x00
+    }
+
+    /** 读取对端 FlowNote HCE 发送的接力包（自定义 AID 分片 APDU 协议）。 */
+    private fun readHce(tag: Tag): String? {
+        return try {
+            val iso = IsoDep.get(tag) ?: return null
+            iso.connect()
+            try {
+                val aid = FlowNoteHceService.AID
+                val select = byteArrayOf(0x00, 0xA4.toByte(), 0x04, 0x00, aid.size.toByte()) + aid
+                if (!endsWith9000(iso.transceive(select))) return null
+                val lenResp = iso.transceive(byteArrayOf(0x80.toByte(), 0x00, 0x00, 0x00, 0x00))
+                if (!endsWith9000(lenResp) || lenResp.size < 6) return null
+                val total = ((lenResp[0].toInt() and 0xFF) shl 24) or
+                    ((lenResp[1].toInt() and 0xFF) shl 16) or
+                    ((lenResp[2].toInt() and 0xFF) shl 8) or
+                    (lenResp[3].toInt() and 0xFF)
+                // 分片协议偏移为 16 位（P1P2），载荷必须小于 65536 字节；应用层保证 NFC 载荷 ≤ 16KB
+                if (total <= 0 || total > 60 * 1024) return null
+                val out = ByteArrayOutputStream()
+                var offset = 0
+                while (offset < total) {
+                    val cmd = byteArrayOf(
+                        0x80.toByte(), 0x01,
+                        ((offset shr 8) and 0xFF).toByte(),
+                        (offset and 0xFF).toByte(),
+                        0x00
+                    )
+                    val resp = iso.transceive(cmd)
+                    if (!endsWith9000(resp) || resp.size <= 2) break
+                    out.write(resp, 0, resp.size - 2)
+                    offset += resp.size - 2
+                }
+                if (out.size() == total) String(out.toByteArray(), Charsets.UTF_8) else null
+            } finally {
+                try {
+                    iso.close()
+                } catch (e: Exception) {
+                }
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    fun disableReader(activity: Activity) {
+        try {
+            adapter(activity)?.disableReaderMode(activity)
+        } catch (e: Exception) {
+        }
+    }
+
+    /** 写入 NFC 标签模式：读取模式回调中把接力包 NDEF 写入标签（支持已格式化与可格式化标签）。 */
+    fun enableWriter(activity: Activity, message: NdefMessage, onResult: (Boolean, String) -> Unit): Boolean {
+        return try {
+            val nfc = adapter(activity) ?: return false
+            nfc.enableReaderMode(activity, { tag: Tag ->
+                val ok = writeTag(tag, message)
+                disableReader(activity)
+                onResult(ok, if (ok) t("已写入 NFC 标签") else t("写入 NFC 标签失败"))
+            }, readerFlags(), null)
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    private fun writeTag(tag: Tag, message: NdefMessage): Boolean {
+        val ndef = Ndef.get(tag)
+        if (ndef != null) {
+            try {
+                ndef.connect()
+                if (!ndef.isWritable) return false
+                ndef.writeNdefMessage(message)
+                return true
+            } catch (e: Exception) {
+                return false
+            } finally {
+                try {
+                    ndef.close()
+                } catch (ignored: Exception) {
+                }
+            }
+        }
+        val formatable = NdefFormatable.get(tag)
+        if (formatable != null) {
+            try {
+                formatable.connect()
+                formatable.format(message)
+                return true
+            } catch (e: Exception) {
+                return false
+            } finally {
+                try {
+                    formatable.close()
+                } catch (ignored: Exception) {
+                }
+            }
+        }
+        return false
+    }
+}

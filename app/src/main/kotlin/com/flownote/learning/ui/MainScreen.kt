@@ -1,0 +1,473 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
+package com.flownote.learning.ui
+
+import android.app.Activity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.HelpOutline
+import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.CameraAlt
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Star
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.DropdownMenuGroup
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenuPopup
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.MediumFlexibleTopAppBar
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ShortNavigationBar
+import androidx.compose.material3.ShortNavigationBarItem
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import com.flownote.learning.model.RelayService
+import com.flownote.learning.model.t
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+
+private val PAGE_TITLE_KEYS = listOf("学习采集", "结构化笔记", "资料与目标", "复习闭环", "学习者画像", "跨设备接力")
+private val TAB_LABEL_KEYS = listOf("采集", "笔记", "资料", "复习", "画像")
+
+@Composable
+fun MainScreen() {
+    val c = flowColors()
+    val view = LocalView.current
+    val dark = isDarkFlow()
+    val haptics = rememberFlowHaptics()
+    var currentTab by rememberSaveable { mutableStateOf(0) }
+    var showRelay by rememberSaveable { mutableStateOf(false) }
+    var panelType by remember { mutableStateOf<String?>(null) }
+    var menuOpen by remember { mutableStateOf(false) }
+    var captureFabOpen by remember { mutableStateOf(false) }
+    val fabBridge = remember { CaptureFabBridge() }
+    var relayBackProgress by remember { mutableFloatStateOf(0f) }
+    var lastPreviewUri by remember { mutableStateOf("") }
+    val previewUri = AppState.previewImageUri
+    LaunchedEffect(previewUri) {
+        if (previewUri.isNotEmpty()) lastPreviewUri = previewUri
+    }
+    val shownPreviewUri = if (previewUri.isNotEmpty()) previewUri else lastPreviewUri
+    val motion = MaterialTheme.motionScheme
+    val fadeSpec = motion.fastEffectsSpec<Float>()
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val currentPage = if (showRelay) 5 else currentTab
+
+    // 预测性返回：接力页随返回手势进度缩放/右移并淡出，取消手势则回弹。
+    PredictiveBackHandler(enabled = showRelay && previewUri.isEmpty()) { progress ->
+        try {
+            progress.collect { event ->
+                relayBackProgress = event.progress
+            }
+            relayBackProgress = 0f
+            showRelay = false
+        } catch (e: CancellationException) {
+            relayBackProgress = 0f
+            throw e
+        }
+    }
+
+    // 快捷采集 FAB 返回键优先收起菜单；离开采集页时自动收起。
+    BackHandler(enabled = captureFabOpen) { captureFabOpen = false }
+
+    // 全屏图片预览打开时，系统返回键只关闭预览并回到打开前的页面，不退出应用。
+    BackHandler(enabled = previewUri.isNotEmpty()) { AppState.previewImageUri = "" }
+    LaunchedEffect(currentPage) {
+        if (currentPage != 0) captureFabOpen = false
+    }
+
+    LaunchedEffect(dark) {
+        try {
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                val controller = WindowCompat.getInsetsController(window, view)
+                controller.isAppearanceLightStatusBars = !dark
+                controller.isAppearanceLightNavigationBars = !dark
+            }
+        } catch (e: Exception) {
+        }
+    }
+
+    fun selectTab(index: Int) {
+        currentTab = index
+        showRelay = false
+        if (index == 2) AppState.libraryEnterRev++
+        if (index == 4) AppState.profileEnterRev++
+    }
+
+    fun openRelay() {
+        showRelay = true
+    }
+
+    val capturePageRequest = AppState.capturePageRequest
+    LaunchedEffect(capturePageRequest) {
+        if (capturePageRequest > 0) {
+            // 桌面小组件点击：显式跳转到采集页（Tab 0），并关闭接力浮层、菜单与面板
+            currentTab = 0
+            showRelay = false
+            panelType = null
+            menuOpen = false
+            AppState.consumeCapturePageRequest()
+        }
+    }
+
+    SharedTransitionLayout(modifier = Modifier.fillMaxSize()) {
+        val sharedScope = this
+        CompositionLocalProvider(LocalSharedTransitionScope provides sharedScope) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                Scaffold(
+                    modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
+                    containerColor = c.bg,
+                    contentColor = c.text,
+                    snackbarHost = { SnackbarHost(SnackbarManager.hostState) },
+                    floatingActionButton = {
+                        // 仅采集页显示快捷采集悬浮菜单；交给 Scaffold 槽位自动避让底部导航栏与 Snackbar。
+                        if (!showRelay && currentPage == 0 && fabBridge.registered) {
+                            CaptureFabMenu(
+                                expanded = captureFabOpen,
+                                onExpandedChange = { captureFabOpen = it },
+                                voiceActive = fabBridge.voiceActive,
+                                realtimeActive = fabBridge.realtimeActive,
+                                recordingActive = fabBridge.recordingActive,
+                                onCamera = { fabBridge.onCamera() },
+                                onGallery = { fabBridge.onGallery() },
+                                onRealtime = { fabBridge.onRealtime() },
+                                onRecord = { fabBridge.onRecord() },
+                                onHandwriting = { fabBridge.onHandwriting() }
+                            )
+                        }
+                    },
+                    topBar = {
+                        MediumFlexibleTopAppBar(
+                            title = {
+                                AnimatedContent(
+                                    targetState = currentPage,
+                                    transitionSpec = {
+                                        val up = targetState > initialState
+                                        (slideInVertically(animationSpec = motion.defaultSpatialSpec<IntOffset>()) { h -> if (up) h / 2 else -h / 2 } +
+                                            fadeIn(animationSpec = fadeSpec))
+                                            .togetherWith(
+                                                slideOutVertically(animationSpec = motion.fastSpatialSpec<IntOffset>()) { h -> if (up) -h / 2 else h / 2 } +
+                                                    fadeOut(animationSpec = fadeSpec)
+                                            )
+                                    },
+                                    contentAlignment = Alignment.CenterStart,
+                                    label = "topBarTitle"
+                                ) { page ->
+                                    Text(
+                                        t(PAGE_TITLE_KEYS[page]),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            },
+                            navigationIcon = {
+                                if (showRelay) {
+                                    FlowIconButton(onClick = { haptics.tick(); showRelay = false }) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                            contentDescription = t("返回"),
+                                            modifier = Modifier.size(24.dp)
+                                        )
+                                    }
+                                }
+                            },
+                            actions = {
+                                if (!showRelay) {
+                                    FlowIconButton(onClick = { haptics.tick(); openRelay() }) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Rounded.Send,
+                                            contentDescription = t("跨设备接力"),
+                                            modifier = Modifier.size(24.dp)
+                                        )
+                                    }
+                                }
+                                Box(modifier = Modifier.padding(end = 4.dp)) {
+                                    FlowIconButton(onClick = { haptics.tick(); menuOpen = true }) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Menu,
+                                            contentDescription = t("更多菜单"),
+                                            modifier = Modifier.size(24.dp)
+                                        )
+                                    }
+                                    DropdownMenuPopup(
+                                        expanded = menuOpen,
+                                        onDismissRequest = { menuOpen = false }
+                                    ) {
+                                        val items = listOf(
+                                            Triple("settings", t("设置"), Icons.Rounded.Settings),
+                                            Triple("tips", t("快速上手"), Icons.Rounded.Lightbulb),
+                                            Triple("help", t("功能说明"), Icons.Rounded.Info),
+                                            Triple("about", t("关于"), Icons.AutoMirrored.Rounded.HelpOutline)
+                                        )
+                                        DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
+                                            for ((index, item) in items.withIndex()) {
+                                                val (type, label, icon) = item
+                                                DropdownMenuItem(
+                                                    onClick = {
+                                                        menuOpen = false
+                                                        panelType = type
+                                                    },
+                                                    text = { Text(label) },
+                                                    shape = MenuDefaults.itemShape(index, items.size).shape,
+                                                    leadingIcon = { Icon(icon, contentDescription = null) }
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            colors = TopAppBarDefaults.topAppBarColors(
+                                containerColor = c.bg,
+                                scrolledContainerColor = c.bg
+                            ),
+                            scrollBehavior = scrollBehavior
+                        )
+                    },
+                    bottomBar = {
+                        // M3E ShortNavigationBar：带弹性指示器与新版图标/标签过渡。
+                        // 注意：不要给 ShortNavigationBar 传 fillMaxWidth()——Surface 会把最小宽度约束传给内部 Layout，
+                        // 导致每个 item 被 constrain 成整屏宽度，只能看到第一个 Tab。Scaffold 的松散约束已足够让它铺满宽度。
+                        ShortNavigationBar(containerColor = c.bg) {
+                            for (index in 0 until 5) {
+                                val selected = currentPage == index
+                                val icon: ImageVector = when (index) {
+                                    0 -> if (selected) Icons.Filled.CameraAlt else Icons.Outlined.CameraAlt
+                                    1 -> if (selected) Icons.Filled.Description else Icons.Outlined.Description
+                                    2 -> if (selected) Icons.Filled.Folder else Icons.Outlined.Folder
+                                    3 -> if (selected) Icons.Filled.Star else Icons.Outlined.Star
+                                    else -> if (selected) Icons.Filled.Person else Icons.Outlined.Person
+                                }
+                                ShortNavigationBarItem(
+                                    selected = selected,
+                                    onClick = {
+                                        if (!selected) haptics.tick()
+                                        selectTab(index)
+                                    },
+                                    icon = {
+                                        AnimatedContent(
+                                            targetState = icon,
+                                            transitionSpec = {
+                                                (fadeIn(animationSpec = fadeSpec) +
+                                                    scaleIn(animationSpec = motion.fastSpatialSpec<Float>(), initialScale = 0.6f))
+                                                    .togetherWith(
+                                                        fadeOut(animationSpec = fadeSpec) +
+                                                            scaleOut(animationSpec = motion.fastSpatialSpec<Float>(), targetScale = 0.6f)
+                                                    )
+                                            },
+                                            label = "navIcon"
+                                        ) { vec ->
+                                            Icon(
+                                                imageVector = vec,
+                                                contentDescription = t(TAB_LABEL_KEYS[index])
+                                            )
+                                        }
+                                    },
+                                    label = { Text(t(TAB_LABEL_KEYS[index]), maxLines = 1) }
+                                )
+                            }
+                        }
+                    }
+                ) { innerPadding ->
+                    val density = LocalDensity.current
+                    val imeInsets = WindowInsets.ime
+                    // 键盘动画期间 insets 每帧变化：用 derivedStateOf 仅在可见性真正翻转时通知重组。
+                    val imeVisible by remember(imeInsets, density) {
+                        derivedStateOf { imeInsets.getBottom(density) > 0 }
+                    }
+                    // innerPadding 的顶部会随顶栏折叠每帧变化：底部值通过 derivedStateOf 只在真正变化时通知；
+                    // 顶部偏移交给布局阶段的 topAppBarContentInset，避免整页组合与滚动内容重排。
+                    val bottomInset = remember(innerPadding) {
+                        derivedStateOf { innerPadding.calculateBottomPadding() }
+                    }.value
+                    CompositionLocalProvider(
+                        LocalScreenTopPadding provides 12.dp,
+                        // 键盘弹出时只避让页面内容，底部导航栏留在键盘下方，不随 IME 抬起。
+                        LocalScreenBottomPadding provides if (imeVisible) 12.dp else bottomInset + 12.dp
+                    ) {
+                        Box(modifier = Modifier.fillMaxSize().imePadding()) {
+                            AnimatedContent(
+                                targetState = currentPage,
+                                modifier = Modifier.fillMaxSize().topAppBarContentInset(innerPadding),
+                                transitionSpec = {
+                                    // M3E fade-through：缩放 + 淡入淡出 + 轻微方向位移，空间曲线使用 expressive 弹簧。
+                                    val forward = targetState > initialState
+                                    val spatial = motion.defaultSpatialSpec<Float>()
+                                    val spatialOffset = motion.defaultSpatialSpec<IntOffset>()
+                                    (fadeIn(animationSpec = fadeSpec) +
+                                        scaleIn(animationSpec = spatial, initialScale = 0.94f) +
+                                        slideInHorizontally(animationSpec = spatialOffset) { fullWidth ->
+                                            if (forward) fullWidth / 10 else -fullWidth / 10
+                                        })
+                                        .togetherWith(
+                                            fadeOut(animationSpec = fadeSpec) +
+                                                scaleOut(animationSpec = motion.fastSpatialSpec<Float>(), targetScale = 0.96f) +
+                                                slideOutHorizontally(animationSpec = motion.fastSpatialSpec<IntOffset>()) { fullWidth ->
+                                                    if (forward) -fullWidth / 14 else fullWidth / 14
+                                                }
+                                        )
+                                },
+                                label = "pageContent"
+                            ) { page ->
+                                when (page) {
+                                    0 -> CaptureScreen(onGoNotes = { selectTab(1) }, fabBridge = fabBridge)
+                                    1 -> NotesScreen(onGoLibrary = { selectTab(2) })
+                                    2 -> LibraryScreen()
+                                    3 -> ReviewScreen(onGoNotes = { selectTab(1) })
+                                    4 -> ProfileScreen()
+                                    else -> Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .graphicsLayer {
+                                                alpha = 1f - 0.35f * relayBackProgress
+                                                translationX = size.width * 0.18f * relayBackProgress
+                                                scaleX = 1f - 0.06f * relayBackProgress
+                                                scaleY = 1f - 0.06f * relayBackProgress
+                                            }
+                                    ) {
+                                        RelayScreen(onGoReview = { selectTab(3) })
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // 图片全屏预览：与 NoteCard 缩略图共享元素（sharedElement）+ 淡入淡出。
+                AnimatedVisibility(
+                    visible = previewUri.isNotEmpty(),
+                    modifier = Modifier.fillMaxSize(),
+                    enter = fadeIn(animationSpec = fadeSpec),
+                    exit = fadeOut(animationSpec = fadeSpec)
+                ) {
+                    FullScreenImagePreview(
+                        uri = shownPreviewUri,
+                        onClose = { AppState.previewImageUri = "" },
+                        sharedTransitionScope = sharedScope,
+                        animatedVisibilityScope = this@AnimatedVisibility
+                    )
+                }
+            }
+        }
+    }
+
+    panelType?.let { type ->
+        BottomSheetBox(onDismiss = { panelType = null }) {
+            val panelHeight = when (type) {
+                "about" -> 0.52f
+                "tips" -> 0.72f
+                else -> 0.92f
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight(panelHeight)
+            ) {
+                when (type) {
+                    "settings" -> SettingsPanel()
+                    "tips" -> TipsPanel()
+                    "help" -> HelpPanel()
+                    else -> AboutPanel()
+                }
+            }
+        }
+    }
+
+    AppState.pendingRelayImport?.let { pending ->
+        val sourceLabel = RelayService.logChannelLabel(pending.channel).ifEmpty { t("外部来源") }
+        FlowDialog(
+            title = t("收到接力包"),
+            message = t("来源：{0}；会话：{1}；笔记：{2} 条。是否导入并合并到本机？未确认前不会修改本机数据。",
+                sourceLabel,
+                pending.sessionTitle.ifEmpty { t("未命名会话") },
+                pending.noteCount.toString()
+            ),
+            confirmText = t("导入"),
+            onConfirm = {
+                AppState.scope.launch {
+                    val ok = AppState.confirmPendingRelayImport()
+                    SnackbarManager.show(if (ok) AppState.relayStatus.ifEmpty { t("已导入接力包") } else t("接力包导入失败"))
+                }
+            },
+            onDismiss = { AppState.dismissPendingRelayImport() },
+            dismissText = t("取消")
+        )
+    }
+}
+
+/**
+ * 在布局阶段读取 Scaffold 的顶部内边距，使顶栏折叠动画只触发局部布局与重新放置，
+ * 不在组合阶段改变页面内边距，避免每帧整页重组和滚动内容重排。
+ */
+private fun Modifier.topAppBarContentInset(paddingValues: PaddingValues): Modifier =
+    layout { measurable, constraints ->
+        val top = paddingValues.calculateTopPadding().roundToPx()
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        val contentHeight = (height - top).coerceAtLeast(0)
+        val placeable = measurable.measure(Constraints.fixed(width, contentHeight))
+        layout(width, height) {
+            placeable.place(0, top)
+        }
+    }

@@ -1,0 +1,378 @@
+package com.flownote.learning.model
+
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import com.flownote.learning.FlowNoteApp
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+
+/**
+ * 实时语音转写会话（仅本地系统 SpeechRecognizer，不自动切换云端录音）：
+ * 优先端侧离线识别（API 31+ createOnDeviceSpeechRecognizer），不可用时回退系统识别服务；
+ * 支持中文 / 英文；
+ * 采集期间配合 microphone 类型前台服务保持后台持续识别。
+ */
+class SpeechSession {
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+    private var recognizer: SpeechRecognizer? = null
+    private val collected = StringBuilder()
+    private var partial: String = ""
+    private var updater: (String) -> Unit = {}
+    private var errorHandler: ((String) -> Unit)? = null
+    @Volatile
+    private var stopping = false
+    @Volatile
+    private var paused = false
+    @Volatile
+    private var active = false
+    private var language: String = "zh-CN"
+    private var startToken = 0
+    private var rotateRunnable: Runnable? = null
+    private var restartRunnable: Runnable? = null
+    private var stopDeferred: CompletableDeferred<Unit>? = null
+    private var usingOnDevice = false
+    private var systemFallbackTried = false
+
+    fun isActive(): Boolean = active && !stopping
+
+    fun isPaused(): Boolean = paused
+
+    /** 本次会话是否退回到了系统识别服务（非端侧离线识别）。 */
+    fun usedSystemFallback(): Boolean = systemFallbackTried && !usingOnDevice
+
+    private fun currentText(): String = collected.toString() + partial
+
+    private fun clearTimers() {
+        rotateRunnable?.let { mainHandler.removeCallbacks(it) }
+        rotateRunnable = null
+        restartRunnable?.let { mainHandler.removeCallbacks(it) }
+        restartRunnable = null
+    }
+
+    private fun scheduleRotate() {
+        rotateRunnable?.let { mainHandler.removeCallbacks(it) }
+        if (stopping || paused || recognizer == null) return
+        val r = Runnable {
+            if (!stopping && !paused && active && recognizer != null) {
+                try {
+                    recognizer?.stopListening()
+                } catch (ignored: Throwable) {
+                }
+            }
+        }
+        rotateRunnable = r
+        mainHandler.postDelayed(r, 55000)
+    }
+
+    private fun scheduleRestart(delayMs: Long = 180) {
+        if (stopping || paused || !active || recognizer == null) return
+        restartRunnable?.let { mainHandler.removeCallbacks(it) }
+        val r = Runnable { startListeningAgain() }
+        restartRunnable = r
+        mainHandler.postDelayed(r, delayMs)
+    }
+
+    private fun startListeningAgain() {
+        if (stopping || paused || !active) return
+        val r = recognizer ?: return
+        try {
+            r.startListening(buildIntent(preferOffline = usingOnDevice, lang = language))
+            scheduleRotate()
+        } catch (e: Throwable) {
+            notifyError(t("语音识别自动续接失败，请重新开始实时语音转写"))
+        }
+    }
+
+    private fun buildIntent(preferOffline: Boolean = true, lang: String = language): Intent {
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang)
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang)
+        intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+        intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+        intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, preferOffline)
+        intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, FlowNoteApp.appContext.packageName)
+        return intent
+    }
+
+    private fun createRecognizer(preferOnDevice: Boolean): SpeechRecognizer? {
+        val ctx = FlowNoteApp.appContext
+        return try {
+            if (!SpeechRecognizer.isRecognitionAvailable(ctx)) return null
+            if (preferOnDevice && Build.VERSION.SDK_INT >= 31) {
+                try {
+                    val onDeviceAvailable = Build.VERSION.SDK_INT < 33 || SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx)
+                    if (onDeviceAvailable) {
+                        val r = SpeechRecognizer.createOnDeviceSpeechRecognizer(ctx)
+                        usingOnDevice = true
+                        return r
+                    }
+                } catch (e: Throwable) {
+                    // 端侧模型不可用：回退系统识别服务
+                }
+            }
+            usingOnDevice = false
+            if (preferOnDevice) systemFallbackTried = true
+            SpeechRecognizer.createSpeechRecognizer(ctx)
+        } catch (e: Throwable) {
+            null
+        }
+    }
+
+    private fun makeListener(): RecognitionListener = object : RecognitionListener {
+        override fun onReadyForSpeech(params: Bundle?) {}
+        override fun onBeginningOfSpeech() {}
+        override fun onRmsChanged(rmsdB: Float) {}
+        override fun onBufferReceived(buffer: ByteArray?) {}
+        override fun onEndOfSpeech() {}
+
+        override fun onPartialResults(partialResults: Bundle?) {
+            if (stopping || paused) return
+            val list = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+            val text = list?.firstOrNull() ?: return
+            partial = text
+            updater(currentText())
+        }
+
+        override fun onResults(results: Bundle?) {
+            val list = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+            val text = list?.firstOrNull() ?: ""
+            if (text.isNotEmpty()) {
+                collected.append(text)
+            } else if (partial.isNotEmpty()) {
+                collected.append(partial)
+            }
+            val hadPartial = partial
+            partial = ""
+            if (!stopping) updater(collected.toString())
+            stopDeferred?.let { if (!it.isCompleted) it.complete(Unit) }
+            if (!stopping && !paused && active) {
+                // 空结果时稍微延长重启间隔，减少无意义的开始提示音频率。
+                if (text.isEmpty() && hadPartial.isEmpty()) scheduleRestart(420) else scheduleRestart()
+            }
+        }
+
+        override fun onError(error: Int) {
+            stopDeferred?.let { if (!it.isCompleted) it.complete(Unit) }
+            if (stopping || paused) return
+            when (error) {
+                SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
+                    if (partial.isNotEmpty()) {
+                        collected.append(partial)
+                        partial = ""
+                        updater(collected.toString())
+                    }
+                    scheduleRestart(360)
+                }
+                SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> scheduleRestart(450)
+                SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT,
+                SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE,
+                SpeechRecognizer.ERROR_SERVER, SpeechRecognizer.ERROR_SERVER_DISCONNECTED -> {
+                    val token = startToken
+                    scope.launch { degradeEngine(token, error) }
+                }
+                else -> {
+                    notifyError(t("语音识别出错（") + error.toString() + t("）：") + errorMessage(error))
+                }
+            }
+        }
+
+        override fun onEvent(eventType: Int, params: Bundle?) {}
+    }
+
+    /**
+     * 当前识别引擎无法继续（语言不可用/网络/服务端错误）时：
+     * 若正在使用端侧识别，先用系统默认识别服务重试一次；仍失败直接报错并结束，不自动切云端录音。
+     */
+    private suspend fun degradeEngine(token: Int, error: Int) {
+        if (stopping || token != startToken) return
+        if (partial.isNotEmpty()) {
+            collected.append(partial)
+            partial = ""
+            updater(collected.toString())
+        }
+        if (usingOnDevice && !systemFallbackTried) {
+            systemFallbackTried = true
+            if (retryWithSystemRecognizer(token)) return
+        }
+        notifyError(degradeErrorMessage(error))
+    }
+
+    private fun degradeErrorMessage(error: Int): String = when (error) {
+        SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT ->
+            t("系统语音识别网络异常，请检查网络或系统语音服务，或改用「录音」后再转写")
+        SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ->
+            t("本地语音识别不支持所选语言，请安装或下载系统离线语音包，或改用「录音」后再转写")
+        else -> t("系统语音服务暂时不可用，请稍后重试或改用「录音」后再转写")
+    }
+
+    private fun retryWithSystemRecognizer(token: Int): Boolean {
+        if (stopping || !active || token != startToken) return false
+        cleanupEngine(stopService = false)
+        val r = createRecognizer(preferOnDevice = false) ?: return false
+        recognizer = r
+        try {
+            r.setRecognitionListener(makeListener())
+            active = true
+            r.startListening(buildIntent(preferOffline = false, lang = language))
+        } catch (e: Throwable) {
+            cleanupEngine(stopService = false)
+            return false
+        }
+        scheduleRotate()
+        return true
+    }
+
+    private fun errorMessage(code: Int): String = when (code) {
+        SpeechRecognizer.ERROR_AUDIO -> t("音频错误")
+        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> t("麦克风权限不足")
+        SpeechRecognizer.ERROR_CLIENT -> t("客户端错误")
+        SpeechRecognizer.ERROR_SERVER -> t("服务端错误")
+        SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED -> t("不支持当前语言")
+        SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> t("当前语言不可用")
+        else -> t("错误码 ") + code.toString()
+    }
+
+    private fun notifyError(message: String) {
+        cleanupEngine(stopService = true)
+        val handler = errorHandler
+        errorHandler = null
+        handler?.invoke(message)
+    }
+
+    private fun cleanupEngine(stopService: Boolean) {
+        clearTimers()
+        active = false
+        stopDeferred?.let { if (!it.isCompleted) it.complete(Unit) }
+        stopDeferred = null
+        val r = recognizer
+        recognizer = null
+        if (r != null) {
+            try {
+                r.cancel()
+            } catch (ignored: Throwable) {
+            }
+            try {
+                r.destroy()
+            } catch (ignored: Throwable) {
+            }
+        }
+        if (stopService) {
+            try {
+                VoiceCaptureService.stop(FlowNoteApp.appContext)
+            } catch (ignored: Throwable) {
+            }
+        }
+    }
+
+    suspend fun start(
+        language: String = "zh-CN",
+        onUpdate: (String) -> Unit,
+        onError: ((String) -> Unit)? = null
+    ): Boolean = withContext(Dispatchers.Main) {
+        startToken++
+        cleanupEngine(stopService = false)
+        usingOnDevice = false
+        systemFallbackTried = false
+        paused = false
+        this@SpeechSession.language = language
+        collected.setLength(0)
+        partial = ""
+        updater = onUpdate
+        errorHandler = onError
+        stopping = false
+        val r = createRecognizer(preferOnDevice = true)
+        if (r != null) {
+            recognizer = r
+            r.setRecognitionListener(makeListener())
+            active = true
+            try {
+                r.startListening(buildIntent(preferOffline = usingOnDevice, lang = language))
+                scheduleRotate()
+                VoiceCaptureService.startRealtime(FlowNoteApp.appContext)
+                return@withContext true
+            } catch (e: Throwable) {
+                cleanupEngine(stopService = false)
+            }
+        }
+        false
+    }
+
+    /** 暂停本次实时转写：保留已识别文本，可继续。 */
+    suspend fun pause(): Boolean = withContext(Dispatchers.Main) {
+        if (!active || stopping || paused) return@withContext false
+        paused = true
+        clearTimers()
+        val r = recognizer
+        if (r != null) {
+            try {
+                r.stopListening()
+            } catch (ignored: Throwable) {
+            }
+        }
+        true
+    }
+
+    /** 从暂停处继续实时转写。 */
+    suspend fun resume(): Boolean = withContext(Dispatchers.Main) {
+        if (!active || stopping || !paused) return@withContext false
+        val r = recognizer ?: return@withContext false
+        try {
+            r.startListening(buildIntent(preferOffline = usingOnDevice, lang = language))
+            paused = false
+            scheduleRotate()
+            true
+        } catch (e: Throwable) {
+            false
+        }
+    }
+
+    suspend fun stop(): String = withContext(Dispatchers.Main) {
+        if (stopping) return@withContext currentText()
+        startToken++
+        stopping = true
+        paused = false
+        clearTimers()
+        val r = recognizer
+        if (r != null) {
+            val deferred = CompletableDeferred<Unit>()
+            stopDeferred = deferred
+            try {
+                r.stopListening()
+            } catch (ignored: Throwable) {
+            }
+            withTimeoutOrNull(1600) { deferred.await() }
+            try {
+                r.destroy()
+            } catch (ignored: Throwable) {
+            }
+        }
+        recognizer = null
+        active = false
+        errorHandler = null
+        VoiceCaptureService.stop(FlowNoteApp.appContext)
+        currentText()
+    }
+
+    suspend fun cancel(): String = withContext(Dispatchers.Main) {
+        startToken++
+        stopping = true
+        paused = false
+        cleanupEngine(stopService = true)
+        partial = ""
+        errorHandler = null
+        collected.toString()
+    }
+}
