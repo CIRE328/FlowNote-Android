@@ -4,14 +4,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import com.flownote.learning.model.SettingsStore
-
-data class SnapshotInfo(
-    val exists: Boolean,
-    val generatedAt: Long,
-    val signature: String,
-    val compactLength: Int
-)
 
 object ProfileSnapshotStore {
     private const val KEY_SNAPSHOT = "flownote_profile_snapshot_json"
@@ -83,13 +75,6 @@ object ProfileSnapshotStore {
             SettingsStore.putString(KEY_SIGNATURE, "")
         }
         profile
-    }
-
-    suspend fun info(): SnapshotInfo {
-        val snapshot = load()
-        val signature = SettingsStore.getString(KEY_SIGNATURE, "")
-        if (snapshot == null) return SnapshotInfo(false, 0, signature, 0)
-        return SnapshotInfo(true, snapshot.generatedAt, signature, snapshot.compact.length)
     }
 
     suspend fun clear(): Boolean = mutex.withLock {

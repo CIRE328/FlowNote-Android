@@ -1,5 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
-
 package com.flownote.learning.ui
 
 import androidx.compose.animation.AnimatedVisibility
@@ -8,11 +6,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -47,18 +41,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.flownote.learning.R
 import com.flownote.learning.model.CloudLLMService
-import com.flownote.learning.model.EdgeSkillRegistry
-import com.flownote.learning.model.LLMConfig
 import com.flownote.learning.model.LLMConfigService
 import com.flownote.learning.model.LearnerProfile
 import com.flownote.learning.model.LearnerProfileStore
@@ -70,10 +58,10 @@ import com.flownote.learning.model.PromptBuilder
 import com.flownote.learning.model.SkillContext
 import com.flownote.learning.model.SkillOrchestrator
 import com.flownote.learning.model.SkillRunOptions
-import com.flownote.learning.model.SnapshotInfo
 import com.flownote.learning.model.t
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
+import kotlin.math.roundToLong
 
 private fun emptyProfile(): LearnerProfile = LearnerProfile(
     generatedAt = 0, sessionCount = 0, noteCount = 0, dimensions = emptyList(),
@@ -81,7 +69,6 @@ private fun emptyProfile(): LearnerProfile = LearnerProfile(
     summary = t(R.string.profile_generating_profile), confirmedNoteCount = 0, materialCount = 0, compact = ""
 )
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ProfileScreen() {
     val c = flowColors()
@@ -97,7 +84,6 @@ fun ProfileScreen() {
     var dimIndex by remember { mutableStateOf(0) }
     var selectedSlice by remember { mutableStateOf(-1) }
     var showEvidence by remember { mutableStateOf(false) }
-    var refreshKey by remember { mutableStateOf(0) }
     var question by remember { mutableStateOf("") }
     var answer by remember { mutableStateOf("") }
     var answerCitation by remember { mutableStateOf("") }
@@ -111,7 +97,6 @@ fun ProfileScreen() {
     var feedbackBusy by remember { mutableStateOf(false) }
     var lastDims by remember { mutableStateOf<List<String>>(emptyList()) }
     var useSkills by remember { mutableStateOf(true) }
-    var snapshotInfo by remember { mutableStateOf(SnapshotInfo(false, 0, "", 0)) }
     var resetConfirm by remember { mutableStateOf(false) }
     var pendingConfirm by remember { mutableStateOf<Pair<String, CompletableDeferred<Boolean>>?>(null) }
 
@@ -129,13 +114,9 @@ fun ProfileScreen() {
         val seq = ++loadSeqRef[0]
         val p = if (force || auto) ProfileSnapshotStore.refresh(vm.sessions.value) else ProfileSnapshotStore.resolve(vm.sessions.value)
         if (seq != loadSeqRef[0]) return
-        val info = ProfileSnapshotStore.info()
-        if (seq != loadSeqRef[0]) return
         profile = p
-        snapshotInfo = info
         selectedSlice = -1
         showEvidence = false
-        refreshKey++
     }
 
     LaunchedEffect(rev, dataRev) { loadProfile(false, false) }
@@ -367,7 +348,6 @@ fun ProfileScreen() {
                                 dimIndex = index
                                 selectedSlice = -1
                                 showEvidence = false
-                                refreshKey++
                             }
                         },
                         label = { Text(dim.label) },
@@ -416,7 +396,7 @@ fun ProfileScreen() {
                             ) {
                                 Text(t(R.string.profile_source_details), style = MaterialTheme.typography.labelSmall, color = c.accent)
                                 Text(
-                                    slice.label + "：" + slice.count + t(R.string.profile_items) + Math.round(slice.ratio * 100) + "%",
+                                    slice.label + "：" + slice.count + t(R.string.profile_items) + (slice.ratio * 100).roundToLong() + "%",
                                     style = MaterialTheme.typography.bodySmall, color = c.text, modifier = Modifier.padding(top = 4.dp)
                                 )
                                 Text(t(R.string.profile_basis) + dim.evidence, style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp))

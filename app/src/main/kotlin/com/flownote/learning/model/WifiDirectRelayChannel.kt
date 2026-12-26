@@ -27,6 +27,8 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.net.SocketTimeoutException
 import kotlin.coroutines.resume
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 data class P2pPeer(val name: String, val address: String, val status: Int)
 
@@ -124,7 +126,7 @@ object WifiDirectRelayChannel {
     private suspend fun requestGroupInfo(
         mgr: WifiP2pManager,
         ch: WifiP2pManager.Channel
-    ): WifiP2pGroup? = withTimeoutOrNull(2000) {
+    ): WifiP2pGroup? = withTimeoutOrNull(2.seconds) {
         suspendCancellableCoroutine<WifiP2pGroup?> { cont ->
             try {
                 mgr.requestGroupInfo(ch) { info ->
@@ -185,7 +187,7 @@ object WifiDirectRelayChannel {
             // 仅在确实存在旧群组时才移除：无群组时调用 removeGroup 可能触发 P2P 状态忙，导致紧接着的 createGroup 失败
             val existingGroup = requestGroupInfo(mgr, ch)
             if (existingGroup != null) {
-                withTimeoutOrNull(3000) {
+                withTimeoutOrNull(3.seconds) {
                     suspendP2p { cb ->
                         mgr.removeGroup(ch, object : WifiP2pManager.ActionListener {
                             override fun onSuccess() { cb(true) }
@@ -193,13 +195,13 @@ object WifiDirectRelayChannel {
                         })
                     }
                 }
-                delay(400)
+                delay(400.milliseconds)
             }
             onStatus(t(R.string.wifidirectrelay_creating_wi_fi_direct_group))
             var created = false
             val retryDelays = longArrayOf(600L, 1200L, 2000L)
             for (attempt in 0..retryDelays.size) {
-                created = withTimeoutOrNull(10000) {
+                created = withTimeoutOrNull(10.seconds) {
                     suspendP2p { cb ->
                         mgr.createGroup(ch, object : WifiP2pManager.ActionListener {
                             override fun onSuccess() { cb(true) }
@@ -212,14 +214,14 @@ object WifiDirectRelayChannel {
                 } ?: false
                 if (created) break
                 if (attempt < retryDelays.size) {
-                    delay(retryDelays[attempt])
+                    delay(retryDelays[attempt].milliseconds)
                 }
             }
             if (!created) {
                 return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_failed_to_create_wi_fi_direct_group))
             }
             onStatus(t(R.string.wifidirectrelay_wi_fi_direct_ready_select_this_device_on))
-            val info = withTimeoutOrNull(timeoutMs) { connected.await() }
+            val info = withTimeoutOrNull(timeoutMs.milliseconds) { connected.await() }
             if (info == null) {
                 return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_timed_out_waiting_for_a_wi_fi_direct_dev))
             }
@@ -301,7 +303,7 @@ object WifiDirectRelayChannel {
             receiver = rcv
             registerReceiver(appContext, rcv)
             mgr.discoverPeers(ch, noopListener())
-            delay(timeoutMs)
+            delay(timeoutMs.milliseconds)
             val list = synchronized(found) { found.values.toList() }
             list.filter { it.status != WifiP2pDevice.UNAVAILABLE }
                 .map { P2pPeer(it.deviceName.ifEmpty { it.deviceAddress }, it.deviceAddress, it.status) }
@@ -361,7 +363,7 @@ object WifiDirectRelayChannel {
             receiver = rcv
             registerReceiver(appContext, rcv)
             // 清理可能残留的旧群组，避免 connect 因 BUSY 失败
-            withTimeoutOrNull(2000) {
+            withTimeoutOrNull(2.seconds) {
                 suspendP2p { cb ->
                     mgr.removeGroup(ch, object : WifiP2pManager.ActionListener {
                         override fun onSuccess() { cb(true) }
@@ -369,12 +371,12 @@ object WifiDirectRelayChannel {
                     })
                 }
             }
-            delay(150)
+            delay(150.milliseconds)
             val config = WifiP2pConfig().apply {
                 deviceAddress = peerAddress
                 groupOwnerIntent = 0
             }
-            val connectOk = withTimeoutOrNull(12000) {
+            val connectOk = withTimeoutOrNull(12.seconds) {
                 suspendP2p { cb ->
                     mgr.connect(ch, config, object : WifiP2pManager.ActionListener {
                         override fun onSuccess() { cb(true) }
@@ -385,7 +387,7 @@ object WifiDirectRelayChannel {
             if (!connectOk) {
                 return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_failed_to_connect_via_wi_fi_direct_make))
             }
-            val info = withTimeoutOrNull(timeoutMs) { connected.await() }
+            val info = withTimeoutOrNull(timeoutMs.milliseconds) { connected.await() }
                 ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_timed_out_establishing_wi_fi_direct_conn))
             if (info.isGroupOwner) {
                 return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_this_device_became_the_wi_fi_direct_grou))

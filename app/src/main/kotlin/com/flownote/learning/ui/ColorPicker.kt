@@ -1,5 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
-
 package com.flownote.learning.ui
 
 import androidx.compose.animation.animateColorAsState
@@ -7,11 +5,9 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -30,7 +26,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberSliderState
@@ -47,9 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.flownote.learning.R
 import com.flownote.learning.model.ColorSchemeService
 import com.flownote.learning.model.t
@@ -57,14 +50,12 @@ import com.flownote.learning.model.t
 /** 自定义取色的预设色板（定义在数据层，首个同时作为默认种子色）。 */
 val MATERIAL_PRESET_COLORS: List<Int> = ColorSchemeService.PRESET_COLORS
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ColorPickerDialog(
     initialColor: Int,
     onConfirm: (Int) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val c = flowColors()
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
     val initialHsl = remember(initialColor) { ColorUtils.rgbToHsl(initialColor) }

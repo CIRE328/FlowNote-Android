@@ -2,11 +2,9 @@ package com.flownote.learning.model
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import com.flownote.learning.model.SettingsStore
 
 /**
  * 复习卡片持久化仓库：

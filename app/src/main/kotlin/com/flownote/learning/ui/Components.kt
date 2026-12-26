@@ -1,27 +1,14 @@
 @file:OptIn(
     androidx.compose.material3.ExperimentalMaterial3Api::class,
-    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
-    androidx.compose.animation.ExperimentalSharedTransitionApi::class
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class
 )
 
 package com.flownote.learning.ui
 
 import android.content.Context
-import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Outline
-import android.graphics.drawable.GradientDrawable
-import android.text.TextUtils
 import android.util.LruCache
-import android.view.Gravity
-import android.view.View
-import android.view.ViewOutlineProvider
-import android.view.WindowInsets
-import android.view.WindowManager
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
@@ -36,7 +23,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -46,7 +32,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -56,7 +41,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -70,8 +54,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Undo
@@ -94,9 +76,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -105,25 +86,25 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
-import androidx.compose.material3.LoadingIndicator
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -142,14 +123,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
@@ -163,7 +141,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -175,7 +152,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.graphics.shapes.Morph
 import com.flownote.learning.R
 import com.flownote.learning.model.MediaType
@@ -723,14 +699,13 @@ fun FlowDivider(modifier: Modifier = Modifier, color: Color = MaterialTheme.colo
 
 @Composable
 fun SmallLoading(color: Color = MaterialTheme.colorScheme.primary, size: Dp = 24.dp) {
-    LoadingIndicator(
+    CircularProgressIndicator(
         modifier = Modifier.size(size.coerceIn(12.dp, 64.dp)),
         color = color
     )
 }
 
 /** 原生 Material 3 分段按钮（SingleChoiceSegmentedButtonRow）。 */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FlowSegmented(
     options: List<Pair<String, String>>,
@@ -792,10 +767,12 @@ fun InfoDialog(title: String, message: String, buttonText: String = t(R.string.c
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BottomSheetBox(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val state = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+    )
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = state
@@ -962,12 +939,12 @@ class AudioPlaybackProgress {
 }
 
 private fun formatAudioTime(ms: Long): String {
-    val totalSeconds = Math.max(0L, ms) / 1000L
+    val totalSeconds = maxOf(0L, ms) / 1000L
     val hours = totalSeconds / 3600L
     val minutes = (totalSeconds % 3600L) / 60L
     val seconds = totalSeconds % 60L
-    return if (hours > 0) String.format(java.util.Locale.US, "%d:%02d:%02d", hours, minutes, seconds)
-    else String.format(java.util.Locale.US, "%02d:%02d", minutes, seconds)
+    return if (hours > 0) "%d:%02d:%02d".format(java.util.Locale.US, hours, minutes, seconds)
+    else "%02d:%02d".format(java.util.Locale.US, minutes, seconds)
 }
 
 @Composable
@@ -979,9 +956,11 @@ private fun AudioProgressBar(progress: AudioPlaybackProgress, onSeek: (Int) -> U
     var dragValue by remember { mutableFloatStateOf(0f) }
     val maxValue = if (duration > 0) duration.toFloat() else 1f
     val shownMs = if (dragging) dragValue.toInt() else position
+    val sliderState = remember(maxValue) { SliderState(0f, 0, 0f..maxValue) }
+    sliderState.value = (if (dragging) dragValue else position.toFloat()).coerceIn(0f, maxValue)
     Column(modifier = Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 10.dp)) {
         Slider(
-            value = (if (dragging) dragValue else position.toFloat()).coerceIn(0f, maxValue),
+            state = sliderState,
             onValueChange = { value ->
                 if (duration > 0) {
                     dragging = true
@@ -995,7 +974,6 @@ private fun AudioProgressBar(progress: AudioPlaybackProgress, onSeek: (Int) -> U
                     onSeek(target)
                 }
             },
-            valueRange = 0f..maxValue,
             enabled = duration > 0,
             modifier = Modifier
                 .fillMaxWidth()
@@ -1010,7 +988,6 @@ private fun AudioProgressBar(progress: AudioPlaybackProgress, onSeek: (Int) -> U
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun NoteCard(
     note: NoteItem,

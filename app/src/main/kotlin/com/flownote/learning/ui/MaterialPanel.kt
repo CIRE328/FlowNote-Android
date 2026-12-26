@@ -15,7 +15,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -30,10 +29,8 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,11 +47,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.core.content.FileProvider
@@ -77,7 +72,6 @@ import com.flownote.learning.model.ReviewScheduler
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.SceneUtil
 import com.flownote.learning.model.SessionStore
-import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VerifyState
@@ -91,7 +85,6 @@ import java.io.File
 
 private const val ORGANIZE_CANCEL_KEY = "material_organize"
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MaterialPanelContent() {
     val c = flowColors()
@@ -164,7 +157,7 @@ fun MaterialPanelContent() {
     fun detectLang(text: String): String {
         var cjk = 0
         var latin = 0
-        val n = Math.min(text.length, 600)
+        val n = minOf(text.length, 600)
         for (i in 0 until n) {
             val ch = text[i]
             if (ch.code in 0x4E00..0x9FFF) cjk++
@@ -308,7 +301,7 @@ fun MaterialPanelContent() {
         }
         val seq = libRunSeq[0] + 1
         libRunSeq[0] = seq
-        // 每次请求使用独立取消键，避免旧请求在取消后因 resetCancel 被“复活”
+        // 每次请求使用独立取消键，避免旧请求在取消后被后续请求“复活”
         val runKey = "$ORGANIZE_CANCEL_KEY-$seq"
         organizeKey = runKey
         libBusy = true

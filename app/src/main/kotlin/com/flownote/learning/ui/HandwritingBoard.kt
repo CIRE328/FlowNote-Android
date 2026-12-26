@@ -1,8 +1,3 @@
-@file:OptIn(
-    androidx.compose.material3.ExperimentalMaterial3Api::class,
-    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class
-)
-
 package com.flownote.learning.ui
 
 import android.graphics.Bitmap
@@ -21,7 +16,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -47,6 +41,7 @@ import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -114,6 +109,10 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
     var penColor by remember(dark) { mutableStateOf(penColors[0]) }
     var penWidthDp by remember { mutableFloatStateOf(3f) }
     var eraserWidthDp by remember { mutableFloatStateOf(20f) }
+    val penSliderState = remember { SliderState(3f, 0, 1f..16f) }
+    val eraserSliderState = remember { SliderState(20f, 0, 6f..60f) }
+    penSliderState.value = penWidthDp
+    eraserSliderState.value = eraserWidthDp
     var eraserOn by remember { mutableStateOf(false) }
     var hasInk by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
@@ -276,9 +275,8 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                 modifier = Modifier.width(58.dp)
             )
             Slider(
-                value = penWidthDp,
+                state = penSliderState,
                 onValueChange = { penWidthDp = it },
-                valueRange = 1f..16f,
                 modifier = Modifier.weight(1f)
             )
             Text(
@@ -292,9 +290,8 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                 modifier = Modifier.width(58.dp)
             )
             Slider(
-                value = eraserWidthDp,
+                state = eraserSliderState,
                 onValueChange = { eraserWidthDp = it },
-                valueRange = 6f..60f,
                 modifier = Modifier.weight(1f)
             )
             Text(

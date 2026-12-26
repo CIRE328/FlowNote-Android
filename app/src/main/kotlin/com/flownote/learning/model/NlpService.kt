@@ -14,8 +14,6 @@ data class NlpAnalysis(
 
 data class TokenResult(val ok: Boolean, val tokens: List<String>, val reason: String)
 
-private data class TermCandidate(val word: String, val score: Int)
-
 object NlpService {
     private val STOP_WORDS: Set<String> = setOf(
         "这个", "那个", "这样", "那样", "这些", "那些", "什么", "怎么", "为什么",
@@ -198,9 +196,5 @@ object NlpService {
             if (terms.size >= 6) break
         }
         return terms
-    }
-
-    fun release() {
-        available.set(false)
     }
 }

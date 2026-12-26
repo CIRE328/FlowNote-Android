@@ -3,7 +3,9 @@ package com.flownote.learning.model
 import com.flownote.learning.R
 import java.util.Calendar
 import kotlinx.serialization.json.JsonPrimitive
-import com.flownote.learning.model.SettingsStore
+import kotlin.math.abs
+import kotlin.math.floor
+import kotlin.math.roundToLong
 
 private data class Bucket(val label: String, var count: Int)
 
@@ -24,7 +26,7 @@ object ProfileEngine {
                 val p = v as? JsonPrimitive ?: continue
                 if (p.isString) continue
                 val d = p.content.toDoubleOrNull() ?: continue
-                if (d.isFinite() && Math.floor(d) == d) mastery[k] = d.toInt()
+                if (d.isFinite() && floor(d) == d) mastery[k] = d.toInt()
             }
         }
         val validCardIds = HashSet<String>()
@@ -326,7 +328,7 @@ object ProfileEngine {
             if (d.key == ProfileDim.VARK && d.slices.isNotEmpty()) vark = d.slices[0].label
             if (d.key == ProfileDim.COURSE && d.slices.isNotEmpty()) course = d.slices[0].label
             if (d.key == ProfileDim.SCENE && d.slices.isNotEmpty()) {
-                scene = d.slices[0].label + " " + Math.round(d.slices[0].ratio * 100).toString() + "%"
+                scene = d.slices[0].label + " " + (d.slices[0].ratio * 100).roundToLong().toString() + "%"
             }
         }
         val cal = if (override.isNotEmpty()) t(R.string.profile_calibrated) else t(R.string.profile_inferred_calibratable)
@@ -337,75 +339,75 @@ object ProfileEngine {
 
     fun compact(profile: LearnerProfile): String {
         val en = currentLanguage() == LANG_EN
-        val sb = StringBuilder()
-        sb.append(
-            t(R.string.profile_learner_profile_local_snapshot_on_device)
-        )
-        sb.append(t(R.string.profile_confirmed_records))
-            .append(profile.confirmedNoteCount.toString())
-            .append(t(R.string.profile_uploaded_materials))
-            .append(profile.materialCount.toString())
-            .append(t(R.string.profile_sample_sufficient))
-            .append(if (profile.sampleEnough) (t(R.string.profile_prompt_yes)) else (t(R.string.profile_no_answer_conservatively)))
-            .append("\n")
-        val weighted = profile.dimensions.filter { Math.abs(it.weight - 1.0) > 0.001 || it.key == ProfileDim.VARK }
-        if (weighted.isNotEmpty()) {
-            sb.append(t(R.string.profile_dimension_weights_adjusted_by_user_feedb))
-            sb.append(weighted.joinToString(t(R.string.edgeskill_k641e74)) { d ->
-                d.label + " " + String.format(java.util.Locale.US, "%.1f", d.weight)
-            })
-            sb.append("\n")
-        }
-        var dominantVark = ""
-        var dominantCourse = ""
-        var dominantScene = ""
-        var topTerms = ""
-        var topWeak = ""
-        var topTime = ""
-        for (d in profile.dimensions) {
-            if (d.slices.isEmpty()) continue
-            val head = d.slices[0].label + " " + Math.round(d.slices[0].ratio * 100).toString() + "%"
-            when (d.key) {
-                ProfileDim.VARK -> dominantVark = head
-                ProfileDim.COURSE -> dominantCourse = head
-                ProfileDim.SCENE -> dominantScene = head
-                ProfileDim.TERM -> topTerms = if (d.slices.size > 1) {
-                    d.slices[0].label + (t(R.string.edgeskill_k641e74)) + d.slices[1].label
-                } else d.slices[0].label
-                ProfileDim.WEAK -> topWeak = head
-                ProfileDim.TIME -> topTime = head
+        var text = buildString {
+            append(
+                t(R.string.profile_learner_profile_local_snapshot_on_device)
+            )
+            append(t(R.string.profile_confirmed_records))
+                .append(profile.confirmedNoteCount.toString())
+                .append(t(R.string.profile_uploaded_materials))
+                .append(profile.materialCount.toString())
+                .append(t(R.string.profile_sample_sufficient))
+                .append(if (profile.sampleEnough) (t(R.string.profile_prompt_yes)) else (t(R.string.profile_no_answer_conservatively)))
+                .append("\n")
+            val weighted = profile.dimensions.filter { abs(it.weight - 1.0) > 0.001 || it.key == ProfileDim.VARK }
+            if (weighted.isNotEmpty()) {
+                append(t(R.string.profile_dimension_weights_adjusted_by_user_feedb))
+                append(weighted.joinToString(t(R.string.edgeskill_k641e74)) { d ->
+                    d.label + " " + "%.1f".format(java.util.Locale.US, d.weight)
+                })
+                append("\n")
             }
-        }
-        if (dominantVark.isNotEmpty()) {
-            val varkTag = if (profile.varkOverride.isNotEmpty()) {
-                t(R.string.profile_user_calibrated_2)
-            } else {
-                t(R.string.profile_inferred_user_can_calibrate)
-            }
-            sb.append(t(R.string.profile_learning_preference)).append(dominantVark).append(varkTag).append("\n")
-        }
-        if (dominantCourse.isNotEmpty()) sb.append(t(R.string.profile_main_courses)).append(dominantCourse).append("\n")
-        if (dominantScene.isNotEmpty()) {
-            sb.append(t(R.string.profile_learning_scene)).append(dominantScene)
-                .append(t(R.string.profile_plans_must_separate_in_class_after_class))
-        }
-        if (topTerms.isNotEmpty()) sb.append(t(R.string.profile_top_topics)).append(topTerms).append("\n")
-        if (topWeak.isNotEmpty()) sb.append(t(R.string.profile_weak_areas)).append(topWeak).append("\n")
-        if (topTime.isNotEmpty()) sb.append(t(R.string.profile_main_study_time)).append(topTime).append("\n")
-        if (profile.materialCount > 0) {
-            var lang = ""
+            var dominantVark = ""
+            var dominantCourse = ""
+            var dominantScene = ""
+            var topTerms = ""
+            var topWeak = ""
+            var topTime = ""
             for (d in profile.dimensions) {
-                if (d.key == ProfileDim.MATERIAL && d.slices.isNotEmpty()) {
-                    lang = d.slices[0].label + " " + Math.round(d.slices[0].ratio * 100).toString() + "%"
+                if (d.slices.isEmpty()) continue
+                val head = d.slices[0].label + " " + (d.slices[0].ratio * 100).roundToLong().toString() + "%"
+                when (d.key) {
+                    ProfileDim.VARK -> dominantVark = head
+                    ProfileDim.COURSE -> dominantCourse = head
+                    ProfileDim.SCENE -> dominantScene = head
+                    ProfileDim.TERM -> topTerms = if (d.slices.size > 1) {
+                        d.slices[0].label + (t(R.string.edgeskill_k641e74)) + d.slices[1].label
+                    } else d.slices[0].label
+                    ProfileDim.WEAK -> topWeak = head
+                    ProfileDim.TIME -> topTime = head
                 }
             }
-            sb.append(t(R.string.profile_material_preference))
-                .append(if (lang.isNotEmpty()) lang else (t(R.string.profile_prompt_no_data_yet))).append("\n")
+            if (dominantVark.isNotEmpty()) {
+                val varkTag = if (profile.varkOverride.isNotEmpty()) {
+                    t(R.string.profile_user_calibrated_2)
+                } else {
+                    t(R.string.profile_inferred_user_can_calibrate)
+                }
+                append(t(R.string.profile_learning_preference)).append(dominantVark).append(varkTag).append("\n")
+            }
+            if (dominantCourse.isNotEmpty()) append(t(R.string.profile_main_courses)).append(dominantCourse).append("\n")
+            if (dominantScene.isNotEmpty()) {
+                append(t(R.string.profile_learning_scene)).append(dominantScene)
+                    .append(t(R.string.profile_plans_must_separate_in_class_after_class))
+            }
+            if (topTerms.isNotEmpty()) append(t(R.string.profile_top_topics)).append(topTerms).append("\n")
+            if (topWeak.isNotEmpty()) append(t(R.string.profile_weak_areas)).append(topWeak).append("\n")
+            if (topTime.isNotEmpty()) append(t(R.string.profile_main_study_time)).append(topTime).append("\n")
+            if (profile.materialCount > 0) {
+                var lang = ""
+                for (d in profile.dimensions) {
+                    if (d.key == ProfileDim.MATERIAL && d.slices.isNotEmpty()) {
+                        lang = d.slices[0].label + " " + (d.slices[0].ratio * 100).roundToLong().toString() + "%"
+                    }
+                }
+                append(t(R.string.profile_material_preference))
+                    .append(if (lang.isNotEmpty()) lang else (t(R.string.profile_prompt_no_data_yet))).append("\n")
+            }
+            if (profile.varkOverride.isNotEmpty()) {
+                append(t(R.string.profile_user_calibrated_preference)).append(varkLabel(profile.varkOverride)).append("\n")
+            }
         }
-        if (profile.varkOverride.isNotEmpty()) {
-            sb.append(t(R.string.profile_user_calibrated_preference)).append(varkLabel(profile.varkOverride)).append("\n")
-        }
-        var text = sb.toString()
         val maxLen = if (en) 900 else 820
         if (text.length > maxLen) text = text.take(maxLen) + (t(R.string.profile_profile_truncated))
         return text

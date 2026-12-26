@@ -1,5 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
-
 package com.flownote.learning.ui
 
 import androidx.compose.animation.AnimatedContent
@@ -19,7 +17,6 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -59,8 +56,10 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
+import kotlin.math.PI
+import kotlin.math.roundToLong
+import kotlin.math.sqrt
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PieChart(slices: List<ProfileSlice>, centerLabel: String, onSliceTap: (Int) -> Unit) {
     val c = flowColors()
@@ -115,13 +114,13 @@ fun PieChart(slices: List<ProfileSlice>, centerLabel: String, onSliceTap: (Int) 
                             val inner = side * 0.20f
                             val dx = offset.x - center.x
                             val dy = offset.y - center.y
-                            val distance = Math.sqrt((dx * dx + dy * dy).toDouble()).toFloat()
+                            val distance = sqrt((dx * dx + dy * dy).toDouble()).toFloat()
                             if (distance > radius || distance < inner) return@detectTapGestures
-                            var angle = atan2(dy.toDouble(), dx.toDouble()) + Math.PI / 2
-                            if (angle < 0) angle += Math.PI * 2
+                            var angle = atan2(dy.toDouble(), dx.toDouble()) + PI / 2
+                            if (angle < 0) angle += PI * 2
                             var acc = 0.0
                             for (i in slices.indices) {
-                                acc += slices[i].count.toDouble() / total * Math.PI * 2
+                                acc += slices[i].count.toDouble() / total * PI * 2
                                 if (angle <= acc) {
                                     select(i)
                                     break
@@ -186,7 +185,7 @@ fun PieChart(slices: List<ProfileSlice>, centerLabel: String, onSliceTap: (Int) 
         }
         FlowRow(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
             for ((index, slice) in slices.withIndex()) {
-                val pct = Math.round(slice.ratio * 100).toString() + "%"
+                val pct = (slice.ratio * 100).roundToLong().toString() + "%"
                 key(index) {
                     val interaction = remember { MutableInteractionSource() }
                     val isSelected = selectedIndex == index

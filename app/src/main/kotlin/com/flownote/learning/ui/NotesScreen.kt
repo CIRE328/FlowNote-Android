@@ -3,7 +3,6 @@ package com.flownote.learning.ui
 import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,7 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Description
@@ -40,12 +38,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.flownote.learning.R
@@ -70,7 +66,6 @@ import com.flownote.learning.model.ProfileSnapshotStore
 import com.flownote.learning.model.ReviewScheduler
 import com.flownote.learning.model.SceneUtil
 import com.flownote.learning.model.SessionStore
-import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.SystemAudioTranscriber
 import com.flownote.learning.model.StudySession
@@ -80,10 +75,9 @@ import com.flownote.learning.model.VerifyState
 import com.flownote.learning.model.WebSearchService
 import com.flownote.learning.model.formatDateTime
 import com.flownote.learning.model.t
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun NotesScreen(onGoLibrary: () -> Unit) {
@@ -168,7 +162,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     LaunchedEffect(pendingScroll) {
         val target = pendingScroll
         if (target > 0) {
-            delay(120)
+            delay(120.milliseconds)
             try {
                 listState.animateScrollToItem(0, target)
             } catch (e: Exception) {
@@ -695,7 +689,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             if (d > 0) audioProgress.durationMs = d
             val pos = audioPlayer.currentPositionMs()
             audioProgress.positionMs = if (d > 0) pos.coerceIn(0, d) else pos.coerceAtLeast(0)
-            delay(200)
+            delay(200.milliseconds)
         }
     }
 
@@ -1013,7 +1007,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                 else -> -1
             }
             if (targetIndex >= 0) {
-                delay(220)
+                delay(220.milliseconds)
                 try {
                     listState.animateScrollToItem(targetIndex)
                 } catch (e: Exception) {

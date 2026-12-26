@@ -4,14 +4,10 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
 import android.provider.OpenableColumns
-import com.flownote.learning.R
 import java.io.File
 import java.io.FileOutputStream
 import java.util.UUID
-
-data class CaptureResult(val success: Boolean, val uri: String, val mediaType: String, val message: String)
-
-data class DocumentPickResult(val success: Boolean, val uri: String, val fileName: String, val message: String)
+import kotlin.random.Random
 
 object DeviceService {
     fun fileSuffix(fileName: String): String {
@@ -65,7 +61,7 @@ object DeviceService {
             if (!dir.exists()) dir.mkdirs()
             dir
         }
-        val dest = File(baseDir, "import_" + System.currentTimeMillis() + "_" + (Math.random() * 100000).toInt() + ext)
+        val dest = File(baseDir, "import_" + System.currentTimeMillis() + "_" + (Random.nextDouble() * 100000).toInt() + ext)
         try {
             val uri = Uri.parse(uriString)
             val input = if (uri.scheme == "content") context.contentResolver.openInputStream(uri)
@@ -94,21 +90,11 @@ object DeviceService {
         }
     }
 
-    fun writeJpeg(context: Context, jpeg: ByteArray): CaptureResult {
-        return try {
-            val file = File(context.filesDir, "photo_" + System.currentTimeMillis() + ".jpg")
-            FileOutputStream(file).use { it.write(jpeg) }
-            CaptureResult(true, "file://" + file.absolutePath, "image", t(R.string.device_photo_captured))
-        } catch (e: Exception) {
-            CaptureResult(false, "", "image", t(R.string.device_failed_to_save_photo) + (e.message ?: ""))
-        }
-    }
-
     fun saveHandwritingPng(context: Context, bitmap: Bitmap): String? {
         return try {
             val file = File(
                 context.filesDir,
-                "handwriting_" + System.currentTimeMillis() + "_" + (Math.random() * 100000).toInt() + ".png"
+                "handwriting_" + System.currentTimeMillis() + "_" + (Random.nextDouble() * 100000).toInt() + ".png"
             )
             FileOutputStream(file).use { out -> bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) }
             "file://" + file.absolutePath

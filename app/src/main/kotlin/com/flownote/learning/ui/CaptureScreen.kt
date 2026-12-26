@@ -1,9 +1,3 @@
-@file:OptIn(
-    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
-    androidx.compose.material3.ExperimentalMaterial3Api::class,
-    androidx.compose.foundation.ExperimentalFoundationApi::class
-)
-
 package com.flownote.learning.ui
 
 import android.Manifest
@@ -27,17 +21,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -52,7 +39,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
@@ -69,7 +55,6 @@ import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
@@ -101,23 +86,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
-import com.flownote.learning.FlowNoteApp
 import com.flownote.learning.R
 import com.flownote.learning.model.AICapabilityService
 import com.flownote.learning.model.CloudLLMService
@@ -126,8 +106,6 @@ import com.flownote.learning.model.DocumentParseService
 import com.flownote.learning.model.LLMConfigService
 import com.flownote.learning.model.MediaImportService
 import com.flownote.learning.model.MediaType
-import com.flownote.learning.model.MaterialLang
-import com.flownote.learning.model.MaterialOrigin
 import com.flownote.learning.model.MaterialStore
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.NoteSource
@@ -136,14 +114,12 @@ import com.flownote.learning.model.ReviewScheduler
 import com.flownote.learning.model.SceneUtil
 import com.flownote.learning.model.SessionStore
 import com.flownote.learning.model.SpeechSession
-import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VerifyState
 import com.flownote.learning.model.VoiceRecordingSession
 import com.flownote.learning.model.formatDateOnly
 import com.flownote.learning.model.formatDateTime
-import com.flownote.learning.model.formatElapsedMinutes
 import com.flownote.learning.model.formatTimeOfDay
 import com.flownote.learning.model.t
 import com.flownote.learning.model.ConfirmedNoteStore
@@ -153,27 +129,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import kotlin.time.Duration.Companion.milliseconds
 
 private fun isOcrPlaceholder(text: String): Boolean = text.trim().startsWith(t(R.string.capture_no_text_recognized))
-
-private fun detectMaterialLang(text: String): String {
-    var cjk = 0
-    var latin = 0
-    val n = Math.min(text.length, 600)
-    for (i in 0 until n) {
-        val ch = text[i]
-        if (ch.code in 0x4E00..0x9FFF) cjk++
-        else if (ch in 'A'..'Z' || ch in 'a'..'z') latin++
-    }
-    return if (latin > 20 && cjk < latin * 0.3) MaterialLang.EN else MaterialLang.ZH
-}
-
-private fun materialOriginFor(note: NoteItem): String = when (note.source) {
-    NoteSource.OCR -> MaterialOrigin.OCR
-    NoteSource.AUDIO, NoteSource.RECORDING -> MaterialOrigin.ASR
-    NoteSource.DOCUMENT, NoteSource.MEDIA -> MaterialOrigin.IMPORT
-    else -> MaterialOrigin.PASTE
-}
 
 private fun currentCaptureSession(vm: FlowNoteViewModel): StudySession? =
     vm.sessions.value.firstOrNull { it.id == vm.activeId.value } ?: vm.sessions.value.firstOrNull()
@@ -191,7 +149,7 @@ private suspend fun commitCaptureNote(
     else vm.sessions.value.firstOrNull { it.id == targetSessionId }
     if (session == null) return false
     val now = System.currentTimeMillis()
-    val offset = Math.max(0L, now - session.createdAt)
+    val offset = maxOf(0L, now - session.createdAt)
     note.timestamp = offset
     note.createdAt = now
     session.notes.add(note)
@@ -270,7 +228,6 @@ class CaptureFabBridge {
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     val c = flowColors()
@@ -334,7 +291,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
         if (voiceActive && voiceMode == "record") {
             while (true) {
                 vm.setRecordElapsedMs(vm.recordSession?.elapsedMs() ?: vm.recordElapsedMs.value)
-                delay(200)
+                delay(200.milliseconds)
             }
         }
     }
@@ -1879,12 +1836,12 @@ fun FullScreenDialog(visible: Boolean, onDismiss: () -> Unit, content: @Composab
     LaunchedEffect(visible) {
         if (visible) {
             keep = true
-            delay(16)
+            delay(16.milliseconds)
             shown = true
         } else {
             shown = false
             if (keep) {
-                delay(320)
+                delay(320.milliseconds)
                 keep = false
             } else {
                 keep = false
@@ -1963,7 +1920,7 @@ private fun VoiceCapturePanel(onTogglePause: () -> Unit) {
     val voiceActive = vmVoiceActive && vmVoiceMode == "realtime"
     LaunchedEffect(vmVoiceText, voiceActive) {
         if (voiceActive) {
-            delay(30)
+            delay(30.milliseconds)
             voiceScroll.scrollTo(voiceScroll.maxValue)
         }
     }
@@ -2032,12 +1989,12 @@ private fun VoiceCapturePanel(onTogglePause: () -> Unit) {
 }
 
 private fun formatRecordDuration(ms: Long): String {
-    val totalSeconds = Math.max(0L, ms) / 1000L
+    val totalSeconds = maxOf(0L, ms) / 1000L
     val hours = totalSeconds / 3600L
     val minutes = (totalSeconds % 3600L) / 60L
     val seconds = totalSeconds % 60L
-    return if (hours > 0) String.format(java.util.Locale.US, "%d:%02d:%02d", hours, minutes, seconds)
-    else String.format(java.util.Locale.US, "%02d:%02d", minutes, seconds)
+    return if (hours > 0) "%d:%02d:%02d".format(java.util.Locale.US, hours, minutes, seconds)
+    else "%02d:%02d".format(java.util.Locale.US, minutes, seconds)
 }
 
 @Composable
@@ -2177,7 +2134,6 @@ private fun CaptureTile(icon: ImageVector, label: String, active: Boolean, enabl
  * 由 MainScreen 的 Scaffold floatingActionButton 槽位承载，自动避让底部导航栏与 Snackbar，
  * 保留原有展开、图标旋转与触感反馈动画。
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CaptureFabMenu(
     expanded: Boolean,

@@ -1,7 +1,6 @@
 package com.flownote.learning.model
 
 import com.flownote.learning.R
-import com.flownote.learning.model.SessionStore
 
 data class DoubtItem(
     var id: String = "",
@@ -10,8 +9,7 @@ data class DoubtItem(
     var reason: String = "",
     var dimension: String = "",
     var suggestion: String = "",
-    var accepted: Boolean = false,
-    var adopted: Boolean = false
+    var accepted: Boolean = false
 )
 
 data class DoubtResult(
@@ -89,8 +87,6 @@ object DoubtDiscoveryService {
     }
 
     private data class ParseOutcome(val items: List<DoubtItem>, val valid: Boolean)
-
-    fun parse(raw: String, note: NoteItem): List<DoubtItem> = parseOutcome(raw, note).items
 
     private fun parseOutcome(raw: String, note: NoteItem): ParseOutcome {
         val cleaned = cleanJson(raw)
@@ -280,7 +276,7 @@ object DoubtDiscoveryService {
                         add += 0.10
                     }
                     score += add
-                    reasons.add(why + "（+" + String.format(java.util.Locale.US, "%.2f", add) + "）")
+                    reasons.add(why + "（+" + "%.2f".format(java.util.Locale.US, add) + "）")
                     hasTerm = true
                 }
             }
@@ -295,7 +291,7 @@ object DoubtDiscoveryService {
                     why += t(R.string.doubtdiscovery_ease_factor_below_2_2)
                 }
                 score += add
-                reasons.add(why + "（+" + String.format(java.util.Locale.US, "%.2f", add) + "）")
+                reasons.add(why + "（+" + "%.2f".format(java.util.Locale.US, add) + "）")
                 hasWeak = true
             }
             if (score > bestSpanScore) {
@@ -325,7 +321,7 @@ object DoubtDiscoveryService {
         for (c in candidates) {
             val existing = deduped.firstOrNull { it.quote == c.quote }
             if (existing != null) {
-                existing.score = Math.max(existing.score, c.score)
+                existing.score = maxOf(existing.score, c.score)
                 for (r in c.reasons) if (!existing.reasons.contains(r)) existing.reasons.add(r)
                 existing.hasTerm = existing.hasTerm || c.hasTerm
                 existing.hasWeak = existing.hasWeak || c.hasWeak
@@ -354,7 +350,7 @@ object DoubtDiscoveryService {
                     noteId = note.id,
                     quote = c.quote,
                     reason = t(R.string.doubtdiscovery_matched_signals) + c.reasons.joinToString(t(R.string.doubtdiscovery_k370f31)) + t(R.string.doubtdiscovery_composite_score) +
-                        String.format(java.util.Locale.US, "%.2f", c.score) + t(R.string.doubtdiscovery_on_device_rules_learning_statistics),
+                        "%.2f".format(java.util.Locale.US, c.score) + t(R.string.doubtdiscovery_on_device_rules_learning_statistics),
                     dimension = dim,
                     suggestion = suggestion
                 )

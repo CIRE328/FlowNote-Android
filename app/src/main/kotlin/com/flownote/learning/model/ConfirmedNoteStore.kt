@@ -6,11 +6,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import com.flownote.learning.model.SettingsStore
 
 data class ConfirmedRecord(
     var noteId: String = "",
@@ -78,8 +76,6 @@ object ConfirmedNoteStore {
             }
         }
     }
-
-    suspend fun count(): Int = all().size
 
     suspend fun has(noteId: String): Boolean = all().any { it.noteId == noteId }
 

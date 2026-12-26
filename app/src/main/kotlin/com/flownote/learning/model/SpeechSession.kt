@@ -17,6 +17,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * 实时语音转写会话（仅本地系统 SpeechRecognizer，不自动切换云端录音）：
@@ -112,7 +113,7 @@ class SpeechSession {
         val ctx = FlowNoteApp.appContext
         return try {
             if (!SpeechRecognizer.isRecognitionAvailable(ctx)) return null
-            if (preferOnDevice && Build.VERSION.SDK_INT >= 31) {
+            if (preferOnDevice) {
                 try {
                     val onDeviceAvailable = Build.VERSION.SDK_INT < 33 || SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx)
                     if (onDeviceAvailable) {
@@ -354,7 +355,7 @@ class SpeechSession {
                 r.stopListening()
             } catch (ignored: Throwable) {
             }
-            withTimeoutOrNull(1600) { deferred.await() }
+            withTimeoutOrNull(1600.milliseconds) { deferred.await() }
             try {
                 r.destroy()
             } catch (ignored: Throwable) {

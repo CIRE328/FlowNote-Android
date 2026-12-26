@@ -6,7 +6,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import com.flownote.learning.model.SettingsStore
+import kotlin.math.ceil
+import kotlin.math.roundToLong
 
 data class ReviewSchedule(
     var cardId: String = "",
@@ -150,7 +151,7 @@ object ReviewScheduler {
             lapses += 1
             repetitions = 0
             intervalDays = 0
-            ease = Math.max(1.3, ease - 0.2)
+            ease = maxOf(1.3, ease - 0.2)
             dueAt = now + HOUR_MS
         } else {
             val easeDelta = when (quality) {
@@ -158,13 +159,13 @@ object ReviewScheduler {
                 4 -> 0.0
                 else -> -0.14
             }
-            ease = Math.max(1.3, Math.min(2.8, ease + easeDelta))
+            ease = maxOf(1.3, minOf(2.8, ease + easeDelta))
             intervalDays = when (repetitions) {
                 0 -> 1
                 1 -> 3
                 else -> {
                     // 用 Long/Double 计算并限制在 365 天内，避免 Int 截断溢出后变回 1 天。
-                    val grown = Math.round(intervalDays.toDouble() * ease)
+                    val grown = (intervalDays.toDouble() * ease).roundToLong()
                     when {
                         grown <= 1 -> 1
                         grown >= MAX_INTERVAL_DAYS -> MAX_INTERVAL_DAYS
@@ -194,18 +195,11 @@ object ReviewScheduler {
         if (dueAt <= 0) return t(R.string.review_due_today)
         val diff = dueAt - now
         if (diff <= 0) return t(R.string.review_due)
-        val hours = Math.ceil(diff.toDouble() / HOUR_MS).toLong()
+        val hours = ceil(diff.toDouble() / HOUR_MS).toLong()
         if (hours <= 1) return t(R.string.review_within_1_hour)
         if (hours <= 24) return t(R.string.review_in_0_hours, hours.toString())
-        val days = Math.round(diff.toDouble() / DAY_MS)
+        val days = (diff.toDouble() / DAY_MS).roundToLong()
             .coerceIn(1L, MAX_INTERVAL_DAYS.toLong())
         return t(R.string.review_in_0_days, days.toString())
-    }
-
-    fun intervalText(schedule: ReviewSchedule?): String {
-        val days = schedule?.intervalDays?.coerceIn(0, MAX_INTERVAL_DAYS) ?: 0
-        if (schedule == null || days <= 0) return t(R.string.review_new_card)
-        if (days == 1) return t(R.string.review_interval_1_day)
-        return t(R.string.review_interval_0_days, days.toString())
     }
 }

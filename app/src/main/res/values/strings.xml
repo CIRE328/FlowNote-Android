@@ -383,8 +383,6 @@
     <string name="data_unverified">"未核对"</string>
     <string name="data_verified">"已核对"</string>
     <string name="data_voice_transcription">"语音转写"</string>
-    <string name="device_failed_to_save_photo">"保存照片失败："</string>
-    <string name="device_photo_captured">"拍照成功"</string>
     <string name="documentparse_document_body_too_large_parsing_not_supp">"文档正文过大，暂不支持解析"</string>
     <string name="documentparse_failed_page_s_skipped">"\u0020页失败已跳过"</string>
     <string name="documentparse_file_read_failed">"文件读取失败"</string>
@@ -802,10 +800,8 @@
     <string name="mediaimport_audio_video_imported">"已导入音视频："</string>
     <string name="mediaimport_duration">"时长："</string>
     <string name="mediaimport_format">"格式："</string>
-    <string name="mediaimport_import_audio_on_device_offline_transcrip">"导入音频 · 端侧离线转写"</string>
     <string name="mediaimport_metadata_extracted">"元数据提取成功"</string>
     <string name="mediaimport_metadata_extraction_failed">"元数据提取失败："</string>
-    <string name="mediaimport_on_device_offline_file_transcription_is">"当前设备不支持端侧离线文件转写，请使用在线大模型转写"</string>
     <string name="mediaimport_sample_rate">"采样率："</string>
     <string name="mediaimport_title">"标题："</string>
     <string name="mediaimport_tracks">"轨道数："</string>
@@ -1047,7 +1043,6 @@
     <string name="relay_enable_nfc_tap">"开启 NFC 碰一碰"</string>
     <string name="relay_export_failed">"导出失败："</string>
     <string name="relay_export_json_file">"导出 JSON 文件"</string>
-    <string name="relay_failed_to_receive_relay_please_try_again">"接收接力失败，请稍后重试"</string>
     <string name="relay_failed_to_start_relay_please_try_again_l">"发起接力失败，请稍后重试"</string>
     <string name="relay_file">"文件"</string>
     <string name="relay_found_0_devices_tap_to_send">"已发现 %1$s 台设备，点击发送"</string>
@@ -1076,10 +1071,8 @@
     <string name="relay_note_data">"笔记数据\u0020"</string>
     <string name="relay_notes">"笔记\u0020"</string>
     <string name="relay_notes_exceed_the_single_package_limit_so">"笔记数据超过单包传输上限，仅传递会话索引；请拆分会话后重试。"</string>
-    <string name="relay_only_session_id_restored_relay_package_h">"仅恢复会话标识（接力包未携带完整笔记）"</string>
     <string name="relay_over_limit_cross_device_sync">"超限(跨设备同步)"</string>
     <string name="relay_packaged">"打包成功"</string>
-    <string name="relay_packed_receivable_locally_notes_over_100">"已打包（本机可接收）；笔记超 100KB：Wi-Fi 直连/局域网、蓝牙、本机、系统分享与 JSON 文件可传完整内容；NFC 仅传会话索引"</string>
     <string name="relay_page_context_unavailable_please_try_agai">"页面上下文不可用，请重试"</string>
     <string name="relay_paired_devices_direct">"已配对设备直传"</string>
     <string name="relay_pick_or_discover_nearby_devices_phone_ta">"选择或搜索附近设备，不区分手机/平板/电脑"</string>
@@ -1092,18 +1085,14 @@
     <string name="relay_relay_package_0_notes_1_b_over_100kb_ful">"接力包 %1$s 条 · %2$sB（超出 100KB：Wi-Fi 直连/局域网、蓝牙、本机、系统分享与 JSON 文件可传完整内容；NFC 仅传会话索引）"</string>
     <string name="relay_relay_package_exported_as_json">"已导出接力包 JSON 文件"</string>
     <string name="relay_relay_package_read_via_nfc">"NFC 已读取接力包"</string>
-    <string name="relay_relay_package_ready_it_falls_back_to_the">"接力包已生成；NFC 载荷超过 16KB 时会自动降级为仅会话索引"</string>
     <string name="relay_relay_package_restored_from_the_json_fil">"已从 JSON 文件恢复接力包"</string>
     <string name="relay_required_permissions_not_granted">"未获得所需权限"</string>
     <string name="relay_restored">"恢复成功"</string>
-    <string name="relay_restored_0_notes_but_failed_to_clear_the">"已恢复 %1$s 条笔记，但接力包清除失败，请重新发起接力"</string>
-    <string name="relay_restored_2">"已恢复\u0020"</string>
     <string name="relay_same_wi_fi_lan">"同一 Wi-Fi 局域网"</string>
     <string name="relay_searching">"正在搜索…"</string>
     <string name="relay_searching_for_hosts_on_the_same_wi_fi">"正在搜索同一 Wi-Fi 下的主机…"</string>
     <string name="relay_searching_for_nearby_devices">"正在搜索附近设备…"</string>
     <string name="relay_send">"发送"</string>
-    <string name="relay_send_a_relay_first_or_the_relay_package">"请先发起接力，或接力包已过期"</string>
     <string name="relay_send_relay">"发起接力"</string>
     <string name="relay_sending">"正在发送…"</string>
     <string name="relay_sending_via_bluetooth">"正在通过蓝牙发送…"</string>
@@ -1170,8 +1159,6 @@
     <string name="review_hide_answer">"收起答案"</string>
     <string name="review_in_0_days">"%1$s 天后"</string>
     <string name="review_in_0_hours">"%1$s 小时后"</string>
-    <string name="review_interval_0_days">"间隔 %1$s 天"</string>
-    <string name="review_interval_1_day">"间隔 1 天"</string>
     <string name="review_key_point">"考点"</string>
     <string name="review_mastered_scheduled_next_review">"已掌握 · 排程：下次复习\u0020"</string>
     <string name="review_mistake_card_not_recalled_again">"错题再次未答出"</string>
@@ -1180,7 +1167,6 @@
     <string name="review_mistakes">"错题"</string>
     <string name="review_needs_review_added_to_mistake_cards_sche">"需巩固 · 已记入错题卡 · 排程："</string>
     <string name="review_needs_review_scheduled">"需巩固 · 排程："</string>
-    <string name="review_new_card">"新卡"</string>
     <string name="review_no_cards_due_today">"今日暂无到期卡片"</string>
     <string name="review_no_review_cards">"暂无复习卡"</string>
     <string name="review_not_recalled_when_marked_needs_review">"需巩固时未答出"</string>

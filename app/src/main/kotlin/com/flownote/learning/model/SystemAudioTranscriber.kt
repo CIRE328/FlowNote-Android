@@ -15,6 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * 系统音频文件转文字回退途径（在线大模型不可用时）：
@@ -112,7 +113,7 @@ object SystemAudioTranscriber {
                 putExtra("android.speech.extra.AUDIO_SOURCE_SAMPLING_RATE", 16000)
             }
             recognizer.startListening(intent)
-            val text = withTimeoutOrNull(180_000L) { done.await() }
+            val text = withTimeoutOrNull(180.seconds) { done.await() }
             when {
                 text == null -> Result(false, "", t(R.string.systemaudiotranscriber_system_audio_transcription_timed_out))
                 text.trim().isNotEmpty() -> Result(true, text.trim(), "")

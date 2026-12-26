@@ -8,7 +8,6 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import com.flownote.learning.model.SettingsStore
 
 /**
  * 会话与笔记的持久化：整表以 JSON 存入 Preferences DataStore（单进程、异步写入）。

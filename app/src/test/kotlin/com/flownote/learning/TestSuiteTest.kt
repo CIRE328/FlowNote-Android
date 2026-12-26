@@ -34,7 +34,6 @@ import com.flownote.learning.model.RelayLogMode
 import com.flownote.learning.model.RelayLogResult
 import com.flownote.learning.model.RelayPackage
 import com.flownote.learning.model.RelayService
-import com.flownote.learning.model.ReviewCard
 import com.flownote.learning.model.ReviewCardStore
 import com.flownote.learning.model.ReviewSchedule
 import com.flownote.learning.model.ReviewScheduler
@@ -95,7 +94,7 @@ private object TestStringResources {
         val key = idToKey[resId] ?: error("未知的字符串资源 id=$resId")
         val table = if (currentLanguage() == LANG_EN) en else zh
         val raw = table[key] ?: error("缺少字符串：$key")
-        return if (args.isEmpty()) raw else String.format(Locale.US, raw, *args)
+        return if (args.isEmpty()) raw else raw.format(Locale.US, *args)
     }
 
     fun placeholders(value: String): List<String> =

@@ -20,21 +20,6 @@ data class MediaMetadataResult(
     val message: String = ""
 )
 
-data class OfflineTranscribeOptions(
-    val onProgress: ((Int, Int) -> Unit)? = null,
-    val isCancelled: (() -> Boolean)? = null
-)
-
-data class OfflineTranscribeResult(
-    val ok: Boolean,
-    val text: String,
-    val source: String,
-    val error: String,
-    val slices: Int,
-    val durationMs: Long,
-    val cancelled: Boolean
-)
-
 object MediaImportService {
     suspend fun extractMetadata(sandboxPath: String): MediaMetadataResult = withContext(Dispatchers.IO) {
         var retriever: MediaMetadataRetriever? = null
@@ -90,25 +75,6 @@ object MediaImportService {
             } catch (ignored: Exception) {
             }
         }
-    }
-
-    /**
-     * Android 没有系统级离线文件转写 API（SpeechRecognizer 仅支持麦克风实时输入），
-     * 按「没有的走在线大模型」策略，文件内容转写统一走 CloudLLMService.transcribeAudio。
-     */
-    suspend fun offlineTranscribe(
-        sandboxPath: String, fileName: String, options: OfflineTranscribeOptions? = null
-    ): OfflineTranscribeResult {
-        val started = System.currentTimeMillis()
-        return OfflineTranscribeResult(
-            ok = false,
-            text = "",
-            source = t(R.string.mediaimport_import_audio_on_device_offline_transcrip),
-            error = t(R.string.mediaimport_on_device_offline_file_transcription_is),
-            slices = 0,
-            durationMs = System.currentTimeMillis() - started,
-            cancelled = false
-        )
     }
 
     fun summarize(m: MediaMetadataResult, fileName: String): String {

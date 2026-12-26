@@ -7,6 +7,7 @@ import android.content.Intent
 import android.nfc.NdefMessage
 import android.nfc.NfcAdapter
 import android.os.Build
+import androidx.core.content.IntentCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.flownote.learning.MainActivity
@@ -47,6 +48,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.lang.ref.WeakReference
+
+/** NfcAdapter.ACTION_TAG_DISCOVERED 已弃用但清单仍在监听，这里保留等价的动作名。 */
+private const val NFC_ACTION_TAG_DISCOVERED = "android.nfc.action.TAG_DISCOVERED"
 
 data class PendingRelayImport(
     val raw: String,
@@ -347,11 +351,6 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         _continueDevice.value = text
     }
 
-    fun updateNotesOffset(offset: Int) {
-        // 滚动过程中每帧都会回调，保持为普通字段，避免触发 Compose 快照写入与全局重组。
-        notesOffset = offset
-    }
-
     fun updateNotesPosition(index: Int, offset: Int) {
         notesIndex = index
         notesOffset = offset
@@ -430,7 +429,6 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
     }
 
     /** 处理来自 Android 分享 / 深度链接 / JSON 文件 / NFC NDEF 的接力包。 */
-    @Suppress("DEPRECATION")
     suspend fun handleRelayIntent(intent: Intent?, context: Context? = null): Boolean {
         if (intent == null) return false
         var channel = RelayChannel.SHARE
@@ -447,10 +445,11 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                     }
                 } else null
             }
-            NfcAdapter.ACTION_NDEF_DISCOVERED, NfcAdapter.ACTION_TAG_DISCOVERED -> {
+            NfcAdapter.ACTION_NDEF_DISCOVERED, NFC_ACTION_TAG_DISCOVERED -> {
                 channel = RelayChannel.NFC
-                @Suppress("DEPRECATION")
-                val messages = intent.getParcelableArrayExtra(NfcAdapter.EXTRA_NDEF_MESSAGES)
+                val messages = IntentCompat.getParcelableArrayExtra(
+                    intent, NfcAdapter.EXTRA_NDEF_MESSAGES, NdefMessage::class.java
+                )
                 var payload: String? = null
                 if (messages != null) {
                     for (item in messages) {
@@ -487,9 +486,6 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         if (!ok) updateRelayStatus(t(R.string.app_relay_package_data_is_corrupted_and_cann))
         return ok
     }
-
-    /** 本地接力接收等调用方复用同一把锁，保证读-合并-落盘-刷新确认库的原子顺序。 */
-    suspend fun <T> withRelayLock(block: suspend () -> T): T = relayMutex.withLock { block() }
 
     /**
      * 多通道统一入口：把任一通道（分享 / Wi-Fi / 蓝牙 / NFC / 深度链接）收到的接力包 JSON

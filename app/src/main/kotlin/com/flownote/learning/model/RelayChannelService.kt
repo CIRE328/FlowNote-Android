@@ -10,7 +10,9 @@ import android.bluetooth.BluetoothSocket
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.net.wifi.WifiManager
@@ -44,9 +46,12 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.net.SocketTimeoutException
 import java.nio.ByteBuffer
+import java.util.Collections
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resume
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 data class RelayChannelResult(
     val ok: Boolean,
@@ -102,14 +107,14 @@ internal fun readAckLine(input: InputStream, maxBytes: Int = 64): String? {
 /** 为可能阻塞的 Socket 写/读确认增加看门狗：超时主动关闭 Socket，解除无限阻塞。 */
 internal suspend fun <T> withSocketDeadline(socket: Socket, timeoutMs: Long, block: () -> T): T? = coroutineScope {
     val closer = launch {
-        delay(timeoutMs)
+        delay(timeoutMs.milliseconds)
         try {
             socket.close()
         } catch (ignored: Exception) {
         }
     }
     try {
-        withTimeoutOrNull(timeoutMs + 1000L) {
+        withTimeoutOrNull((timeoutMs + 1000L).milliseconds) {
             runInterruptible(Dispatchers.IO) { block() }
         }
     } catch (e: Exception) {
@@ -133,6 +138,40 @@ object WifiRelayChannel {
     @Volatile
     private var activeServer: ServerSocket? = null
 
+    /** 用 NetworkCallback 跟踪当前存在的 Wi-Fi/以太网网络，替代已弃用的 allNetworks 轮询。 */
+    private val wifiLikeNetworks: MutableSet<Network> = Collections.newSetFromMap(ConcurrentHashMap())
+
+    @Volatile
+    private var networkTrackingStarted = false
+
+    /** 注册一次即可：回调把当前 Wi-Fi/以太网网络同步进集合，进程内长期有效。 */
+    fun startNetworkTracking(context: Context) {
+        if (networkTrackingStarted) return
+        synchronized(this) {
+            if (networkTrackingStarted) return
+            val cm = context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+                ?: return
+            val request = NetworkRequest.Builder()
+                .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+                .addTransportType(NetworkCapabilities.TRANSPORT_ETHERNET)
+                .setIncludeOtherUidNetworks(true)
+                .build()
+            try {
+                cm.registerNetworkCallback(request, object : ConnectivityManager.NetworkCallback() {
+                    override fun onAvailable(network: Network) {
+                        wifiLikeNetworks.add(network)
+                    }
+
+                    override fun onLost(network: Network) {
+                        wifiLikeNetworks.remove(network)
+                    }
+                })
+                networkTrackingStarted = true
+            } catch (e: Exception) {
+            }
+        }
+    }
+
     /** 页面销毁/切换时主动关闭监听 Socket，避免旧接收任务继续占用端口并静默接收。 */
     fun cancelHost() {
         try {
@@ -151,16 +190,9 @@ object WifiRelayChannel {
                     caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET))
             val active = cm.activeNetwork
             if (active != null && isWifiLike(cm.getNetworkCapabilities(active))) return true
-            // 移动数据可能作为默认网络，但本机仍连接着 Wi-Fi；遍历全部网络避免误判为“无 Wi-Fi”。
-            val networks = try {
-                cm.allNetworks
-            } catch (e: Exception) {
-                emptyArray()
-            }
-            for (n in networks) {
-                if (isWifiLike(cm.getNetworkCapabilities(n))) return true
-            }
-            false
+            // 移动数据可能作为默认网络，但本机仍连接着 Wi-Fi；用 NetworkCallback 跟踪到的网络集合避免误判为“无 Wi-Fi”。
+            startNetworkTracking(context)
+            wifiLikeNetworks.isNotEmpty()
         } catch (e: Exception) {
             false
         }
@@ -238,7 +270,7 @@ object WifiRelayChannel {
             regListener = listener
             val registeredOk = try {
                 nsdManager.registerService(info, NsdManager.PROTOCOL_DNS_SD, listener)
-                withTimeoutOrNull(4000) { registered.await() } ?: false
+                withTimeoutOrNull(4.seconds) { registered.await() } ?: false
             } catch (e: Exception) {
                 false
             }
@@ -347,7 +379,7 @@ object WifiRelayChannel {
                 jobs.add(
                     launch {
                         resolveMutex.withLock {
-                            val peer = withTimeoutOrNull(2500) { resolveService(nsd, service) }
+                            val peer = withTimeoutOrNull(2500.milliseconds) { resolveService(nsd, service) }
                             if (peer != null) found[peer.name + "@" + peer.host] = peer
                         }
                     }
@@ -375,7 +407,7 @@ object WifiRelayChannel {
         try {
             multicastLock = acquireMulticastLock(appContext)
             nsd.discoverServices(SERVICE_TYPE, NsdManager.PROTOCOL_DNS_SD, listener)
-            delay(timeoutMs)
+            delay(timeoutMs.milliseconds)
         } catch (e: Exception) {
         } finally {
             try {
@@ -446,14 +478,14 @@ object BluetoothRelayChannel {
     /** 蓝牙 Socket 没有 soTimeout，用协程超时并在超时后主动关闭 Socket 解除阻塞。 */
     private suspend fun <T> withTimeoutAndClose(socket: BluetoothSocket, timeoutMs: Long, block: () -> T): T? = coroutineScope {
         val closer = launch {
-            delay(timeoutMs)
+            delay(timeoutMs.milliseconds)
             try {
                 socket.close()
             } catch (ignored: Exception) {
             }
         }
         try {
-            withTimeoutOrNull(timeoutMs) { runInterruptible(Dispatchers.IO) { block() } }
+            withTimeoutOrNull(timeoutMs.milliseconds) { runInterruptible(Dispatchers.IO) { block() } }
         } catch (e: Exception) {
             null
         } finally {
@@ -521,7 +553,7 @@ object BluetoothRelayChannel {
             val accepted: BluetoothServerSocket = server
             var timedOut = false
             val closer = launch {
-                delay(timeoutMs)
+                delay(timeoutMs.milliseconds)
                 timedOut = true
                 try {
                     accepted.close()
@@ -591,7 +623,7 @@ object BluetoothRelayChannel {
             try {
                 var timedOut = false
                 val connectCloser = launch {
-                    delay(timeoutMs)
+                    delay(timeoutMs.milliseconds)
                     timedOut = true
                     try {
                         socket.close()

@@ -2,10 +2,8 @@ package com.flownote.learning.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -75,7 +73,6 @@ private fun ColorScheme.invertLightSurfaces(): ColorScheme = copy(
 
 /** 回退色板：直接由 Material 3 基线明暗配色映射；实际配色始终由 FlowNoteTheme 注入（默认莫奈动态取色）。 */
 val LightFlowColors: FlowColors = FlowColors.fromScheme(lightColorScheme().invertLightSurfaces(), false)
-val DarkFlowColors: FlowColors = FlowColors.fromScheme(darkColorScheme(), true)
 
 val LocalFlowColors = staticCompositionLocalOf { LightFlowColors }
 
@@ -97,7 +94,6 @@ fun isDarkFlow(): Boolean {
  * Material 3 Expressive 主题：直接使用 MaterialExpressiveTheme 的原生 Shapes / Typography 默认值，
  * 仅注入配色（默认莫奈动态取色，可选自定义种子色）与 MotionScheme.expressive()。
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun FlowNoteTheme(content: @Composable () -> Unit) {
     val dark = isDarkFlow()

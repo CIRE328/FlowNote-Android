@@ -4,6 +4,7 @@ import com.flownote.learning.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.roundToInt
 
 enum class NoteSource(val value: String) {
     AUDIO("audio"),
@@ -80,8 +81,6 @@ object StudyScene {
 object SceneUtil {
     fun label(scene: String): String = if (scene == StudyScene.AFTER_CLASS) t(R.string.data_after_class) else t(R.string.data_in_class)
 
-    fun all(): List<String> = listOf(StudyScene.IN_CLASS, StudyScene.AFTER_CLASS)
-
     fun normalize(raw: String): String = if (raw == StudyScene.AFTER_CLASS) StudyScene.AFTER_CLASS else StudyScene.IN_CLASS
 }
 
@@ -123,8 +122,6 @@ class NoteItem(
         else -> t(R.string.data_handwritten_note)
     }
 
-    fun hasMedia(): Boolean = mediaUri.isNotEmpty()
-
     fun verifyLabel(): String = when (verify) {
         VerifyState.CONFIRMED -> t(R.string.data_verified)
         VerifyState.CORRECTED -> t(R.string.data_corrected)
@@ -132,7 +129,7 @@ class NoteItem(
         else -> t(R.string.data_unverified)
     }
 
-    fun confidencePercent(): Int = Math.round(confidence * 100).toInt()
+    fun confidencePercent(): Int = (confidence * 100).roundToInt()
 
     fun hasHistory(): Boolean = editHistory.isNotEmpty()
 
@@ -184,7 +181,6 @@ class ReviewCard(
     var sourceRef: String
 ) {
     var mastery: Int = 0
-    var reviewCount: Int = 0
     var kind: CardKind = CardKind.REVIEW
     /** 题型：definition / cloze / compare / process / function / fallback（知识点卡）或沿用错题来源题型。 */
     var questionType: String = ""
@@ -283,7 +279,7 @@ fun formatTimeOfDay(ms: Long): String {
 }
 
 fun formatElapsedMinutes(ms: Long): String {
-    val totalMinutes = Math.max(0L, ms) / 60000
+    val totalMinutes = maxOf(0L, ms) / 60000
     val days = totalMinutes / 1440
     val hours = (totalMinutes % 1440) / 60
     val minutes = totalMinutes % 60

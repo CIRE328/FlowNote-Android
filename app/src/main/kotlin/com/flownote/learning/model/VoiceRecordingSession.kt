@@ -15,8 +15,7 @@ import kotlin.math.max
 
 data class RecordingResult(
     val filePath: String,
-    val durationMs: Long,
-    val sizeBytes: Long
+    val durationMs: Long
 )
 
 /**
@@ -235,7 +234,7 @@ class VoiceRecordingSession {
             return null
         }
         val duration = max(0L, bytes * 1000L / BYTES_PER_SECOND)
-        return RecordingResult(target.absolutePath, duration, target.length().coerceAtLeast(bytes))
+        return RecordingResult(target.absolutePath, duration)
     }
 
     fun cancel() {

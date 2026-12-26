@@ -1,8 +1,6 @@
 package com.flownote.learning.model
 
 import android.content.Context
-import com.flownote.learning.model.SessionStore
-import com.flownote.learning.model.SettingsStore
 
 object DataResetService {
     private const val KEY_REVIEW_MASTERY = "review_mastery"

@@ -5,6 +5,8 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import kotlin.math.floor
+import kotlin.math.roundToInt
 
 private data class PlanTask(val title: String, val minutes: Int, val detail: String)
 
@@ -139,7 +141,7 @@ object GoalPlanService {
         for (i in weights.indices) {
             if (weights[i] <= 0) continue
             val raw = remaining.toDouble() * weights[i] / weightSum
-            val floor = Math.floor(raw).toInt()
+            val floor = floor(raw).toInt()
             out[i] += floor
             fractional[i] = raw - floor
             fracOrder.add(i)
@@ -221,13 +223,13 @@ object GoalPlanService {
         val weekAgo = now - 7L * 24 * 60 * 60 * 1000
         val freshMaterials = materials.count { it.createdAt >= weekAgo }
 
-        val totalMinutes = Math.max(10, goal.minutesPerPeriod)
+        val totalMinutes = maxOf(10, goal.minutesPerPeriod)
         val includeIn = goal.scene != StudyScene.AFTER_CLASS
         val includeAfter = goal.scene != StudyScene.IN_CLASS
         var inRatio = 0.4
         if (goal.scene == StudyScene.IN_CLASS) inRatio = 1.0
         else if (goal.scene == StudyScene.AFTER_CLASS) inRatio = 0.0
-        var inMinutes = Math.round(totalMinutes * inRatio).toInt()
+        var inMinutes = (totalMinutes * inRatio).roundToInt()
         if (includeIn && includeAfter) {
             if (inMinutes < 5) inMinutes = 5
             if (totalMinutes - inMinutes < 5) inMinutes = totalMinutes - 5
@@ -254,7 +256,7 @@ object GoalPlanService {
         } else {
             val weights = listOf(
                 if (hasDue) dueCount else 0,
-                if (hasLapse) Math.max(lapseCardCount, lowEaseCount) else 0,
+                if (hasLapse) maxOf(lapseCardCount, lowEaseCount) else 0,
                 if (hasUnconfirmed) unconfirmedCount else 0,
                 if (hasReading) freshMaterials else 0
             )
@@ -366,7 +368,7 @@ object GoalPlanService {
             GoalPeriod.MONTHLY -> 30
             else -> 7
         }
-        val dailyMinutes = Math.max(10, Math.round(goal.minutesPerPeriod.toDouble() / periodDays).toInt())
+        val dailyMinutes = maxOf(10, (goal.minutesPerPeriod.toDouble() / periodDays).roundToInt())
             .coerceAtMost(240)
         val cal = Calendar.getInstance()
         cal.timeInMillis = now
@@ -383,7 +385,7 @@ object GoalPlanService {
             val start = cal.timeInMillis
             val end = start + dailyMinutes * 60_000L
             val picked = ArrayList<String>()
-            val take = Math.min(2, tasks.size)
+            val take = minOf(2, tasks.size)
             for (k in 0 until take) picked.add(tasks[(d + k) % tasks.size])
             if (picked.isEmpty()) picked.add(t(R.string.goalplan_review_key_points_related_to_0, goal.title))
             val content = picked.withIndex().joinToString("\n") { (i, task) ->

@@ -32,9 +32,9 @@ class FlowNoteHceService : HostApduService() {
                 if (offset >= data.size) {
                     sw(0x9000)
                 } else {
-                    val chunk = Math.min(200, data.size - offset)
+                    val chunk = minOf(200, data.size - offset)
                     val out = ByteArray(chunk + 2)
-                    System.arraycopy(data, offset, out, 0, chunk)
+                    data.copyInto(out, 0, offset, offset + chunk)
                     out[chunk] = 0x90.toByte()
                     out[chunk + 1] = 0x00
                     out

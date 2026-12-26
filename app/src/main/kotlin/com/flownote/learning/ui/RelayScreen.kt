@@ -1,5 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
-
 package com.flownote.learning.ui
 
 import android.Manifest
@@ -27,7 +25,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -41,10 +38,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Share
@@ -64,11 +59,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.core.content.ContextCompat
@@ -76,8 +68,6 @@ import androidx.core.content.FileProvider
 import com.flownote.learning.R
 import com.flownote.learning.model.BluetoothRelayChannel
 import com.flownote.learning.model.BtPeer
-import com.flownote.learning.model.ConfirmedNoteStore
-import com.flownote.learning.model.KEY_RELAY_PACKAGE
 import com.flownote.learning.model.NfcRelayChannel
 import com.flownote.learning.model.P2pPeer
 import com.flownote.learning.model.RelayChannel
@@ -88,7 +78,6 @@ import com.flownote.learning.model.RelayPackage
 import com.flownote.learning.model.RelayService
 import com.flownote.learning.model.RELAY_LIMIT_BYTES
 import com.flownote.learning.model.SessionStore
-import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.WifiDirectRelayChannel
 import com.flownote.learning.model.WifiPeer
@@ -99,6 +88,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import kotlin.math.roundToLong
 
 private fun Context.findActivity(): Activity? {
     var ctx: Context? = this
@@ -140,7 +130,6 @@ private fun displayDevice(value: String): String = when (value) {
     else -> value
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun RelayScreen(onGoReview: () -> Unit) {
     val c = flowColors()
@@ -162,7 +151,6 @@ fun RelayScreen(onGoReview: () -> Unit) {
     var logs by remember { mutableStateOf<List<RelayLogItem>>(emptyList()) }
     var packageInfo by remember { mutableStateOf("") }
     var showAllLogs by remember { mutableStateOf(false) }
-    var relayBusy by remember { mutableStateOf(false) }
     var logDeleteTarget by remember { mutableStateOf<RelayLogItem?>(null) }
 
     // ===== 多通道状态 =====
@@ -263,7 +251,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
             packageInfo = ""
             return
         }
-        val percent = Math.round(pkg.byteSize.toDouble() / RELAY_LIMIT_BYTES * 100)
+        val percent = (pkg.byteSize.toDouble() / RELAY_LIMIT_BYTES * 100).roundToLong()
         packageInfo = if (pkg.trimmed) {
             t(R.string.relay_relay_package_0_notes_1_b_over_100kb_ful, pkg.noteCount.toString(), pkg.byteSize.toString())
         } else {
@@ -490,118 +478,6 @@ fun RelayScreen(onGoReview: () -> Unit) {
             WifiDirectRelayChannel.cancelHost()
             WifiRelayChannel.cancelHost()
             BluetoothRelayChannel.cancelReceive()
-        }
-    }
-
-    fun startRelay() {
-        if (relayBusy) return
-        if (vm.sessions.value.isEmpty()) {
-            toast(t(R.string.relay_no_sessions_on_this_device_cannot_send_r))
-            return
-        }
-        relayBusy = true
-        vm.viewModelScope.launch {
-            try {
-                val baseSessions = vm.sessions.value
-                val activeIdSnapshot = vm.activeId.value
-                val pkg = withContext(Dispatchers.Default) { RelayService.build(baseSessions, activeIdSnapshot, vm.notesOffset.toLong()) }
-                val saved = RelayService.savePackage(pkg)
-                if (!saved) {
-                    toast(t(R.string.relay_failed_to_start_relay_please_try_again_l))
-                    return@launch
-                }
-                val status = if (pkg.trimmed) {
-                    t(R.string.relay_packed_receivable_locally_notes_over_100)
-                } else {
-                    t(R.string.relay_relay_package_ready_it_falls_back_to_the)
-                }
-                vm.updateRelayStatus(status)
-                vm.updateContinueDevice("")
-                RelayService.appendLog(
-                    RelayLogItem(
-                        RelayService.formatTime(System.currentTimeMillis()), localName, t(R.string.app_other_device),
-                        RelayLogMode.SEND, pkg.noteCount, pkg.byteSize,
-                        if (pkg.trimmed) RelayLogResult.TRIMMED else RelayLogResult.PACKED, RelayChannel.LOCAL
-                    )
-                )
-                refreshLogs()
-                refreshPackageInfo()
-            } catch (e: Exception) {
-                toast(t(R.string.relay_failed_to_start_relay_please_try_again_l))
-            } finally {
-                relayBusy = false
-            }
-        }
-    }
-
-    fun receiveRelay() {
-        if (relayBusy) return
-        relayBusy = true
-        vm.viewModelScope.launch {
-            try {
-                val pkg = RelayService.loadPackage()
-                if (pkg == null) {
-                    toast(t(R.string.relay_send_a_relay_first_or_the_relay_package))
-                    return@launch
-                }
-                var restoredOk = false
-                var packageCleared = true
-                var syncOk = true
-                var saveFailed = false
-                try {
-                    vm.withRelayLock {
-                        val restored = withContext(Dispatchers.Default) { RelayService.restoreSessions(pkg) }
-                        if (restored != null && restored.isNotEmpty()) {
-                            val baseSessions = vm.sessions.value
-                            val merged = withContext(Dispatchers.Default) {
-                                RelayService.mergeSessions(baseSessions, restored, localName)
-                            }
-                            val saved = SessionStore.save(merged)
-                            if (!saved) {
-                                saveFailed = true
-                            } else {
-                                vm.updateSessions(merged)
-                                syncOk = ConfirmedNoteStore.syncFromSessions(merged)
-                                packageCleared = SettingsStore.putString(KEY_RELAY_PACKAGE, "")
-                                restoredOk = true
-                            }
-                        }
-                    }
-                } catch (e: Exception) {
-                    toast(t(R.string.app_relay_package_data_is_corrupted_and_cann))
-                    return@launch
-                }
-                if (saveFailed) {
-                    vm.updateRelayStatus(t(R.string.app_receive_failed_failed_to_save_locally_pl))
-                    toast(t(R.string.app_receive_failed_failed_to_save_locally_pl))
-                    return@launch
-                }
-                if (RelayService.hasSession(vm.sessions.value, pkg.sessionId)) vm.updateActiveId(pkg.sessionId)
-                if (pkg.scrollOffset > 0) vm.applyPendingScroll(pkg.scrollOffset.toInt())
-                vm.updateContinueDevice(t(R.string.app_continued_on_0, localName))
-                val status = when {
-                    restoredOk && packageCleared && !syncOk -> t(R.string.app_notes_restored_but_syncing_the_confirmed)
-                    restoredOk && packageCleared -> t(R.string.relay_restored_2) + pkg.noteCount + t(R.string.capture_notes)
-                    restoredOk -> t(R.string.relay_restored_0_notes_but_failed_to_clear_the, pkg.noteCount.toString())
-                    else -> t(R.string.relay_only_session_id_restored_relay_package_h)
-                }
-                vm.updateRelayStatus(status)
-                RelayService.appendLog(
-                    RelayLogItem(
-                        RelayService.formatTime(System.currentTimeMillis()), t(R.string.relay_this_device), localName,
-                        RelayLogMode.RECEIVE, pkg.noteCount, pkg.byteSize,
-                        if (restoredOk) RelayLogResult.RESTORED else RelayLogResult.ID_ONLY, RelayChannel.LOCAL
-                    )
-                )
-                refreshLogs()
-                refreshPackageInfo()
-                vm.refreshReviewWidget()
-                toast(status)
-            } catch (e: Exception) {
-                toast(t(R.string.relay_failed_to_receive_relay_please_try_again))
-            } finally {
-                relayBusy = false
-            }
         }
     }
 

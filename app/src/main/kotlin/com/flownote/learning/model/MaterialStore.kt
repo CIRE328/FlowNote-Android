@@ -10,7 +10,6 @@ import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import com.flownote.learning.model.SettingsStore
 
 object MaterialLang {
     const val ZH = "zh"

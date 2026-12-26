@@ -81,14 +81,12 @@ object EdgeSkillRegistry {
         }
     }
 
-    fun describe(): String {
-        val sb = StringBuilder()
-        sb.append(t(R.string.edgeskill_the_following_helper_skills_can_be_calle)).append("\n")
+    fun describe(): String = buildString {
+        append(t(R.string.edgeskill_the_following_helper_skills_can_be_calle)).append("\n")
         for (spec in specs()) {
-            sb.append("- ").append(spec.name).append("：").append(spec.description).append("\n")
+            append("- ").append(spec.name).append("：").append(spec.description).append("\n")
         }
-        sb.append(t(R.string.edgeskill_if_the_current_model_does_not_support_to))
-        return sb.toString()
+        append(t(R.string.edgeskill_if_the_current_model_does_not_support_to))
     }
 
     fun find(name: String): EdgeSkillSpec? = specs().firstOrNull { it.name == name }

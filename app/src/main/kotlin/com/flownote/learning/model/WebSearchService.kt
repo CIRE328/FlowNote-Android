@@ -8,7 +8,6 @@ import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
-import com.flownote.learning.model.SettingsStore
 
 data class WebSearchHit(val title: String, val url: String, val snippet: String)
 
@@ -37,9 +36,6 @@ object WebSearchService {
 
     suspend fun customEnabled(): Boolean = SettingsStore.getString(KEY_CUSTOM_ENABLED, "false").trim() == "true"
 
-    /** 默认必应 RSS 地址固定展示、不可修改。 */
-    fun rssUrl(): String = DEFAULT_RSS_URL
-
     suspend fun endpoint(): String = SettingsStore.getString(KEY_ENDPOINT, "").trim()
 
     suspend fun apiKey(): String = SecretStore.get(SECRET_ALIAS_SEARCH_KEY).trim()
@@ -53,28 +49,6 @@ object WebSearchService {
         } catch (e: Exception) {
             false
         }
-    }
-
-    suspend fun configure(endpoint: String, apiKey: String): Boolean {
-        var ok = false
-        writeMutex.withLock { ok = doConfigure(endpoint, apiKey) }
-        return ok
-    }
-
-    private suspend fun doConfigure(endpoint: String, apiKey: String): Boolean {
-        val ep = endpoint.trim()
-        if (ep.isNotEmpty() && !isHttpsEndpoint(ep)) return false
-        val previousKey = SecretStore.readForRollback(SECRET_ALIAS_SEARCH_KEY)
-        val previousEndpoint = SettingsStore.getString(KEY_ENDPOINT, "")
-        val keyOk = SecretStore.put(SECRET_ALIAS_SEARCH_KEY, apiKey.trim())
-        if (!keyOk) return false
-        val saved = SettingsStore.putString(KEY_ENDPOINT, ep)
-        if (!saved) {
-            if (previousKey.known) SecretStore.put(SECRET_ALIAS_SEARCH_KEY, previousKey.value)
-            SettingsStore.putString(KEY_ENDPOINT, previousEndpoint)
-            return false
-        }
-        return true
     }
 
     /** 保存联网搜索开关与自定义端点配置（写入失败会尽量回滚）。 */
@@ -130,17 +104,17 @@ object WebSearchService {
 
     fun toContext(outcome: WebSearchOutcome): String {
         if (!outcome.ok || outcome.hits.isEmpty()) return ""
-        val sb = StringBuilder()
-        var i = 0
-        for (hit in outcome.hits) {
-            i++
-            val snippet = if (hit.snippet.length > 160) hit.snippet.take(160) else hit.snippet
-            sb.append("[").append(i).append("] ").append(hit.title)
-            if (hit.url.isNotEmpty()) sb.append("（").append(hit.url).append("）")
-            if (snippet.isNotEmpty()) sb.append("：").append(snippet)
-            sb.append("\n")
+        return buildString {
+            var i = 0
+            for (hit in outcome.hits) {
+                i++
+                val snippet = if (hit.snippet.length > 160) hit.snippet.take(160) else hit.snippet
+                append("[").append(i).append("] ").append(hit.title)
+                if (hit.url.isNotEmpty()) append("（").append(hit.url).append("）")
+                if (snippet.isNotEmpty()) append("：").append(snippet)
+                append("\n")
+            }
         }
-        return sb.toString()
     }
 
     suspend fun testConnection(

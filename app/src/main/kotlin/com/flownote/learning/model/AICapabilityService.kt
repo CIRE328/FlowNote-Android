@@ -3,7 +3,6 @@ package com.flownote.learning.model
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.media.MediaPlayer
-import android.net.Uri
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import com.flownote.learning.FlowNoteApp
@@ -26,6 +25,7 @@ import java.io.File
 import java.util.Locale
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlin.time.Duration.Companion.seconds
 
 data class OcrResult(val success: Boolean, val text: String, val message: String)
 
@@ -138,7 +138,6 @@ object AICapabilityService {
 }
 
 object TtsState {
-    const val IDLE = "idle"
     const val SPEAKING = "speaking"
     const val COMPLETED = "completed"
     const val STOPPED = "stopped"
@@ -226,7 +225,7 @@ class TtsReader {
         } catch (e: Throwable) {
             return null
         }
-        val result = withTimeoutOrNull(8000) { deferred.await() }
+        val result = withTimeoutOrNull(8.seconds) { deferred.await() }
         if (token != initToken) {
             try {
                 result?.shutdown()
@@ -290,7 +289,7 @@ class TtsReader {
         if (res == TextToSpeech.ERROR) {
             resolvePending(TtsState.ERROR, t(R.string.aicapability_failed_to_start_tts))
         }
-        return withTimeoutOrNull(120000) { deferred.await() }
+        return withTimeoutOrNull(120.seconds) { deferred.await() }
             ?: ChunkOutcome(TtsState.ERROR, t(R.string.aicapability_tts_timed_out))
     }
 

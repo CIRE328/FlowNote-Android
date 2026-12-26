@@ -4,15 +4,9 @@ import com.flownote.learning.R
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import com.flownote.learning.model.SessionStore
-import com.flownote.learning.model.SettingsStore
 
 const val RELAY_LIMIT_BYTES: Int = 100 * 1024
 const val RELAY_PACKAGE_VERSION: Int = 1

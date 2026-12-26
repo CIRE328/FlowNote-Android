@@ -7,13 +7,10 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import com.google.android.material.color.utilities.Hct
 import com.google.android.material.color.utilities.SchemeTonalSpot
-import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.pow
 
 /** 颜色选择器使用的 RGB/HSL/对比度工具；自定义方案由 Material Color Utilities HCT 生成。 */
 object ColorUtils {
@@ -68,56 +65,7 @@ object ColorUtils {
         return (0xFF shl 24) or (r shl 16) or (g shl 8) or b
     }
 
-    fun mixArgb(a: Int, b: Int, ratio: Float): Int {
-        val t = ratio.coerceIn(0f, 1f)
-        val ar = (a shr 16) and 0xFF
-        val ag = (a shr 8) and 0xFF
-        val ab = a and 0xFF
-        val br = (b shr 16) and 0xFF
-        val bg = (b shr 8) and 0xFF
-        val bb = b and 0xFF
-        val r = (ar + (br - ar) * t + 0.5f).toInt().coerceIn(0, 255)
-        val g = (ag + (bg - ag) * t + 0.5f).toInt().coerceIn(0, 255)
-        val bl = (ab + (bb - ab) * t + 0.5f).toInt().coerceIn(0, 255)
-        return (0xFF shl 24) or (r shl 16) or (g shl 8) or bl
-    }
-
-    fun luminance(argb: Int): Float {
-        fun channel(c: Int): Float {
-            val v = c / 255f
-            return if (v <= 0.03928f) v / 12.92f else ((v + 0.055f) / 1.055f).pow(2.4f)
-        }
-        val r = channel((argb shr 16) and 0xFF)
-        val g = channel((argb shr 8) and 0xFF)
-        val b = channel(argb and 0xFF)
-        return 0.2126f * r + 0.7152f * g + 0.0722f * b
-    }
-
-    fun shiftHue(argb: Int, delta: Float): Int {
-        val hsl = rgbToHsl(argb)
-        return hslToArgb(hsl[0] + delta, hsl[1], hsl[2])
-    }
-
-    fun darken(argb: Int, amount: Float): Int {
-        val hsl = rgbToHsl(argb)
-        return hslToArgb(hsl[0], hsl[1], (hsl[2] - amount).coerceIn(0f, 1f))
-    }
-
-    fun lighten(argb: Int, amount: Float): Int {
-        val hsl = rgbToHsl(argb)
-        return hslToArgb(hsl[0], hsl[1], (hsl[2] + amount).coerceIn(0f, 1f))
-    }
-
-    fun contrastOn(argb: Int): Int = if (luminance(argb) > 0.42f) 0xFF1B1B1F.toInt() else 0xFFFFFFFF.toInt()
-
-    fun hexString(argb: Int): String = String.format("#%06X", argb and 0xFFFFFF)
-
-    fun parseHex(text: String): Int? {
-        val cleaned = text.trim().removePrefix("#")
-        if (cleaned.length != 6) return null
-        val v = cleaned.toLongOrNull(16) ?: return null
-        return (0xFF000000L or v).toInt()
-    }
+    fun hexString(argb: Int): String = "#%06X".format(argb and 0xFFFFFF)
 }
 
 /**

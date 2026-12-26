@@ -18,8 +18,7 @@ data class DocumentParseResult(
     val success: Boolean,
     val text: String,
     val kind: String,
-    val message: String,
-    val ocrUsed: Boolean
+    val message: String
 )
 
 private data class SlideFile(val name: String, val num: Int)
@@ -34,44 +33,45 @@ object DocumentParseService {
             "pdf" -> parsePdf(sandboxPath)
             "docx" -> parseOoxml(sandboxPath, "word/document.xml", "w:t", "docx")
             "pptx" -> parsePptxSlides(sandboxPath)
-            else -> DocumentParseResult(false, "", suffix, t(R.string.documentparse_unsupported_document_format) + suffix, false)
+            else -> DocumentParseResult(false, "", suffix, t(R.string.documentparse_unsupported_document_format) + suffix)
         }
     }
 
     private suspend fun parsePdf(path: String): DocumentParseResult {
         val file = File(path)
         if (!file.exists()) {
-            return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + t(R.string.documentparse_file_read_failed) + "）", false)
+            return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + t(R.string.documentparse_file_read_failed) + "）")
         }
         var doc: PDDocument? = null
         try {
             doc = try {
                 PDDocument.load(file)
             } catch (e: InvalidPasswordException) {
-                return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + t(R.string.documentparse_wrong_password) + "）", false)
+                return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + t(R.string.documentparse_wrong_password) + "）")
             } catch (e: Exception) {
                 val msg = e.message ?: ""
                 val reason = if (msg.contains("password", true) || msg.contains("encrypt", true)) t(R.string.documentparse_wrong_password) else t(R.string.documentparse_format_error)
-                return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + reason + "）", false)
+                return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + reason + "）")
             }
             val count = doc.numberOfPages
-            val textPageCount = Math.min(count, MAX_TEXT_PAGES)
-            val text = StringBuilder()
+            val textPageCount = minOf(count, MAX_TEXT_PAGES)
             var failedPages = 0
-            for (i in 1..textPageCount) {
-                try {
-                    val stripper = PDFTextStripper()
-                    stripper.startPage = i
-                    stripper.endPage = i
-                    val pageText = stripper.getText(doc)
-                    if (pageText != null) text.append(pageText)
-                    text.append("\n")
-                } catch (pageError: Exception) {
-                    failedPages++
+            val text = buildString {
+                for (i in 1..textPageCount) {
+                    try {
+                        val stripper = PDFTextStripper()
+                        stripper.startPage = i
+                        stripper.endPage = i
+                        val pageText = stripper.getText(doc)
+                        if (pageText != null) append(pageText)
+                        append("\n")
+                    } catch (pageError: Exception) {
+                        failedPages++
+                    }
                 }
             }
-            if (text.toString().trim().isNotEmpty()) {
-                var body: String = text.toString().trim()
+            if (text.trim().isNotEmpty()) {
+                var body: String = text.trim()
                 if (count > textPageCount) {
                     body += t(R.string.documentparse_total) + count.toString() + t(R.string.documentparse_pages_only_first) + textPageCount.toString() + t(R.string.documentparse_pages_parsed)
                 }
@@ -81,14 +81,14 @@ object DocumentParseService {
                 }
                 if (failedPages > 0) message += "，" + failedPages.toString() + t(R.string.documentparse_pages_failed_pages_skipped)
                 message += "）"
-                return DocumentParseResult(true, body, "pdf", message, false)
+                return DocumentParseResult(true, body, "pdf", message)
             }
             // 文字层为空：判定为扫描件/图片型 PDF，逐页渲染后走端侧 OCR
             doc.close()
             doc = null
             return ocrPdfPages(path, count)
         } catch (e: Exception) {
-            return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_error) + (e.message ?: ""), false)
+            return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_error) + (e.message ?: ""))
         } finally {
             try {
                 doc?.close()
@@ -98,7 +98,7 @@ object DocumentParseService {
     }
 
     private suspend fun ocrPdfPages(path: String, pageCount: Int): DocumentParseResult {
-        val limit = Math.min(pageCount, MAX_OCR_PAGES)
+        val limit = minOf(pageCount, MAX_OCR_PAGES)
         val ocrText = StringBuilder()
         var okPages = 0
         var failedPages = 0
@@ -163,14 +163,14 @@ object DocumentParseService {
             if (pageCount > limit) {
                 body += t(R.string.documentparse_total) + pageCount.toString() + t(R.string.documentparse_pages_only_first_3) + limit.toString() + t(R.string.documentparse_pages_parsed)
             }
-            return DocumentParseResult(true, body, "pdf", msg, true)
+            return DocumentParseResult(true, body, "pdf", msg)
         }
         val failMsg = if (ocrUnavailable) {
             t(R.string.documentparse_this_pdf_is_scanned_image_based_on_devic)
         } else {
             t(R.string.documentparse_this_pdf_is_scanned_image_based_on_devic_2)
         }
-        return DocumentParseResult(false, "", "pdf", failMsg, true)
+        return DocumentParseResult(false, "", "pdf", failMsg)
     }
 
     private fun readZipEntry(path: String, entryName: String): String? {
@@ -208,14 +208,14 @@ object DocumentParseService {
     private suspend fun parseOoxml(path: String, entry: String, tag: String, kind: String): DocumentParseResult {
         return try {
             val xml = readZipEntry(path, entry)
-                ?: return DocumentParseResult(false, "", kind, t(R.string.documentparse_document_body_too_large_parsing_not_supp), false)
+                ?: return DocumentParseResult(false, "", kind, t(R.string.documentparse_document_body_too_large_parsing_not_supp))
             val text = extractParagraphs(xml, "w:p", tag)
             if (text.trim().isEmpty()) {
-                return DocumentParseResult(false, "", kind, t(R.string.documentparse_no_body_text_parsed_may_be_pure_images_s), false)
+                return DocumentParseResult(false, "", kind, t(R.string.documentparse_no_body_text_parsed_may_be_pure_images_s))
             }
-            DocumentParseResult(true, text, kind, kind + t(R.string.documentparse_parsed_successfully), false)
+            DocumentParseResult(true, text, kind, kind + t(R.string.documentparse_parsed_successfully))
         } catch (e: Exception) {
-            DocumentParseResult(false, "", kind, kind + t(R.string.documentparse_parsing_error) + (e.message ?: ""), false)
+            DocumentParseResult(false, "", kind, kind + t(R.string.documentparse_parsing_error) + (e.message ?: ""))
         }
     }
 
@@ -237,20 +237,21 @@ object DocumentParseService {
                 }
             }
             slides.sortBy { it.num }
-            val text = StringBuilder()
             var found = 0
-            for (slide in slides) {
-                val xml = readZipEntry(path, slide.name) ?: continue
-                text.append(extractParagraphs(xml, "a:p", "a:t"))
-                text.append("\n")
-                found++
+            val text = buildString {
+                for (slide in slides) {
+                    val xml = readZipEntry(path, slide.name) ?: continue
+                    append(extractParagraphs(xml, "a:p", "a:t"))
+                    append("\n")
+                    found++
+                }
             }
             if (text.trim().isEmpty()) {
-                return DocumentParseResult(false, "", "pptx", t(R.string.documentparse_no_body_text_parsed_may_be_pure_image_sl), false)
+                return DocumentParseResult(false, "", "pptx", t(R.string.documentparse_no_body_text_parsed_may_be_pure_image_sl))
             }
-            DocumentParseResult(true, text.toString(), "pptx", t(R.string.documentparse_ppt_parsed_successfully) + found.toString() + t(R.string.documentparse_pages_parsed), false)
+            DocumentParseResult(true, text, "pptx", t(R.string.documentparse_ppt_parsed_successfully) + found.toString() + t(R.string.documentparse_pages_parsed))
         } catch (e: Exception) {
-            DocumentParseResult(false, "", "pptx", t(R.string.documentparse_ppt_parsing_error) + (e.message ?: ""), false)
+            DocumentParseResult(false, "", "pptx", t(R.string.documentparse_ppt_parsing_error) + (e.message ?: ""))
         }
     }
 
@@ -266,9 +267,9 @@ object DocumentParseService {
 
     private fun extractTags(xml: String, tag: String): String {
         val pattern = Regex("<" + Regex.escape(tag) + "[^>]*>([^<]*)</" + Regex.escape(tag) + ">")
-        val sb = StringBuilder()
-        for (m in pattern.findAll(xml)) sb.append(m.groupValues[1])
-        return sb.toString().replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"")
+        return buildString {
+            for (m in pattern.findAll(xml)) append(m.groupValues[1])
+        }.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"")
             .replace("&apos;", "'").replace("&amp;", "&")
     }
 }

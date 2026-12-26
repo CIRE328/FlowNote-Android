@@ -383,8 +383,6 @@
     <string name="data_unverified">"Unverified"</string>
     <string name="data_verified">"Verified"</string>
     <string name="data_voice_transcription">"Voice Transcription"</string>
-    <string name="device_failed_to_save_photo">"Failed to save photo:\u0020"</string>
-    <string name="device_photo_captured">"Photo captured"</string>
     <string name="documentparse_document_body_too_large_parsing_not_supp">"Document body too large; parsing not supported"</string>
     <string name="documentparse_failed_page_s_skipped">"\u0020failed page(s) skipped"</string>
     <string name="documentparse_file_read_failed">"File read failed"</string>
@@ -802,10 +800,8 @@
     <string name="mediaimport_audio_video_imported">"Audio/video imported:\u0020"</string>
     <string name="mediaimport_duration">"Duration:\u0020"</string>
     <string name="mediaimport_format">"Format:\u0020"</string>
-    <string name="mediaimport_import_audio_on_device_offline_transcrip">"Import audio · On-device offline transcription"</string>
     <string name="mediaimport_metadata_extracted">"Metadata extracted"</string>
     <string name="mediaimport_metadata_extraction_failed">"Metadata extraction failed:\u0020"</string>
-    <string name="mediaimport_on_device_offline_file_transcription_is">"On-device offline file transcription is not supported on this device; use online LLM transcription"</string>
     <string name="mediaimport_sample_rate">"Sample rate:\u0020"</string>
     <string name="mediaimport_title">"Title:\u0020"</string>
     <string name="mediaimport_tracks">"Tracks:\u0020"</string>
@@ -1047,7 +1043,6 @@
     <string name="relay_enable_nfc_tap">"Enable NFC tap"</string>
     <string name="relay_export_failed">"Export failed:\u0020"</string>
     <string name="relay_export_json_file">"Export JSON file"</string>
-    <string name="relay_failed_to_receive_relay_please_try_again">"Failed to receive relay. Please try again later"</string>
     <string name="relay_failed_to_start_relay_please_try_again_l">"Failed to start relay. Please try again later"</string>
     <string name="relay_file">"File"</string>
     <string name="relay_found_0_devices_tap_to_send">"Found %1$s devices; tap to send"</string>
@@ -1076,10 +1071,8 @@
     <string name="relay_note_data">"Note data\u0020"</string>
     <string name="relay_notes">"Notes\u0020"</string>
     <string name="relay_notes_exceed_the_single_package_limit_so">"Notes exceed the single-package limit, so only the session index is sent; split the session and retry."</string>
-    <string name="relay_only_session_id_restored_relay_package_h">"Only session ID restored (relay package had no full notes)"</string>
     <string name="relay_over_limit_cross_device_sync">"Over limit (cross-device sync)"</string>
     <string name="relay_packaged">"Packaged"</string>
-    <string name="relay_packed_receivable_locally_notes_over_100">"Packed (receivable locally); notes over 100KB: full content via Wi-Fi Direct/LAN, Bluetooth, local, Share sheet or JSON file; NFC sends the session index only"</string>
     <string name="relay_page_context_unavailable_please_try_agai">"Page context unavailable. Please try again."</string>
     <string name="relay_paired_devices_direct">"Paired devices direct"</string>
     <string name="relay_pick_or_discover_nearby_devices_phone_ta">"Pick or discover nearby devices; phone/tablet/PC are treated the same"</string>
@@ -1092,18 +1085,14 @@
     <string name="relay_relay_package_0_notes_1_b_over_100kb_ful">"Relay package: %1$s notes · %2$sB (over 100KB: full content via Wi-Fi Direct/LAN, Bluetooth, local, Share sheet or JSON file; NFC sends the session index only)"</string>
     <string name="relay_relay_package_exported_as_json">"Relay package exported as JSON"</string>
     <string name="relay_relay_package_read_via_nfc">"Relay package read via NFC"</string>
-    <string name="relay_relay_package_ready_it_falls_back_to_the">"Relay package ready; it falls back to the session index only when the NFC payload exceeds 16KB"</string>
     <string name="relay_relay_package_restored_from_the_json_fil">"Relay package restored from the JSON file"</string>
     <string name="relay_required_permissions_not_granted">"Required permissions not granted"</string>
     <string name="relay_restored">"Restored"</string>
-    <string name="relay_restored_0_notes_but_failed_to_clear_the">"Restored %1$s notes, but failed to clear the relay package. Please send the relay again."</string>
-    <string name="relay_restored_2">"Restored\u0020"</string>
     <string name="relay_same_wi_fi_lan">"Same Wi-Fi LAN"</string>
     <string name="relay_searching">"Searching…"</string>
     <string name="relay_searching_for_hosts_on_the_same_wi_fi">"Searching for hosts on the same Wi-Fi…"</string>
     <string name="relay_searching_for_nearby_devices">"Searching for nearby devices…"</string>
     <string name="relay_send">"Send"</string>
-    <string name="relay_send_a_relay_first_or_the_relay_package">"Send a relay first, or the relay package has expired"</string>
     <string name="relay_send_relay">"Send Relay"</string>
     <string name="relay_sending">"Sending…"</string>
     <string name="relay_sending_via_bluetooth">"Sending via Bluetooth…"</string>
@@ -1170,8 +1159,6 @@
     <string name="review_hide_answer">"Hide Answer"</string>
     <string name="review_in_0_days">"In %1$s days"</string>
     <string name="review_in_0_hours">"In %1$s hours"</string>
-    <string name="review_interval_0_days">"Interval: %1$s days"</string>
-    <string name="review_interval_1_day">"Interval: 1 day"</string>
     <string name="review_key_point">"Key Point"</string>
     <string name="review_mastered_scheduled_next_review">"Mastered · Scheduled: next review\u0020"</string>
     <string name="review_mistake_card_not_recalled_again">"Mistake card not recalled again"</string>
@@ -1180,7 +1167,6 @@
     <string name="review_mistakes">"Mistakes"</string>
     <string name="review_needs_review_added_to_mistake_cards_sche">"Needs Review · Added to mistake cards · Scheduled:\u0020"</string>
     <string name="review_needs_review_scheduled">"Needs review · Scheduled:\u0020"</string>
-    <string name="review_new_card">"New Card"</string>
     <string name="review_no_cards_due_today">"No cards due today"</string>
     <string name="review_no_review_cards">"No review cards"</string>
     <string name="review_not_recalled_when_marked_needs_review">"Not recalled when marked Needs Review"</string>

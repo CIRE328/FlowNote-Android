@@ -16,9 +16,9 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.net.URL
-import java.net.URLEncoder
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
+import kotlin.time.Duration.Companion.milliseconds
 
 data class LLMToolProperty(val type: String, val description: String)
 
@@ -134,13 +134,6 @@ object CloudLLMService {
     }
 
     fun isCancelled(key: String): Boolean = key.isNotEmpty() && cancelledKeys.contains(key)
-
-    fun resetCancel(key: String) {
-        if (key.isNotEmpty()) {
-            cancelledKeys.remove(key)
-            cancelOrder.remove(key)
-        }
-    }
 
     private fun buildEndpoint(baseUrl: String): String {
         var url = baseUrl.trim()
@@ -373,7 +366,7 @@ object CloudLLMService {
                 }
                 if (entry.cancelled || isCancelled(cancelKey)) return@withContext failCancelled(started)
                 if (!retryable || isLast) return@withContext last
-                delay(RETRY_DELAY_MS)
+                delay(RETRY_DELAY_MS.milliseconds)
                 if (entry.cancelled || isCancelled(cancelKey)) return@withContext failCancelled(started)
             }
             last
@@ -468,10 +461,10 @@ object CloudLLMService {
                 val midBytes = mid.toByteArray(Charsets.UTF_8)
                 val tailBytes = tail.toByteArray(Charsets.UTF_8)
                 val out = ByteArray(headBytes.size + fileBytes.size + midBytes.size + tailBytes.size)
-                System.arraycopy(headBytes, 0, out, 0, headBytes.size)
-                System.arraycopy(fileBytes, 0, out, headBytes.size, fileBytes.size)
-                System.arraycopy(midBytes, 0, out, headBytes.size + fileBytes.size, midBytes.size)
-                System.arraycopy(tailBytes, 0, out, headBytes.size + fileBytes.size + midBytes.size, tailBytes.size)
+                headBytes.copyInto(out, 0, 0, headBytes.size)
+                fileBytes.copyInto(out, headBytes.size, 0, fileBytes.size)
+                midBytes.copyInto(out, headBytes.size + fileBytes.size, 0, midBytes.size)
+                tailBytes.copyInto(out, headBytes.size + fileBytes.size + midBytes.size, 0, tailBytes.size)
                 body = out
             } catch (e: Exception) {
                 return@withContext fail(t(R.string.cloudllm_failed_to_read_audio_file) + (e.message ?: ""), 0, started)
@@ -545,7 +538,7 @@ object CloudLLMService {
                         entry.conn = null
                     }
                     if (!retryable || isLast) return@withContext lastResult
-                    delay(RETRY_DELAY_MS)
+                    delay(RETRY_DELAY_MS.milliseconds)
                 }
                 fail(t(R.string.cloudllm_request_not_executed), 0, started)
             } finally {
@@ -748,6 +741,4 @@ object CloudLLMService {
         ok = false, content = "", toolCalls = emptyList(), error = message,
         statusCode = code, latencyMs = System.currentTimeMillis() - started
     )
-
-    fun urlEncode(value: String): String = URLEncoder.encode(value, "UTF-8")
 }

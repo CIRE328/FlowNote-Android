@@ -1,7 +1,9 @@
 package com.flownote.learning.model
 
 import com.flownote.learning.R
-import java.util.Locale
+import kotlin.math.ln
+import kotlin.math.roundToLong
+import kotlin.math.sqrt
 
 private data class DocVec(
     val index: Int,
@@ -111,24 +113,22 @@ object MaterialOrganizeService {
         return out
     }
 
-    private fun describeMaterials(materials: List<MaterialItem>): String {
-        val sb = StringBuilder()
+    private fun describeMaterials(materials: List<MaterialItem>): String = buildString {
         var i = 0
         for (m in materials) {
             i++
             if (i > 20) {
-                sb.append("…（其余资料已省略以控制长度）\n")
+                append("…（其余资料已省略以控制长度）\n")
                 break
             }
             val excerpt = if (m.content.length > 80) m.content.take(80) else m.content
             val lang = MaterialLang.label(m.lang)
-            sb.append("- id=").append(m.id).append(" | 标题：").append(m.title)
+            append("- id=").append(m.id).append(" | 标题：").append(m.title)
                 .append(" | 课程：").append(if (m.course.isNotEmpty()) m.course else "未填")
                 .append(" | 场景：").append(if (m.scene == "after_class") "课下" else "课堂")
                 .append(" | 语言：").append(lang)
                 .append(" | 摘录：").append(excerpt).append("\n")
         }
-        return sb.toString()
     }
 
     private fun buildQuery(materials: List<MaterialItem>, profile: LearnerProfile): String {
@@ -276,7 +276,7 @@ object MaterialOrganizeService {
             var normSq = 0.0
             for ((key, count) in counts) {
                 val d = df[key] ?: 1
-                val idf = Math.log((n + 1).toDouble() / (d + 1)) + 1
+                val idf = ln((n + 1).toDouble() / (d + 1)) + 1
                 val tf = count.toDouble() / total
                 val w = tf * idf
                 weights[key] = w
@@ -285,7 +285,7 @@ object MaterialOrganizeService {
             }
             pairs.sortWith(compareByDescending<KeyWeight> { it.weight }.thenBy { it.key.length })
             val keywords = pairs.take(KEY_TOP_N).map { it.key }
-            docs.add(DocVec(i, materials[i], tokens, weights, keywords, Math.sqrt(normSq)))
+            docs.add(DocVec(i, materials[i], tokens, weights, keywords, sqrt(normSq)))
         }
         return docs
     }
@@ -432,7 +432,7 @@ object MaterialOrganizeService {
             var suffix = 2
             while (usedNames.contains(name)) {
                 val tail = "·" + suffix.toString()
-                val keep = Math.max(1, maxCatLen - tail.length)
+                val keep = maxOf(1, maxCatLen - tail.length)
                 name = (if (baseName.length > keep) baseName.take(keep) else baseName) + tail
                 suffix++
             }
@@ -483,7 +483,7 @@ object MaterialOrganizeService {
                 val sameTitle = docs[i].item.title.trim().isNotEmpty() &&
                     docs[i].item.title.trim() == docs[j].item.title.trim()
                 if (sameTitle || cos >= DUP_COSINE || jac >= DUP_JACCARD) {
-                    val pct = Math.round(Math.max(cos, jac) * 100)
+                    val pct = (maxOf(cos, jac) * 100).roundToLong()
                     val a = docs[i].item
                     val b = docs[j].item
                     result.duplicateHints.add(

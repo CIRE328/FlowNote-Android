@@ -1,7 +1,6 @@
 package com.flownote.learning.model
 
 import android.annotation.SuppressLint
-import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -27,8 +26,6 @@ object NotificationService {
         ) return false
         return true
     }
-
-    fun ensureEnabled(context: Context): Boolean = hasPermission(context)
 
     private fun ensureChannel(context: Context): Boolean {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return false

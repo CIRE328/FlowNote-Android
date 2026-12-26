@@ -1,6 +1,7 @@
 package com.flownote.learning.model
 
 import com.flownote.learning.R
+import kotlin.math.roundToLong
 
 data class PromptBundle(
     val messages: List<LLMMessage>,
@@ -70,53 +71,53 @@ object PromptBuilder {
 
     fun serialize(profile: LearnerProfile, dims: List<String>): String {
         if (isEn()) {
-            val sb = StringBuilder()
-            sb.append("[Learner Profile · On-device statistics, not cloud-generated]\n")
-            sb.append("Samples: ").append(profile.noteCount).append(" confirmed records / ")
-                .append(profile.materialCount).append(" materials; sufficient sample: ")
-                .append(if (profile.sampleEnough) "yes" else "no (answer conservatively)").append("\n")
-            sb.append("Summary: ").append(profile.summary).append("\n")
-            for (key in dims) {
-                val dim = findDim(profile, key) ?: continue
-                val dimTag = if (dim.key == ProfileDim.VARK && profile.varkOverride.isNotEmpty()) " [User calibrated]"
-                else if (dim.inferred) " [Inferred, calibratable]" else " [Direct statistic]"
-                sb.append("\n- ").append(dim.label)
-                    .append(dimTag)
-                    .append(" (weight ").append(String.format(java.util.Locale.US, "%.1f", dim.weight)).append("):")
-                if (dim.slices.isEmpty()) {
-                    sb.append("No data")
-                    continue
+            var en = buildString {
+                append("[Learner Profile · On-device statistics, not cloud-generated]\n")
+                append("Samples: ").append(profile.noteCount).append(" confirmed records / ")
+                    .append(profile.materialCount).append(" materials; sufficient sample: ")
+                    .append(if (profile.sampleEnough) "yes" else "no (answer conservatively)").append("\n")
+                append("Summary: ").append(profile.summary).append("\n")
+                for (key in dims) {
+                    val dim = findDim(profile, key) ?: continue
+                    val dimTag = if (dim.key == ProfileDim.VARK && profile.varkOverride.isNotEmpty()) " [User calibrated]"
+                    else if (dim.inferred) " [Inferred, calibratable]" else " [Direct statistic]"
+                    append("\n- ").append(dim.label)
+                        .append(dimTag)
+                        .append(" (weight ").append("%.1f".format(java.util.Locale.US, dim.weight)).append("):")
+                    if (dim.slices.isEmpty()) {
+                        append("No data")
+                        continue
+                    }
+                    append(dim.slices.joinToString(", ") { s ->
+                        s.label + " " + (s.ratio * 100).roundToLong() + "% (" + s.count + ")"
+                    })
                 }
-                sb.append(dim.slices.joinToString(", ") { s ->
-                    s.label + " " + Math.round(s.ratio * 100) + "% (" + s.count + ")"
-                })
             }
-            var en = sb.toString()
             if (en.length > 1900) en = en.take(1900) + "\n(Profile truncated to control length)"
             return en
         }
-        val sb = StringBuilder()
-        sb.append("【学习者画像 · 端侧统计，非云端生成】\n")
-        sb.append("样本：").append(profile.noteCount).append(" 条已确认记录 / ")
-            .append(profile.materialCount).append(" 份资料；样本充足：")
-            .append(if (profile.sampleEnough) "是" else "否（请保守回答）").append("\n")
-        sb.append("摘要：").append(profile.summary).append("\n")
-        for (key in dims) {
-            val dim = findDim(profile, key) ?: continue
-            val dimTag = if (dim.key == ProfileDim.VARK && profile.varkOverride.isNotEmpty()) "【用户校准】"
-            else if (dim.inferred) "【推断值，可校准】" else "【直接统计】"
-            sb.append("\n- ").append(dim.label)
-                .append(dimTag)
-                .append("（权重 ").append(String.format(java.util.Locale.US, "%.1f", dim.weight)).append("）：")
-            if (dim.slices.isEmpty()) {
-                sb.append("暂无数据")
-                continue
+        var text = buildString {
+            append("【学习者画像 · 端侧统计，非云端生成】\n")
+            append("样本：").append(profile.noteCount).append(" 条已确认记录 / ")
+                .append(profile.materialCount).append(" 份资料；样本充足：")
+                .append(if (profile.sampleEnough) "是" else "否（请保守回答）").append("\n")
+            append("摘要：").append(profile.summary).append("\n")
+            for (key in dims) {
+                val dim = findDim(profile, key) ?: continue
+                val dimTag = if (dim.key == ProfileDim.VARK && profile.varkOverride.isNotEmpty()) "【用户校准】"
+                else if (dim.inferred) "【推断值，可校准】" else "【直接统计】"
+                append("\n- ").append(dim.label)
+                    .append(dimTag)
+                    .append("（权重 ").append("%.1f".format(java.util.Locale.US, dim.weight)).append("）：")
+                if (dim.slices.isEmpty()) {
+                    append("暂无数据")
+                    continue
+                }
+                append(dim.slices.joinToString("、") { s ->
+                    s.label + " " + (s.ratio * 100).roundToLong() + "%（" + s.count + "）"
+                })
             }
-            sb.append(dim.slices.joinToString("、") { s ->
-                s.label + " " + Math.round(s.ratio * 100) + "%（" + s.count + "）"
-            })
         }
-        var text = sb.toString()
         if (text.length > 1900) text = text.take(1900) + "\n（画像已截断以控制长度）"
         return text
     }

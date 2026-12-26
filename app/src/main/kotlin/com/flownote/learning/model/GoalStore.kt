@@ -10,7 +10,6 @@ import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import com.flownote.learning.model.SettingsStore
 
 object GoalPeriod {
     const val DAILY = "daily"
@@ -22,8 +21,6 @@ object GoalPeriod {
         MONTHLY -> t(R.string.goal_monthly)
         else -> t(R.string.goal_daily)
     }
-
-    fun all(): List<String> = listOf(DAILY, WEEKLY, MONTHLY)
 }
 
 data class StudyGoal(
@@ -194,7 +191,6 @@ object GoalStore {
         var ok = false
         mutex.withLock {
             val prevGoalsJson = SettingsStore.getString(KEY_GOALS, "")
-            val prevPlansJson = SettingsStore.getString(KEY_PLANS, "")
             val list = goals()
             val next = list.filter { it.id != id }
             val goalsOk = SettingsStore.putString(KEY_GOALS, goalsJson(next))
@@ -255,10 +251,6 @@ object GoalStore {
             if (!ok) SettingsStore.putString(KEY_PLANS, prev)
         }
         return ok
-    }
-
-    suspend fun latestPlan(goalId: String): StudyPlan? {
-        return plans().filter { it.goalId == goalId }.maxByOrNull { it.generatedAt }
     }
 
     suspend fun clearPlans(): Boolean {
