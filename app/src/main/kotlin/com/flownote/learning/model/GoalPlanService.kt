@@ -1,5 +1,6 @@
 package com.flownote.learning.model
 
+import com.flownote.learning.R
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -13,53 +14,53 @@ object GoalPlanService {
     ): PlanResult {
         val profile = ProfileSnapshotStore.resolve(sessions)
         if (cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey)) {
-            return PlanResult(ok = false, error = t("请求已取消"), cancelled = true)
+            return PlanResult(ok = false, error = t(R.string.cloudllm_request_cancelled), cancelled = true)
         }
         val goalText = describeGoal(goal)
         val canCloud = LLMConfigService.isFeatureEnabled(config, LLM_FEATURE_GOAL_PLAN)
         if (!canCloud) {
-            var reason = t("目标与学习计划的云端调用已在详细功能设置中关闭")
-            if (!config.enabled) reason = t("云端大模型已关闭")
-            else if (!LLMConfigService.ready(config)) reason = t("在线大模型尚未配置好")
+            var reason = t(R.string.goalplan_cloud_call_for_goal_plans_is_turned_off)
+            if (!config.enabled) reason = t(R.string.doubtdiscovery_cloud_llm_is_off)
+            else if (!LLMConfigService.ready(config)) reason = t(R.string.doubtdiscovery_online_llm_is_not_configured_yet)
             val fallback = localSchedule(goal, sessions, profile, reason)
             if (cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey)) {
-                return PlanResult(ok = false, error = t("请求已取消"), cancelled = true)
+                return PlanResult(ok = false, error = t(R.string.cloudllm_request_cancelled), cancelled = true)
             }
             return persist(fallback)
         }
         val isCancelled = { cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey) }
         val searchQuery = (goal.title + " " + goal.course).trim()
         val search = WebSearchService.search(searchQuery, isCancelled)
-        if (isCancelled()) return PlanResult(ok = false, error = t("请求已取消"), cancelled = true)
+        if (isCancelled()) return PlanResult(ok = false, error = t(R.string.cloudllm_request_cancelled), cancelled = true)
         val webContext = WebSearchService.toContext(search)
         val bundle = PromptBuilder.goalPlan(goalText, profile, webContext)
         val result = CloudLLMService.chat(bundle.messages, config, false, emptyList(), cancelKey)
         if (!result.ok) {
             if (result.cancelled || (cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey))) {
-                return PlanResult(ok = false, error = t("请求已取消"), cancelled = true)
+                return PlanResult(ok = false, error = t(R.string.cloudllm_request_cancelled), cancelled = true)
             }
             val fallback = localSchedule(goal, sessions, profile, result.error)
             if (cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey)) {
-                return PlanResult(ok = false, error = t("请求已取消"), cancelled = true)
+                return PlanResult(ok = false, error = t(R.string.cloudllm_request_cancelled), cancelled = true)
             }
             return persist(fallback)
         }
         if (result.content.trim().isEmpty()) {
-            val fallback = localSchedule(goal, sessions, profile, t("云端返回内容为空"))
+            val fallback = localSchedule(goal, sessions, profile, t(R.string.goalplan_cloud_returned_empty_content))
             if (cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey)) {
-                return PlanResult(ok = false, error = t("请求已取消"), cancelled = true)
+                return PlanResult(ok = false, error = t(R.string.cloudllm_request_cancelled), cancelled = true)
             }
             return persist(fallback)
         }
         if (!hasRequiredSections(result.content)) {
-            val fallback = localSchedule(goal, sessions, profile, t("云端计划未区分「课堂内」与「课下」两个小节"))
+            val fallback = localSchedule(goal, sessions, profile, t(R.string.goalplan_the_cloud_plan_did_not_separate_the_in_c))
             if (cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey)) {
-                return PlanResult(ok = false, error = t("请求已取消"), cancelled = true)
+                return PlanResult(ok = false, error = t(R.string.cloudllm_request_cancelled), cancelled = true)
             }
             return persist(fallback)
         }
         if (cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey)) {
-            return PlanResult(ok = false, error = t("请求已取消"), cancelled = true)
+            return PlanResult(ok = false, error = t(R.string.cloudllm_request_cancelled), cancelled = true)
         }
         val now = System.currentTimeMillis()
         val plan = StudyPlan(
@@ -68,7 +69,7 @@ object GoalPlanService {
             goalTitle = goal.title,
             content = result.content.trim(),
             generatedAt = now,
-            source = t("云端生成"),
+            source = t(R.string.doubtdiscovery_cloud_generated),
             degraded = false,
             citation = bundle.citation,
             usedDimensions = bundle.usedDimensions,
@@ -77,9 +78,9 @@ object GoalPlanService {
         )
         val saved = GoalStore.addPlan(plan)
         if (!saved) {
-            return PlanResult(ok = false, plan = null, source = t("云端生成"), degraded = false, error = t("计划保存失败，请重试"))
+            return PlanResult(ok = false, plan = null, source = t(R.string.doubtdiscovery_cloud_generated), degraded = false, error = t(R.string.goalplan_failed_to_save_plan_please_try_again))
         }
-        return PlanResult(ok = true, plan = plan, source = t("云端生成"), degraded = false, error = "")
+        return PlanResult(ok = true, plan = plan, source = t(R.string.doubtdiscovery_cloud_generated), degraded = false, error = "")
     }
 
     private fun hasRequiredSections(content: String): Boolean {
@@ -94,17 +95,17 @@ object GoalPlanService {
         val plan = result.plan ?: return result
         val saved = GoalStore.addPlan(plan)
         if (!saved) {
-            return PlanResult(ok = false, plan = null, source = result.source, degraded = result.degraded, error = t("计划保存失败，请重试"))
+            return PlanResult(ok = false, plan = null, source = result.source, degraded = result.degraded, error = t(R.string.goalplan_failed_to_save_plan_please_try_again))
         }
         return result
     }
 
     private fun describeGoal(goal: StudyGoal): String {
-        val scene = if (goal.scene == "all") t("课堂内与课下都要覆盖") else t("{0}为主", SceneUtil.label(goal.scene))
-        return t("目标：") + goal.title + t("；周期：") + GoalPeriod.label(goal.period) +
-            t("；科目：") + (if (goal.course.isNotEmpty()) goal.course else t("未指定")) +
-            t("；每周期可投入 ") + goal.minutesPerPeriod.toString() + t(" 分钟；场景：") + scene +
-            (if (goal.note.isNotEmpty()) t("；补充要求：") + goal.note else "")
+        val scene = if (goal.scene == "all") t(R.string.goalplan_cover_both_in_class_and_after_class) else t(R.string.goalplan_s_0_focused, SceneUtil.label(goal.scene))
+        return t(R.string.goalplan_goal) + goal.title + t(R.string.goalplan_cycle) + GoalPeriod.label(goal.period) +
+            t(R.string.goalplan_subject) + (if (goal.course.isNotEmpty()) goal.course else t(R.string.goalplan_unspecified)) +
+            t(R.string.goalplan_minutes_per_cycle) + goal.minutesPerPeriod.toString() + t(R.string.goalplan_min_scene) + scene +
+            (if (goal.note.isNotEmpty()) t(R.string.goalplan_additional_requirements) + goal.note else "")
     }
 
     private fun matchedSessions(goal: StudyGoal, sessions: List<StudySession>): List<StudySession> {
@@ -161,13 +162,13 @@ object GoalPlanService {
         for (d in profile.dimensions) {
             if (d.key == ProfileDim.WEAK) {
                 for (s in d.slices) {
-                    if (s.label != t("直接确认") && s.count > 0 && parts.size < 2) {
-                        parts.add(s.label + " " + s.count.toString() + t(" 条"))
+                    if (s.label != t(R.string.goalplan_directly_confirmed) && s.count > 0 && parts.size < 2) {
+                        parts.add(s.label + " " + s.count.toString() + t(R.string.edgeskill_items))
                     }
                 }
             }
         }
-        return parts.joinToString(t("、"))
+        return parts.joinToString(t(R.string.edgeskill_k641e74))
     }
 
     private fun masteryPending(profile: LearnerProfile): String {
@@ -175,11 +176,11 @@ object GoalPlanService {
             if (d.key == ProfileDim.MASTERY) {
                 val parts = ArrayList<String>()
                 for (s in d.slices) {
-                    if ((s.label.contains(t("未掌握")) || s.label.contains(t("需巩固"))) && s.count > 0) {
-                        parts.add(s.label + " " + s.count.toString() + t(" 张"))
+                    if ((s.label.contains(t(R.string.goalplan_not_mastered)) || s.label.contains(t(R.string.data_needs_review))) && s.count > 0) {
+                        parts.add(s.label + " " + s.count.toString() + t(R.string.goalplan_cards))
                     }
                 }
-                return parts.joinToString(t("、"))
+                return parts.joinToString(t(R.string.edgeskill_k641e74))
             }
         }
         return ""
@@ -237,8 +238,8 @@ object GoalPlanService {
 
         val inAlloc = allocate(listOf(3, 2), inMinutes)
         val inTasks = listOf(
-            PlanTask(t("轻量采集"), inAlloc[0], t("课堂只做低负担采集：拍照识别板书或开启语音转写，不逐字整理。")),
-            PlanTask(t("标记存疑"), inAlloc[1], t("没听懂的地方随手记下或标为存疑，留到课下复核，不打断听课节奏。"))
+            PlanTask(t(R.string.goalplan_light_capture), inAlloc[0], t(R.string.goalplan_only_low_effort_capture_in_class_photogr)),
+            PlanTask(t(R.string.goalplan_mark_doubt), inAlloc[1], t(R.string.goalplan_jot_down_or_mark_anything_unclear_for_af))
         )
 
         val hasDue = dueCount > 0
@@ -248,8 +249,8 @@ object GoalPlanService {
         val afterTasks = ArrayList<PlanTask>()
         if (!hasDue && !hasLapse && !hasUnconfirmed && !hasReading) {
             val baseAlloc = allocate(listOf(1, 1), afterMinutes)
-            afterTasks.add(PlanTask(t("浏览已确认记录"), baseAlloc[0], t("当前无到期卡、无遗忘记录与未确认笔记，先回看已确认入库内容。")))
-            afterTasks.add(PlanTask(t("预习或补充资料"), baseAlloc[1], t("资料库暂无新增资料，可先阅读教材或导入新资料。")))
+            afterTasks.add(PlanTask(t(R.string.goalplan_review_confirmed_records), baseAlloc[0], t(R.string.goalplan_no_due_cards_lapses_or_unconfirmed_notes)))
+            afterTasks.add(PlanTask(t(R.string.goalplan_preview_or_add_materials), baseAlloc[1], t(R.string.goalplan_no_new_materials_in_the_library_read_the)))
         } else {
             val weights = listOf(
                 if (hasDue) dueCount else 0,
@@ -261,81 +262,81 @@ object GoalPlanService {
             if (hasDue) {
                 afterTasks.add(
                     PlanTask(
-                        t("到期复习"), alloc[0],
-                        t("按间隔重复排程完成今日到期的 {0} 张复习卡，优先处理已到期/新卡。", dueCount.toString())
+                        t(R.string.goalplan_due_review), alloc[0],
+                        t(R.string.goalplan_complete_the_0_review_cards_due_today_by, dueCount.toString())
                     )
                 )
             }
             if (hasLapse) {
-                var detail = t("重点重做遗忘卡：")
-                if (lapseCardCount > 0) detail += t("{0} 张卡累计遗忘 {1} 次", lapseCardCount.toString(), lapseTotal.toString())
+                var detail = t(R.string.goalplan_redo_forgotten_cards)
+                if (lapseCardCount > 0) detail += t(R.string.goalplan_s_0_cards_forgotten_1_times, lapseCardCount.toString(), lapseTotal.toString())
                 if (lowEaseCount > 0) {
-                    detail += (if (lapseCardCount > 0) t("，") else "") +
-                        t("{0} 张卡难度因子低于 2.2", lowEaseCount.toString())
+                    detail += (if (lapseCardCount > 0) t(R.string.documentparse_kd01594) else "") +
+                        t(R.string.goalplan_s_0_cards_with_ease_factor_below_2_2, lowEaseCount.toString())
                 }
-                detail += t("；逐张回看原文并口述答案。")
-                afterTasks.add(PlanTask(t("遗忘疑点"), alloc[1], detail))
+                detail += t(R.string.goalplan_review_the_original_for_each_card_and_an)
+                afterTasks.add(PlanTask(t(R.string.goalplan_lapsed_doubts), alloc[1], detail))
             }
             if (hasUnconfirmed) {
                 afterTasks.add(
                     PlanTask(
-                        t("未确认入库"), alloc[2],
-                        t("在笔记页逐条核对 {0} 条未确认/待确认记录，确认或修正后再入库。", unconfirmedCount.toString())
+                        t(R.string.goalplan_unconfirmed_items), alloc[2],
+                        t(R.string.goalplan_check_the_0_unconfirmed_to_confirm_recor, unconfirmedCount.toString())
                     )
                 )
             }
             if (hasReading) {
                 afterTasks.add(
                     PlanTask(
-                        t("新资料阅读"), alloc[3],
-                        t("阅读近 7 天新增的 {0} 份资料，摘记要点后可加入资料库整理。", freshMaterials.toString())
+                        t(R.string.goalplan_read_new_materials), alloc[3],
+                        t(R.string.goalplan_read_the_0_materials_added_in_the_last_7, freshMaterials.toString())
                     )
                 )
             }
         }
 
         val period = GoalPeriod.label(goal.period)
-        val course = if (goal.course.isNotEmpty()) goal.course else t("当前课程")
-        val sceneText = if (goal.scene == "all") t("课堂内与课下") else SceneUtil.label(goal.scene)
+        val course = if (goal.course.isNotEmpty()) goal.course else t(R.string.goalplan_current_course)
+        val sceneText = if (goal.scene == "all") t(R.string.goalplan_in_class_and_after_class) else SceneUtil.label(goal.scene)
         val weakText = weakSummary(profile)
         val masteryText = masteryPending(profile)
         val lines = ArrayList<String>()
-        lines.add(t("【本地排期算法 · 端侧确定性排期，非云端大模型生成】"))
-        lines.add(t("原因：{0}。以下依据本机目标参数、复习排程与画像统计排期。", reason))
+        lines.add(t(R.string.goalplan_local_scheduling_algorithm_deterministic))
+        lines.add(t(R.string.goalplan_reason_0_the_schedule_below_is_based_on, reason))
         lines.add("")
         lines.add(
-            t("目标：") + goal.title + "（" + course + " · " + period + t(" · 场景：") + sceneText +
-                t(" · 每周期 ") + totalMinutes.toString() + t(" 分钟）")
+            t(R.string.goalplan_goal) + goal.title + "（" + course + " · " + period + t(R.string.goalplan_scene) + sceneText +
+                t(R.string.goalplan_per_cycle) + totalMinutes.toString() + t(R.string.goalplan_min)
         )
         lines.add(
-            t("排期依据：今日到期卡 ") + dueCount.toString() + t(" 张；遗忘卡 ") +
-                lapseCardCount.toString() + t(" 张（累计遗忘 ") + lapseTotal.toString() +
-                t(" 次）；低难度因子卡 ") + lowEaseCount.toString() + t(" 张；未确认笔记 ") +
-                unconfirmedCount.toString() + t(" 条；近 7 天新增资料 ") + freshMaterials.toString() + t(" 份。")
+            t(R.string.goalplan_schedule_basis_due_today) + dueCount.toString() + t(R.string.goalplan_cards_forgotten_cards) +
+                lapseCardCount.toString() + t(R.string.goalplan_cards_forgotten) + lapseTotal.toString() +
+                t(R.string.goalplan_times_low_ease_factor_cards) + lowEaseCount.toString() + t(R.string.goalplan_cards_unconfirmed_notes) +
+                unconfirmedCount.toString() + t(R.string.goalplan_items_new_materials_in_last_7_days) + freshMaterials.toString() + t(R.string.goalplan_items)
         )
         lines.add(
-            t("画像参考：薄弱环节 ") + (if (weakText.isNotEmpty()) weakText else t("暂无统计")) +
-                (if (masteryText.isNotEmpty()) t("；掌握度待巩固 ") + masteryText else "")
+            t(R.string.goalplan_profile_reference_weak_areas) + (if (weakText.isNotEmpty()) weakText else t(R.string.goalplan_no_statistics)) +
+                (if (masteryText.isNotEmpty()) t(R.string.goalplan_mastery_to_consolidate) + masteryText else "")
         )
         if (includeIn) {
             lines.add("")
-            lines.add(t("【课堂内】（约 {0} 分钟）", inMinutes.toString()))
+            lines.add(t(R.string.goalplan_in_class_0_min, inMinutes.toString()))
             for (i in inTasks.indices) {
                 val task = inTasks[i]
-                lines.add((i + 1).toString() + ". " + task.title + t("（约 ") + task.minutes.toString() + t(" 分钟）：") + task.detail)
+                lines.add((i + 1).toString() + ". " + task.title + t(R.string.goalplan_k01ac3c) + task.minutes.toString() + t(R.string.goalplan_min_2) + task.detail)
             }
         }
         if (includeAfter) {
             lines.add("")
-            lines.add(t("【课下】（约 {0} 分钟）", afterMinutes.toString()))
+            lines.add(t(R.string.goalplan_after_class_0_min, afterMinutes.toString()))
             for (i in afterTasks.indices) {
                 val task = afterTasks[i]
-                lines.add((i + 1).toString() + ". " + task.title + t("（约 ") + task.minutes.toString() + t(" 分钟）：") + task.detail)
+                lines.add((i + 1).toString() + ". " + task.title + t(R.string.goalplan_k01ac3c) + task.minutes.toString() + t(R.string.goalplan_min_2) + task.detail)
             }
         }
         lines.add("")
-        lines.add(t("说明：以上为可解释的确定性排期，所有任务均来自本机数据；开启并配置云端大模型后可生成结合画像的个性化计划。"))
-        val source = t("本地排期算法")
+        lines.add(t(R.string.goalplan_note_the_above_is_an_explainable_determi))
+        val source = t(R.string.goalplan_local_scheduling_algorithm)
         val localDims = listOf(ProfileDim.COURSE, ProfileDim.SCENE, ProfileDim.WEAK, ProfileDim.MASTERY)
         val plan = StudyPlan(
             id = "plan-local-" + now.toString(),
@@ -352,7 +353,7 @@ object GoalPlanService {
         )
         return PlanResult(
             ok = true, plan = plan, source = source, degraded = true,
-            error = t("云端未参与：") + reason
+            error = t(R.string.doubtdiscovery_cloud_not_involved) + reason
         )
     }
 
@@ -384,14 +385,14 @@ object GoalPlanService {
             val picked = ArrayList<String>()
             val take = Math.min(2, tasks.size)
             for (k in 0 until take) picked.add(tasks[(d + k) % tasks.size])
-            if (picked.isEmpty()) picked.add(t("复习「{0}」相关知识点", goal.title))
+            if (picked.isEmpty()) picked.add(t(R.string.goalplan_review_key_points_related_to_0, goal.title))
             val content = picked.withIndex().joinToString("\n") { (i, task) ->
                 (i + 1).toString() + ". " + task
             }
             out.add(
                 DailyPlan(
                     date = dateFmt.format(Date(start)),
-                    title = t("每日计划 · 第 {0} 天", (d + 1).toString()),
+                    title = t(R.string.goalplan_daily_plan_day_0, (d + 1).toString()),
                     content = content,
                     startMillis = start,
                     endMillis = end
@@ -412,10 +413,10 @@ object GoalPlanService {
             if (out.size >= 10) break
         }
         if (out.isEmpty()) {
-            out.add(t("复习「{0}」相关知识点", goal.title))
-            if (goal.course.isNotBlank()) out.add(t("整理「{0}」课程笔记与练习", goal.course))
-            else out.add(t("整理今日笔记并完成练习"))
-            out.add(t("回顾错题与薄弱环节"))
+            out.add(t(R.string.goalplan_review_key_points_related_to_0, goal.title))
+            if (goal.course.isNotBlank()) out.add(t(R.string.goalplan_organize_0_course_notes_and_practice, goal.course))
+            else out.add(t(R.string.goalplan_organize_today_s_notes_and_complete_prac))
+            out.add(t(R.string.goalplan_review_mistakes_and_weak_areas))
         }
         return out
     }

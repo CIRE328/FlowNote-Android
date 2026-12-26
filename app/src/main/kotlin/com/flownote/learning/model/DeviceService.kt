@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
 import android.provider.OpenableColumns
+import com.flownote.learning.R
 import java.io.File
 import java.io.FileOutputStream
 import java.util.UUID
@@ -97,9 +98,9 @@ object DeviceService {
         return try {
             val file = File(context.filesDir, "photo_" + System.currentTimeMillis() + ".jpg")
             FileOutputStream(file).use { it.write(jpeg) }
-            CaptureResult(true, "file://" + file.absolutePath, "image", t("拍照成功"))
+            CaptureResult(true, "file://" + file.absolutePath, "image", t(R.string.device_photo_captured))
         } catch (e: Exception) {
-            CaptureResult(false, "", "image", t("保存照片失败：") + (e.message ?: ""))
+            CaptureResult(false, "", "image", t(R.string.device_failed_to_save_photo) + (e.message ?: ""))
         }
     }
 

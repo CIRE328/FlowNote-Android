@@ -30,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,6 +46,9 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.flownote.learning.R
 import com.flownote.learning.model.CloudLLMService
 import com.flownote.learning.model.LLMConfig
 import com.flownote.learning.model.LLMConfigService
@@ -56,16 +60,16 @@ import com.flownote.learning.model.WebSearchService
 import com.flownote.learning.model.t
 import kotlinx.coroutines.launch
 
-private data class FeatureItem(val key: String, val title: String, val desc: String)
+private data class FeatureItem(val key: String, val titleRes: Int, val descRes: Int)
 
 private val FEATURE_ITEMS = listOf(
-    FeatureItem("captureTranslate", "采集后自动翻译", "关闭后不再自动生成译文笔记（无本地翻译替代）"),
-    FeatureItem("audioTranscribe", "音频云端转写", "关闭后仅使用端侧离线语音识别"),
-    FeatureItem("doubtDiscovery", "疑点发现", "关闭后改用端侧规则与学习统计（无深层语义追问）"),
-    FeatureItem("materialOrganize", "资料整理与摘要", "关闭后改用端侧关键词聚簇与抽取式摘要（无外文摘要）"),
-    FeatureItem("goalPlan", "目标与学习计划", "关闭后改用本地排期算法（按时长、复习与画像分配）"),
-    FeatureItem("profileQA", "画像问答与技能编排", "关闭后无法发起自由问答与端云工具调用"),
-    FeatureItem("noteOptimize", "笔记 AI 优化", "关闭后笔记页无法使用云端 AI 优化笔记")
+    FeatureItem("captureTranslate", R.string.llmsettings_auto_translate_after_capture, R.string.llmsettings_when_off_translation_notes_are_no_longer),
+    FeatureItem("audioTranscribe", R.string.llmsettings_cloud_audio_transcription, R.string.llmsettings_when_off_only_on_device_offline_speech_r),
+    FeatureItem("doubtDiscovery", R.string.llmsettings_doubt_discovery, R.string.llmsettings_when_off_on_device_rules_learning_statis),
+    FeatureItem("materialOrganize", R.string.llmsettings_material_organizing_summary, R.string.llmsettings_when_off_on_device_keyword_clustering_ex),
+    FeatureItem("goalPlan", R.string.llmsettings_goals_study_plans, R.string.llmsettings_when_off_the_local_scheduling_algorithm),
+    FeatureItem("profileQA", R.string.llmsettings_profile_q_a_skill_orchestration, R.string.llmsettings_when_off_free_form_q_a_and_cloud_device),
+    FeatureItem("noteOptimize", R.string.llmsettings_ai_note_optimization, R.string.llmsettings_when_off_cloud_ai_note_optimization_is_u)
 )
 
 @Composable
@@ -73,7 +77,8 @@ fun LlmSettingsPanel() {
     val c = flowColors()
     val context = LocalContext.current
     val toast = rememberToast()
-    val lang = AppState.language
+    val vm: FlowNoteViewModel = viewModel()
+    val dataRev by vm.dataRev.collectAsState()
 
     var llmEnabled by remember { mutableStateOf(false) }
     var baseUrl by remember { mutableStateOf("") }
@@ -140,7 +145,7 @@ fun LlmSettingsPanel() {
         loaded = true
     }
 
-    LaunchedEffect(AppState.dataRev) {
+    LaunchedEffect(dataRev) {
         userChangedToggles = false
         dirtyFields.clear()
         resultText = ""
@@ -164,12 +169,12 @@ fun LlmSettingsPanel() {
         if (!loaded) return false
         val url = baseUrl.trim()
         if (url.isNotEmpty() && !LLMConfigService.isHttpsBaseUrl(url)) {
-            toast(t("为了你的数据安全请配置服务地址为以https://开头"))
+            toast(t(R.string.cloudllm_for_your_data_security_please_configure))
             return false
         }
         val saved = LLMConfigService.save(current())
         if (!saved) {
-            toast(t("设置保存失败，请重试"))
+            toast(t(R.string.apppanels_failed_to_save_settings_please_try_again))
             return false
         }
         return true
@@ -189,63 +194,63 @@ fun LlmSettingsPanel() {
         }
         features = next
         userChangedToggles = true
-        AppState.scope.launch { autoSave() }
+        vm.viewModelScope.launch { autoSave() }
     }
 
     fun enabledFeatureCount(): Int = FEATURE_ITEMS.count { LLMConfigService.featureValue(features, it.key) }
 
     fun saveConfig() {
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             val url = baseUrl.trim()
             if (url.isNotEmpty() && !LLMConfigService.isHttpsBaseUrl(url)) {
                 resultOk = false
-                resultText = t("为了你的数据安全请配置服务地址为以https://开头")
+                resultText = t(R.string.cloudllm_for_your_data_security_please_configure)
                 httpsDialog = true
                 return@launch
             }
             val saved = LLMConfigService.save(current())
             if (!saved) {
                 resultOk = false
-                resultText = t("密钥保存失败，请重试")
-                toast(t("密钥保存失败，请重试"))
+                resultText = t(R.string.llmsettings_failed_to_save_key_please_retry)
+                toast(t(R.string.llmsettings_failed_to_save_key_please_retry))
                 return@launch
             }
             apiKeySaved = SecretStore.has(SECRET_ALIAS_LLM_KEY)
-            toast(t("配置已保存到本机"))
+            toast(t(R.string.llmsettings_config_saved_locally))
         }
     }
 
     fun testConnection() {
         if (testing) return
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             val config = current()
             if (config.baseUrl.isNotEmpty() && !LLMConfigService.isHttpsBaseUrl(config.baseUrl)) {
                 resultOk = false
-                resultText = t("为了你的数据安全请配置服务地址为以https://开头")
+                resultText = t(R.string.cloudllm_for_your_data_security_please_configure)
                 httpsDialog = true
                 return@launch
             }
             if (!LLMConfigService.ready(config)) {
                 resultOk = false
-                resultText = t("请先开启，并填写服务地址、API Key 与模型名")
+                resultText = t(R.string.llmsettings_please_enable_it_and_fill_in_the_service)
                 return@launch
             }
             testing = true
-            resultText = t("正在连接…")
+            resultText = t(R.string.llmsettings_connecting)
             try {
                 val result = CloudLLMService.testConnection(config)
                 resultOk = result.ok
                 if (result.ok) {
-                    resultText = t("连接成功（") + result.latencyMs.toString() + " ms）：" + result.content.take(40)
+                    resultText = t(R.string.llmsettings_connection_successful) + result.latencyMs.toString() + " ms）：" + result.content.take(40)
                     LLMConfigService.save(current())
                     apiKeySaved = SecretStore.has(SECRET_ALIAS_LLM_KEY)
                 } else {
                     resultOk = false
-                    resultText = t("连接失败：") + result.error
+                    resultText = t(R.string.websearch_connection_failed) + result.error
                 }
             } catch (e: Exception) {
                 resultOk = false
-                resultText = t("连接测试失败，请重试")
+                resultText = t(R.string.llmsettings_connection_test_failed_please_try_again)
             } finally {
                 testing = false
             }
@@ -253,11 +258,11 @@ fun LlmSettingsPanel() {
     }
 
     fun doClearConfig() {
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val cleared = LLMConfigService.clear()
                 if (!cleared) {
-                    toast(t("清除配置失败，请重试"))
+                    toast(t(R.string.llmsettings_failed_to_clear_config_please_try_again))
                     return@launch
                 }
                 val base = LLMConfigService.defaultConfig()
@@ -268,11 +273,11 @@ fun LlmSettingsPanel() {
                 features = base.features
                 userChangedToggles = false
                 resultOk = false
-                resultText = t("已清除本机 API 配置")
+                resultText = t(R.string.llmsettings_local_api_config_cleared)
                 apiKeySaved = false
-                toast(t("已清除 API 配置"))
+                toast(t(R.string.llmsettings_api_config_cleared))
             } catch (e: Exception) {
-                toast(t("清除配置失败，请重试"))
+                toast(t(R.string.llmsettings_failed_to_clear_config_please_try_again))
             }
         }
     }
@@ -281,8 +286,8 @@ fun LlmSettingsPanel() {
         val ep = searchEndpoint.trim()
         if (searchCustomEnabled && ep.isNotEmpty() && !WebSearchService.isHttpsEndpoint(ep)) {
             searchResultOk = false
-            searchResultText = t("为了你的数据安全请配置服务地址为以https://开头")
-            if (showHttpsDialog) httpsDialog = true else toast(t("为了你的数据安全请配置服务地址为以https://开头"))
+            searchResultText = t(R.string.cloudllm_for_your_data_security_please_configure)
+            if (showHttpsDialog) httpsDialog = true else toast(t(R.string.cloudllm_for_your_data_security_please_configure))
             return false
         }
         val ok = WebSearchService.saveSettings(
@@ -291,8 +296,8 @@ fun LlmSettingsPanel() {
         )
         if (!ok) {
             searchResultOk = false
-            searchResultText = t("检索配置保存失败，请重试")
-            toast(t("检索配置保存失败，请重试"))
+            searchResultText = t(R.string.llmsettings_failed_to_save_search_config_please_retr)
+            toast(t(R.string.llmsettings_failed_to_save_search_config_please_retr))
             return false
         }
         searchEndpoint = ep
@@ -302,9 +307,9 @@ fun LlmSettingsPanel() {
     }
 
     fun saveSearchConfig() {
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             if (persistSearchSettings(true)) {
-                toast(t("联网搜索设置已保存"))
+                toast(t(R.string.llmsettings_web_search_settings_saved))
             }
         }
     }
@@ -312,7 +317,7 @@ fun LlmSettingsPanel() {
     fun setSearchEnabled(next: Boolean) {
         val prev = searchEnabled
         searchEnabled = next
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             if (!persistSearchSettings(false)) {
                 searchEnabled = prev
             }
@@ -322,7 +327,7 @@ fun LlmSettingsPanel() {
     fun setSearchCustomEnabled(next: Boolean) {
         val prev = searchCustomEnabled
         searchCustomEnabled = next
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             if (!persistSearchSettings(false)) {
                 searchCustomEnabled = prev
             }
@@ -330,11 +335,11 @@ fun LlmSettingsPanel() {
     }
 
     fun doClearSearchConfig() {
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val cleared = WebSearchService.clear()
                 if (!cleared) {
-                    toast(t("清除检索配置失败，请重试"))
+                    toast(t(R.string.llmsettings_failed_to_clear_search_config_please_try))
                     return@launch
                 }
                 searchCustomEnabled = false
@@ -342,33 +347,33 @@ fun LlmSettingsPanel() {
                 searchKey = ""
                 searchKeySaved = false
                 searchResultOk = false
-                searchResultText = t("已清除自定义检索配置")
-                toast(t("已清除自定义检索配置"))
+                searchResultText = t(R.string.llmsettings_custom_search_configuration_cleared)
+                toast(t(R.string.llmsettings_custom_search_configuration_cleared))
             } catch (e: Exception) {
-                toast(t("清除检索配置失败，请重试"))
+                toast(t(R.string.llmsettings_failed_to_clear_search_config_please_try))
             }
         }
     }
 
     fun testSearchConnection() {
         if (searchTesting) return
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             val ep = searchEndpoint.trim()
             if (searchCustomEnabled && ep.isNotEmpty() && !WebSearchService.isHttpsEndpoint(ep)) {
                 searchResultOk = false
-                searchResultText = t("为了你的数据安全请配置服务地址为以https://开头")
+                searchResultText = t(R.string.cloudllm_for_your_data_security_please_configure)
                 httpsDialog = true
                 return@launch
             }
             searchTesting = true
-            searchResultText = t("正在连接…")
+            searchResultText = t(R.string.llmsettings_connecting)
             try {
                 val result = WebSearchService.testConnection(searchCustomEnabled, ep, searchKey)
                 searchResultOk = result.ok
                 searchResultText = result.message
             } catch (e: Exception) {
                 searchResultOk = false
-                searchResultText = t("连接测试失败，请重试")
+                searchResultText = t(R.string.llmsettings_connection_test_failed_please_try_again)
             } finally {
                 searchTesting = false
             }
@@ -376,16 +381,16 @@ fun LlmSettingsPanel() {
     }
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Text(t("在线大模型"), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 8.dp))
+        Text(t(R.string.llmsettings_online_llm), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 8.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(t("启用云端大模型"), style = MaterialTheme.typography.bodyMedium, color = c.text)
-                Text(t("关闭后不会发出任何云端请求"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp))
+                Text(t(R.string.llmsettings_enable_cloud_llm), style = MaterialTheme.typography.bodyMedium, color = c.text)
+                Text(t(R.string.llmsettings_when_off_no_cloud_requests_are_sent), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp))
             }
             FlowSwitch(llmEnabled, {
                 llmEnabled = it
                 userChangedToggles = true
-                AppState.scope.launch { autoSave() }
+                vm.viewModelScope.launch { autoSave() }
             })
         }
 
@@ -404,20 +409,20 @@ fun LlmSettingsPanel() {
                     .heightIn(min = 56.dp)
                     .clickable(
                         role = Role.Button,
-                        onClickLabel = if (detailOpen) t("收起") else t("展开")
+                        onClickLabel = if (detailOpen) t(R.string.apppanels_collapse) else t(R.string.apppanels_expand)
                     ) { detailOpen = !detailOpen }
-                    .semantics { stateDescription = if (detailOpen) t("已展开") else t("已折叠") }
+                    .semantics { stateDescription = if (detailOpen) t(R.string.apppanels_expanded) else t(R.string.apppanels_collapsed) }
                     .padding(horizontal = 16.dp)
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(t("详细功能设置"), style = MaterialTheme.typography.bodyMedium, color = c.text)
+                    Text(t(R.string.llmsettings_detailed_feature_settings), style = MaterialTheme.typography.bodyMedium, color = c.text)
                     Text(
-                        t("精细控制 {0} 个调用在线大模型的功能", FEATURE_ITEMS.size.toString()),
+                        t(R.string.llmsettings_fine_grained_control_for_0_features_that, FEATURE_ITEMS.size.toString()),
                         style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                     )
                 }
                 Text(
-                    if (llmEnabled) t("已开启 ") + enabledFeatureCount() + "/" + FEATURE_ITEMS.size + t(" 项") else t("总开关未开启"),
+                    if (llmEnabled) t(R.string.llmsettings_enabled) + enabledFeatureCount() + "/" + FEATURE_ITEMS.size + t(R.string.llmsettings_items) else t(R.string.llmsettings_master_switch_is_off),
                     style = MaterialTheme.typography.bodySmall, color = if (llmEnabled) c.primary else c.textHint, modifier = Modifier.padding(end = 8.dp)
                 )
                 val detailRotation by animateFloatAsState(
@@ -452,17 +457,17 @@ fun LlmSettingsPanel() {
                             tint = c.warning,
                             modifier = Modifier.size(14.dp)
                         )
-                        Text(t("总开关未开启"), style = MaterialTheme.typography.bodySmall, color = c.warning, modifier = Modifier.padding(start = 6.dp))
+                        Text(t(R.string.llmsettings_master_switch_is_off), style = MaterialTheme.typography.bodySmall, color = c.warning, modifier = Modifier.padding(start = 6.dp))
                     }
                 }
                 Row(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.End) {
                     FlowButton(
-                        t("恢复全开"),
+                        t(R.string.llmsettings_restore_all_on),
                         {
                             features = LLMConfigService.defaultFeatures()
                             userChangedToggles = true
-                            AppState.scope.launch {
-                                if (autoSave()) toast(t("已恢复全部功能为开启"))
+                            vm.viewModelScope.launch {
+                                if (autoSave()) toast(t(R.string.llmsettings_all_features_restored_to_on))
                             }
                         },
                         modifier = Modifier.padding(end = 16.dp), height = 32.dp, bg = c.primaryLight, fg = c.onPrimaryLight,
@@ -472,7 +477,7 @@ fun LlmSettingsPanel() {
                 for ((index, item) in FEATURE_ITEMS.withIndex()) {
                     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                            Text(t(item.title), style = MaterialTheme.typography.bodyMedium, color = if (llmEnabled) c.text else c.textHint, modifier = Modifier.weight(1f))
+                            Text(t(item.titleRes), style = MaterialTheme.typography.bodyMedium, color = if (llmEnabled) c.text else c.textHint, modifier = Modifier.weight(1f))
                             FlowSwitch(
                                 LLMConfigService.featureValue(features, item.key),
                                 { isOn ->
@@ -481,7 +486,7 @@ fun LlmSettingsPanel() {
                                 enabled = llmEnabled
                             )
                         }
-                        Text(t(item.desc), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
+                        Text(t(item.descRes), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
                     }
                     if (index < FEATURE_ITEMS.size - 1) FlowDivider(Modifier.padding(start = 16.dp))
                 }
@@ -490,48 +495,48 @@ fun LlmSettingsPanel() {
             }
         }
 
-        Text(t("服务地址 Base URL"), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
+        Text(t(R.string.llmsettings_service_base_url), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
         StateScoped({ baseUrl }) { value ->
-            FlowTextField(value, { baseUrl = it; markDirty("baseUrl") }, placeholder = t("请输入服务地址"), minHeight = 40.dp, fontSize = 14)
+            FlowTextField(value, { baseUrl = it; markDirty("baseUrl") }, placeholder = t(R.string.llmsettings_please_enter_the_service_url), minHeight = 40.dp, fontSize = 14)
         }
-        Text(t("示例：https://api.deepseek.com"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 12.dp))
+        Text(t(R.string.llmsettings_example_https_api_deepseek_com), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 12.dp))
 
         Text("API Key", style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
         StateScoped({ apiKey }) { value ->
-            FlowTextField(value, { apiKey = it; markDirty("apiKey") }, placeholder = t("请输入API Key"), minHeight = 40.dp, fontSize = 14, password = true)
+            FlowTextField(value, { apiKey = it; markDirty("apiKey") }, placeholder = t(R.string.llmsettings_please_enter_the_api_key), minHeight = 40.dp, fontSize = 14, password = true)
         }
-        Text(t("示例：sk-..."), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
+        Text(t(R.string.llmsettings_example_sk), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
         Text(
-            t("密钥状态：") + (if (apiKeySaved) t("已通过系统安全存储加密保存") else t("尚未保存")),
+            t(R.string.llmsettings_key_status) + (if (apiKeySaved) t(R.string.llmsettings_saved_securely_with_system_secure_storag) else t(R.string.llmsettings_not_saved_yet)),
             style = MaterialTheme.typography.labelSmall,
             color = if (apiKeySaved) c.success else c.textHint,
             modifier = Modifier.padding(top = 2.dp)
         )
         if (!secureAvailable) {
             Text(
-                t("当前设备系统安全存储不可用，密钥可能无法安全保存"),
+                t(R.string.llmsettings_system_secure_storage_is_unavailable_on),
                 style = MaterialTheme.typography.labelSmall, color = c.warning,
                 modifier = Modifier.padding(top = 2.dp)
             )
         }
         Spacer(Modifier.height(12.dp))
 
-        Text(t("模型名"), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
+        Text(t(R.string.llmsettings_model_name), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
         StateScoped({ model }) { value ->
-            FlowTextField(value, { model = it; markDirty("model") }, placeholder = t("请输入模型名"), minHeight = 40.dp, fontSize = 14)
+            FlowTextField(value, { model = it; markDirty("model") }, placeholder = t(R.string.llmsettings_please_enter_the_model_name), minHeight = 40.dp, fontSize = 14)
         }
-        Text(t("示例：deepseek-flash"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 8.dp))
+        Text(t(R.string.llmsettings_example_deepseek_flash), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 8.dp))
 
         Text(
-            t("兼容 OpenAI /chat/completions 协议的服务商均可接入；地址可填到 /v1 或完整接口路径。"),
+            t(R.string.llmsettings_any_provider_compatible_with_the_openai),
             style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(bottom = 16.dp)
         )
 
         Row(modifier = Modifier.fillMaxWidth()) {
-            FlowButton(t("保存配置"), { saveConfig() }, modifier = Modifier.weight(1f), height = 38.dp)
+            FlowButton(t(R.string.llmsettings_save_config), { saveConfig() }, modifier = Modifier.weight(1f), height = 38.dp)
             Spacer(Modifier.width(8.dp))
             FlowButton(
-                if (testing) t("连接中…") else t("测试连接"), { testConnection() },
+                if (testing) t(R.string.llmsettings_connecting_2) else t(R.string.llmsettings_test_connection), { testConnection() },
                 modifier = Modifier.weight(1f), height = 38.dp, bg = c.primaryLight, fg = c.onPrimaryLight, enabled = !testing
             )
         }
@@ -554,24 +559,24 @@ fun LlmSettingsPanel() {
             )
         }
         FlowButton(
-            t("清除 API 配置"), { clearApiConfirm = true }, modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+            t(R.string.llmsettings_clear_api_config), { clearApiConfirm = true }, modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
             height = 38.dp, bg = c.dangerLight, fg = c.onDangerLight
         )
 
         FlowDivider(Modifier.padding(vertical = 16.dp))
 
-        Text(t("联网检索"), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 8.dp))
+        Text(t(R.string.llmsettings_web_search), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 8.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(t("启用联网搜索"), style = MaterialTheme.typography.bodyMedium, color = c.text)
+                Text(t(R.string.llmsettings_enable_web_search), style = MaterialTheme.typography.bodyMedium, color = c.text)
                 Text(
-                    t("关闭后不发起联网搜索请求"),
+                    t(R.string.llmsettings_when_off_no_web_search_requests_are_sent),
                     style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                 )
             }
             FlowSwitch(searchEnabled, { setSearchEnabled(it) })
         }
-        Text(t("默认必应 RSS 地址"), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
+        Text(t(R.string.llmsettings_default_bing_rss_url), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -589,28 +594,28 @@ fun LlmSettingsPanel() {
         Spacer(Modifier.height(12.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(t("使用自定义检索端点"), style = MaterialTheme.typography.bodyMedium, color = c.text)
+                Text(t(R.string.llmsettings_use_custom_search_endpoint), style = MaterialTheme.typography.bodyMedium, color = c.text)
                 Text(
-                    t("自定义端点失败时不会回退必应 RSS"),
+                    t(R.string.llmsettings_custom_endpoint_failures_do_not_fall_bac),
                     style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                 )
             }
             FlowSwitch(searchCustomEnabled, { setSearchCustomEnabled(it) })
         }
         if (searchCustomEnabled) {
-            Text(t("自定义端点"), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
+            Text(t(R.string.llmsettings_custom_endpoint), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
             StateScoped({ searchEndpoint }) { value ->
-                FlowTextField(value, { searchEndpoint = it; markDirty("searchEndpoint") }, placeholder = t("请输入检索端点"), minHeight = 40.dp, fontSize = 14)
+                FlowTextField(value, { searchEndpoint = it; markDirty("searchEndpoint") }, placeholder = t(R.string.llmsettings_please_enter_the_search_endpoint), minHeight = 40.dp, fontSize = 14)
             }
-            Text(t("示例：https://your-search-endpoint/search"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 12.dp))
+            Text(t(R.string.llmsettings_example_https_your_search_endpoint_searc), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 12.dp))
 
-            Text(t("API Key（可选）"), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
+            Text(t(R.string.llmsettings_api_key_optional), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
             StateScoped({ searchKey }) { value ->
-                FlowTextField(value, { searchKey = it; markDirty("searchKey") }, placeholder = t("请输入API Key"), minHeight = 40.dp, fontSize = 14, password = true)
+                FlowTextField(value, { searchKey = it; markDirty("searchKey") }, placeholder = t(R.string.llmsettings_please_enter_the_api_key), minHeight = 40.dp, fontSize = 14, password = true)
             }
-            Text(t("示例：Bearer Key"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
+            Text(t(R.string.llmsettings_example_bearer_key), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
             Text(
-                t("密钥状态：") + (if (searchKeySaved) t("已通过系统安全存储加密保存") else t("尚未保存")),
+                t(R.string.llmsettings_key_status) + (if (searchKeySaved) t(R.string.llmsettings_saved_securely_with_system_secure_storag) else t(R.string.llmsettings_not_saved_yet)),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (searchKeySaved) c.success else c.textHint,
                 modifier = Modifier.padding(top = 2.dp, bottom = 16.dp)
@@ -619,10 +624,10 @@ fun LlmSettingsPanel() {
             Spacer(Modifier.height(8.dp))
         }
         Row(modifier = Modifier.fillMaxWidth()) {
-            FlowButton(t("保存检索设置"), { saveSearchConfig() }, modifier = Modifier.weight(1f), height = 38.dp)
+            FlowButton(t(R.string.llmsettings_save_search_settings), { saveSearchConfig() }, modifier = Modifier.weight(1f), height = 38.dp)
             Spacer(Modifier.width(8.dp))
             FlowButton(
-                if (searchTesting) t("连接中…") else t("测试连接"), { testSearchConnection() },
+                if (searchTesting) t(R.string.llmsettings_connecting_2) else t(R.string.llmsettings_test_connection), { testSearchConnection() },
                 modifier = Modifier.weight(1f), height = 38.dp, bg = c.primaryLight, fg = c.onPrimaryLight, enabled = !searchTesting
             )
         }
@@ -646,7 +651,7 @@ fun LlmSettingsPanel() {
         }
         if (searchCustomEnabled) {
             FlowButton(
-                t("清除自定义检索配置"), { clearSearchConfirm = true }, modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+                t(R.string.llmsettings_clear_custom_search_config), { clearSearchConfirm = true }, modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
                 height = 38.dp, bg = c.dangerLight, fg = c.onDangerLight
             )
         }
@@ -654,31 +659,31 @@ fun LlmSettingsPanel() {
 
     if (httpsDialog) {
         InfoDialog(
-            title = t("服务地址协议不安全"),
-            message = t("为了你的数据安全请配置服务地址为以https://开头"),
-            buttonText = t("我知道了"),
+            title = t(R.string.llmsettings_insecure_service_url_protocol),
+            message = t(R.string.cloudllm_for_your_data_security_please_configure),
+            buttonText = t(R.string.llmsettings_got_it),
             onDismiss = { httpsDialog = false }
         )
     }
     if (clearApiConfirm) {
         FlowDialog(
-            title = t("清除 API 配置"),
-            message = t("将清除本机保存的服务地址、API Key、模型名与功能开关设置，确定清除吗？"),
-            confirmText = t("清除"),
+            title = t(R.string.llmsettings_clear_api_config),
+            message = t(R.string.llmsettings_this_will_clear_the_locally_saved_servic),
+            confirmText = t(R.string.handwriting_clear),
             onConfirm = { clearApiConfirm = false; doClearConfig() },
             onDismiss = { clearApiConfirm = false },
-            dismissText = t("取消"),
+            dismissText = t(R.string.apppanels_cancel),
             danger = true
         )
     }
     if (clearSearchConfirm) {
         FlowDialog(
-            title = t("清除自定义检索配置"),
-            message = t("清除后自定义检索端点与密钥将被移除，必应 RSS 仍可正常使用，确定清除吗？"),
-            confirmText = t("清除"),
+            title = t(R.string.llmsettings_clear_custom_search_config),
+            message = t(R.string.llmsettings_this_removes_the_custom_search_endpoint),
+            confirmText = t(R.string.handwriting_clear),
             onConfirm = { clearSearchConfirm = false; doClearSearchConfig() },
             onDismiss = { clearSearchConfirm = false },
-            dismissText = t("取消"),
+            dismissText = t(R.string.apppanels_cancel),
             danger = true
         )
     }

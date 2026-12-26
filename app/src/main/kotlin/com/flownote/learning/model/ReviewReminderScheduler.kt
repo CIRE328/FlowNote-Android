@@ -9,6 +9,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import com.flownote.learning.model.SessionStore
+import com.flownote.learning.model.SettingsStore
 
 /**
  * 复习提醒自动调度：
@@ -46,13 +48,7 @@ object ReviewReminderScheduler {
     suspend fun reschedule(context: Context, now: Long = System.currentTimeMillis()) {
         val appContext = context.applicationContext
         try {
-            if (!AppStorage.has(LANG_STORAGE_KEY)) {
-                try {
-                    I18nService.apply(I18nService.load())
-                } catch (e: Exception) {
-                }
-            }
-            if (StorageService.getString(KEY_PUSH, "true") == "false") {
+            if (SettingsStore.getString(KEY_PUSH, "true") == "false") {
                 cancel(appContext)
                 NotificationService.cancelReviewReminder(appContext)
                 return
@@ -61,7 +57,7 @@ object ReviewReminderScheduler {
                 cancel(appContext)
                 return
             }
-            val sessions = StorageService.loadSessions()
+            val sessions = SessionStore.load()
             val cards = ReviewCardStore.sync(sessions, now).filter { !it.resolved }
             if (cards.isEmpty()) {
                 cancel(appContext)
@@ -81,14 +77,14 @@ object ReviewReminderScheduler {
             }
             var triggerAt: Long? = nextFuture
             if (hasOverdue) {
-                val lastFired = StorageService.getString(KEY_LAST_FIRED, "0").toLongOrNull() ?: 0L
+                val lastFired = SettingsStore.getString(KEY_LAST_FIRED, "0").toLongOrNull() ?: 0L
                 val repeatAt = if (lastFired > 0L) lastFired + REPEAT_INTERVAL_MS else now
                 val overdueAt = if (repeatAt > now) repeatAt else now
                 if (triggerAt == null || overdueAt < triggerAt) triggerAt = overdueAt
             } else {
                 // 当前没有到期卡片：清除提醒记录与已有通知，下次到期时立即可触发。
-                if (StorageService.getString(KEY_LAST_FIRED, "0") != "0") {
-                    StorageService.putStringChecked(KEY_LAST_FIRED, "0")
+                if (SettingsStore.getString(KEY_LAST_FIRED, "0") != "0") {
+                    SettingsStore.putString(KEY_LAST_FIRED, "0")
                 }
                 NotificationService.cancelReviewReminder(appContext)
             }
@@ -109,24 +105,18 @@ object ReviewReminderScheduler {
         val appContext = context.applicationContext
         val now = System.currentTimeMillis()
         try {
-            if (!AppStorage.has(LANG_STORAGE_KEY)) {
-                try {
-                    I18nService.apply(I18nService.load())
-                } catch (e: Exception) {
-                }
-            }
-            if (StorageService.getString(KEY_PUSH, "true") == "false") {
+            if (SettingsStore.getString(KEY_PUSH, "true") == "false") {
                 cancel(appContext)
                 return
             }
-            val sessions = StorageService.loadSessions()
+            val sessions = SessionStore.load()
             val cards = ReviewCardStore.sync(sessions, now).filter { !it.resolved }
             val schedules = ReviewScheduler.loadAll()
             val pending = cards.count { ReviewScheduler.isDue(schedules[it.id]?.dueAt ?: 0L, now) }
             if (pending > 0) {
                 if (NotificationService.hasPermission(appContext)) {
                     val sent = NotificationService.publishReviewReminder(appContext, pending)
-                    if (sent) StorageService.putStringChecked(KEY_LAST_FIRED, now.toString())
+                    if (sent) SettingsStore.putString(KEY_LAST_FIRED, now.toString())
                 }
             } else {
                 NotificationService.cancelReviewReminder(appContext)
@@ -140,7 +130,7 @@ object ReviewReminderScheduler {
     /** 手动发送提醒后记录发送时间，避免自动闹钟立刻重复提醒。 */
     suspend fun recordManualSend(context: Context, now: Long = System.currentTimeMillis()) {
         val appContext = context.applicationContext
-        StorageService.putStringChecked(KEY_LAST_FIRED, now.toString())
+        SettingsStore.putString(KEY_LAST_FIRED, now.toString())
         reschedule(appContext, now)
     }
 }

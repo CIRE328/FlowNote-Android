@@ -52,6 +52,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.flownote.learning.R
 import com.flownote.learning.model.ProfileSlice
 import com.flownote.learning.model.t
 import kotlin.math.atan2
@@ -104,7 +105,7 @@ fun PieChart(slices: List<ProfileSlice>, centerLabel: String, onSliceTap: (Int) 
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
-                    .semantics { contentDescription = t("点击扇区可查看来源") }
+                    .semantics { contentDescription = t(R.string.pie_tap_a_slice_to_view_sources) }
                     .pointerInput(slices) {
                         detectTapGestures { offset ->
                             if (total <= 0) return@detectTapGestures
@@ -180,7 +181,7 @@ fun PieChart(slices: List<ProfileSlice>, centerLabel: String, onSliceTap: (Int) 
                 ) { label ->
                     Text(label, style = MaterialTheme.typography.titleMedium, color = c.text)
                 }
-                Text(t("条记录"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp))
+                Text(t(R.string.pie_records), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp))
             }
         }
         FlowRow(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {

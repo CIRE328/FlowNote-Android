@@ -31,6 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,6 +47,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.flownote.learning.R
 import com.flownote.learning.model.CalendarSyncResult
 import com.flownote.learning.model.CalendarSyncService
 import com.flownote.learning.model.CloudLLMService
@@ -72,10 +76,11 @@ fun GoalPanelContent() {
     val context = LocalContext.current
     val toast = rememberToast()
     val haptics = rememberFlowHaptics()
-    val sessions = AppState.sessions
-    val activeId = AppState.activeId
-    val rev = AppState.rev
-    val lang = AppState.language
+    val vm: FlowNoteViewModel = viewModel()
+    val sessions by vm.sessions.collectAsState()
+    val activeId by vm.activeId.collectAsState()
+    val rev by vm.rev.collectAsState()
+    val dataRev by vm.dataRev.collectAsState()
 
     var goalItems by remember { mutableStateOf<List<StudyGoal>>(emptyList()) }
     var goalPlans by remember { mutableStateOf<List<StudyPlan>>(emptyList()) }
@@ -124,21 +129,21 @@ fun GoalPanelContent() {
     fun addGoal() {
         if (adding) return
         if (goalTitle.trim().isEmpty()) {
-            toast(t("请填写目标名称"))
+            toast(t(R.string.goal_please_enter_a_goal_name))
             return
         }
         val rawMinutes = goalMinutes.trim()
         if (!Regex("^\\d+$").matches(rawMinutes)) {
-            toast(t("每周期投入分钟数需为 10~2000 的整数"))
+            toast(t(R.string.goal_minutes_per_period_must_be_an_integer_be))
             return
         }
         val minutes = rawMinutes.toIntOrNull()
         if (minutes == null || minutes < 10 || minutes > 2000) {
-            toast(t("每周期投入分钟数需为 10~2000 的整数"))
+            toast(t(R.string.goal_minutes_per_period_must_be_an_integer_be))
             return
         }
         adding = true
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val goal = StudyGoal(
                     id = "goal-" + System.currentTimeMillis() + "-" + (0..999).random(),
@@ -152,7 +157,7 @@ fun GoalPanelContent() {
                     done = false
                 )
                 if (!GoalStore.addGoal(goal)) {
-                    toast(t("目标保存失败，请重试"))
+                    toast(t(R.string.goal_failed_to_save_goal_please_try_again))
                     return@launch
                 }
                 goalTitle = ""
@@ -167,15 +172,15 @@ fun GoalPanelContent() {
     }
 
     fun toggleDone(goal: StudyGoal) {
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             val ok = GoalStore.updateGoal(goal.copy(done = !goal.done))
-            if (!ok) toast(t("目标保存失败，请重试"))
+            if (!ok) toast(t(R.string.goal_failed_to_save_goal_please_try_again))
             loadGoals()
         }
     }
 
     fun removeGoal(id: String) {
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             if (goalBusyId == id) {
                 goalSeq[0]++
                 CloudLLMService.cancel(goalCancelKey)
@@ -183,7 +188,7 @@ fun GoalPanelContent() {
             }
             val removed = GoalStore.removeGoal(id)
             if (!removed) {
-                toast(t("目标删除失败，请重试"))
+                toast(t(R.string.goal_failed_to_delete_goal_please_try_again))
                 loadGoals()
                 return@launch
             }
@@ -195,10 +200,10 @@ fun GoalPanelContent() {
     fun removePlan(plan: StudyPlan) {
         if (planDeletingId.isNotEmpty()) return
         planDeletingId = plan.id
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val ok = GoalStore.removePlan(plan.id)
-                if (!ok) toast(t("计划删除失败，请重试"))
+                if (!ok) toast(t(R.string.goal_failed_to_delete_plan_please_retry))
                 calendarStatusByPlan = calendarStatusByPlan - plan.id
                 loadGoals()
             } finally {
@@ -210,7 +215,7 @@ fun GoalPanelContent() {
     fun applyCalendarResult(planId: String, result: CalendarSyncResult) {
         if (result.ok) {
             calendarStatusByPlan = calendarStatusByPlan - planId
-            toast(result.message.ifEmpty { t("已加入系统日程：{0} 项", result.inserted.toString()) })
+            toast(result.message.ifEmpty { t(R.string.calendarsync_added_to_system_calendar_0_events, result.inserted.toString()) })
         } else {
             calendarStatusByPlan = calendarStatusByPlan + (planId to result.message)
             if (!result.noCalendar) toast(result.message)
@@ -227,12 +232,12 @@ fun GoalPanelContent() {
         goalResultGoalId = goal.id
         goalExpandedId = goal.id
         goalResult = emptyPlanResult()
-        toast(t("正在结合画像生成计划…"))
-        AppState.scope.launch {
+        toast(t(R.string.goal_generating_a_plan_with_your_profile))
+        vm.viewModelScope.launch {
             try {
                 val config = LLMConfigService.load()
                 if (seq != goalSeq[0]) return@launch
-                val result: PlanResult = GoalPlanService.generate(goal, AppState.sessions, config, runKey)
+                val result: PlanResult = GoalPlanService.generate(goal, vm.sessions.value, config, runKey)
                 if (seq != goalSeq[0]) return@launch
                 goalResult = result
                 loadGoals()
@@ -244,7 +249,7 @@ fun GoalPanelContent() {
                             val sync = CalendarSyncService.addDailyPlans(context.applicationContext, goal.title, dailyPlans)
                             applyCalendarResult(plan.id, sync)
                         } else if (!calendarSkipped) {
-                            val denied = t("未获得日历权限，仅生成计划，未写入系统日程")
+                            val denied = t(R.string.goal_calendar_permission_not_granted_plan_gen)
                             calendarStatusByPlan = calendarStatusByPlan + (plan.id to denied)
                             toast(denied)
                         }
@@ -253,7 +258,7 @@ fun GoalPanelContent() {
             } catch (e: Exception) {
                 if (seq != goalSeq[0]) return@launch
                 val failed = emptyPlanResult()
-                failed.error = t("生成失败，请重试")
+                failed.error = t(R.string.goal_generation_failed_please_retry)
                 goalResult = failed
             } finally {
                 if (seq == goalSeq[0]) goalBusyId = ""
@@ -264,16 +269,16 @@ fun GoalPanelContent() {
     fun addPlanToCalendar(goal: StudyGoal, plan: StudyPlan, calendarAllowed: Boolean) {
         if (calendarBusyPlanId.isNotEmpty()) return
         if (!calendarAllowed) {
-            calendarStatusByPlan = calendarStatusByPlan + (plan.id to t("未获得日历权限"))
+            calendarStatusByPlan = calendarStatusByPlan + (plan.id to t(R.string.calendarsync_calendar_permission_not_granted))
             return
         }
         calendarBusyPlanId = plan.id
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val dailyPlans = if (plan.dailyPlans.isNotEmpty()) plan.dailyPlans
                 else GoalPlanService.buildDailyPlans(goal, plan.content)
                 if (dailyPlans.isEmpty()) {
-                    calendarStatusByPlan = calendarStatusByPlan + (plan.id to t("没有可加入日程的每日计划"))
+                    calendarStatusByPlan = calendarStatusByPlan + (plan.id to t(R.string.calendarsync_no_daily_plans_to_add_to_the_calendar))
                     return@launch
                 }
                 val sync = CalendarSyncService.addDailyPlans(
@@ -283,7 +288,7 @@ fun GoalPanelContent() {
                 )
                 applyCalendarResult(plan.id, sync)
             } catch (e: Exception) {
-                calendarStatusByPlan = calendarStatusByPlan + (plan.id to t("加入系统日程失败，请重试"))
+                calendarStatusByPlan = calendarStatusByPlan + (plan.id to t(R.string.calendarsync_failed_to_add_to_system_calendar_please))
             } finally {
                 calendarBusyPlanId = ""
             }
@@ -335,7 +340,7 @@ fun GoalPanelContent() {
         return fmt.format(Date(plan.startMillis)) + "–" + fmt.format(Date(plan.endMillis))
     }
 
-    LaunchedEffect(rev, AppState.dataRev) { loadGoals() }
+    LaunchedEffect(rev, dataRev) { loadGoals() }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -346,9 +351,9 @@ fun GoalPanelContent() {
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-            Text(t("我的目标（") + goalItems.size + "）", style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.weight(1f))
+            Text(t(R.string.goal_my_goals) + goalItems.size + "）", style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.weight(1f))
             FlowButton(
-                if (goalShowAdd) t("收起") else t("+ 新目标"), { goalShowAdd = !goalShowAdd },
+                if (goalShowAdd) t(R.string.apppanels_collapse) else t(R.string.goal_new_goal), { goalShowAdd = !goalShowAdd },
                 height = 32.dp, bg = c.primaryLight, fg = c.onPrimaryLight, horizontalPadding = 12.dp
             )
         }
@@ -361,36 +366,36 @@ fun GoalPanelContent() {
                 fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
         ) {
             CardBox(modifier = Modifier.padding(bottom = 12.dp)) {
-                FlowTextField(goalTitle, { goalTitle = it }, placeholder = t("目标，例如：掌握定积分的应用"), minHeight = 40.dp, fontSize = 12)
+                FlowTextField(goalTitle, { goalTitle = it }, placeholder = t(R.string.goal_goal_e_g_master_the_application_of_defin), minHeight = 40.dp, fontSize = 12)
                 Spacer(Modifier.height(6.dp))
-                FlowTextField(goalCourse, { goalCourse = it }, placeholder = t("科目（留空用当前会话课程）"), minHeight = 40.dp, fontSize = 12)
-                Text(t("周期"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
+                FlowTextField(goalCourse, { goalCourse = it }, placeholder = t(R.string.goal_subject_leave_blank_for_current_session), minHeight = 40.dp, fontSize = 12)
+                Text(t(R.string.goal_cycle), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
                 FlowSegmented(
-                    options = listOf(t("每天") to GoalPeriod.DAILY, t("每周") to GoalPeriod.WEEKLY, t("每月") to GoalPeriod.MONTHLY),
+                    options = listOf(t(R.string.goal_daily) to GoalPeriod.DAILY, t(R.string.goal_weekly) to GoalPeriod.WEEKLY, t(R.string.goal_monthly) to GoalPeriod.MONTHLY),
                     selected = goalPeriod,
                     onSelect = { goalPeriod = it }
                 )
-                Text(t("场景"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
+                Text(t(R.string.capture_scene), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
                 FlowSegmented(
-                    options = listOf(t("不限") to "all", t("课堂") to StudyScene.IN_CLASS, t("课下") to StudyScene.AFTER_CLASS),
+                    options = listOf(t(R.string.goal_any) to "all", t(R.string.data_in_class) to StudyScene.IN_CLASS, t(R.string.data_after_class) to StudyScene.AFTER_CLASS),
                     selected = goalScene,
                     onSelect = { goalScene = it }
                 )
                 Spacer(Modifier.height(8.dp))
                 FlowTextField(
-                    goalMinutes, { goalMinutes = it }, placeholder = t("每周期可投入分钟数"),
+                    goalMinutes, { goalMinutes = it }, placeholder = t(R.string.goal_minutes_per_cycle),
                     minHeight = 40.dp, fontSize = 12, keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
                 )
                 Spacer(Modifier.height(6.dp))
-                FlowTextField(goalNote, { goalNote = it }, placeholder = t("补充要求（可选）"), minHeight = 40.dp, fontSize = 12)
+                FlowTextField(goalNote, { goalNote = it }, placeholder = t(R.string.goal_additional_requirements_optional), minHeight = 40.dp, fontSize = 12)
                 Spacer(Modifier.height(12.dp))
-                FlowButton(t("保存目标"), { addGoal() }, modifier = Modifier.fillMaxWidth(), height = 40.dp, bold = true)
+                FlowButton(t(R.string.goal_save_goal), { addGoal() }, modifier = Modifier.fillMaxWidth(), height = 40.dp, bold = true)
             }
         }
 
         if (goalItems.isEmpty()) {
             Text(
-                t("还没有目标，点「+ 新目标」添加"), style = MaterialTheme.typography.bodySmall, color = c.textHint,
+                t(R.string.goal_no_goals_yet_tap_new_goal_to_add_one), style = MaterialTheme.typography.bodySmall, color = c.textHint,
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)
             )
         }
@@ -418,16 +423,16 @@ fun GoalPanelContent() {
                 }
                 Text(
                     GoalPeriod.label(goal.period) + " · " + goal.course + " · " +
-                        (if (goal.scene == "all") t("课堂内+课下") else SceneUtil.label(goal.scene)) +
-                        t(" · 每周期 ") + goal.minutesPerPeriod + t(" 分钟"),
+                        (if (goal.scene == "all") t(R.string.goal_in_class_after_class) else SceneUtil.label(goal.scene)) +
+                        t(R.string.goalplan_per_cycle) + goal.minutesPerPeriod + t(R.string.goal_min),
                     style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
                 )
                 if (goal.note.isNotEmpty()) {
-                    Text(t("备注：") + goal.note, style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.fillMaxWidth().padding(top = 2.dp))
+                    Text(t(R.string.goal_note) + goal.note, style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.fillMaxWidth().padding(top = 2.dp))
                 }
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     FlowButton(
-                        if (goalBusyId == goal.id) t("生成中…") else t("按画像生成计划"),
+                        if (goalBusyId == goal.id) t(R.string.goal_generating) else t(R.string.goal_generate_plan_by_profile),
                         { haptics.tick(); requestGenerate(goal) },
                         modifier = Modifier.weight(1f), height = 40.dp, fontSize = 11, horizontalPadding = 8.dp,
                         bg = c.primaryLight, fg = c.onPrimaryLight,
@@ -435,14 +440,14 @@ fun GoalPanelContent() {
                     )
                     Spacer(Modifier.width(6.dp))
                     FlowButton(
-                        if (goal.done) t("标记未完成") else t("标记完成"),
+                        if (goal.done) t(R.string.goal_mark_incomplete) else t(R.string.goal_mark_complete),
                         { haptics.confirm(); toggleDone(goal) },
                         modifier = Modifier.weight(1f), height = 40.dp, fontSize = 11, horizontalPadding = 8.dp,
                         bg = c.primaryLight, fg = c.onPrimaryLight
                     )
                     Spacer(Modifier.width(6.dp))
                     FlowButton(
-                        t("删除"),
+                        t(R.string.capture_delete),
                         { haptics.reject(); removeTarget = goal },
                         modifier = Modifier.weight(1f), height = 40.dp, fontSize = 11, horizontalPadding = 8.dp,
                         bg = c.dangerLight, fg = c.onDangerLight
@@ -471,7 +476,7 @@ fun GoalPanelContent() {
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                                     Text(
-                                        p.source.ifEmpty { if (p.degraded) t("本地排期算法") else t("云端生成") },
+                                        p.source.ifEmpty { if (p.degraded) t(R.string.goalplan_local_scheduling_algorithm) else t(R.string.doubtdiscovery_cloud_generated) },
                                         style = MaterialTheme.typography.labelSmall,
                                         color = if (p.degraded) c.warning else c.primary, modifier = Modifier.weight(1f)
                                     )
@@ -480,7 +485,7 @@ fun GoalPanelContent() {
                                 Text(p.content, style = MaterialTheme.typography.bodySmall, color = c.text, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
                                 if (p.dailyPlans.isNotEmpty()) {
                                     Text(
-                                        t("每日计划"),
+                                        t(R.string.goal_daily_plans),
                                         style = MaterialTheme.typography.labelMedium, color = c.primary,
                                         modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
                                     )
@@ -515,7 +520,7 @@ fun GoalPanelContent() {
                                     Text(p.citation, style = MaterialTheme.typography.labelSmall, color = c.accent, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
                                 }
                                 FlowButton(
-                                    if (calendarBusyPlanId == p.id) t("添加中…") else t("添加到日历"),
+                                    if (calendarBusyPlanId == p.id) t(R.string.goal_adding) else t(R.string.goal_add_to_calendar),
                                     { haptics.tick(); requestAddPlanToCalendar(goal, p) },
                                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                                     height = 34.dp, fontSize = 11, horizontalPadding = 10.dp,
@@ -532,7 +537,7 @@ fun GoalPanelContent() {
                                     )
                                 }
                                 FlowButton(
-                                    t("删除此计划"),
+                                    t(R.string.goal_delete_this_plan),
                                     { haptics.reject(); removePlan(p) },
                                     modifier = Modifier.padding(top = 8.dp),
                                     height = 32.dp, fontSize = 11, horizontalPadding = 10.dp,
@@ -543,13 +548,13 @@ fun GoalPanelContent() {
                             }
                         }
                         if (plans.isEmpty()) {
-                            Text(t("暂无计划，点上方按钮生成。"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 6.dp))
+                            Text(t(R.string.goal_no_plans_yet_tap_the_button_above_to_gen), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 6.dp))
                         }
                     }
                 }
                 if (plansOf(goal.id).isNotEmpty()) {
                     FlowButton(
-                        if (expanded) t("收起计划单") else t("查看已有 ") + plansOf(goal.id).size + t(" 份计划"),
+                        if (expanded) t(R.string.goal_collapse_plans) else t(R.string.goal_view_existing) + plansOf(goal.id).size + t(R.string.goal_plans),
                         { haptics.tick(); goalExpandedId = if (expanded) "" else goal.id },
                         modifier = Modifier.padding(top = 8.dp), height = 28.dp, radius = 8.dp,
                         bg = c.primaryLight, fg = c.onPrimaryLight, fontSize = 11, horizontalPadding = 10.dp,
@@ -562,9 +567,9 @@ fun GoalPanelContent() {
 
     calendarConfirmGoal?.let { target ->
         FlowDialog(
-            title = t("添加到系统日历"),
-            message = t("是否将本次生成的每日计划添加到系统日历？"),
-            confirmText = t("是"),
+            title = t(R.string.goal_add_to_system_calendar),
+            message = t(R.string.goal_add_this_generated_plan_s_daily_schedule),
+            confirmText = t(R.string.goal_yes),
             onConfirm = {
                 calendarConfirmGoal = null
                 if (hasCalendarPermission()) {
@@ -581,21 +586,21 @@ fun GoalPanelContent() {
                 calendarConfirmGoal = null
                 generate(target, false, calendarSkipped = true)
             },
-            dismissText = t("否")
+            dismissText = t(R.string.goal_no)
         )
     }
 
     removeTarget?.let { goal ->
         FlowDialog(
-            title = t("删除目标"),
-            message = t("删除「") + goal.title + t("」将同时移除它的历史计划，确定删除吗？"),
-            confirmText = t("删除"),
+            title = t(R.string.goal_delete_goal),
+            message = t(R.string.goal_delete) + goal.title + t(R.string.goal_will_also_remove_its_plan_history_delete),
+            confirmText = t(R.string.capture_delete),
             onConfirm = {
                 removeTarget = null
                 removeGoal(goal.id)
             },
             onDismiss = { removeTarget = null },
-            dismissText = t("取消"),
+            dismissText = t(R.string.apppanels_cancel),
             danger = true
         )
     }

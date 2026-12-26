@@ -1,9 +1,14 @@
 package com.flownote.learning.model
 
+import com.flownote.learning.R
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import org.json.JSONArray
-import org.json.JSONObject
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import com.flownote.learning.model.SettingsStore
 
 object ProfileDim {
     const val VARK = "vark"
@@ -18,14 +23,14 @@ object ProfileDim {
     fun all(): List<String> = listOf(VARK, COURSE, TERM, WEAK, MASTERY, TIME, SCENE, MATERIAL)
 
     fun label(key: String): String = when (key) {
-        VARK -> t("学习偏向")
-        COURSE -> t("课程分布")
-        TERM -> t("知识点热度")
-        WEAK -> t("薄弱环节")
-        MASTERY -> t("掌握度")
-        TIME -> t("学习时段")
-        SCENE -> t("课堂/课下")
-        MATERIAL -> t("资料偏好")
+        VARK -> t(R.string.learnerprofile_learning_preference)
+        COURSE -> t(R.string.learnerprofile_course_distribution)
+        TERM -> t(R.string.learnerprofile_topic_heat)
+        WEAK -> t(R.string.learnerprofile_weak_areas)
+        MASTERY -> t(R.string.learnerprofile_mastery)
+        TIME -> t(R.string.learnerprofile_study_hours)
+        SCENE -> t(R.string.learnerprofile_class_after_class)
+        MATERIAL -> t(R.string.learnerprofile_material_preference)
         else -> key
     }
 }
@@ -54,87 +59,77 @@ data class LearnerProfile(
     var materialCount: Int = 0,
     var compact: String = ""
 ) {
-    fun toJson(): JSONObject {
-        val o = JSONObject()
-        o.put("generatedAt", generatedAt)
-        o.put("sessionCount", sessionCount)
-        o.put("noteCount", noteCount)
-        val dims = JSONArray()
-        for (d in dimensions) {
-            val dobj = JSONObject()
-            dobj.put("key", d.key)
-            dobj.put("label", d.label)
-            val slices = JSONArray()
-            for (s in d.slices) {
-                val so = JSONObject()
-                so.put("label", s.label)
-                so.put("count", s.count)
-                so.put("ratio", s.ratio)
-                slices.put(so)
+    fun toJson(): JsonObject = buildJsonObject {
+        put("generatedAt", generatedAt)
+        put("sessionCount", sessionCount)
+        put("noteCount", noteCount)
+        put("dimensions", buildJsonArray {
+            for (d in dimensions) {
+                add(buildJsonObject {
+                    put("key", d.key)
+                    put("label", d.label)
+                    put("slices", buildJsonArray {
+                        for (s in d.slices) {
+                            add(buildJsonObject {
+                                put("label", s.label)
+                                put("count", s.count)
+                                put("ratio", s.ratio)
+                            })
+                        }
+                    })
+                    put("inferred", d.inferred)
+                    put("evidence", d.evidence)
+                    put("weight", d.weight)
+                })
             }
-            dobj.put("slices", slices)
-            dobj.put("inferred", d.inferred)
-            dobj.put("evidence", d.evidence)
-            dobj.put("weight", d.weight)
-            dims.put(dobj)
-        }
-        o.put("dimensions", dims)
-        o.put("varkOverride", varkOverride)
-        val fb = JSONObject()
-        for ((k, v) in feedback) fb.put(k, v)
-        o.put("feedback", fb)
-        o.put("sampleEnough", sampleEnough)
-        o.put("summary", summary)
-        o.put("confirmedNoteCount", confirmedNoteCount)
-        o.put("materialCount", materialCount)
-        o.put("compact", compact)
-        return o
+        })
+        put("varkOverride", varkOverride)
+        put("feedback", buildJsonObject {
+            for ((k, v) in feedback) put(k, v)
+        })
+        put("sampleEnough", sampleEnough)
+        put("summary", summary)
+        put("confirmedNoteCount", confirmedNoteCount)
+        put("materialCount", materialCount)
+        put("compact", compact)
     }
 
     companion object {
-        fun fromJson(o: JSONObject): LearnerProfile {
+        fun fromJson(o: JsonObject): LearnerProfile {
             val dims = ArrayList<ProfileDimension>()
-            val rawDims = o.optJSONArray("dimensions") ?: JSONArray()
-            for (i in 0 until rawDims.length()) {
-                val d = rawDims.optJSONObject(i) ?: continue
+            for (d in o.array("dimensions")?.objects().orEmpty()) {
                 val slices = ArrayList<ProfileSlice>()
-                val rawSlices = d.optJSONArray("slices") ?: JSONArray()
-                for (j in 0 until rawSlices.length()) {
-                    val s = rawSlices.optJSONObject(j) ?: continue
-                    slices.add(ProfileSlice(s.optString("label", ""), s.optInt("count", 0), s.optDouble("ratio", 0.0)))
+                for (s in d.array("slices")?.objects().orEmpty()) {
+                    slices.add(ProfileSlice(s.string("label"), s.int("count"), s.double("ratio")))
                 }
                 dims.add(
                     ProfileDimension(
-                        key = d.optString("key", ""),
-                        label = d.optString("label", ""),
+                        key = d.string("key"),
+                        label = d.string("label"),
                         slices = slices,
-                        inferred = d.optBoolean("inferred", false),
-                        evidence = d.optString("evidence", ""),
-                        weight = d.optDouble("weight", 1.0)
+                        inferred = d.boolean("inferred"),
+                        evidence = d.string("evidence"),
+                        weight = d.double("weight", 1.0)
                     )
                 )
             }
             val fb = LinkedHashMap<String, Int>()
-            val rawFb = o.optJSONObject("feedback")
+            val rawFb = o.obj("feedback")
             if (rawFb != null) {
-                val keys = rawFb.keys()
-                while (keys.hasNext()) {
-                    val k = keys.next()
-                    fb[k] = rawFb.optInt(k, 0)
-                }
+                for ((k, _) in rawFb) fb[k] = rawFb.int(k, 0)
             }
             return LearnerProfile(
-                generatedAt = o.optLong("generatedAt", 0),
-                sessionCount = o.optInt("sessionCount", 0),
-                noteCount = o.optInt("noteCount", 0),
+                generatedAt = o.long("generatedAt"),
+                sessionCount = o.int("sessionCount"),
+                noteCount = o.int("noteCount"),
                 dimensions = dims,
-                varkOverride = o.optString("varkOverride", ""),
+                varkOverride = o.string("varkOverride"),
                 feedback = fb,
-                sampleEnough = o.optBoolean("sampleEnough", false),
-                summary = o.optString("summary", ""),
-                confirmedNoteCount = o.optInt("confirmedNoteCount", 0),
-                materialCount = o.optInt("materialCount", 0),
-                compact = o.optString("compact", "")
+                sampleEnough = o.boolean("sampleEnough"),
+                summary = o.string("summary"),
+                confirmedNoteCount = o.int("confirmedNoteCount"),
+                materialCount = o.int("materialCount"),
+                compact = o.string("compact")
             )
         }
     }
@@ -147,32 +142,25 @@ object LearnerProfileStore {
     private val mutex = Mutex()
 
     suspend fun loadFeedback(): MutableMap<String, Int> {
-        val json = StorageService.getString(KEY_PROFILE_FEEDBACK, "")
+        val json = SettingsStore.getString(KEY_PROFILE_FEEDBACK, "")
         if (json.isEmpty()) return LinkedHashMap()
-        return try {
-            val o = JSONObject(json)
-            val map = LinkedHashMap<String, Int>()
-            val keys = o.keys()
-            while (keys.hasNext()) {
-                val k = keys.next()
-                map[k] = o.optInt(k, 0)
-            }
-            map
-        } catch (e: Exception) {
-            LinkedHashMap()
-        }
+        val o = parseJsonObject(json) ?: return LinkedHashMap()
+        val map = LinkedHashMap<String, Int>()
+        for ((k, _) in o) map[k] = o.int(k, 0)
+        return map
     }
 
     suspend fun saveFeedback(map: Map<String, Int>): Boolean {
-        val o = JSONObject()
-        for ((k, v) in map) o.put(k, v)
-        return StorageService.putStringChecked(KEY_PROFILE_FEEDBACK, o.toString())
+        val json = buildJsonObject {
+            for ((k, v) in map) put(k, v)
+        }
+        return SettingsStore.putString(KEY_PROFILE_FEEDBACK, json.toString())
     }
 
-    suspend fun loadOverride(): String = StorageService.getString(KEY_PROFILE_OVERRIDE, "")
+    suspend fun loadOverride(): String = SettingsStore.getString(KEY_PROFILE_OVERRIDE, "")
 
     suspend fun saveOverride(value: String): Boolean =
-        StorageService.putStringChecked(KEY_PROFILE_OVERRIDE, value)
+        SettingsStore.putString(KEY_PROFILE_OVERRIDE, value)
 
     suspend fun recordFeedback(dimKey: String, useful: Boolean): Boolean =
         applyFeedback(listOf(dimKey), useful)
@@ -181,7 +169,7 @@ object LearnerProfileStore {
     suspend fun applyFeedback(dimKeys: List<String>, useful: Boolean): Boolean {
         if (dimKeys.isEmpty()) return true
         return mutex.withLock {
-            val prevRaw = StorageService.getString(KEY_PROFILE_FEEDBACK, "")
+            val prevRaw = SettingsStore.getString(KEY_PROFILE_FEEDBACK, "")
             val map = loadFeedback()
             for (dimKey in dimKeys) {
                 val next = ((map[dimKey] ?: 0) + if (useful) 1 else -1).coerceIn(-4, 4)
@@ -189,7 +177,7 @@ object LearnerProfileStore {
             }
             if (!saveFeedback(map)) return@withLock false
             if (!bumpCalVersion()) {
-                StorageService.putStringChecked(KEY_PROFILE_FEEDBACK, prevRaw)
+                SettingsStore.putString(KEY_PROFILE_FEEDBACK, prevRaw)
                 return@withLock false
             }
             true
@@ -205,39 +193,39 @@ object LearnerProfileStore {
     }
 
     suspend fun reset(): Boolean = mutex.withLock {
-        val prevFeedback = StorageService.getString(KEY_PROFILE_FEEDBACK, "")
-        val prevOverride = StorageService.getString(KEY_PROFILE_OVERRIDE, "")
-        val feedbackOk = StorageService.putStringChecked(KEY_PROFILE_FEEDBACK, "")
-        val overrideOk = StorageService.putStringChecked(KEY_PROFILE_OVERRIDE, "")
+        val prevFeedback = SettingsStore.getString(KEY_PROFILE_FEEDBACK, "")
+        val prevOverride = SettingsStore.getString(KEY_PROFILE_OVERRIDE, "")
+        val feedbackOk = SettingsStore.putString(KEY_PROFILE_FEEDBACK, "")
+        val overrideOk = SettingsStore.putString(KEY_PROFILE_OVERRIDE, "")
         if (!feedbackOk || !overrideOk) {
-            if (feedbackOk) StorageService.putStringChecked(KEY_PROFILE_FEEDBACK, prevFeedback)
-            if (overrideOk) StorageService.putStringChecked(KEY_PROFILE_OVERRIDE, prevOverride)
+            if (feedbackOk) SettingsStore.putString(KEY_PROFILE_FEEDBACK, prevFeedback)
+            if (overrideOk) SettingsStore.putString(KEY_PROFILE_OVERRIDE, prevOverride)
             return@withLock false
         }
         if (!bumpCalVersion()) {
-            StorageService.putStringChecked(KEY_PROFILE_FEEDBACK, prevFeedback)
-            StorageService.putStringChecked(KEY_PROFILE_OVERRIDE, prevOverride)
+            SettingsStore.putString(KEY_PROFILE_FEEDBACK, prevFeedback)
+            SettingsStore.putString(KEY_PROFILE_OVERRIDE, prevOverride)
             return@withLock false
         }
         true
     }
 
     suspend fun calVersion(): Int {
-        val raw = StorageService.getString(KEY_PROFILE_CAL_VERSION, "0")
+        val raw = SettingsStore.getString(KEY_PROFILE_CAL_VERSION, "0")
         return raw.trim().toIntOrNull() ?: 0
     }
 
     private suspend fun bumpCalVersion(): Boolean {
         val v = calVersion()
-        return StorageService.putStringChecked(KEY_PROFILE_CAL_VERSION, (v + 1).toString())
+        return SettingsStore.putString(KEY_PROFILE_CAL_VERSION, (v + 1).toString())
     }
 
     suspend fun saveOverrideWithVersion(value: String): Boolean = mutex.withLock {
-        val prevOverride = StorageService.getString(KEY_PROFILE_OVERRIDE, "")
+        val prevOverride = SettingsStore.getString(KEY_PROFILE_OVERRIDE, "")
         val saved = saveOverride(value)
         if (!saved) return@withLock false
         if (!bumpCalVersion()) {
-            StorageService.putStringChecked(KEY_PROFILE_OVERRIDE, prevOverride)
+            SettingsStore.putString(KEY_PROFILE_OVERRIDE, prevOverride)
             return@withLock false
         }
         true

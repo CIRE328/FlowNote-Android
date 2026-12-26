@@ -193,7 +193,7 @@ gradlew.bat :app:testDebugUnitTest
 
 ### 2.7 跨设备接力
 
-面向**任意安装了 FlowNote 的 Android 设备**（不区分手机、平板或电脑）。所有通道统一走 `AppState.applyIncomingRelayJson()`：后台解析 → 字段完整性校验 → 固定 7 天有效期（`createdAt <= 0` 或已过期均拒绝）→ FNV-1a 校验和 → 串行互斥合并 → 落盘校验 → 同步确认库 → 切换会话与阅读位置 → 写入带通道标识的接力日志。
+面向**任意安装了 FlowNote 的 Android 设备**（不区分手机、平板或电脑）。所有通道统一走 `FlowNoteViewModel.applyIncomingRelayJson()`：后台解析 → 字段完整性校验 → 固定 7 天有效期（`createdAt <= 0` 或已过期均拒绝）→ FNV-1a 校验和 → 串行互斥合并 → 落盘校验 → 同步确认库 → 切换会话与阅读位置 → 写入带通道标识的接力日志。
 
 - **接力包**：
   - 打包当前选中会话（会话信息、笔记正文、来源、置信度、校验状态、纠错留痕、阅读位置等）与设备信息；包含版本号、时间、笔记数、存疑数、UTF-8 字节数、FNV-1a 校验和。
@@ -405,8 +405,8 @@ FlowNote-Android/
 │       │   │   │   ├── GoalPlanService.kt            目标计划（云端 + 本地排期算法 + 每日计划拆分）
 │       │   │   │   └── DataResetService.kt           两档数据清除与回滚
 │       │   │   ├── ui/
-│       │   │   │   ├── AppState.kt / Theme.kt / ColorSchemeFactory.kt / ColorPicker.kt
-│       │   │   │   │                                 全局状态、Material 3 Expressive 主题、种子色配色生成、取色弹窗
+│       │   │   │   ├── FlowNoteViewModel.kt / Theme.kt / ColorSchemeFactory.kt / ColorPicker.kt
+│       │   │   │   │                                 应用级状态（ViewModel + StateFlow）、Material 3 Expressive 主题、种子色配色生成、取色弹窗
 │       │   │   │   ├── Components.kt / MainScreen.kt / PieChart.kt
 │       │   │   │   │                                 通用组件与 NoteCard、主界面导航、Canvas 饼图
 │       │   │   │   ├── CaptureScreen.kt / HandwritingBoard.kt / PhotoCropPanel.kt  采集页、手写画板、拍照裁剪

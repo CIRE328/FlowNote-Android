@@ -50,6 +50,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.flownote.learning.R
 import com.flownote.learning.model.ColorSchemeService
 import com.flownote.learning.model.t
 
@@ -86,7 +87,7 @@ fun ColorPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(t("选择颜色"), style = MaterialTheme.typography.headlineSmall) },
+        title = { Text(t(R.string.apppanels_pick_a_color), style = MaterialTheme.typography.headlineSmall) },
         text = {
             Column(
                 modifier = Modifier
@@ -104,12 +105,12 @@ fun ColorPickerDialog(
                     )
                     Spacer(Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(t("当前颜色"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(t(R.string.apppanels_current_color), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(ColorUtils.hexString(current), style = MaterialTheme.typography.titleMedium)
                     }
                 }
                 Spacer(Modifier.height(12.dp))
-                Text(t("预设颜色"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(t(R.string.apppanels_presets), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FlowRow(modifier = Modifier.fillMaxWidth().padding(top = 6.dp).selectableGroup()) {
                     for (preset in MATERIAL_PRESET_COLORS) {
                         val selected = (preset and 0xFFFFFF) == (current and 0xFFFFFF)
@@ -156,31 +157,31 @@ fun ColorPickerDialog(
                     }
                 }
                 Spacer(Modifier.height(4.dp))
-                Text("${t("色相")}  ${hue.toInt()}°", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("${t(R.string.color_hue)}  ${hue.toInt()}°", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Slider(
                     state = hueState,
-                    modifier = Modifier.semantics { contentDescription = t("色相") },
+                    modifier = Modifier.semantics { contentDescription = t(R.string.color_hue) },
                     onValueChange = { hueState.value = it; hue = it }
                 )
-                Text("${t("饱和度")}  ${(sat * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("${t(R.string.color_saturation)}  ${(sat * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Slider(
                     state = satState,
-                    modifier = Modifier.semantics { contentDescription = t("饱和度") },
+                    modifier = Modifier.semantics { contentDescription = t(R.string.color_saturation) },
                     onValueChange = { satState.value = it; sat = it }
                 )
-                Text("${t("亮度")}  ${(light * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("${t(R.string.color_lightness)}  ${(light * 100).toInt()}%", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Slider(
                     state = lightState,
-                    modifier = Modifier.semantics { contentDescription = t("亮度") },
+                    modifier = Modifier.semantics { contentDescription = t(R.string.color_lightness) },
                     onValueChange = { lightState.value = it; light = it }
                 )
             }
         },
         confirmButton = {
-            TextButton(onClick = { haptics.confirm(); onConfirm(current) }, shapes = ButtonDefaults.shapes()) { Text(t("确定")) }
+            TextButton(onClick = { haptics.confirm(); onConfirm(current) }, shapes = ButtonDefaults.shapes()) { Text(t(R.string.apppanels_ok)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(t("取消")) }
+            TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(t(R.string.apppanels_cancel)) }
         }
     )
 }

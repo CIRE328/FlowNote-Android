@@ -12,6 +12,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -24,6 +25,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.flownote.learning.model.ColorSchemeService
 
 data class FlowColors(
@@ -82,7 +84,8 @@ fun flowColors(): FlowColors = LocalFlowColors.current
 
 @Composable
 fun isDarkFlow(): Boolean {
-    val mode = AppState.themeMode
+    val vm: FlowNoteViewModel = viewModel()
+    val mode by vm.themeMode.collectAsState()
     return when (mode) {
         "dark" -> true
         "light" -> false
@@ -100,8 +103,9 @@ fun FlowNoteTheme(content: @Composable () -> Unit) {
     val dark = isDarkFlow()
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
-    val colorMode = AppState.colorMode
-    val seedColor = AppState.seedColor
+    val vm: FlowNoteViewModel = viewModel()
+    val colorMode by vm.colorMode.collectAsState()
+    val seedColor by vm.seedColor.collectAsState()
     val lifecycleOwner = LocalLifecycleOwner.current
     val latestColorMode by rememberUpdatedState(colorMode)
     var dynamicColorRevision by remember { mutableIntStateOf(0) }

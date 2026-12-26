@@ -1,5 +1,7 @@
 package com.flownote.learning.model
 
+import com.flownote.learning.R
+
 data class PromptBundle(
     val messages: List<LLMMessage>,
     val usedDimensions: List<String>,
@@ -124,7 +126,7 @@ object PromptBuilder {
 
     fun citation(dims: List<String>): String {
         val labels = dims.map { ProfileDim.label(it) }
-        return t("本次引用画像维度：") + (if (labels.isNotEmpty()) labels.joinToString("、") else t("无"))
+        return t(R.string.prompt_profile_dimensions_cited) + (if (labels.isNotEmpty()) labels.joinToString("、") else t(R.string.edgeskill_none))
     }
 
     private fun compactContext(profile: LearnerProfile, dims: List<String>): String {

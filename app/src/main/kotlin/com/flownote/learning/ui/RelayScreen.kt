@@ -54,6 +54,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -68,8 +69,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import com.flownote.learning.R
 import com.flownote.learning.model.BluetoothRelayChannel
 import com.flownote.learning.model.BtPeer
 import com.flownote.learning.model.ConfirmedNoteStore
@@ -83,7 +87,8 @@ import com.flownote.learning.model.RelayLogResult
 import com.flownote.learning.model.RelayPackage
 import com.flownote.learning.model.RelayService
 import com.flownote.learning.model.RELAY_LIMIT_BYTES
-import com.flownote.learning.model.StorageService
+import com.flownote.learning.model.SessionStore
+import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.WifiDirectRelayChannel
 import com.flownote.learning.model.WifiPeer
@@ -131,7 +136,7 @@ private fun bluetoothRelayPermissions(): Array<String> = arrayOf(
 )
 
 private fun displayDevice(value: String): String = when (value) {
-    "", "phone", "tablet", "pc", "default", "2in1" -> t("设备")
+    "", "phone", "tablet", "pc", "default", "2in1" -> t(R.string.relay_device)
     else -> value
 }
 
@@ -141,17 +146,18 @@ fun RelayScreen(onGoReview: () -> Unit) {
     val c = flowColors()
     val context = LocalContext.current
     val toast = rememberToast()
-    val sessions = AppState.sessions
-    val activeId = AppState.activeId
-    val rev = AppState.rev
-    val lang = AppState.language
-    val continueDevice = AppState.continueDevice
-    val relayStatus = AppState.relayStatus
-    val localName = remember { AppState.localDeviceName() }
+    val vm: FlowNoteViewModel = viewModel()
+    val sessions by vm.sessions.collectAsState()
+    val activeId by vm.activeId.collectAsState()
+    val rev by vm.rev.collectAsState()
+    val dataRev by vm.dataRev.collectAsState()
+    val continueDevice by vm.continueDevice.collectAsState()
+    val relayStatus by vm.relayStatus.collectAsState()
+    val localName = remember { vm.localDeviceName() }
 
     val currentSession: StudySession = sessions.firstOrNull { it.id == activeId }
         ?: sessions.firstOrNull()
-        ?: StudySession("", t("本机暂无会话"), "", 0, "")
+        ?: StudySession("", t(R.string.relay_no_sessions_on_this_device), "", 0, "")
 
     var logs by remember { mutableStateOf<List<RelayLogItem>>(emptyList()) }
     var packageInfo by remember { mutableStateOf("") }
@@ -210,12 +216,12 @@ fun RelayScreen(onGoReview: () -> Unit) {
         val active = currentRelayChannel()
         if (active.isEmpty() || active == channel) return false
         val label = when (active) {
-            "p2p" -> t("Wi-Fi 直连")
-            "wifi" -> t("同一 Wi-Fi 局域网")
-            "bt" -> t("蓝牙")
-            else -> t("NFC")
+            "p2p" -> t(R.string.relay_wi_fi_direct)
+            "wifi" -> t(R.string.relay_same_wi_fi_lan)
+            "bt" -> t(R.string.relay_bluetooth)
+            else -> t(R.string.relay_nfc)
         }
-        toast(t("当前正在使用「{0}」通道，请先结束该通道后再选择其他通道", label))
+        toast(t(R.string.relay_channel_0_is_in_use_finish_it_before_sel, label))
         return true
     }
 
@@ -224,7 +230,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
         val allGranted = result.isEmpty() || result.values.all { it }
         val action = pendingAction
         pendingAction = null
-        if (allGranted) action?.invoke() else toast(t("未获得所需权限"))
+        if (allGranted) action?.invoke() else toast(t(R.string.relay_required_permissions_not_granted))
     }
 
     fun runWithPermissions(permissions: Array<String>, action: () -> Unit) {
@@ -233,7 +239,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
             permissions.any { it == Manifest.permission.ACCESS_FINE_LOCATION } &&
             !areLocationServicesEnabled(context)
         ) {
-            toast(t("请先开启系统定位服务以搜索附近的 Wi-Fi 设备"))
+            toast(t(R.string.relay_turn_on_system_location_services_to_disc))
             return
         }
         val missing = permissions.distinct().filter {
@@ -259,9 +265,9 @@ fun RelayScreen(onGoReview: () -> Unit) {
         }
         val percent = Math.round(pkg.byteSize.toDouble() / RELAY_LIMIT_BYTES * 100)
         packageInfo = if (pkg.trimmed) {
-            t("接力包 {0} 条 · {1}B（超出 100KB：Wi-Fi 直连/局域网、蓝牙、本机、系统分享与 JSON 文件可传完整内容；NFC 仅传会话索引）", pkg.noteCount.toString(), pkg.byteSize.toString())
+            t(R.string.relay_relay_package_0_notes_1_b_over_100kb_ful, pkg.noteCount.toString(), pkg.byteSize.toString())
         } else {
-            t("接力包 {0} 条 · {1}B（占 100KB 的 {2}%）", pkg.noteCount.toString(), pkg.byteSize.toString(), percent.toString())
+            t(R.string.relay_relay_package_0_notes_1_b_2_of_100kb, pkg.noteCount.toString(), pkg.byteSize.toString(), percent.toString())
         }
     }
 
@@ -306,15 +312,15 @@ fun RelayScreen(onGoReview: () -> Unit) {
             nfcOn = false
             nfcWriting = false
             nfcPendingMessage = null
-            nfcStatus = t("NFC 已关闭")
+            nfcStatus = t(R.string.relay_nfc_disabled)
         }
     }
 
     fun handleNfcIncoming(incoming: String) {
-        AppState.scope.launch {
-            val ok = AppState.applyIncomingRelayJson(incoming, RelayChannel.NFC)
+        vm.viewModelScope.launch {
+            val ok = vm.applyIncomingRelayJson(incoming, RelayChannel.NFC)
             if (ok) {
-                nfcStatus = AppState.relayStatus.ifEmpty { t("NFC 已读取接力包") }
+                nfcStatus = vm.relayStatus.value.ifEmpty { t(R.string.relay_relay_package_read_via_nfc) }
                 toast(nfcStatus)
                 refreshLogs()
                 refreshPackageInfo()
@@ -336,7 +342,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (nfcWriting) {
             val pending = nfcPendingMessage ?: return
             val ok = NfcRelayChannel.enableWriter(activity, pending) { _, msg ->
-                AppState.scope.launch { finishNfcWrite(msg) }
+                vm.viewModelScope.launch { finishNfcWrite(msg) }
             }
             if (!ok) {
                 nfcWriting = false
@@ -348,15 +354,15 @@ fun RelayScreen(onGoReview: () -> Unit) {
     }
 
     suspend fun ensureRelayPackage(): RelayPackage? {
-        if (AppState.sessions.isEmpty()) {
-            toast(t("本机暂无会话，无法发起接力"))
+        if (vm.sessions.value.isEmpty()) {
+            toast(t(R.string.relay_no_sessions_on_this_device_cannot_send_r))
             return null
         }
-        val active = AppState.sessions.firstOrNull { it.id == AppState.activeId } ?: AppState.sessions.firstOrNull()
-        val baseSessions = AppState.sessions
-        val activeIdSnapshot = AppState.activeId
+        val active = vm.sessions.value.firstOrNull { it.id == vm.activeId.value } ?: vm.sessions.value.firstOrNull()
+        val baseSessions = vm.sessions.value
+        val activeIdSnapshot = vm.activeId.value
         val (currentJson, currentChecksum) = withContext(Dispatchers.Default) {
-            val json = if (active != null) StorageService.encodeSessions(listOf(active)) else "[]"
+            val json = if (active != null) SessionStore.encode(listOf(active)) else "[]"
             json to RelayService.checksumOf(json)
         }
         val existing = RelayService.loadPackage()
@@ -364,9 +370,9 @@ fun RelayScreen(onGoReview: () -> Unit) {
             return existing
         }
         // 当前会话内容已变化或旧包过期：在后台重新打包，避免主线程编码大 JSON。
-        val pkg = withContext(Dispatchers.Default) { RelayService.build(baseSessions, activeIdSnapshot) }
+        val pkg = withContext(Dispatchers.Default) { RelayService.build(baseSessions, activeIdSnapshot, vm.notesOffset.toLong()) }
         if (!RelayService.savePackage(pkg)) {
-            toast(t("发起接力失败，请稍后重试"))
+            toast(t(R.string.relay_failed_to_start_relay_please_try_again_l))
             return null
         }
         refreshPackageInfo()
@@ -376,25 +382,25 @@ fun RelayScreen(onGoReview: () -> Unit) {
     // JSON 文件导出 / 导入
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) {
-            AppState.scope.launch {
+            vm.viewModelScope.launch {
                 try {
                     val pkg = RelayService.loadPackage() ?: ensureRelayPackage() ?: return@launch
                     val text = RelayService.toJson(pkg)
                     withContext(Dispatchers.IO) {
                         val out = context.contentResolver.openOutputStream(uri)
-                            ?: throw IllegalStateException(t("无法打开输出流"))
+                            ?: throw IllegalStateException(t(R.string.relay_unable_to_open_output_stream))
                         out.use { it.write(text.toByteArray(Charsets.UTF_8)) }
                     }
-                    toast(t("已导出接力包 JSON 文件"))
+                    toast(t(R.string.relay_relay_package_exported_as_json))
                     RelayService.appendLog(
                         RelayLogItem(
-                            RelayService.formatTime(System.currentTimeMillis()), localName, t("文件"),
+                            RelayService.formatTime(System.currentTimeMillis()), localName, t(R.string.relay_file),
                             RelayLogMode.SEND, pkg.noteCount, pkg.byteSize, RelayLogResult.PACKED, RelayChannel.FILE
                         )
                     )
                     refreshLogs()
                 } catch (e: Exception) {
-                    toast(t("导出失败：") + (e.message ?: ""))
+                    toast(t(R.string.relay_export_failed) + (e.message ?: ""))
                 }
             }
         }
@@ -402,7 +408,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
 
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
-            AppState.scope.launch {
+            vm.viewModelScope.launch {
                 try {
                     val text = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                         com.flownote.learning.model.DeviceService.readUriTextLimited(
@@ -410,24 +416,24 @@ fun RelayScreen(onGoReview: () -> Unit) {
                         )
                     }
                     if (text.isNullOrBlank()) {
-                        toast(t("读取文件失败"))
+                        toast(t(R.string.aicapability_failed_to_read_file))
                         return@launch
                     }
-                    val ok = AppState.applyIncomingRelayJson(text, RelayChannel.FILE)
+                    val ok = vm.applyIncomingRelayJson(text, RelayChannel.FILE)
                     refreshLogs()
                     refreshPackageInfo()
                     toast(
-                        if (ok) AppState.relayStatus.ifEmpty { t("已从 JSON 文件恢复接力包") }
-                        else t("导入失败：") + t("接力包数据异常，无法恢复，请重新发起接力")
+                        if (ok) vm.relayStatus.value.ifEmpty { t(R.string.relay_relay_package_restored_from_the_json_fil) }
+                        else t(R.string.relay_import_failed) + t(R.string.app_relay_package_data_is_corrupted_and_cann)
                     )
                 } catch (e: Exception) {
-                    toast(t("导入失败：") + (e.message ?: ""))
+                    toast(t(R.string.relay_import_failed) + (e.message ?: ""))
                 }
             }
         }
     }
 
-    LaunchedEffect(rev, AppState.dataRev, AppState.relayStatus) {
+    LaunchedEffect(rev, dataRev, relayStatus) {
         refreshLogs()
         refreshPackageInfo()
     }
@@ -489,31 +495,31 @@ fun RelayScreen(onGoReview: () -> Unit) {
 
     fun startRelay() {
         if (relayBusy) return
-        if (AppState.sessions.isEmpty()) {
-            toast(t("本机暂无会话，无法发起接力"))
+        if (vm.sessions.value.isEmpty()) {
+            toast(t(R.string.relay_no_sessions_on_this_device_cannot_send_r))
             return
         }
         relayBusy = true
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
-                val baseSessions = AppState.sessions
-                val activeIdSnapshot = AppState.activeId
-                val pkg = withContext(Dispatchers.Default) { RelayService.build(baseSessions, activeIdSnapshot) }
+                val baseSessions = vm.sessions.value
+                val activeIdSnapshot = vm.activeId.value
+                val pkg = withContext(Dispatchers.Default) { RelayService.build(baseSessions, activeIdSnapshot, vm.notesOffset.toLong()) }
                 val saved = RelayService.savePackage(pkg)
                 if (!saved) {
-                    toast(t("发起接力失败，请稍后重试"))
+                    toast(t(R.string.relay_failed_to_start_relay_please_try_again_l))
                     return@launch
                 }
                 val status = if (pkg.trimmed) {
-                    t("已打包（本机可接收）；笔记超 100KB：Wi-Fi 直连/局域网、蓝牙、本机、系统分享与 JSON 文件可传完整内容；NFC 仅传会话索引")
+                    t(R.string.relay_packed_receivable_locally_notes_over_100)
                 } else {
-                    t("接力包已生成；NFC 载荷超过 16KB 时会自动降级为仅会话索引")
+                    t(R.string.relay_relay_package_ready_it_falls_back_to_the)
                 }
-                AppState.updateRelayStatus(status)
-                AppState.updateContinueDevice("")
+                vm.updateRelayStatus(status)
+                vm.updateContinueDevice("")
                 RelayService.appendLog(
                     RelayLogItem(
-                        RelayService.formatTime(System.currentTimeMillis()), localName, t("其他设备"),
+                        RelayService.formatTime(System.currentTimeMillis()), localName, t(R.string.app_other_device),
                         RelayLogMode.SEND, pkg.noteCount, pkg.byteSize,
                         if (pkg.trimmed) RelayLogResult.TRIMMED else RelayLogResult.PACKED, RelayChannel.LOCAL
                     )
@@ -521,7 +527,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                 refreshLogs()
                 refreshPackageInfo()
             } catch (e: Exception) {
-                toast(t("发起接力失败，请稍后重试"))
+                toast(t(R.string.relay_failed_to_start_relay_please_try_again_l))
             } finally {
                 relayBusy = false
             }
@@ -531,11 +537,11 @@ fun RelayScreen(onGoReview: () -> Unit) {
     fun receiveRelay() {
         if (relayBusy) return
         relayBusy = true
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val pkg = RelayService.loadPackage()
                 if (pkg == null) {
-                    toast(t("请先发起接力，或接力包已过期"))
+                    toast(t(R.string.relay_send_a_relay_first_or_the_relay_package))
                     return@launch
                 }
                 var restoredOk = false
@@ -543,56 +549,56 @@ fun RelayScreen(onGoReview: () -> Unit) {
                 var syncOk = true
                 var saveFailed = false
                 try {
-                    AppState.withRelayLock {
+                    vm.withRelayLock {
                         val restored = withContext(Dispatchers.Default) { RelayService.restoreSessions(pkg) }
                         if (restored != null && restored.isNotEmpty()) {
-                            val baseSessions = AppState.sessions
+                            val baseSessions = vm.sessions.value
                             val merged = withContext(Dispatchers.Default) {
                                 RelayService.mergeSessions(baseSessions, restored, localName)
                             }
-                            val saved = StorageService.saveSessionsChecked(merged)
+                            val saved = SessionStore.save(merged)
                             if (!saved) {
                                 saveFailed = true
                             } else {
-                                AppState.updateSessions(merged)
+                                vm.updateSessions(merged)
                                 syncOk = ConfirmedNoteStore.syncFromSessions(merged)
-                                packageCleared = StorageService.putStringChecked(KEY_RELAY_PACKAGE, "")
+                                packageCleared = SettingsStore.putString(KEY_RELAY_PACKAGE, "")
                                 restoredOk = true
                             }
                         }
                     }
                 } catch (e: Exception) {
-                    toast(t("接力包数据异常，无法恢复，请重新发起接力"))
+                    toast(t(R.string.app_relay_package_data_is_corrupted_and_cann))
                     return@launch
                 }
                 if (saveFailed) {
-                    AppState.updateRelayStatus(t("接收失败：保存到本机失败，请稍后重试"))
-                    toast(t("接收失败：保存到本机失败，请稍后重试"))
+                    vm.updateRelayStatus(t(R.string.app_receive_failed_failed_to_save_locally_pl))
+                    toast(t(R.string.app_receive_failed_failed_to_save_locally_pl))
                     return@launch
                 }
-                if (RelayService.hasSession(AppState.sessions, pkg.sessionId)) AppState.updateActiveId(pkg.sessionId)
-                if (pkg.scrollOffset > 0) AppState.applyPendingScroll(pkg.scrollOffset.toInt())
-                AppState.updateContinueDevice(t("已在{0}接续", localName))
+                if (RelayService.hasSession(vm.sessions.value, pkg.sessionId)) vm.updateActiveId(pkg.sessionId)
+                if (pkg.scrollOffset > 0) vm.applyPendingScroll(pkg.scrollOffset.toInt())
+                vm.updateContinueDevice(t(R.string.app_continued_on_0, localName))
                 val status = when {
-                    restoredOk && packageCleared && !syncOk -> t("已恢复笔记，但确认库同步失败，请在笔记页重新确认")
-                    restoredOk && packageCleared -> t("已恢复 ") + pkg.noteCount + t(" 条笔记")
-                    restoredOk -> t("已恢复 {0} 条笔记，但接力包清除失败，请重新发起接力", pkg.noteCount.toString())
-                    else -> t("仅恢复会话标识（接力包未携带完整笔记）")
+                    restoredOk && packageCleared && !syncOk -> t(R.string.app_notes_restored_but_syncing_the_confirmed)
+                    restoredOk && packageCleared -> t(R.string.relay_restored_2) + pkg.noteCount + t(R.string.capture_notes)
+                    restoredOk -> t(R.string.relay_restored_0_notes_but_failed_to_clear_the, pkg.noteCount.toString())
+                    else -> t(R.string.relay_only_session_id_restored_relay_package_h)
                 }
-                AppState.updateRelayStatus(status)
+                vm.updateRelayStatus(status)
                 RelayService.appendLog(
                     RelayLogItem(
-                        RelayService.formatTime(System.currentTimeMillis()), t("本机"), localName,
+                        RelayService.formatTime(System.currentTimeMillis()), t(R.string.relay_this_device), localName,
                         RelayLogMode.RECEIVE, pkg.noteCount, pkg.byteSize,
                         if (restoredOk) RelayLogResult.RESTORED else RelayLogResult.ID_ONLY, RelayChannel.LOCAL
                     )
                 )
                 refreshLogs()
                 refreshPackageInfo()
-                AppState.refreshReviewWidget()
+                vm.refreshReviewWidget()
                 toast(status)
             } catch (e: Exception) {
-                toast(t("接收接力失败，请稍后重试"))
+                toast(t(R.string.relay_failed_to_receive_relay_please_try_again))
             } finally {
                 relayBusy = false
             }
@@ -600,7 +606,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
     }
 
     fun shareRelay() {
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             val pkg = ensureRelayPackage() ?: return@launch
             try {
                 val json = RelayService.toJson(pkg)
@@ -620,20 +626,20 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     clipData = ClipData.newRawUri("FlowNote Relay", uri)
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
-                context.startActivity(Intent.createChooser(send, t("分享接力包")))
+                context.startActivity(Intent.createChooser(send, t(R.string.relay_share_relay_package)))
             } catch (e: Exception) {
-                toast(t("发起接力失败，请稍后重试"))
+                toast(t(R.string.relay_failed_to_start_relay_please_try_again_l))
             }
         }
     }
 
     fun exportJson() {
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             val pkg = ensureRelayPackage() ?: return@launch
             try {
                 exportLauncher.launch("flownote_relay_" + System.currentTimeMillis() + ".json")
             } catch (e: Exception) {
-                toast(t("导出失败：") + (e.message ?: ""))
+                toast(t(R.string.relay_export_failed) + (e.message ?: ""))
             }
         }
     }
@@ -644,30 +650,30 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (p2pHosting || p2pSearching || p2pSendingAddr.isNotEmpty()) return
         p2pSupported = WifiDirectRelayChannel.isSupported(context)
         if (!p2pSupported) {
-            toast(t("当前设备不支持 Wi-Fi 直连"))
+            toast(t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
             return
         }
         if (!WifiDirectRelayChannel.isWifiEnabled(context)) {
-            toast(t("Wi-Fi 未开启，请先连接同一 Wi-Fi 或开启热点"))
+            toast(t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
             return
         }
         runWithPermissions(wifiRelayPermissions()) {
             p2pHosting = true
-            channelStatus = t("正在接收…")
+            channelStatus = t(R.string.relay_receiving)
             p2pHostJob?.cancel()
-            p2pHostJob = AppState.scope.launch {
+            p2pHostJob = vm.viewModelScope.launch {
                 try {
                     val res = WifiDirectRelayChannel.hostAndReceive(context, 120000) { status ->
-                        AppState.scope.launch { channelStatus = status }
+                        vm.viewModelScope.launch { channelStatus = status }
                     }
                     p2pHosting = false
                     channelStatus = res.message
                     if (res.ok) {
-                        val ok = AppState.applyIncomingRelayJson(res.payload, RelayChannel.WIFI, res.peer)
+                        val ok = vm.applyIncomingRelayJson(res.payload, RelayChannel.WIFI, res.peer)
                         refreshLogs()
                         refreshPackageInfo()
-                        toast(if (ok) AppState.relayStatus.ifEmpty { res.message } else t("接力包数据异常，无法恢复，请重新发起接力"))
-                    } else if (res.message.isNotBlank() && !res.message.contains(t("已取消"))) {
+                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and_cann))
+                    } else if (res.message.isNotBlank() && !res.message.contains(t(R.string.relay_cancelled))) {
                         toast(res.message)
                     }
                 } finally {
@@ -682,24 +688,24 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (p2pSearching || p2pHosting || p2pSendingAddr.isNotEmpty()) return
         p2pSupported = WifiDirectRelayChannel.isSupported(context)
         if (!p2pSupported) {
-            toast(t("当前设备不支持 Wi-Fi 直连"))
+            toast(t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
             return
         }
         if (!WifiDirectRelayChannel.isWifiEnabled(context)) {
-            toast(t("Wi-Fi 未开启，请先连接同一 Wi-Fi 或开启热点"))
+            toast(t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
             return
         }
         runWithPermissions(wifiRelayPermissions()) {
             p2pSearching = true
             p2pPeers = emptyList()
-            channelStatus = t("正在搜索附近设备…")
-            AppState.scope.launch {
+            channelStatus = t(R.string.relay_searching_for_nearby_devices)
+            vm.viewModelScope.launch {
                 val peers = WifiDirectRelayChannel.discoverPeers(context, 8000)
                 p2pPeers = peers
                 p2pSearching = false
-                channelStatus = if (peers.isEmpty()) t("未发现可用的 Wi-Fi 直连设备")
-                else t("已发现 {0} 台设备，点击发送", peers.size.toString())
-                if (peers.isEmpty()) toast(t("未发现可用的 Wi-Fi 直连设备"))
+                channelStatus = if (peers.isEmpty()) t(R.string.relay_no_wi_fi_direct_devices_found)
+                else t(R.string.relay_found_0_devices_tap_to_send, peers.size.toString())
+                if (peers.isEmpty()) toast(t(R.string.relay_no_wi_fi_direct_devices_found))
             }
         }
     }
@@ -708,13 +714,13 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (blockIfOtherChannel("p2p")) return
         if (p2pSendingAddr.isNotEmpty() || p2pHosting || p2pSearching) return
         if (!WifiDirectRelayChannel.isWifiEnabled(context)) {
-            toast(t("Wi-Fi 未开启，请先连接同一 Wi-Fi 或开启热点"))
+            toast(t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
             return
         }
         runWithPermissions(wifiRelayPermissions()) {
-            AppState.scope.launch {
+            vm.viewModelScope.launch {
                 p2pSendingAddr = peer.address
-                channelStatus = t("正在发送…")
+                channelStatus = t(R.string.relay_sending)
                 try {
                     val pkg = ensureRelayPackage() ?: return@launch
                     val res = WifiDirectRelayChannel.connectAndSend(context, peer.address, peer.name, RelayService.toJson(pkg))
@@ -743,21 +749,21 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (wifiHosting || wifiSearching || wifiSending) return
         runWithPermissions(wifiRelayPermissions()) {
             wifiHosting = true
-            channelStatus = t("正在接收…")
+            channelStatus = t(R.string.relay_receiving)
             wifiHostJob?.cancel()
-            wifiHostJob = AppState.scope.launch {
+            wifiHostJob = vm.viewModelScope.launch {
                 try {
                     val res = WifiRelayChannel.hostAndReceive(context, 120000) { status ->
-                        AppState.scope.launch { channelStatus = status }
+                        vm.viewModelScope.launch { channelStatus = status }
                     }
                     wifiHosting = false
                     channelStatus = res.message
                     if (res.ok) {
-                        val ok = AppState.applyIncomingRelayJson(res.payload, RelayChannel.WIFI, res.peer)
+                        val ok = vm.applyIncomingRelayJson(res.payload, RelayChannel.WIFI, res.peer)
                         refreshLogs()
                         refreshPackageInfo()
-                        toast(if (ok) AppState.relayStatus.ifEmpty { res.message } else t("接力包数据异常，无法恢复，请重新发起接力"))
-                    } else if (res.message.isNotBlank() && !res.message.contains(t("已取消"))) {
+                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and_cann))
+                    } else if (res.message.isNotBlank() && !res.message.contains(t(R.string.relay_cancelled))) {
                         toast(res.message)
                     }
                 } finally {
@@ -773,14 +779,14 @@ fun RelayScreen(onGoReview: () -> Unit) {
         runWithPermissions(wifiRelayPermissions()) {
             wifiSearching = true
             wifiPeers = emptyList()
-            channelStatus = t("正在搜索同一 Wi-Fi 下的主机…")
-            AppState.scope.launch {
+            channelStatus = t(R.string.relay_searching_for_hosts_on_the_same_wi_fi)
+            vm.viewModelScope.launch {
                 val peers = WifiRelayChannel.discoverHosts(context, 6000)
                 wifiPeers = peers
                 wifiSearching = false
-                channelStatus = if (peers.isEmpty()) t("未发现可用的 Wi-Fi 主机")
-                else t("已发现 {0} 台主机，点击发送", peers.size.toString())
-                if (peers.isEmpty()) toast(t("未发现可用的 Wi-Fi 主机"))
+                channelStatus = if (peers.isEmpty()) t(R.string.relay_no_wi_fi_host_found)
+                else t(R.string.relay_found_0_hosts_tap_to_send, peers.size.toString())
+                if (peers.isEmpty()) toast(t(R.string.relay_no_wi_fi_host_found))
             }
         }
     }
@@ -789,9 +795,9 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (blockIfOtherChannel("wifi")) return
         if (wifiSending || wifiHosting || wifiSearching) return
         runWithPermissions(wifiRelayPermissions()) {
-            AppState.scope.launch {
+            vm.viewModelScope.launch {
                 wifiSending = true
-                channelStatus = t("正在通过 Wi-Fi 发送…")
+                channelStatus = t(R.string.relay_sending_via_wi_fi)
                 try {
                     val pkg = ensureRelayPackage() ?: return@launch
                     val res = WifiRelayChannel.sendTo(context, peer, RelayService.toJson(pkg))
@@ -819,21 +825,21 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (btReceiving) return
         runWithPermissions(bluetoothRelayPermissions()) {
             btReceiving = true
-            channelStatus = t("正在接收…")
+            channelStatus = t(R.string.relay_receiving)
             btReceiveJob?.cancel()
-            btReceiveJob = AppState.scope.launch {
+            btReceiveJob = vm.viewModelScope.launch {
                 try {
                     val res = BluetoothRelayChannel.listenAndReceive(context, 120000) { status ->
-                        AppState.scope.launch { channelStatus = status }
+                        vm.viewModelScope.launch { channelStatus = status }
                     }
                     btReceiving = false
                     channelStatus = res.message
                     if (res.ok) {
-                        val ok = AppState.applyIncomingRelayJson(res.payload, RelayChannel.BLUETOOTH, res.peer)
+                        val ok = vm.applyIncomingRelayJson(res.payload, RelayChannel.BLUETOOTH, res.peer)
                         refreshLogs()
                         refreshPackageInfo()
-                        toast(if (ok) AppState.relayStatus.ifEmpty { res.message } else t("接力包数据异常，无法恢复，请重新发起接力"))
-                    } else if (res.message.isNotBlank() && !res.message.contains(t("已取消"))) {
+                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and_cann))
+                    } else if (res.message.isNotBlank() && !res.message.contains(t(R.string.relay_cancelled))) {
                         toast(res.message)
                     }
                 } finally {
@@ -847,9 +853,9 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (blockIfOtherChannel("bt")) return
         if (btSendingAddr.isNotEmpty()) return
         runWithPermissions(bluetoothRelayPermissions()) {
-            AppState.scope.launch {
+            vm.viewModelScope.launch {
                 btSendingAddr = peer.address
-                channelStatus = t("正在通过蓝牙发送…")
+                channelStatus = t(R.string.relay_sending_via_bluetooth)
                 try {
                     val pkg = ensureRelayPackage() ?: return@launch
                     val res = BluetoothRelayChannel.connectAndSend(context, peer.address, RelayService.toJson(pkg))
@@ -876,7 +882,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
     fun toggleNfc() {
         val activity = context.findActivity()
         if (activity == null) {
-            toast(t("页面上下文不可用，请重试"))
+            toast(t(R.string.relay_page_context_unavailable_please_try_agai))
             return
         }
         if (nfcOn) {
@@ -885,26 +891,26 @@ fun RelayScreen(onGoReview: () -> Unit) {
             nfcOn = false
             nfcWriting = false
             nfcPendingMessage = null
-            nfcStatus = t("NFC 已关闭")
+            nfcStatus = t(R.string.relay_nfc_disabled)
             return
         }
         if (blockIfOtherChannel("nfc")) return
         nfcSupported = NfcRelayChannel.isSupported(context)
         nfcEnabled = NfcRelayChannel.isEnabled(context)
         if (!nfcSupported) {
-            toast(t("当前设备不支持 NFC"))
+            toast(t(R.string.relay_nfc_is_not_supported_on_this_device))
             return
         }
         if (!nfcEnabled) {
-            toast(t("NFC 未开启，请在系统设置中开启 NFC"))
+            toast(t(R.string.relay_nfc_is_off_enable_nfc_in_system_settings))
             return
         }
         nfcStarting = true
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val pkg = ensureRelayPackage()
                 if (pkg == null) {
-                    toast(t("请先发起接力，再开启 NFC 碰一碰"))
+                    toast(t(R.string.relay_start_a_relay_first_then_enable_nfc_tap))
                     return@launch
                 }
                 val full = RelayService.toJson(pkg)
@@ -915,11 +921,11 @@ fun RelayScreen(onGoReview: () -> Unit) {
                 if (readerOk) {
                     nfcOn = true
                     nfcWriting = false
-                    nfcStatus = if (truncated) t("NFC 仅传递会话索引（完整内容请用 Wi-Fi / 蓝牙 / 分享）")
-                    else t("NFC 碰一碰已就绪：两台设备背靠背贴合即可传递接力包")
+                    nfcStatus = if (truncated) t(R.string.relay_nfc_carries_session_index_only_use_wi_fi)
+                    else t(R.string.relay_nfc_tap_is_ready_hold_two_devices_back_t)
                 } else {
                     NfcRelayChannel.disableHce()
-                    toast(t("当前设备不支持 NFC"))
+                    toast(t(R.string.relay_nfc_is_not_supported_on_this_device))
                 }
             } finally {
                 nfcStarting = false
@@ -930,41 +936,41 @@ fun RelayScreen(onGoReview: () -> Unit) {
     fun writeNfcTag() {
         val activity = context.findActivity()
         if (activity == null) {
-            toast(t("页面上下文不可用，请重试"))
+            toast(t(R.string.relay_page_context_unavailable_please_try_agai))
             return
         }
         if (blockIfOtherChannel("nfc")) return
         nfcSupported = NfcRelayChannel.isSupported(context)
         nfcEnabled = NfcRelayChannel.isEnabled(context)
         if (!nfcSupported) {
-            toast(t("当前设备不支持 NFC"))
+            toast(t(R.string.relay_nfc_is_not_supported_on_this_device))
             return
         }
         if (!nfcEnabled) {
-            toast(t("NFC 未开启，请在系统设置中开启 NFC"))
+            toast(t(R.string.relay_nfc_is_off_enable_nfc_in_system_settings))
             return
         }
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             val pkg = ensureRelayPackage() ?: return@launch
             val payload = NfcRelayChannel.payloadForPackage(pkg)
             val message = NfcRelayChannel.buildNdefMessage(payload)
             if (message == null) {
-                toast(t("NFC 仅传递会话索引（完整内容请用 Wi-Fi / 蓝牙 / 分享）"))
+                toast(t(R.string.relay_nfc_carries_session_index_only_use_wi_fi))
                 return@launch
             }
             // 写入标签前先关闭 HCE 载荷，避免 UI 已进入写标签状态但旧载荷仍可被读取。
             NfcRelayChannel.disableHce()
             nfcPendingMessage = message
             val ok = NfcRelayChannel.enableWriter(activity, message) { _, msg ->
-                AppState.scope.launch { finishNfcWrite(msg) }
+                vm.viewModelScope.launch { finishNfcWrite(msg) }
             }
             if (ok) {
                 nfcWriting = true
                 nfcOn = false
-                nfcStatus = t("正在等待写入 NFC 标签…")
+                nfcStatus = t(R.string.relay_waiting_for_an_nfc_tag_to_write)
             } else {
                 nfcPendingMessage = null
-                toast(t("当前设备不支持 NFC"))
+                toast(t(R.string.relay_nfc_is_not_supported_on_this_device))
             }
         }
     }
@@ -989,7 +995,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
             CardBox {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
                     TagChip(
-                        if (currentSession.course.isNotEmpty()) currentSession.course else t("当前会话"),
+                        if (currentSession.course.isNotEmpty()) currentSession.course else t(R.string.relay_current_session),
                         c.primary, c.primaryLight, Modifier.padding(end = 8.dp)
                     )
                     Spacer(Modifier.weight(1f))
@@ -1005,12 +1011,12 @@ fun RelayScreen(onGoReview: () -> Unit) {
                 }
                 Text(currentSession.title, style = MaterialTheme.typography.titleLarge, color = c.text, modifier = Modifier.fillMaxWidth())
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                    Text(t("笔记 ") + currentSession.noteCount(), style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
+                    Text(t(R.string.relay_notes) + currentSession.noteCount(), style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
                     Text(" · ", style = MaterialTheme.typography.bodySmall, color = c.textHint)
-                    Text(t("存疑 ") + currentSession.doubtCount(), style = MaterialTheme.typography.bodySmall, color = c.warning)
+                    Text(t(R.string.relay_doubts) + currentSession.doubtCount(), style = MaterialTheme.typography.bodySmall, color = c.warning)
                 }
                 Text(
-                    t("源自笔记所选内容"),
+                    t(R.string.relay_from_the_content_selected_in_notes),
                     style = MaterialTheme.typography.labelSmall,
                     color = c.textHint,
                     modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
@@ -1043,13 +1049,13 @@ fun RelayScreen(onGoReview: () -> Unit) {
 
             // ===== 多通道接力（直接替换原来的发起/接收按钮）=====
             CardBox {
-                Text(t("多通道接力"), style = androidx.compose.material3.MaterialTheme.typography.titleMedium, color = c.text)
+                Text(t(R.string.relay_multi_channel_relay), style = androidx.compose.material3.MaterialTheme.typography.titleMedium, color = c.text)
                 Text(
-                    t("选择或搜索附近设备，不区分手机/平板/电脑"),
+                    t(R.string.relay_pick_or_discover_nearby_devices_phone_ta),
                     style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp)
                 )
                 Text(
-                    t("接收端先开启，发送端再搜索并点击发送"),
+                    t(R.string.relay_start_receiving_first_then_discover_and),
                     style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                 )
 
@@ -1061,24 +1067,24 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         TagChip("Wi-Fi Direct", c.onPrimary, c.primary)
                         Text(
-                            t("Wi-Fi 直连（无需路由器）"), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.padding(start = 8.dp)
+                            t(R.string.relay_wi_fi_direct_no_router_needed), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.padding(start = 8.dp)
                         )
                     }
                     if (!p2pSupported) {
-                        Text(t("当前设备不支持 Wi-Fi 直连"), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
+                        Text(t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
                     } else {
                         Spacer(Modifier.height(10.dp))
                         Row(modifier = Modifier.fillMaxWidth()) {
                             val p2pBusy = p2pHosting || p2pSearching || p2pSendingAddr.isNotEmpty() || otherChannelActive("p2p")
                             FlowButton(
-                                t("Wi-Fi 直连接收"), { startP2pHost() }, modifier = Modifier.weight(1f),
+                                t(R.string.relay_wi_fi_direct_receive), { startP2pHost() }, modifier = Modifier.weight(1f),
                                 height = 42.dp, fontSize = 11, enabled = !p2pBusy,
                                 bg = if (p2pHosting) c.primaryLight else c.card,
                                 fg = if (p2pHosting) c.primary else c.textSecondary, borderColor = c.divider
                             )
                             Spacer(Modifier.width(8.dp))
                             FlowButton(
-                                t("Wi-Fi 直连发送"), { discoverP2p() }, modifier = Modifier.weight(1f),
+                                t(R.string.relay_wi_fi_direct_send), { discoverP2p() }, modifier = Modifier.weight(1f),
                                 height = 42.dp, fontSize = 11, enabled = !p2pBusy,
                                 bg = c.primaryLight, fg = c.onPrimaryLight
                             )
@@ -1088,7 +1094,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     SmallLoading(size = 16.dp)
                                     Text(
-                                        if (p2pHosting) t("等待中…") else t("正在搜索…"),
+                                        if (p2pHosting) t(R.string.relay_waiting) else t(R.string.relay_searching),
                                         style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(start = 8.dp)
                                     )
                                 }
@@ -1110,7 +1116,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                                     Text(peer.address, style = MaterialTheme.typography.labelSmall, color = c.textHint)
                                 }
                                 FlowButton(
-                                    if (p2pSendingAddr == peer.address) t("正在发送…") else t("发送"),
+                                    if (p2pSendingAddr == peer.address) t(R.string.relay_sending) else t(R.string.relay_send),
                                     { sendP2p(peer) }, height = 34.dp, fontSize = 11,
                                     enabled = p2pSendingAddr.isEmpty() && !p2pHosting && !p2pSearching && !otherChannelActive("p2p")
                                 )
@@ -1125,23 +1131,23 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.largeIncreased).background(c.inputBg).padding(14.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                        TagChip(t("Wi-Fi"), c.onPrimaryLight, c.primaryLight)
+                        TagChip(t(R.string.relay_wi_fi), c.onPrimaryLight, c.primaryLight)
                         Text(
-                            t("同一 Wi-Fi 局域网"), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.padding(start = 8.dp)
+                            t(R.string.relay_same_wi_fi_lan), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.padding(start = 8.dp)
                         )
                     }
                     Spacer(Modifier.height(10.dp))
                     Row(modifier = Modifier.fillMaxWidth()) {
                         val wifiBusy = wifiHosting || wifiSearching || wifiSending || otherChannelActive("wifi")
                         FlowButton(
-                            t("Wi-Fi 接收（本机作主机）"), { startWifiHost() }, modifier = Modifier.weight(1f),
+                            t(R.string.relay_wi_fi_receive_host), { startWifiHost() }, modifier = Modifier.weight(1f),
                             height = 42.dp, fontSize = 11, enabled = !wifiBusy,
                             bg = if (wifiHosting) c.primaryLight else c.card,
                             fg = if (wifiHosting) c.primary else c.textSecondary, borderColor = c.divider
                         )
                         Spacer(Modifier.width(8.dp))
                         FlowButton(
-                            t("Wi-Fi 发送（发现主机）"), { discoverWifi() }, modifier = Modifier.weight(1f),
+                            t(R.string.relay_wi_fi_send_discover_host), { discoverWifi() }, modifier = Modifier.weight(1f),
                             height = 42.dp, fontSize = 11, enabled = !wifiBusy,
                             bg = c.primaryLight, fg = c.onPrimaryLight
                         )
@@ -1151,7 +1157,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 SmallLoading(size = 16.dp)
                                 Text(
-                                    if (wifiHosting) t("等待中…") else if (wifiSearching) t("正在搜索…") else t("正在发送…"),
+                                    if (wifiHosting) t(R.string.relay_waiting) else if (wifiSearching) t(R.string.relay_searching) else t(R.string.relay_sending),
                                     style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(start = 8.dp)
                                 )
                             }
@@ -1173,7 +1179,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                                 Text(peer.host + ":" + peer.port, style = MaterialTheme.typography.labelSmall, color = c.textHint)
                             }
                             FlowButton(
-                                t("发送"), { sendWifi(peer) }, height = 34.dp, fontSize = 11,
+                                t(R.string.relay_send), { sendWifi(peer) }, height = 34.dp, fontSize = 11,
                                 enabled = !wifiSending && !wifiHosting && !wifiSearching && !otherChannelActive("wifi")
                             )
                         }
@@ -1186,30 +1192,30 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.largeIncreased).background(c.inputBg).padding(14.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                        TagChip(t("蓝牙"), c.onPrimaryLight, c.primaryLight)
+                        TagChip(t(R.string.relay_bluetooth), c.onPrimaryLight, c.primaryLight)
                         Text(
-                            t("已配对设备直传"), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.padding(start = 8.dp)
+                            t(R.string.relay_paired_devices_direct), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.padding(start = 8.dp)
                         )
                     }
                     if (!btSupported) {
-                        Text(t("当前设备不支持蓝牙"), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
+                        Text(t(R.string.relaychannel_bluetooth_is_not_supported_on_this_devic), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
                     } else if (!btEnabled) {
-                        Text(t("蓝牙未开启，请先开启蓝牙"), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
+                        Text(t(R.string.relaychannel_bluetooth_is_off_enable_bluetooth_first), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
                     } else {
                         if (btLocalName.isNotEmpty()) {
-                            Text(t("本机蓝牙名称：{0}", btLocalName), style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(top = 6.dp))
+                            Text(t(R.string.relay_local_bluetooth_name_0, btLocalName), style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(top = 6.dp))
                         }
                         Spacer(Modifier.height(10.dp))
                         Row(modifier = Modifier.fillMaxWidth()) {
                             FlowButton(
-                                t("蓝牙接收（等待连接）"), { startBtReceive() }, modifier = Modifier.weight(1f),
+                                t(R.string.relay_bluetooth_receive_wait), { startBtReceive() }, modifier = Modifier.weight(1f),
                                 height = 42.dp, fontSize = 11, enabled = !btReceiving && !otherChannelActive("bt"),
                                 bg = if (btReceiving) c.primaryLight else c.card,
                                 fg = if (btReceiving) c.primary else c.textSecondary, borderColor = c.divider
                             )
                             Spacer(Modifier.width(8.dp))
                             FlowButton(
-                                t("刷新设备"), { runWithPermissions(bluetoothRelayPermissions()) { refreshBluetoothInfo() } },
+                                t(R.string.relay_refresh_devices), { runWithPermissions(bluetoothRelayPermissions()) { refreshBluetoothInfo() } },
                                 modifier = Modifier.weight(1f), height = 42.dp, fontSize = 11,
                                 enabled = !otherChannelActive("bt"),
                                 bg = c.primaryLight, fg = c.onPrimaryLight
@@ -1219,7 +1225,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                             Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     SmallLoading(size = 16.dp)
-                                    Text(t("等待中…"), style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(start = 8.dp))
+                                    Text(t(R.string.relay_waiting), style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(start = 8.dp))
                                 }
                                 FlowWavyProgress(
                                     progress = null,
@@ -1231,7 +1237,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                         }
                         if (btDevices.isEmpty()) {
                             Text(
-                                t("未发现已配对的蓝牙设备，请先在系统蓝牙设置中配对"),
+                                t(R.string.relay_no_paired_bluetooth_devices_pair_them_in),
                                 style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp)
                             )
                         } else {
@@ -1245,7 +1251,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                                         Text(device.address, style = MaterialTheme.typography.labelSmall, color = c.textHint)
                                     }
                                     FlowButton(
-                                        if (btSendingAddr == device.address) t("正在发送…") else t("发送"),
+                                        if (btSendingAddr == device.address) t(R.string.relay_sending) else t(R.string.relay_send),
                                         { sendBt(device) }, height = 34.dp, fontSize = 11,
                                         enabled = btSendingAddr.isEmpty() && !otherChannelActive("bt")
                                     )
@@ -1263,18 +1269,18 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         TagChip("NFC", c.onPrimaryLight, c.primaryLight)
                         Text(
-                            t("碰一碰 / 标签"), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.padding(start = 8.dp)
+                            t(R.string.relay_tap_tags), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.padding(start = 8.dp)
                         )
                     }
                     if (!nfcSupported) {
-                        Text(t("当前设备不支持 NFC"), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
+                        Text(t(R.string.relay_nfc_is_not_supported_on_this_device), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
                     } else if (!nfcEnabled) {
-                        Text(t("NFC 未开启，请在系统设置中开启 NFC"), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
+                        Text(t(R.string.relay_nfc_is_off_enable_nfc_in_system_settings), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
                     } else {
                         Spacer(Modifier.height(10.dp))
                         Row(modifier = Modifier.fillMaxWidth()) {
                             FlowButton(
-                                if (nfcOn) t("关闭 NFC 碰一碰") else t("开启 NFC 碰一碰"), { toggleNfc() },
+                                if (nfcOn) t(R.string.relay_disable_nfc_tap) else t(R.string.relay_enable_nfc_tap), { toggleNfc() },
                                 modifier = Modifier.weight(1f), height = 42.dp, fontSize = 11,
                                 bg = if (nfcOn) c.primary else c.card, fg = if (nfcOn) c.onPrimary else c.textSecondary,
                                 borderColor = if (nfcOn) c.primary else c.divider,
@@ -1282,7 +1288,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                             )
                             Spacer(Modifier.width(8.dp))
                             FlowButton(
-                                if (nfcWriting) t("正在等待写入 NFC 标签…") else t("写入 NFC 标签"), { writeNfcTag() },
+                                if (nfcWriting) t(R.string.relay_waiting_for_an_nfc_tag_to_write) else t(R.string.relay_write_nfc_tag), { writeNfcTag() },
                                 modifier = Modifier.weight(1f), height = 42.dp, fontSize = 11,
                                 bg = c.primaryLight, fg = c.onPrimaryLight,
                                 enabled = !nfcWriting && !otherChannelActive("nfc")
@@ -1304,7 +1310,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
 
                 if (channelStatus.isNotEmpty()) {
                     Text(
-                        t("通道") + "：" + channelStatus,
+                        t(R.string.relay_channel) + "：" + channelStatus,
                         style = MaterialTheme.typography.bodySmall, color = c.accent, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
                     )
                 }
@@ -1313,18 +1319,18 @@ fun RelayScreen(onGoReview: () -> Unit) {
 
             // 分享 / 导出 / 导入（自动打包当前会话）
             FlowButton(
-                t("分享接力包"), { shareRelay() }, modifier = Modifier.fillMaxWidth(), height = 44.dp, fontSize = 13, bold = true,
+                t(R.string.relay_share_relay_package), { shareRelay() }, modifier = Modifier.fillMaxWidth(), height = 44.dp, fontSize = 13, bold = true,
                 bg = c.card, fg = c.primary, borderColor = c.divider, icon = Icons.Rounded.Share, iconSize = 16.dp
             )
             Spacer(Modifier.height(8.dp))
             Row(modifier = Modifier.fillMaxWidth()) {
                 FlowButton(
-                    t("导出 JSON 文件"), { exportJson() }, modifier = Modifier.weight(1f), height = 44.dp, fontSize = 13, bold = true,
+                    t(R.string.relay_export_json_file), { exportJson() }, modifier = Modifier.weight(1f), height = 44.dp, fontSize = 13, bold = true,
                     bg = c.primaryLight, fg = c.onPrimaryLight, icon = Icons.Rounded.Upload, iconSize = 16.dp
                 )
                 Spacer(Modifier.width(8.dp))
                 FlowButton(
-                    t("导入 JSON 文件"), { importLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) },
+                    t(R.string.relay_import_json_file), { importLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) },
                     modifier = Modifier.weight(1f), height = 44.dp, fontSize = 13, bold = true,
                     bg = c.accentLight, fg = c.onAccentLight, icon = Icons.Rounded.Download, iconSize = 16.dp
                 )
@@ -1334,10 +1340,10 @@ fun RelayScreen(onGoReview: () -> Unit) {
             if (logs.isNotEmpty()) {
                 CardBox {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-                        Text(t("接力记录"), style = androidx.compose.material3.MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.weight(1f))
+                        Text(t(R.string.relay_relay_history), style = androidx.compose.material3.MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.weight(1f))
                         if (logs.size > 3) {
                             FlowButton(
-                                if (showAllLogs) t("收起") else t("全部 ") + logs.size + t(" 条"),
+                                if (showAllLogs) t(R.string.apppanels_collapse) else t(R.string.relay_all) + logs.size + t(R.string.edgeskill_items),
                                 { showAllLogs = !showAllLogs }, bg = c.primaryLight, fg = c.onPrimaryLight,
                                 height = 32.dp, horizontalPadding = 10.dp
                             )
@@ -1360,8 +1366,8 @@ fun RelayScreen(onGoReview: () -> Unit) {
                                         .combinedClickable(
                                             onClick = {},
                                             onLongClick = { logDeleteTarget = item },
-                                            onClickLabel = t("查看接力记录"),
-                                            onLongClickLabel = t("删除接力记录"),
+                                            onClickLabel = t(R.string.relay_view_relay_log),
+                                            onLongClickLabel = t(R.string.relay_delete_relay_log),
                                             role = androidx.compose.ui.semantics.Role.Button
                                         )
                                         .padding(vertical = 7.dp)
@@ -1379,7 +1385,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                                     }
                                     Text(
                                         displayDevice(item.from) + " → " + displayDevice(item.to) +
-                                            " · " + item.noteCount + t(" 条") + " · " + item.byteSize + "B",
+                                            " · " + item.noteCount + t(R.string.edgeskill_items) + " · " + item.byteSize + "B",
                                         style = MaterialTheme.typography.bodySmall, color = c.textSecondary,
                                         maxLines = 1, overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.padding(start = 8.dp).weight(1f)
@@ -1392,7 +1398,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     }
                     if (logs.isNotEmpty()) {
                         Text(
-                            t("长按记录可删除，不影响已传输数据"),
+                            t(R.string.relay_long_press_an_entry_to_delete_it_transfe),
                             style = MaterialTheme.typography.labelSmall,
                             color = c.textHint,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
@@ -1405,22 +1411,22 @@ fun RelayScreen(onGoReview: () -> Unit) {
 
     logDeleteTarget?.let { target ->
         FlowDialog(
-            title = t("删除接力记录"),
-            message = t("仅删除这条记录，不会影响笔记与已传输数据。确定删除吗？"),
-            confirmText = t("删除"),
+            title = t(R.string.relay_delete_relay_log),
+            message = t(R.string.relay_this_only_deletes_this_log_entry_and_wil),
+            confirmText = t(R.string.capture_delete),
             onConfirm = {
                 logDeleteTarget = null
                 val index = logs.indexOf(target)
                 if (index >= 0) {
-                    AppState.scope.launch {
+                    vm.viewModelScope.launch {
                         val ok = RelayService.removeLogAt(index)
                         refreshLogs()
-                        toast(if (ok) t("接力记录已删除") else t("删除失败，请重试"))
+                        toast(if (ok) t(R.string.relay_relay_log_deleted) else t(R.string.relay_delete_failed_please_try_again))
                     }
                 }
             },
             onDismiss = { logDeleteTarget = null },
-            dismissText = t("取消"),
+            dismissText = t(R.string.apppanels_cancel),
             danger = true
         )
     }

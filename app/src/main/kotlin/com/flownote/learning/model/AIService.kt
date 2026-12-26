@@ -1,5 +1,7 @@
 package com.flownote.learning.model
 
+import com.flownote.learning.R
+
 object AIService {
     /** 静默补齐术语标签：只处理还没有标签的笔记，最多 30 条。 */
     suspend fun enrichTags(notes: List<NoteItem>, referenceTimestamp: Long? = null): Int {
@@ -66,7 +68,7 @@ object AIService {
     }
 
     /** 错题重练题目：在原子知识点题目基础上加上错题重练标识，由错题卡记录错误次数与错因。 */
-    fun makeMistakeQuestion(baseQuestion: String): String = t("错题重练：") + baseQuestion
+    fun makeMistakeQuestion(baseQuestion: String): String = t(R.string.ai_mistake_redo) + baseQuestion
 
     private fun splitPoints(text: String): List<String> {
         val parts = ArrayList<String>()
@@ -108,14 +110,14 @@ object AIService {
         if (terms.size >= 2) {
             val cloze = makeCloze(point, terms)
             if (cloze.isNotEmpty()) return cloze to "cloze"
-            return t("请对比「{0}」与「{1}」的含义、作用与联系。", terms[0], terms[1]) to "compare"
+            return t(R.string.ai_please_compare_the_meaning_role_and_conn, terms[0], terms[1]) to "compare"
         }
         if (terms.size == 1) {
             val term = terms[0]
             return when {
-                isDefinitionSentence(point) -> t("请解释「{0}」的含义", term) to "definition"
-                isProcessSentence(point) -> t("请简述「{0}」的步骤或过程", term) to "process"
-                else -> t("请说明「{0}」在这条笔记中的作用", term) to "function"
+                isDefinitionSentence(point) -> t(R.string.ai_please_explain_the_meaning_of_0, term) to "definition"
+                isProcessSentence(point) -> t(R.string.ai_briefly_describe_the_steps_or_process_of, term) to "process"
+                else -> t(R.string.ai_please_explain_the_role_of_0_in_this_not, term) to "function"
             }
         }
         return fallbackQuestion(point) to "fallback"
@@ -168,7 +170,7 @@ object AIService {
         }
         if (replaced < 2) return ""
         if (blanked.length > 120) blanked = blanked.take(120) + "…"
-        return t("请补全下列笔记中的空缺术语：") + blanked
+        return t(R.string.ai_please_fill_in_the_missing_terms_in_the) + blanked
     }
 
     private fun fallbackQuestion(text: String): String {
@@ -182,8 +184,8 @@ object AIService {
             }
         }
         if (isDefinitionSentence(first)) {
-            return t("请简述：{0} 的含义", stripDefinitionMarker(first))
+            return t(R.string.ai_please_briefly_describe_the_meaning_of_0, stripDefinitionMarker(first))
         }
-        return t("请复述并解释：") + first
+        return t(R.string.ai_please_retell_and_explain) + first
     }
 }

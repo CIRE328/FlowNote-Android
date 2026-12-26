@@ -1,8 +1,12 @@
 package com.flownote.learning.model
 
+import com.flownote.learning.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import com.flownote.learning.model.SettingsStore
 
 data class ReviewSchedule(
     var cardId: String = "",
@@ -15,7 +19,7 @@ data class ReviewSchedule(
 )
 
 object ReviewScheduler {
-    private const val KEY_SCHEDULE = "review_schedule_v1"
+    const val KEY_SCHEDULE = "review_schedule_v1"
     private const val DAY_MS = 24L * 60 * 60 * 1000
     private const val HOUR_MS = 60L * 60 * 1000
     /** 单张卡片复习间隔上限：365 天，避免连续评分导致排期无限增长或 Int 溢出。 */
@@ -29,64 +33,55 @@ object ReviewScheduler {
     )
 
     suspend fun loadAll(): Map<String, ReviewSchedule> {
-        val json = StorageService.getString(KEY_SCHEDULE, "")
+        val json = SettingsStore.getString(KEY_SCHEDULE, "")
         return withContext(Dispatchers.Default) { parseAll(json) }
     }
 
     fun parseAll(json: String, now: Long = System.currentTimeMillis()): Map<String, ReviewSchedule> {
         if (json.isEmpty()) return emptyMap()
-        return try {
-            val root = JSONObject(json)
-            val map = LinkedHashMap<String, ReviewSchedule>()
-            val maxDueAt = now + MAX_INTERVAL_DAYS.toLong() * DAY_MS
-            val keys = root.keys()
-            while (keys.hasNext()) {
-                val key = keys.next()
-                val o = root.optJSONObject(key) ?: continue
-                val rawEase = o.optDouble("ease", 2.5)
-                val ease = if (rawEase.isNaN() || rawEase.isInfinite()) 2.5 else rawEase.coerceIn(1.3, 2.8)
-                val rawInterval = o.optInt("intervalDays", 0)
-                val rawDueAt = o.optLong("dueAt", 0)
-                // 兼容旧版本遗留的超长排期：间隔限制在 365 天内，到期时间不超过 now + 365 天。
-                val dueAt = if (rawDueAt > maxDueAt) maxDueAt else rawDueAt
-                map[key] = ReviewSchedule(
-                    cardId = o.optString("cardId", key),
-                    repetitions = o.optInt("repetitions", 0).coerceAtLeast(0),
-                    intervalDays = rawInterval.coerceIn(0, MAX_INTERVAL_DAYS),
-                    ease = ease,
-                    dueAt = dueAt,
-                    lastReviewedAt = o.optLong("lastReviewedAt", 0),
-                    lapses = o.optInt("lapses", 0).coerceAtLeast(0)
-                )
-            }
-            map
-        } catch (e: Exception) {
-            emptyMap()
+        val root = parseJsonObject(json) ?: return emptyMap()
+        val map = LinkedHashMap<String, ReviewSchedule>()
+        val maxDueAt = now + MAX_INTERVAL_DAYS.toLong() * DAY_MS
+        for ((key, value) in root) {
+            val o = value as? JsonObject ?: continue
+            val ease = o.double("ease", 2.5).coerceIn(1.3, 2.8)
+            val rawInterval = o.int("intervalDays", 0)
+            val rawDueAt = o.long("dueAt", 0)
+            // 兼容旧版本遗留的超长排期：间隔限制在 365 天内，到期时间不超过 now + 365 天。
+            val dueAt = if (rawDueAt > maxDueAt) maxDueAt else rawDueAt
+            map[key] = ReviewSchedule(
+                cardId = o.string("cardId", key),
+                repetitions = o.int("repetitions", 0).coerceAtLeast(0),
+                intervalDays = rawInterval.coerceIn(0, MAX_INTERVAL_DAYS),
+                ease = ease,
+                dueAt = dueAt,
+                lastReviewedAt = o.long("lastReviewedAt", 0),
+                lapses = o.int("lapses", 0).coerceAtLeast(0)
+            )
         }
+        return map
     }
 
-    fun toJsonString(map: Map<String, ReviewSchedule>): String {
-        val root = JSONObject()
+    fun toJsonString(map: Map<String, ReviewSchedule>): String = buildJsonObject {
         for ((key, s) in map) {
-            val o = JSONObject()
-            o.put("cardId", s.cardId)
-            o.put("repetitions", s.repetitions)
-            o.put("intervalDays", s.intervalDays)
-            o.put("ease", s.ease)
-            o.put("dueAt", s.dueAt)
-            o.put("lastReviewedAt", s.lastReviewedAt)
-            o.put("lapses", s.lapses)
-            root.put(key, o)
+            put(key, buildJsonObject {
+                put("cardId", s.cardId)
+                put("repetitions", s.repetitions)
+                put("intervalDays", s.intervalDays)
+                put("ease", s.ease)
+                put("dueAt", s.dueAt)
+                put("lastReviewedAt", s.lastReviewedAt)
+                put("lapses", s.lapses)
+            })
         }
-        return root.toString()
-    }
+    }.toString()
 
     suspend fun saveAll(map: Map<String, ReviewSchedule>): Boolean {
         val json = withContext(Dispatchers.Default) { toJsonString(map) }
-        return StorageService.putStringChecked(KEY_SCHEDULE, json)
+        return SettingsStore.putString(KEY_SCHEDULE, json)
     }
 
-    suspend fun clear(): Boolean = StorageService.putStringChecked(KEY_SCHEDULE, "")
+    suspend fun clear(): Boolean = SettingsStore.putString(KEY_SCHEDULE, "")
 
     /** 笔记/会话被删除或撤销入库后清理对应复习进度（含多知识点卡 card-<id>-N 与错题卡 wrong-<id>*），避免残留污染画像。 */
     suspend fun purgeNoteStates(noteIds: List<String>): Boolean {
@@ -98,26 +93,16 @@ object ReviewScheduler {
         }
         var ok = true
         for (key in listOf("review_mastery", "review_counts_v1")) {
-            val raw = StorageService.getString(key, "")
+            val raw = SettingsStore.getString(key, "")
             if (raw.isBlank()) continue
-            try {
-                val o = JSONObject(raw)
-                var changed = false
-                val keys = ArrayList<String>()
-                val it = o.keys()
-                while (it.hasNext()) keys.add(it.next())
-                for (id in keys) {
-                    if (matches(id)) {
-                        o.remove(id)
-                        changed = true
-                    }
-                }
-                if (changed) {
-                    val next = if (o.length() == 0) "" else o.toString()
-                    if (!StorageService.putStringChecked(key, next)) ok = false
-                }
-            } catch (e: Exception) {
+            val o = parseJsonObject(raw)
+            if (o == null) {
                 ok = false
+                continue
+            }
+            val next = JsonObject(o.filterKeys { !matches(it) })
+            if (next.size != o.size) {
+                if (!SettingsStore.putString(key, if (next.isEmpty()) "" else next.toString())) ok = false
             }
         }
         val prevSchedules = loadAll()
@@ -134,26 +119,16 @@ object ReviewScheduler {
         if (valid.isEmpty()) return true
         var ok = true
         for (key in listOf("review_mastery", "review_counts_v1")) {
-            val raw = StorageService.getString(key, "")
+            val raw = SettingsStore.getString(key, "")
             if (raw.isBlank()) continue
-            try {
-                val o = JSONObject(raw)
-                var changed = false
-                val keys = ArrayList<String>()
-                val it = o.keys()
-                while (it.hasNext()) keys.add(it.next())
-                for (id in keys) {
-                    if (valid.contains(id)) {
-                        o.remove(id)
-                        changed = true
-                    }
-                }
-                if (changed) {
-                    val next = if (o.length() == 0) "" else o.toString()
-                    if (!StorageService.putStringChecked(key, next)) ok = false
-                }
-            } catch (e: Exception) {
+            val o = parseJsonObject(raw)
+            if (o == null) {
                 ok = false
+                continue
+            }
+            val next = JsonObject(o.filterKeys { !valid.contains(it) })
+            if (next.size != o.size) {
+                if (!SettingsStore.putString(key, if (next.isEmpty()) "" else next.toString())) ok = false
             }
         }
         val prevSchedules = loadAll()
@@ -216,21 +191,21 @@ object ReviewScheduler {
     fun isDue(dueAt: Long, now: Long): Boolean = dueAt <= 0 || dueAt <= now
 
     fun dueText(dueAt: Long, now: Long): String {
-        if (dueAt <= 0) return t("今日待复习")
+        if (dueAt <= 0) return t(R.string.review_due_today)
         val diff = dueAt - now
-        if (diff <= 0) return t("已到期")
+        if (diff <= 0) return t(R.string.review_due)
         val hours = Math.ceil(diff.toDouble() / HOUR_MS).toLong()
-        if (hours <= 1) return t("1 小时内")
-        if (hours <= 24) return t("{0} 小时后", hours.toString())
+        if (hours <= 1) return t(R.string.review_within_1_hour)
+        if (hours <= 24) return t(R.string.review_in_0_hours, hours.toString())
         val days = Math.round(diff.toDouble() / DAY_MS)
             .coerceIn(1L, MAX_INTERVAL_DAYS.toLong())
-        return t("{0} 天后", days.toString())
+        return t(R.string.review_in_0_days, days.toString())
     }
 
     fun intervalText(schedule: ReviewSchedule?): String {
         val days = schedule?.intervalDays?.coerceIn(0, MAX_INTERVAL_DAYS) ?: 0
-        if (schedule == null || days <= 0) return t("新卡")
-        if (days == 1) return t("间隔 1 天")
-        return t("间隔 {0} 天", days.toString())
+        if (schedule == null || days <= 0) return t(R.string.review_new_card)
+        if (days == 1) return t(R.string.review_interval_1_day)
+        return t(R.string.review_interval_0_days, days.toString())
     }
 }

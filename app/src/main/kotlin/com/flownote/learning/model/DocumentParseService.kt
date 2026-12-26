@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
+import com.flownote.learning.R
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException
 import com.tom_roush.pdfbox.text.PDFTextStripper
@@ -33,25 +34,25 @@ object DocumentParseService {
             "pdf" -> parsePdf(sandboxPath)
             "docx" -> parseOoxml(sandboxPath, "word/document.xml", "w:t", "docx")
             "pptx" -> parsePptxSlides(sandboxPath)
-            else -> DocumentParseResult(false, "", suffix, t("暂不支持的文档格式：") + suffix, false)
+            else -> DocumentParseResult(false, "", suffix, t(R.string.documentparse_unsupported_document_format) + suffix, false)
         }
     }
 
     private suspend fun parsePdf(path: String): DocumentParseResult {
         val file = File(path)
         if (!file.exists()) {
-            return DocumentParseResult(false, "", "pdf", t("PDF 解析失败（") + t("文件读取失败") + "）", false)
+            return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + t(R.string.documentparse_file_read_failed) + "）", false)
         }
         var doc: PDDocument? = null
         try {
             doc = try {
                 PDDocument.load(file)
             } catch (e: InvalidPasswordException) {
-                return DocumentParseResult(false, "", "pdf", t("PDF 解析失败（") + t("密码错误") + "）", false)
+                return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + t(R.string.documentparse_wrong_password) + "）", false)
             } catch (e: Exception) {
                 val msg = e.message ?: ""
-                val reason = if (msg.contains("password", true) || msg.contains("encrypt", true)) t("密码错误") else t("格式错误")
-                return DocumentParseResult(false, "", "pdf", t("PDF 解析失败（") + reason + "）", false)
+                val reason = if (msg.contains("password", true) || msg.contains("encrypt", true)) t(R.string.documentparse_wrong_password) else t(R.string.documentparse_format_error)
+                return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + reason + "）", false)
             }
             val count = doc.numberOfPages
             val textPageCount = Math.min(count, MAX_TEXT_PAGES)
@@ -72,13 +73,13 @@ object DocumentParseService {
             if (text.toString().trim().isNotEmpty()) {
                 var body: String = text.toString().trim()
                 if (count > textPageCount) {
-                    body += t("\n…（共 ") + count.toString() + t(" 页，仅解析前 ") + textPageCount.toString() + t(" 页）")
+                    body += t(R.string.documentparse_total) + count.toString() + t(R.string.documentparse_pages_only_first) + textPageCount.toString() + t(R.string.documentparse_pages_parsed)
                 }
-                var message = t("PDF 解析成功（") + textPageCount.toString() + t(" 页")
+                var message = t(R.string.documentparse_pdf_parsed_successfully) + textPageCount.toString() + t(R.string.documentparse_pages)
                 if (count > textPageCount) {
-                    message += t("，共 ") + count.toString() + t(" 页仅解析前 ") + textPageCount.toString() + t(" 页")
+                    message += t(R.string.documentparse_total_2) + count.toString() + t(R.string.documentparse_pages_only_first_2) + textPageCount.toString() + t(R.string.documentparse_pages)
                 }
-                if (failedPages > 0) message += "，" + failedPages.toString() + t(" 页提取失败已跳过")
+                if (failedPages > 0) message += "，" + failedPages.toString() + t(R.string.documentparse_pages_failed_pages_skipped)
                 message += "）"
                 return DocumentParseResult(true, body, "pdf", message, false)
             }
@@ -87,7 +88,7 @@ object DocumentParseService {
             doc = null
             return ocrPdfPages(path, count)
         } catch (e: Exception) {
-            return DocumentParseResult(false, "", "pdf", t("PDF 解析异常：") + (e.message ?: ""), false)
+            return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_error) + (e.message ?: ""), false)
         } finally {
             try {
                 doc?.close()
@@ -156,18 +157,18 @@ object DocumentParseService {
         }
         if (ocrText.toString().trim().isNotEmpty()) {
             var body: String = ocrText.toString().trim()
-            val msg = t("PDF 无文字层，已自动 OCR 识别（") + okPages.toString() + t(" 页") +
-                (if (failedPages > 0) t("，") + failedPages.toString() + t(" 页失败已跳过") else "") +
-                (if (pageCount > limit) t("，仅前 ") + limit.toString() + t(" 页") else "") + "）"
+            val msg = t(R.string.documentparse_pdf_has_no_text_layer_automatically_ocr) + okPages.toString() + t(R.string.documentparse_pages) +
+                (if (failedPages > 0) t(R.string.documentparse_kd01594) + failedPages.toString() + t(R.string.documentparse_failed_page_s_skipped) else "") +
+                (if (pageCount > limit) t(R.string.documentparse_first) + limit.toString() + t(R.string.documentparse_pages) else "") + "）"
             if (pageCount > limit) {
-                body += t("\n…（共 ") + pageCount.toString() + t(" 页，仅识别前 ") + limit.toString() + t(" 页）")
+                body += t(R.string.documentparse_total) + pageCount.toString() + t(R.string.documentparse_pages_only_first_3) + limit.toString() + t(R.string.documentparse_pages_parsed)
             }
             return DocumentParseResult(true, body, "pdf", msg, true)
         }
         val failMsg = if (ocrUnavailable) {
-            t("该 PDF 为扫描件/图片型，当前设备端侧 OCR 不可用，未能识别出文字")
+            t(R.string.documentparse_this_pdf_is_scanned_image_based_on_devic)
         } else {
-            t("该 PDF 为扫描件/图片型，端侧 OCR 未识别出文字（可能页面模糊或无文字）")
+            t(R.string.documentparse_this_pdf_is_scanned_image_based_on_devic_2)
         }
         return DocumentParseResult(false, "", "pdf", failMsg, true)
     }
@@ -207,14 +208,14 @@ object DocumentParseService {
     private suspend fun parseOoxml(path: String, entry: String, tag: String, kind: String): DocumentParseResult {
         return try {
             val xml = readZipEntry(path, entry)
-                ?: return DocumentParseResult(false, "", kind, t("文档正文过大，暂不支持解析"), false)
+                ?: return DocumentParseResult(false, "", kind, t(R.string.documentparse_document_body_too_large_parsing_not_supp), false)
             val text = extractParagraphs(xml, "w:p", tag)
             if (text.trim().isEmpty()) {
-                return DocumentParseResult(false, "", kind, t("未解析到正文文字（可能为纯图片/扫描件）"), false)
+                return DocumentParseResult(false, "", kind, t(R.string.documentparse_no_body_text_parsed_may_be_pure_images_s), false)
             }
-            DocumentParseResult(true, text, kind, kind + t(" 解析成功"), false)
+            DocumentParseResult(true, text, kind, kind + t(R.string.documentparse_parsed_successfully), false)
         } catch (e: Exception) {
-            DocumentParseResult(false, "", kind, kind + t(" 解析异常：") + (e.message ?: ""), false)
+            DocumentParseResult(false, "", kind, kind + t(R.string.documentparse_parsing_error) + (e.message ?: ""), false)
         }
     }
 
@@ -245,11 +246,11 @@ object DocumentParseService {
                 found++
             }
             if (text.trim().isEmpty()) {
-                return DocumentParseResult(false, "", "pptx", t("未解析到正文文字（可能为纯图片幻灯片）"), false)
+                return DocumentParseResult(false, "", "pptx", t(R.string.documentparse_no_body_text_parsed_may_be_pure_image_sl), false)
             }
-            DocumentParseResult(true, text.toString(), "pptx", t("PPT 解析成功（") + found.toString() + t(" 页）"), false)
+            DocumentParseResult(true, text.toString(), "pptx", t(R.string.documentparse_ppt_parsed_successfully) + found.toString() + t(R.string.documentparse_pages_parsed), false)
         } catch (e: Exception) {
-            DocumentParseResult(false, "", "pptx", t("PPT 解析异常：") + (e.message ?: ""), false)
+            DocumentParseResult(false, "", "pptx", t(R.string.documentparse_ppt_parsing_error) + (e.message ?: ""), false)
         }
     }
 

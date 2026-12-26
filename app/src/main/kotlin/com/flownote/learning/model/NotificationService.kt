@@ -35,9 +35,9 @@ object NotificationService {
         val existing = manager.getNotificationChannel(CHANNEL_ID)
         if (existing == null) {
             val channel = NotificationChannel(
-                CHANNEL_ID, t("复习提醒"), NotificationManager.IMPORTANCE_DEFAULT
+                CHANNEL_ID, t(R.string.notification_review_reminders), NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = t("FlowNote · 接力式 AI 学习流")
+                description = t(R.string.notification_flownote_relay_style_ai_learning_flow)
             }
             manager.createNotificationChannel(channel)
         } else if (existing.importance == NotificationManager.IMPORTANCE_NONE) {
@@ -62,9 +62,9 @@ object NotificationService {
             )
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_launcher_foreground)
-                .setContentTitle(t("复习提醒"))
-                .setContentText(t("你有 {0} 张复习卡待巩固", count.toString()))
-                .setSubText(t("FlowNote · 接力式 AI 学习流"))
+                .setContentTitle(t(R.string.notification_review_reminders))
+                .setContentText(t(R.string.notification_you_have_0_review_cards_to_consolidate, count.toString()))
+                .setSubText(t(R.string.notification_flownote_relay_style_ai_learning_flow))
                 .setAutoCancel(true)
                 .setContentIntent(pending)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)

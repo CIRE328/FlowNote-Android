@@ -1,6 +1,6 @@
 package com.flownote.learning.model
 
-import org.json.JSONObject
+import com.flownote.learning.R
 import java.util.Locale
 
 private data class DocVec(
@@ -31,7 +31,7 @@ object MaterialOrganizeService {
     ): OrganizeResult {
         val empty = emptyOrganizeResult()
         if (materials.isEmpty()) {
-            empty.error = t("资料库为空，请先添加资料")
+            empty.error = t(R.string.materialorganize_the_library_is_empty_add_materials_first)
             return empty
         }
         val profile = ProfileSnapshotStore.resolve(sessions)
@@ -40,9 +40,9 @@ object MaterialOrganizeService {
         val materialsText = describeMaterials(materials)
         val canCloud = LLMConfigService.isFeatureEnabled(config, LLM_FEATURE_MATERIAL_ORGANIZE)
         if (!canCloud) {
-            var reason = t("资料整理的云端调用已在详细功能设置中关闭")
-            if (!config.enabled) reason = t("云端大模型已关闭")
-            else if (!LLMConfigService.ready(config)) reason = t("在线大模型尚未配置好")
+            var reason = t(R.string.materialorganize_cloud_call_for_material_organizing_is_tu)
+            if (!config.enabled) reason = t(R.string.doubtdiscovery_cloud_llm_is_off)
+            else if (!LLMConfigService.ready(config)) reason = t(R.string.doubtdiscovery_online_llm_is_not_configured_yet)
             return localFallback(materials, profile, citation, dims, reason, "")
         }
         val query = buildQuery(materials, profile)
@@ -50,7 +50,7 @@ object MaterialOrganizeService {
         val search = WebSearchService.search(query, isCancelled)
         if (cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey)) {
             val canceled = emptyOrganizeResult()
-            canceled.error = t("请求已取消")
+            canceled.error = t(R.string.cloudllm_request_cancelled)
             canceled.cancelled = true
             return canceled
         }
@@ -59,10 +59,10 @@ object MaterialOrganizeService {
         val result = CloudLLMService.chat(bundle.messages, config, true, emptyList(), cancelKey)
         if (cancelKey.isNotEmpty() &&
             (CloudLLMService.isCancelled(cancelKey) || result.cancelled ||
-                (!result.ok && result.error == t("请求已取消")))
+                (!result.ok && result.error == t(R.string.cloudllm_request_cancelled)))
         ) {
             val canceled = emptyOrganizeResult()
-            canceled.error = t("请求已取消")
+            canceled.error = t(R.string.cloudllm_request_cancelled)
             canceled.cancelled = true
             return canceled
         }
@@ -71,11 +71,11 @@ object MaterialOrganizeService {
         }
         val parsed = parse(result.content, materials, citation, bundle.usedDimensions)
         if (!parsed.ok) {
-            return localFallback(materials, profile, citation, dims, t("模型返回内容无法解析"), search.reason)
+            return localFallback(materials, profile, citation, dims, t(R.string.materialorganize_model_response_could_not_be_parsed), search.reason)
         }
         val validCategorized = parsed.categories.count { it.name != "未分类" && it.itemIds.isNotEmpty() }
         if (validCategorized == 0 && materials.isNotEmpty()) {
-            return localFallback(materials, profile, citation, dims, t("模型返回内容无法解析"), search.reason)
+            return localFallback(materials, profile, citation, dims, t(R.string.materialorganize_model_response_could_not_be_parsed), search.reason)
         }
         // 归因以模型返回的 webUsed/sources 为准，并限定为本次实际检索命中的来源，避免“检索成功=已引用”。
         val modelUsedWeb = parseModelWebUsed(result.content)
@@ -98,26 +98,17 @@ object MaterialOrganizeService {
         return parsed
     }
 
-    private fun parseModelWebUsed(raw: String): Boolean {
-        return try {
-            JSONObject(cleanJson(raw)).optBoolean("webUsed", false)
-        } catch (e: Exception) {
-            false
-        }
-    }
+    private fun parseModelWebUsed(raw: String): Boolean =
+        parseJsonObject(cleanJson(raw))?.boolean("webUsed", false) ?: false
 
     private fun parseModelSources(raw: String): List<String> {
-        return try {
-            val arr = JSONObject(cleanJson(raw)).optJSONArray("sources") ?: return emptyList()
-            val out = ArrayList<String>()
-            for (i in 0 until arr.length()) {
-                val s = (arr.opt(i) as? String)?.trim() ?: continue
-                if (s.isNotEmpty()) out.add(s)
-            }
-            out
-        } catch (e: Exception) {
-            emptyList()
+        val arr = parseJsonObject(cleanJson(raw))?.array("sources") ?: return emptyList()
+        val out = ArrayList<String>()
+        for (s in arr.strings()) {
+            val trimmed = s.trim()
+            if (trimmed.isNotEmpty()) out.add(trimmed)
         }
+        return out
     }
 
     private fun describeMaterials(materials: List<MaterialItem>): String {
@@ -158,81 +149,70 @@ object MaterialOrganizeService {
     fun parse(raw: String, materials: List<MaterialItem>, citation: String, dims: List<String>): OrganizeResult {
         val result = emptyOrganizeResult()
         result.ok = true
-        result.source = t("云端生成")
+        result.source = t(R.string.doubtdiscovery_cloud_generated)
         result.citation = citation
         result.usedDimensions = dims
         val cleaned = cleanJson(raw)
-        val payload = try {
-            JSONObject(cleaned)
-        } catch (e: Exception) {
+        val payload = parseJsonObject(cleaned)
+        if (payload == null) {
             result.ok = false
             result.degraded = true
-            result.source = t("端侧关键词聚簇/抽取式摘要")
-            result.error = t("模型返回不是合法 JSON，已改用端侧规则分类")
+            result.source = t(R.string.materialorganize_on_device_keyword_clustering_extractive)
+            result.error = t(R.string.materialorganize_model_response_is_not_valid_json_fell_ba)
             return fillUncategorized(result, materials)
         }
         val knownIds = materials.map { it.id }
         val used = ArrayList<String>()
-        val rawCats = payload.optJSONArray("categories")
-        if (rawCats != null) {
-            var count = 0
-            for (i in 0 until rawCats.length()) {
-                if (count >= 6) break
-                val c = rawCats.optJSONObject(i) ?: continue
-                val name = (c.opt("name") as? String)?.trim() ?: ""
-                if (name.isEmpty()) continue
-                val ids = ArrayList<String>()
-                val rawIds = c.optJSONArray("itemIds")
-                if (rawIds != null) {
-                    for (j in 0 until rawIds.length()) {
-                        val id = rawIds.opt(j) as? String ?: continue
-                        if (knownIds.contains(id) && !used.contains(id) && !ids.contains(id)) {
-                            ids.add(id)
-                            used.add(id)
-                        }
-                    }
+        var count = 0
+        for (c in payload.array("categories")?.objects().orEmpty()) {
+            if (count >= 6) break
+            val name = c.stringStrictOrNull("name")?.trim() ?: ""
+            if (name.isEmpty()) continue
+            val ids = ArrayList<String>()
+            for (id in c.array("itemIds")?.strings().orEmpty()) {
+                if (knownIds.contains(id) && !used.contains(id) && !ids.contains(id)) {
+                    ids.add(id)
+                    used.add(id)
                 }
-                if (ids.isEmpty()) continue
-                val reason = (c.opt("reason") as? String)?.trim() ?: ""
-                val maxNameLen = maxCategoryNameLength()
-                result.categories.add(
-                    MaterialCategory(
-                        name = if (name.length > maxNameLen) name.take(maxNameLen) else name,
-                        itemIds = ids,
-                        reason = reason.ifEmpty { t("云端按画像偏好归类") }
-                    )
-                )
-                count++
             }
+            if (ids.isEmpty()) continue
+            val reason = c.stringStrictOrNull("reason")?.trim() ?: ""
+            val maxNameLen = maxCategoryNameLength()
+            result.categories.add(
+                MaterialCategory(
+                    name = if (name.length > maxNameLen) name.take(maxNameLen) else name,
+                    itemIds = ids,
+                    reason = reason.ifEmpty { t(R.string.materialorganize_organized_by_cloud_according_to_profile) }
+                )
+            )
+            count++
         }
-        val rawForeign = payload.optJSONArray("foreign")
+        val rawForeign = payload.array("foreign")
         if (rawForeign != null) {
             val foreignAllowed = materials.filter { it.lang == MaterialLang.EN || it.lang == MaterialLang.OTHER }.map { it.id }.toSet()
             val seenForeign = HashSet<String>()
-            for (i in 0 until rawForeign.length()) {
+            for (f in rawForeign.objects()) {
                 if (result.foreignNotes.size >= 6) break
-                val f = rawForeign.optJSONObject(i) ?: continue
-                val id = f.opt("itemId") as? String ?: continue
+                val id = f.stringStrictOrNull("itemId") ?: continue
                 // 仅接受确实标记为外文的资料，且同一资料只生成一次摘要。
                 if (!knownIds.contains(id) || id !in foreignAllowed || !seenForeign.add(id)) continue
-                val zh = (f.opt("zhSummary") as? String)?.trim() ?: ""
+                val zh = f.stringStrictOrNull("zhSummary")?.trim() ?: ""
                 if (zh.isEmpty()) continue
-                var line = t("【外文资料摘要 · 云端生成】") + id + "：" + (if (zh.length > 160) zh.take(160) else zh)
-                val rawTerms = f.optJSONArray("terms")
+                var line = t(R.string.materialorganize_foreign_material_summary_cloud_generated) + id + "：" + (if (zh.length > 160) zh.take(160) else zh)
+                val rawTerms = f.array("terms")
                 if (rawTerms != null) {
                     val pairs = ArrayList<String>()
                     var termIdx = 0
-                    for (j in 0 until rawTerms.length()) {
+                    for (term in rawTerms.objects()) {
                         if (termIdx >= 3) break
-                        val term = rawTerms.optJSONObject(j) ?: continue
-                        val en = (term.opt("en") as? String)?.trim() ?: ""
-                        val cn = (term.opt("zh") as? String)?.trim() ?: ""
+                        val en = term.stringStrictOrNull("en")?.trim() ?: ""
+                        val cn = term.stringStrictOrNull("zh")?.trim() ?: ""
                         if (en.isNotEmpty() && cn.isNotEmpty()) {
                             pairs.add("$en → $cn")
                             termIdx++
                         }
                     }
-                    if (pairs.isNotEmpty()) line += "\n" + t("术语对照：") + pairs.joinToString(t("；"))
+                    if (pairs.isNotEmpty()) line += "\n" + t(R.string.materialorganize_terminology) + pairs.joinToString(t(R.string.doubtdiscovery_k370f31))
                 }
                 result.foreignNotes.add(line)
             }
@@ -250,7 +230,7 @@ object MaterialOrganizeService {
                 MaterialCategory(
                     name = "未分类",
                     itemIds = rest,
-                    reason = t("模型未归类或返回了无效 id，由本机兜底归入「未分类」")
+                    reason = t(R.string.materialorganize_model_did_not_categorize_it_or_returned)
                 )
             )
         }
@@ -400,7 +380,7 @@ object MaterialOrganizeService {
     ): OrganizeResult {
         val result = emptyOrganizeResult()
         result.ok = true
-        result.source = t("端侧关键词聚簇/抽取式摘要")
+        result.source = t(R.string.materialorganize_on_device_keyword_clustering_extractive)
         result.degraded = true
         result.citation = citation
         result.usedDimensions = dims
@@ -445,7 +425,7 @@ object MaterialOrganizeService {
             var baseName = kw
             if (baseName.isEmpty()) {
                 val first = docs[members[0]].item
-                baseName = if (first.course.trim().isNotEmpty()) first.course.trim() else t("资料主题")
+                baseName = if (first.course.trim().isNotEmpty()) first.course.trim() else t(R.string.materialorganize_material_topic)
             }
             val maxCatLen = maxCategoryNameLength()
             var name = if (baseName.length > maxCatLen) baseName.take(maxCatLen) else baseName
@@ -458,18 +438,17 @@ object MaterialOrganizeService {
             }
             usedNames.add(name)
             val kwJoin = docs[members[0]].keywords.joinToString("、")
-            var catReason = t("端侧关键词聚簇：关键词「") + (if (kwJoin.isNotEmpty()) kwJoin else t("无")) + "」"
+            var catReason = t(R.string.materialorganize_on_device_keyword_clustering_keywords) + (if (kwJoin.isNotEmpty()) kwJoin else t(R.string.edgeskill_none)) + "」"
             catReason = if (members.size > 1) {
-                catReason + t(
-                    "；簇内 {0} 份资料 TF-IDF 余弦≥{1} 或 Jaccard≥{2}",
+                catReason + t(R.string.materialorganize_s_0_materials_in_cluster_with_tf_idf_cos,
                     members.size.toString(), CLUSTER_COSINE.toString(), CLUSTER_JACCARD.toString()
                 )
             } else {
-                catReason + t("；未发现相似资料，单独成类")
+                catReason + t(R.string.materialorganize_no_similar_materials_found_forming_its_o)
             }
             result.categories.add(MaterialCategory(name, validIds, catReason))
         }
-        val otherName = t("其他资料")
+        val otherName = t(R.string.materialorganize_other_materials)
         if (overflowIds.isNotEmpty()) {
             var merged = false
             for (c in result.categories) {
@@ -483,7 +462,7 @@ object MaterialOrganizeService {
                 result.categories.add(
                     MaterialCategory(
                         otherName, overflowIds,
-                        t("超出 6 个分类上限，按端侧聚簇结果并入「其他资料」")
+                        t(R.string.materialorganize_exceeds_the_6_category_limit_merged_into)
                     )
                 )
                 merged = true
@@ -491,7 +470,7 @@ object MaterialOrganizeService {
             if (!merged && result.categories.isNotEmpty()) {
                 val last = result.categories.last()
                 for (id in overflowIds) if (!last.itemIds.contains(id)) last.itemIds.add(id)
-                last.reason = last.reason + t("；另有超出上限的资料并入本类")
+                last.reason = last.reason + t(R.string.materialorganize_additional_materials_over_the_limit_were)
             }
         }
 
@@ -508,11 +487,11 @@ object MaterialOrganizeService {
                     val a = docs[i].item
                     val b = docs[j].item
                     result.duplicateHints.add(
-                        t("疑似重复资料：「") +
-                            (if (a.title.length > 14) a.title.take(14) + "…" else a.title) + t("」与「") +
+                        t(R.string.materialorganize_suspected_duplicate) +
+                            (if (a.title.length > 14) a.title.take(14) + "…" else a.title) + t(R.string.materialorganize_and) +
                             (if (b.title.length > 14) b.title.take(14) + "…" else b.title) +
-                            t("」相似度约 ") + pct.toString() + "%" +
-                            (if (sameTitle) t("（标题相同）") else "") + t("，建议核对是否重复。")
+                            t(R.string.materialorganize_similarity_about) + pct.toString() + "%" +
+                            (if (sameTitle) t(R.string.materialorganize_same_title) else "") + t(R.string.materialorganize_please_check_whether_they_are_duplicates)
                     )
                 }
             }
@@ -523,22 +502,21 @@ object MaterialOrganizeService {
             val summary = extractiveSummary(d)
             if (summary.isNotEmpty()) {
                 val title = if (d.item.title.length > 16) d.item.title.take(16) + "…" else d.item.title
-                result.summaries.add(t("【长文本抽取式摘要 · ") + title + "】" + summary)
+                result.summaries.add(t(R.string.materialorganize_long_text_extractive_summary) + title + "】" + summary)
             }
         }
 
         val foreignIds = materials.filter { it.lang == MaterialLang.EN || it.lang == MaterialLang.OTHER }.map { it.id }
         if (foreignIds.isNotEmpty()) {
             result.foreignNotes.add(
-                t(
-                    "检测到 {0} 份外文资料（id：{1}）。端侧不具备翻译能力，未生成中文译文；已提供端侧关键词与抽取式摘要，开启云端后可得到中文摘要与术语对照。",
+                t(R.string.materialorganize_detected_0_foreign_materials_id_1_on_dev,
                     foreignIds.size.toString(), foreignIds.joinToString("、")
                 )
             )
         }
-        result.error = t("云端未参与：") + reason + t("。以下为端侧") +
-            (if (nlpUsed) t("模型分词") else t("规则切词与停用词过滤")) +
-            t(" + TF-IDF 关键词聚簇与抽取式摘要，非生成式 AI 归纳。")
+        result.error = t(R.string.doubtdiscovery_cloud_not_involved) + reason + t(R.string.materialorganize_the_following_use_on_device) +
+            (if (nlpUsed) t(R.string.materialorganize_model_tokenization) else t(R.string.materialorganize_rule_based_tokenization_with_stop_word_f)) +
+            t(R.string.materialorganize_plus_tf_idf_keyword_clustering_and_extra)
         return fillUncategorized(result, materials)
     }
 }

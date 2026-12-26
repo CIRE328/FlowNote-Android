@@ -60,6 +60,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
@@ -82,19 +83,36 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.flownote.learning.R
 import com.flownote.learning.model.RelayService
 import com.flownote.learning.model.t
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-private val PAGE_TITLE_KEYS = listOf("学习采集", "结构化笔记", "资料与目标", "复习闭环", "学习者画像", "跨设备接力")
-private val TAB_LABEL_KEYS = listOf("采集", "笔记", "资料", "复习", "画像")
+private val PAGE_TITLE_RES = listOf(
+    R.string.main_learning_capture,
+    R.string.main_structured_notes,
+    R.string.main_materials_goals,
+    R.string.main_review_loop,
+    R.string.main_learner_profile,
+    R.string.apppanels_cross_device_relay
+)
+private val TAB_LABEL_RES = listOf(
+    R.string.capture_capture,
+    R.string.apppanels_notes,
+    R.string.main_materials,
+    R.string.review_review,
+    R.string.main_profile
+)
 
 @Composable
 fun MainScreen() {
     val c = flowColors()
     val view = LocalView.current
     val dark = isDarkFlow()
+    val vm: FlowNoteViewModel = viewModel()
     val haptics = rememberFlowHaptics()
     var currentTab by rememberSaveable { mutableStateOf(0) }
     var showRelay by rememberSaveable { mutableStateOf(false) }
@@ -104,7 +122,7 @@ fun MainScreen() {
     val fabBridge = remember { CaptureFabBridge() }
     var relayBackProgress by remember { mutableFloatStateOf(0f) }
     var lastPreviewUri by remember { mutableStateOf("") }
-    val previewUri = AppState.previewImageUri
+    val previewUri by vm.previewImageUri.collectAsState()
     LaunchedEffect(previewUri) {
         if (previewUri.isNotEmpty()) lastPreviewUri = previewUri
     }
@@ -132,7 +150,7 @@ fun MainScreen() {
     BackHandler(enabled = captureFabOpen) { captureFabOpen = false }
 
     // 全屏图片预览打开时，系统返回键只关闭预览并回到打开前的页面，不退出应用。
-    BackHandler(enabled = previewUri.isNotEmpty()) { AppState.previewImageUri = "" }
+    BackHandler(enabled = previewUri.isNotEmpty()) { vm.setPreviewImageUri("") }
     LaunchedEffect(currentPage) {
         if (currentPage != 0) captureFabOpen = false
     }
@@ -152,15 +170,15 @@ fun MainScreen() {
     fun selectTab(index: Int) {
         currentTab = index
         showRelay = false
-        if (index == 2) AppState.libraryEnterRev++
-        if (index == 4) AppState.profileEnterRev++
+        if (index == 2) vm.bumpLibraryEnterRev()
+        if (index == 4) vm.bumpProfileEnterRev()
     }
 
     fun openRelay() {
         showRelay = true
     }
 
-    val capturePageRequest = AppState.capturePageRequest
+    val capturePageRequest by vm.capturePageRequest.collectAsState()
     LaunchedEffect(capturePageRequest) {
         if (capturePageRequest > 0) {
             // 桌面小组件点击：显式跳转到采集页（Tab 0），并关闭接力浮层、菜单与面板
@@ -168,7 +186,7 @@ fun MainScreen() {
             showRelay = false
             panelType = null
             menuOpen = false
-            AppState.consumeCapturePageRequest()
+            vm.consumeCapturePageRequest()
         }
     }
 
@@ -216,7 +234,7 @@ fun MainScreen() {
                                     label = "topBarTitle"
                                 ) { page ->
                                     Text(
-                                        t(PAGE_TITLE_KEYS[page]),
+                                        t(PAGE_TITLE_RES[page]),
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -227,7 +245,7 @@ fun MainScreen() {
                                     FlowIconButton(onClick = { haptics.tick(); showRelay = false }) {
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                            contentDescription = t("返回"),
+                                            contentDescription = t(R.string.main_back),
                                             modifier = Modifier.size(24.dp)
                                         )
                                     }
@@ -238,7 +256,7 @@ fun MainScreen() {
                                     FlowIconButton(onClick = { haptics.tick(); openRelay() }) {
                                         Icon(
                                             imageVector = Icons.AutoMirrored.Rounded.Send,
-                                            contentDescription = t("跨设备接力"),
+                                            contentDescription = t(R.string.apppanels_cross_device_relay),
                                             modifier = Modifier.size(24.dp)
                                         )
                                     }
@@ -247,7 +265,7 @@ fun MainScreen() {
                                     FlowIconButton(onClick = { haptics.tick(); menuOpen = true }) {
                                         Icon(
                                             imageVector = Icons.Rounded.Menu,
-                                            contentDescription = t("更多菜单"),
+                                            contentDescription = t(R.string.main_more_menu),
                                             modifier = Modifier.size(24.dp)
                                         )
                                     }
@@ -256,10 +274,10 @@ fun MainScreen() {
                                         onDismissRequest = { menuOpen = false }
                                     ) {
                                         val items = listOf(
-                                            Triple("settings", t("设置"), Icons.Rounded.Settings),
-                                            Triple("tips", t("快速上手"), Icons.Rounded.Lightbulb),
-                                            Triple("help", t("功能说明"), Icons.Rounded.Info),
-                                            Triple("about", t("关于"), Icons.AutoMirrored.Rounded.HelpOutline)
+                                            Triple("settings", t(R.string.apppanels_settings), Icons.Rounded.Settings),
+                                            Triple("tips", t(R.string.apppanels_getting_started), Icons.Rounded.Lightbulb),
+                                            Triple("help", t(R.string.apppanels_features), Icons.Rounded.Info),
+                                            Triple("about", t(R.string.apppanels_about), Icons.AutoMirrored.Rounded.HelpOutline)
                                         )
                                         DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
                                             for ((index, item) in items.withIndex()) {
@@ -320,11 +338,11 @@ fun MainScreen() {
                                         ) { vec ->
                                             Icon(
                                                 imageVector = vec,
-                                                contentDescription = t(TAB_LABEL_KEYS[index])
+                                                contentDescription = t(TAB_LABEL_RES[index])
                                             )
                                         }
                                     },
-                                    label = { Text(t(TAB_LABEL_KEYS[index]), maxLines = 1) }
+                                    label = { Text(t(TAB_LABEL_RES[index]), maxLines = 1) }
                                 )
                             }
                         }
@@ -403,7 +421,7 @@ fun MainScreen() {
                 ) {
                     FullScreenImagePreview(
                         uri = shownPreviewUri,
-                        onClose = { AppState.previewImageUri = "" },
+                        onClose = { vm.setPreviewImageUri("") },
                         sharedTransitionScope = sharedScope,
                         animatedVisibilityScope = this@AnimatedVisibility
                     )
@@ -434,24 +452,25 @@ fun MainScreen() {
         }
     }
 
-    AppState.pendingRelayImport?.let { pending ->
-        val sourceLabel = RelayService.logChannelLabel(pending.channel).ifEmpty { t("外部来源") }
+    val pendingRelayImport by vm.pendingRelayImport.collectAsState()
+    pendingRelayImport?.let { pending ->
+        val sourceLabel = RelayService.logChannelLabel(pending.channel).ifEmpty { t(R.string.main_external_source) }
         FlowDialog(
-            title = t("收到接力包"),
-            message = t("来源：{0}；会话：{1}；笔记：{2} 条。是否导入并合并到本机？未确认前不会修改本机数据。",
+            title = t(R.string.main_relay_package_received),
+            message = t(R.string.main_source_0_session_1_notes_2_import_and_me,
                 sourceLabel,
-                pending.sessionTitle.ifEmpty { t("未命名会话") },
+                pending.sessionTitle.ifEmpty { t(R.string.main_untitled_session) },
                 pending.noteCount.toString()
             ),
-            confirmText = t("导入"),
+            confirmText = t(R.string.main_import),
             onConfirm = {
-                AppState.scope.launch {
-                    val ok = AppState.confirmPendingRelayImport()
-                    SnackbarManager.show(if (ok) AppState.relayStatus.ifEmpty { t("已导入接力包") } else t("接力包导入失败"))
+                vm.viewModelScope.launch {
+                    val ok = vm.confirmPendingRelayImport()
+                    SnackbarManager.show(if (ok) vm.relayStatus.value.ifEmpty { t(R.string.main_relay_package_imported) } else t(R.string.main_failed_to_import_relay_package))
                 }
             },
-            onDismiss = { AppState.dismissPendingRelayImport() },
-            dismissText = t("取消")
+            onDismiss = { vm.dismissPendingRelayImport() },
+            dismissText = t(R.string.apppanels_cancel)
         )
     }
 }

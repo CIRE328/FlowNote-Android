@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.provider.CalendarContract
 import androidx.core.content.ContextCompat
+import com.flownote.learning.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.TimeZone
@@ -25,10 +26,10 @@ object CalendarSyncService {
             ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_CALENDAR) == PackageManager.PERMISSION_GRANTED
 
     suspend fun addDailyPlans(context: Context, goalTitle: String, plans: List<DailyPlan>): CalendarSyncResult = withContext(Dispatchers.IO) {
-        if (plans.isEmpty()) return@withContext CalendarSyncResult(false, 0, t("没有可加入日程的每日计划"))
-        if (!hasPermission(context)) return@withContext CalendarSyncResult(false, 0, t("未获得日历权限"))
+        if (plans.isEmpty()) return@withContext CalendarSyncResult(false, 0, t(R.string.calendarsync_no_daily_plans_to_add_to_the_calendar))
+        if (!hasPermission(context)) return@withContext CalendarSyncResult(false, 0, t(R.string.calendarsync_calendar_permission_not_granted))
         val calendarId = findWritableCalendarId(context)
-            ?: return@withContext CalendarSyncResult(false, 0, t("无系统可用日历"), noCalendar = true)
+            ?: return@withContext CalendarSyncResult(false, 0, t(R.string.calendarsync_no_system_calendar_available), noCalendar = true)
         val resolver = context.contentResolver
         val timeZone = TimeZone.getDefault().id
         var inserted = 0
@@ -49,7 +50,7 @@ object CalendarSyncService {
                 }
                 val uri = resolver.insert(CalendarContract.Events.CONTENT_URI, values)
                 if (uri == null) {
-                    if (firstError.isEmpty()) firstError = t("加入系统日程失败")
+                    if (firstError.isEmpty()) firstError = t(R.string.calendarsync_failed_to_add_to_system_calendar)
                     continue
                 }
                 val eventId = try {
@@ -70,13 +71,13 @@ object CalendarSyncService {
                 }
                 inserted++
             } catch (e: Exception) {
-                if (firstError.isEmpty()) firstError = e.message ?: t("加入系统日程失败")
+                if (firstError.isEmpty()) firstError = e.message ?: t(R.string.calendarsync_failed_to_add_to_system_calendar)
             }
         }
         if (inserted > 0) {
-            CalendarSyncResult(true, inserted, t("已加入系统日程：{0} 项", inserted.toString()))
+            CalendarSyncResult(true, inserted, t(R.string.calendarsync_added_to_system_calendar_0_events, inserted.toString()))
         } else {
-            CalendarSyncResult(false, 0, firstError.ifEmpty { t("加入系统日程失败，请重试") })
+            CalendarSyncResult(false, 0, firstError.ifEmpty { t(R.string.calendarsync_failed_to_add_to_system_calendar_please) })
         }
     }
 

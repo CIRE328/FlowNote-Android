@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("org.jetbrains.kotlin.plugin.serialization")
 }
 
 android {
@@ -33,6 +34,18 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    lint {
+        // 中英双语资源：缺译与死键按错误处理，避免两份 strings.xml 漂移。
+        error += setOf("MissingTranslation", "UnusedResources")
+    }
+
+    bundle {
+        language {
+            // 应用内切换语言，不能按语言拆分，否则 values-en 可能不在安装包内。
+            enableSplit = false
+        }
     }
 
     packaging {
@@ -74,7 +87,19 @@ dependencies {
     implementation("androidx.core:core-ktx:1.17.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
+    // 应用内语言切换：AppCompatDelegate.setApplicationLocales
+    implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+
+    // 键值设置：Preferences DataStore（替代 SharedPreferences）
+    implementation("androidx.datastore:datastore-preferences:1.3.0")
+
+    // JSON：kotlinx.serialization（替代 org.json 手写序列化）
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+
+    // 敏感凭据：Tink + Android Keystore（security-crypto 已弃用）
+    implementation("com.google.crypto.tink:tink-android:1.24.0")
 
     // 端侧 OCR（Google ML Kit 离线文字识别，中文 + 拉丁）
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
@@ -85,6 +110,5 @@ dependencies {
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
 
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.json:json:20240303")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

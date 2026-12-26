@@ -78,6 +78,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.flownote.learning.R
 import com.flownote.learning.model.DeviceService
 import com.flownote.learning.model.t
 import kotlinx.coroutines.Dispatchers
@@ -181,14 +182,14 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
             .padding(16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-            Text(t("手写批注"), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.weight(1f))
+            Text(t(R.string.capture_handwritten_notes), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.weight(1f))
             FlowButton(
-                t("清除"), { if (hasInk) { haptics.tick(); confirmClear = true } }, bg = c.warningLight, fg = c.onWarningLight,
+                t(R.string.handwriting_clear), { if (hasInk) { haptics.tick(); confirmClear = true } }, bg = c.warningLight, fg = c.onWarningLight,
                 height = 30.dp, radius = 8.dp, horizontalPadding = 10.dp
             )
             Spacer(Modifier.width(8.dp))
             FlowButton(
-                t("取消"), { haptics.tick(); onCancel() }, bg = c.card, fg = c.textSecondary,
+                t(R.string.apppanels_cancel), { haptics.tick(); onCancel() }, bg = c.card, fg = c.textSecondary,
                 height = 30.dp, radius = 8.dp, horizontalPadding = 10.dp
             )
         }
@@ -206,7 +207,7 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Brush,
-                    contentDescription = t("画笔"),
+                    contentDescription = t(R.string.handwriting_brush),
                     tint = c.textSecondary,
                     modifier = Modifier.padding(start = 6.dp, end = 2.dp).size(18.dp)
                 )
@@ -239,7 +240,7 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                                 penColor = color
                                 eraserOn = false
                             }
-                            .semantics { contentDescription = t("画笔") + " " + colorHex },
+                            .semantics { contentDescription = t(R.string.handwriting_brush) + " " + colorHex },
                         contentAlignment = Alignment.Center
                     ) {
                         Box(
@@ -261,7 +262,7 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                 icon = {
                     Icon(
                         imageVector = Icons.Rounded.AutoFixNormal,
-                        contentDescription = t("橡皮"),
+                        contentDescription = t(R.string.handwriting_eraser),
                         modifier = Modifier.size(20.dp)
                     )
                 },
@@ -271,7 +272,7 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
 
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 2.dp)) {
             Text(
-                t("画笔粗细"), style = MaterialTheme.typography.labelSmall, color = c.textSecondary,
+                t(R.string.handwriting_brush_size), style = MaterialTheme.typography.labelSmall, color = c.textSecondary,
                 modifier = Modifier.width(58.dp)
             )
             Slider(
@@ -287,7 +288,7 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
         }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
             Text(
-                t("橡皮粗细"), style = MaterialTheme.typography.labelSmall, color = c.textSecondary,
+                t(R.string.handwriting_eraser_size), style = MaterialTheme.typography.labelSmall, color = c.textSecondary,
                 modifier = Modifier.width(58.dp)
             )
             Slider(
@@ -307,7 +308,7 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                 .weight(1f)
                 .clip(MaterialTheme.shapes.small)
                 .background(paperColor)
-                .semantics { contentDescription = t("手写画布") }
+                .semantics { contentDescription = t(R.string.handwriting_handwriting_canvas) }
                 .onSizeChanged { canvasSize = it }
                 .pointerInput(penColor, eraserOn, penWidthDp, eraserWidthDp) {
                     detectDragGestures(
@@ -377,15 +378,15 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
         }
         Spacer(Modifier.height(8.dp))
         FlowButton(
-            if (saving) t("保存中…") else t("保存为笔记"),
+            if (saving) t(R.string.handwriting_saving) else t(R.string.handwriting_save_as_note),
             {
                 if (saving) return@FlowButton
                 if (!hasInk) {
-                    toast(t("还没有书写内容"))
+                    toast(t(R.string.handwriting_nothing_written_yet))
                     return@FlowButton
                 }
                 if (canvasSize.width <= 0 || canvasSize.height <= 0) {
-                    toast(t("画布尚未就绪，请重试"))
+                    toast(t(R.string.handwriting_canvas_is_not_ready_yet_please_try_again))
                     return@FlowButton
                 }
                 haptics.confirm()
@@ -398,7 +399,7 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                         saved
                     } else null
                     saving = false
-                    if (uri != null) onSave(uri) else toast(t("保存失败：") + t("读取文件失败"))
+                    if (uri != null) onSave(uri) else toast(t(R.string.handwriting_save_failed) + t(R.string.aicapability_failed_to_read_file))
                 }
             },
             modifier = Modifier.fillMaxWidth(), height = 46.dp, fontSize = 14, bold = true, enabled = !saving
@@ -407,9 +408,9 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
 
     if (confirmClear) {
         FlowDialog(
-            title = t("清除画板"),
-            message = t("将清除当前全部书写内容，确定清除吗？"),
-            confirmText = t("清除"),
+            title = t(R.string.handwriting_clear_board),
+            message = t(R.string.handwriting_this_will_clear_all_handwriting_clear),
+            confirmText = t(R.string.handwriting_clear),
             onConfirm = {
                 strokes.clear()
                 pathCache.clear()
@@ -419,7 +420,7 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                 confirmClear = false
             },
             onDismiss = { confirmClear = false },
-            dismissText = t("取消"),
+            dismissText = t(R.string.apppanels_cancel),
             danger = true
         )
     }

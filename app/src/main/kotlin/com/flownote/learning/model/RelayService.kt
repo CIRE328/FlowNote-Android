@@ -1,12 +1,18 @@
 package com.flownote.learning.model
 
+import com.flownote.learning.R
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import org.json.JSONArray
-import org.json.JSONObject
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.flownote.learning.model.SessionStore
+import com.flownote.learning.model.SettingsStore
 
 const val RELAY_LIMIT_BYTES: Int = 100 * 1024
 const val RELAY_PACKAGE_VERSION: Int = 1
@@ -32,24 +38,22 @@ data class RelayPackage(
     var checksum: String = "",
     var note: String = ""
 ) {
-    fun toJson(): JSONObject {
-        val o = JSONObject()
-        o.put("version", version)
-        o.put("packageId", packageId)
-        o.put("createdAt", createdAt)
-        o.put("sessionId", sessionId)
-        o.put("sessionTitle", sessionTitle)
-        o.put("course", course)
-        o.put("noteCount", noteCount)
-        o.put("doubtCount", doubtCount)
-        o.put("sessionsJson", sessionsJson)
-        o.put("byteSize", byteSize)
-        o.put("trimmed", trimmed)
-        o.put("scrollOffset", scrollOffset)
-        o.put("distributedSessionId", distributedSessionId)
-        o.put("checksum", checksum)
-        o.put("note", note)
-        return o
+    fun toJson(): JsonObject = buildJsonObject {
+        put("version", version)
+        put("packageId", packageId)
+        put("createdAt", createdAt)
+        put("sessionId", sessionId)
+        put("sessionTitle", sessionTitle)
+        put("course", course)
+        put("noteCount", noteCount)
+        put("doubtCount", doubtCount)
+        put("sessionsJson", sessionsJson)
+        put("byteSize", byteSize)
+        put("trimmed", trimmed)
+        put("scrollOffset", scrollOffset)
+        put("distributedSessionId", distributedSessionId)
+        put("checksum", checksum)
+        put("note", note)
     }
 }
 
@@ -63,29 +67,27 @@ class RelayLogItem(
     var result: String = "",
     var channel: String = RelayChannel.LOCAL
 ) {
-    fun toJson(): JSONObject {
-        val o = JSONObject()
-        o.put("time", time)
-        o.put("from", from)
-        o.put("to", to)
-        o.put("mode", mode)
-        o.put("noteCount", noteCount)
-        o.put("byteSize", byteSize)
-        o.put("result", result)
-        o.put("channel", channel)
-        return o
+    fun toJson(): JsonObject = buildJsonObject {
+        put("time", time)
+        put("from", from)
+        put("to", to)
+        put("mode", mode)
+        put("noteCount", noteCount)
+        put("byteSize", byteSize)
+        put("result", result)
+        put("channel", channel)
     }
 
     companion object {
-        fun fromJson(o: JSONObject): RelayLogItem = RelayLogItem(
-            time = o.optString("time", ""),
-            from = o.optString("from", ""),
-            to = o.optString("to", ""),
-            mode = o.optString("mode", ""),
-            noteCount = o.optInt("noteCount", 0),
-            byteSize = o.optInt("byteSize", 0),
-            result = o.optString("result", ""),
-            channel = o.optString("channel", RelayChannel.LOCAL)
+        fun fromJson(o: JsonObject): RelayLogItem = RelayLogItem(
+            time = o.string("time"),
+            from = o.string("from"),
+            to = o.string("to"),
+            mode = o.string("mode"),
+            noteCount = o.int("noteCount", 0),
+            byteSize = o.int("byteSize", 0),
+            result = o.string("result"),
+            channel = o.string("channel", RelayChannel.LOCAL)
         )
     }
 }
@@ -117,29 +119,29 @@ object RelayService {
     private val logMutex = Mutex()
 
     fun logModeLabel(mode: String): String = when (mode) {
-        RelayLogMode.RECEIVE -> t("接收接力")
-        RelayLogMode.SEND -> t("发起接力")
+        RelayLogMode.RECEIVE -> t(R.string.relay_receive_relay)
+        RelayLogMode.SEND -> t(R.string.relay_send_relay)
         else -> ""
     }
 
     fun isReceiveLog(mode: String): Boolean = mode == RelayLogMode.RECEIVE
 
     fun logResultLabel(result: String): String = when (result) {
-        RelayLogResult.PACKED -> t("打包成功")
-        RelayLogResult.TRIMMED -> t("超限(跨设备同步)")
-        RelayLogResult.RESTORED -> t("恢复成功")
-        RelayLogResult.WAITING_SYNC -> t("等待跨设备同步")
-        RelayLogResult.ID_ONLY -> t("仅恢复ID")
+        RelayLogResult.PACKED -> t(R.string.relay_packaged)
+        RelayLogResult.TRIMMED -> t(R.string.relay_over_limit_cross_device_sync)
+        RelayLogResult.RESTORED -> t(R.string.relay_restored)
+        RelayLogResult.WAITING_SYNC -> t(R.string.relay_waiting_for_cross_device_sync)
+        RelayLogResult.ID_ONLY -> t(R.string.relay_id_only)
         else -> ""
     }
 
     fun logChannelLabel(channel: String): String = when (channel) {
-        RelayChannel.WIFI -> t("Wi-Fi")
-        RelayChannel.BLUETOOTH -> t("蓝牙")
-        RelayChannel.NFC -> t("NFC")
-        RelayChannel.SHARE -> t("系统分享")
-        RelayChannel.FILE -> t("文件")
-        RelayChannel.LOCAL -> t("本机")
+        RelayChannel.WIFI -> t(R.string.relay_wi_fi)
+        RelayChannel.BLUETOOTH -> t(R.string.relay_bluetooth)
+        RelayChannel.NFC -> t(R.string.relay_nfc)
+        RelayChannel.SHARE -> t(R.string.relay_share_sheet)
+        RelayChannel.FILE -> t(R.string.relay_file)
+        RelayChannel.LOCAL -> t(R.string.relay_this_device)
         else -> ""
     }
 
@@ -176,13 +178,12 @@ object RelayService {
         return hex
     }
 
-    fun build(sessions: List<StudySession>, activeId: String): RelayPackage {
+    fun build(sessions: List<StudySession>, activeId: String, scrollOffset: Long = 0L): RelayPackage {
         val pkg = RelayPackage()
         pkg.version = RELAY_PACKAGE_VERSION
         pkg.packageId = "relay_" + System.currentTimeMillis().toString()
         pkg.createdAt = System.currentTimeMillis()
-        val offset = AppStorage.get<Number>("flownote_notes_offset")?.toLong() ?: 0L
-        pkg.scrollOffset = if (offset > 0) offset else 0L
+        pkg.scrollOffset = if (scrollOffset > 0) scrollOffset else 0L
         val session = findSession(sessions, activeId)
         val packList = ArrayList<StudySession>()
         if (session != null) {
@@ -193,7 +194,7 @@ object RelayService {
             pkg.doubtCount = session.doubtCount()
             packList.add(session)
         }
-        val fullJson = if (packList.isNotEmpty()) StorageService.encodeSessions(packList) else "[]"
+        val fullJson = if (packList.isNotEmpty()) SessionStore.encode(packList) else "[]"
         val fullBytes = byteSize(fullJson)
         if (fullJson.length > RELAY_MAX_JSON_CHARS || fullBytes + RELAY_WANT_MARGIN > RELAY_MAX_FRAME_BYTES) {
             // 超出协议/分帧上限：直接降级为索引包，避免发送端生成接收端必然拒绝的数据。
@@ -201,8 +202,8 @@ object RelayService {
             pkg.checksum = ""
             pkg.byteSize = fullBytes
             pkg.trimmed = true
-            pkg.note = t("笔记数据超过单包传输上限，仅传递会话索引；请拆分会话后重试。") +
-                t("媒体素材仅保留来源路径，文件本体不随包迁移。")
+            pkg.note = t(R.string.relay_notes_exceed_the_single_package_limit_so) +
+                t(R.string.relay_media_assets_keep_source_paths_only_file)
             return pkg
         }
         pkg.sessionsJson = fullJson
@@ -211,13 +212,13 @@ object RelayService {
         val wantBytes = byteSize(toJson(pkg))
         if (wantBytes + RELAY_WANT_MARGIN > RELAY_LIMIT_BYTES) {
             pkg.trimmed = true
-            pkg.note = t("笔记数据 ") + pkg.byteSize.toString() + t(" 字节，超过 100KB 限制：") +
-                t("完整内容可通过本机接收、Wi-Fi 直连、Wi-Fi 局域网、蓝牙、系统分享或导出 JSON 文件传递；仅 NFC 载荷超过 16KB 时会降级为仅会话索引。") +
-                t("媒体素材仅保留来源路径，文件本体不随包迁移。")
+            pkg.note = t(R.string.relay_note_data) + pkg.byteSize.toString() + t(R.string.relay_bytes_exceeding_the_100kb_limit) +
+                t(R.string.relay_full_content_can_be_transferred_via_loca) +
+                t(R.string.relay_media_assets_keep_source_paths_only_file)
         } else {
             pkg.trimmed = false
-            pkg.note = t("完整笔记已打包（") + pkg.byteSize.toString() + t(" 字节，未超过 100KB 限制）。") +
-                t("媒体素材仅保留来源路径，文件本体不随包迁移。")
+            pkg.note = t(R.string.relay_full_notes_packaged) + pkg.byteSize.toString() + t(R.string.relay_bytes_within_the_100kb_limit) +
+                t(R.string.relay_media_assets_keep_source_paths_only_file)
         }
         return pkg
     }
@@ -232,66 +233,56 @@ object RelayService {
         return toIndexJson(pkg)
     }
 
-    private fun isFiniteNumber(v: Any?): Boolean {
-        val d = (v as? Number)?.toDouble() ?: return false
-        return d.isFinite()
-    }
-
     fun fromJson(json: String): RelayPackage? {
         if (json.isEmpty() || json.length > RELAY_MAX_JSON_CHARS * 2) return null
-        val raw = try {
-            JSONObject(json)
-        } catch (e: Exception) {
-            return null
-        }
-        val version = (raw.opt("version") as? Number)?.toInt() ?: return null
+        val raw = parseJsonObject(json) ?: return null
+        val version = raw.numberStrictOrNull("version")?.toInt() ?: return null
         if (version != RELAY_PACKAGE_VERSION) return null
         val stringFields = listOf(
             "packageId", "sessionId", "sessionTitle", "course",
             "sessionsJson", "checksum", "note", "distributedSessionId"
         )
-        for (f in stringFields) if (raw.opt(f) !is String) return null
-        if (!isFiniteNumber(raw.opt("createdAt")) || !isFiniteNumber(raw.opt("noteCount")) ||
-            !isFiniteNumber(raw.opt("doubtCount")) || !isFiniteNumber(raw.opt("byteSize")) ||
-            !isFiniteNumber(raw.opt("scrollOffset"))
+        for (f in stringFields) if (raw.stringStrictOrNull(f) == null) return null
+        val createdAt = raw.numberStrictOrNull("createdAt") ?: return null
+        val noteCount = raw.numberStrictOrNull("noteCount") ?: return null
+        val doubtCount = raw.numberStrictOrNull("doubtCount") ?: return null
+        val byteSize = raw.numberStrictOrNull("byteSize") ?: return null
+        val scrollOffset = raw.numberStrictOrNull("scrollOffset") ?: return null
+        if (!createdAt.isFinite() || !noteCount.isFinite() || !doubtCount.isFinite() ||
+            !byteSize.isFinite() || !scrollOffset.isFinite()
         ) return null
-        if (raw.opt("trimmed") !is Boolean) return null
-        val createdAt = (raw.opt("createdAt") as Number).toLong()
-        val noteCount = (raw.opt("noteCount") as Number).toInt()
-        val doubtCount = (raw.opt("doubtCount") as Number).toInt()
-        val byteSize = (raw.opt("byteSize") as Number).toInt()
-        val scrollOffset = (raw.opt("scrollOffset") as Number).toLong()
+        val trimmed = raw.booleanStrictOrNull("trimmed") ?: return null
         if (createdAt <= 0 || noteCount < 0 || doubtCount < 0 || byteSize < 0 || scrollOffset < 0) return null
-        val sessionsJson = raw.optString("sessionsJson")
+        val sessionsJson = raw.string("sessionsJson")
         if (sessionsJson.length > RELAY_MAX_JSON_CHARS) return null
-        val checksum = raw.optString("checksum")
+        val checksum = raw.string("checksum")
         if (sessionsJson.isNotEmpty()) {
             if (checksum.isEmpty() || checksum != checksumOf(sessionsJson)) return null
         }
         return RelayPackage(
             version = version,
-            packageId = raw.optString("packageId"),
-            createdAt = createdAt,
-            sessionId = raw.optString("sessionId"),
-            sessionTitle = raw.optString("sessionTitle"),
-            course = raw.optString("course"),
-            noteCount = noteCount,
-            doubtCount = doubtCount,
+            packageId = raw.string("packageId"),
+            createdAt = createdAt.toLong(),
+            sessionId = raw.string("sessionId"),
+            sessionTitle = raw.string("sessionTitle"),
+            course = raw.string("course"),
+            noteCount = noteCount.toInt(),
+            doubtCount = doubtCount.toInt(),
             sessionsJson = sessionsJson,
-            byteSize = byteSize,
-            trimmed = raw.optBoolean("trimmed"),
-            scrollOffset = scrollOffset,
-            distributedSessionId = raw.optString("distributedSessionId"),
+            byteSize = byteSize.toInt(),
+            trimmed = trimmed,
+            scrollOffset = scrollOffset.toLong(),
+            distributedSessionId = raw.string("distributedSessionId"),
             checksum = checksum,
-            note = raw.optString("note")
+            note = raw.string("note")
         )
     }
 
     suspend fun savePackage(pkg: RelayPackage): Boolean =
-        StorageService.putStringChecked(KEY_RELAY_PACKAGE, toJson(pkg))
+        SettingsStore.putString(KEY_RELAY_PACKAGE, toJson(pkg))
 
     suspend fun loadPackage(): RelayPackage? {
-        val json = StorageService.getString(KEY_RELAY_PACKAGE, "")
+        val json = SettingsStore.getString(KEY_RELAY_PACKAGE, "")
         val pkg = fromJson(json) ?: return null
         if (System.currentTimeMillis() - pkg.createdAt > RELAY_PACKAGE_MAX_AGE_MS) return null
         return pkg
@@ -300,7 +291,7 @@ object RelayService {
     fun decodeSessions(json: String): List<StudySession>? {
         if (json.isEmpty() || json.length > RELAY_MAX_JSON_CHARS) return null
         return try {
-            StorageService.decodeSessions(json)
+            SessionStore.decode(json)
         } catch (e: Exception) {
             null
         }
@@ -388,30 +379,27 @@ object RelayService {
 
     private fun toLogItems(json: String): List<RelayLogItem> {
         val result = ArrayList<RelayLogItem>()
-        return try {
-            val arr = JSONArray(json)
-            for (i in 0 until arr.length()) {
-                val o = arr.optJSONObject(i) ?: continue
-                val item = RelayLogItem.fromJson(o)
-                item.time = normalizeLogTime(item.time)
-                result.add(item)
-            }
-            result
-        } catch (e: Exception) {
-            result
+        val arr = parseJsonArray(json) ?: return result
+        for (o in arr.objects()) {
+            val item = RelayLogItem.fromJson(o)
+            item.time = normalizeLogTime(item.time)
+            result.add(item)
         }
+        return result
     }
+
+    private fun logsToJson(logs: List<RelayLogItem>): String = buildJsonArray {
+        for (l in logs) add(l.toJson())
+    }.toString()
 
     suspend fun appendLog(item: RelayLogItem): Boolean {
         return logMutex.withLock {
             try {
-                val json = StorageService.getString(KEY_RELAY_LOG, "[]")
+                val json = SettingsStore.getString(KEY_RELAY_LOG, "[]")
                 var logs = toLogItems(json).toMutableList()
                 logs.add(0, item)
                 if (logs.size > 20) logs = logs.take(20).toMutableList()
-                val arr = JSONArray()
-                for (l in logs) arr.put(l.toJson())
-                StorageService.putStringChecked(KEY_RELAY_LOG, arr.toString())
+                SettingsStore.putString(KEY_RELAY_LOG, logsToJson(logs))
             } catch (e: Exception) {
                 false
             }
@@ -419,7 +407,7 @@ object RelayService {
     }
 
     suspend fun loadLogs(): List<RelayLogItem> {
-        val json = StorageService.getString(KEY_RELAY_LOG, "[]")
+        val json = SettingsStore.getString(KEY_RELAY_LOG, "[]")
         return try {
             toLogItems(json)
         } catch (e: Exception) {
@@ -431,13 +419,11 @@ object RelayService {
     suspend fun removeLogAt(index: Int): Boolean {
         return logMutex.withLock {
             try {
-                val json = StorageService.getString(KEY_RELAY_LOG, "[]")
+                val json = SettingsStore.getString(KEY_RELAY_LOG, "[]")
                 val logs = toLogItems(json).toMutableList()
                 if (index < 0 || index >= logs.size) return@withLock false
                 logs.removeAt(index)
-                val arr = JSONArray()
-                for (l in logs) arr.put(l.toJson())
-                StorageService.putStringChecked(KEY_RELAY_LOG, arr.toString())
+                SettingsStore.putString(KEY_RELAY_LOG, logsToJson(logs))
             } catch (e: Exception) {
                 false
             }

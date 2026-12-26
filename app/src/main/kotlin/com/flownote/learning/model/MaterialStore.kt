@@ -1,11 +1,16 @@
 package com.flownote.learning.model
 
+import com.flownote.learning.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
-import org.json.JSONObject
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import com.flownote.learning.model.SettingsStore
 
 object MaterialLang {
     const val ZH = "zh"
@@ -13,9 +18,9 @@ object MaterialLang {
     const val OTHER = "other"
 
     fun label(v: String): String = when (v) {
-        EN -> t("英文")
-        OTHER -> t("其他语种")
-        else -> t("中文")
+        EN -> t(R.string.material_english)
+        OTHER -> t(R.string.material_other_languages)
+        else -> t(R.string.material_chinese)
     }
 }
 
@@ -27,11 +32,11 @@ object MaterialOrigin {
     const val HANDWRITING = "handwriting"
 
     fun label(v: String): String = when (v) {
-        OCR -> t("图片识别")
-        ASR -> t("语音转写")
-        IMPORT -> t("文件导入")
-        HANDWRITING -> t("手写笔记")
-        else -> t("手动录入")
+        OCR -> t(R.string.data_image_ocr)
+        ASR -> t(R.string.data_voice_transcription)
+        IMPORT -> t(R.string.material_file_import)
+        HANDWRITING -> t(R.string.data_handwritten_note)
+        else -> t(R.string.material_manual_entry)
     }
 }
 
@@ -54,41 +59,39 @@ data class MaterialItem(
     /** 原始文件名，仅用于展示。 */
     var fileName: String = ""
 ) {
-    fun toJson(): JSONObject {
-        val o = JSONObject()
-        o.put("id", id)
-        o.put("title", title)
-        o.put("content", content)
-        o.put("course", course)
-        o.put("scene", scene)
-        o.put("lang", lang)
-        o.put("origin", origin)
-        o.put("category", category)
-        o.put("summary", summary)
-        o.put("mediaUri", mediaUri)
-        o.put("createdAt", createdAt)
-        o.put("mirrorNoteId", mirrorNoteId)
-        o.put("fileUri", fileUri)
-        o.put("fileName", fileName)
-        return o
+    fun toJson(): JsonObject = buildJsonObject {
+        put("id", id)
+        put("title", title)
+        put("content", content)
+        put("course", course)
+        put("scene", scene)
+        put("lang", lang)
+        put("origin", origin)
+        put("category", category)
+        put("summary", summary)
+        put("mediaUri", mediaUri)
+        put("createdAt", createdAt)
+        put("mirrorNoteId", mirrorNoteId)
+        put("fileUri", fileUri)
+        put("fileName", fileName)
     }
 
     companion object {
-        fun fromJson(o: JSONObject): MaterialItem = MaterialItem(
-            id = o.optString("id", ""),
-            title = o.optString("title", ""),
-            content = o.optString("content", ""),
-            course = o.optString("course", ""),
-            scene = o.optString("scene", ""),
-            lang = o.optString("lang", MaterialLang.ZH),
-            origin = o.optString("origin", MaterialOrigin.PASTE),
-            category = o.optString("category", ""),
-            summary = o.optString("summary", ""),
-            mediaUri = o.optString("mediaUri", ""),
-            createdAt = o.optLong("createdAt", 0),
-            mirrorNoteId = o.optString("mirrorNoteId", ""),
-            fileUri = o.optString("fileUri", ""),
-            fileName = o.optString("fileName", "")
+        fun fromJson(o: JsonObject): MaterialItem = MaterialItem(
+            id = o.string("id"),
+            title = o.string("title"),
+            content = o.string("content"),
+            course = o.string("course"),
+            scene = o.string("scene"),
+            lang = o.string("lang", MaterialLang.ZH),
+            origin = o.string("origin", MaterialOrigin.PASTE),
+            category = o.string("category"),
+            summary = o.string("summary"),
+            mediaUri = o.string("mediaUri"),
+            createdAt = o.long("createdAt", 0),
+            mirrorNoteId = o.string("mirrorNoteId"),
+            fileUri = o.string("fileUri"),
+            fileName = o.string("fileName")
         )
     }
 }
@@ -98,26 +101,18 @@ data class MaterialCategory(
     var itemIds: MutableList<String> = ArrayList(),
     var reason: String = ""
 ) {
-    fun toJson(): JSONObject {
-        val o = JSONObject()
-        o.put("name", name)
-        o.put("itemIds", JSONArray(itemIds))
-        o.put("reason", reason)
-        return o
+    fun toJson(): JsonObject = buildJsonObject {
+        put("name", name)
+        put("itemIds", buildJsonArray { for (id in itemIds) add(id) })
+        put("reason", reason)
     }
 
     companion object {
-        fun fromJson(o: JSONObject): MaterialCategory {
-            val ids = ArrayList<String>()
-            val arr = o.optJSONArray("itemIds")
-            if (arr != null) {
-                for (i in 0 until arr.length()) {
-                    val id = arr.opt(i) as? String
-                    if (id != null) ids.add(id)
-                }
-            }
-            return MaterialCategory(o.optString("name", ""), ids, o.optString("reason", ""))
-        }
+        fun fromJson(o: JsonObject): MaterialCategory = MaterialCategory(
+            o.string("name"),
+            o.array("itemIds")?.strings().orEmpty().toMutableList(),
+            o.string("reason")
+        )
     }
 }
 
@@ -159,45 +154,40 @@ object MaterialStore {
     private val mutex = Mutex()
 
     suspend fun all(): List<MaterialItem> {
-        val json = StorageService.getString(KEY_ITEMS, "")
+        val json = SettingsStore.getString(KEY_ITEMS, "")
         if (json.isEmpty()) return emptyList()
         return withContext(Dispatchers.IO) {
-            try {
-                val arr = JSONArray(json)
-                val result = ArrayList<MaterialItem>()
-                for (i in 0 until arr.length()) {
-                    val o = arr.optJSONObject(i) ?: continue
+            val arr = parseJsonArray(json)
+            if (arr == null) {
+                SettingsStore.putString("flownote_materials_corrupt", json)
+                emptyList()
+            } else {
+                arr.objects().map { o ->
                     val item = MaterialItem.fromJson(o)
                     // 旧版本镜像到资料库的标题可能带 mm:ss 计时，读取时清理掉（新格式创建时间会自动保留）
                     item.title = sanitizeMaterialTitle(item.title)
-                    result.add(item)
+                    item
                 }
-                result
-            } catch (e: Exception) {
-                StorageService.putString("flownote_materials_corrupt", json)
-                emptyList()
             }
         }
     }
 
-    private fun itemsToJson(list: List<MaterialItem>): String {
-        val arr = JSONArray()
-        for (m in list) arr.put(m.toJson())
-        return arr.toString()
-    }
+    private fun itemsToJson(list: List<MaterialItem>): String = buildJsonArray {
+        for (m in list) add(m.toJson())
+    }.toString()
 
-    private suspend fun itemsJsonString(): String = StorageService.getString(KEY_ITEMS, "")
+    private suspend fun itemsJsonString(): String = SettingsStore.getString(KEY_ITEMS, "")
 
-    private suspend fun categoriesJsonString(): String = StorageService.getString(KEY_CATEGORIES, "")
+    private suspend fun categoriesJsonString(): String = SettingsStore.getString(KEY_CATEGORIES, "")
 
     private suspend fun addUnlocked(item: MaterialItem): Boolean {
         val prevJson = itemsJsonString()
         val list = all().toMutableList()
         list.add(item)
-        val itemsOk = StorageService.putStringChecked(KEY_ITEMS, itemsToJson(list))
+        val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(list))
         if (!itemsOk) return false
         if (!bumpVersion()) {
-            StorageService.putStringChecked(KEY_ITEMS, prevJson)
+            SettingsStore.putString(KEY_ITEMS, prevJson)
             return false
         }
         return true
@@ -254,9 +244,9 @@ object MaterialStore {
                 if (updated != m) {
                     val prevJson = itemsJsonString()
                     list[idx] = updated
-                    val itemsOk = StorageService.putStringChecked(KEY_ITEMS, itemsToJson(list))
+                    val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(list))
                     ok = if (!itemsOk) false else if (bumpVersion()) true else {
-                        StorageService.putStringChecked(KEY_ITEMS, prevJson)
+                        SettingsStore.putString(KEY_ITEMS, prevJson)
                         false
                     }
                 } else {
@@ -300,9 +290,9 @@ object MaterialStore {
             val list = all()
             if (list.none { it.id == item.id }) return@withLock
             val next = list.map { if (it.id == item.id) item else it }
-            val itemsOk = StorageService.putStringChecked(KEY_ITEMS, itemsToJson(next))
+            val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(next))
             ok = if (!itemsOk) false else if (bumpVersion()) true else {
-                StorageService.putStringChecked(KEY_ITEMS, prevJson)
+                SettingsStore.putString(KEY_ITEMS, prevJson)
                 false
             }
         }
@@ -323,18 +313,16 @@ object MaterialStore {
                 }
                 m.copy(category = cat)
             }
-            val itemsOk = StorageService.putStringChecked(KEY_ITEMS, itemsToJson(next))
+            val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(next))
             if (!itemsOk) return@withLock
-            val catsArr = JSONArray()
-            for (c in categories) catsArr.put(c.toJson())
-            val catsOk = StorageService.putStringChecked(KEY_CATEGORIES, catsArr.toString())
+            val catsOk = SettingsStore.putString(KEY_CATEGORIES, categoriesToJson(categories))
             if (!catsOk) {
-                StorageService.putStringChecked(KEY_ITEMS, prevItems)
+                SettingsStore.putString(KEY_ITEMS, prevItems)
                 return@withLock
             }
             if (!bumpVersion()) {
-                StorageService.putStringChecked(KEY_ITEMS, prevItems)
-                StorageService.putStringChecked(KEY_CATEGORIES, prevCats)
+                SettingsStore.putString(KEY_ITEMS, prevItems)
+                SettingsStore.putString(KEY_CATEGORIES, prevCats)
                 return@withLock
             }
             ok = true
@@ -343,20 +331,15 @@ object MaterialStore {
     }
 
     suspend fun categories(): List<MaterialCategory> {
-        val json = StorageService.getString(KEY_CATEGORIES, "")
+        val json = SettingsStore.getString(KEY_CATEGORIES, "")
         if (json.isEmpty()) return emptyList()
-        return try {
-            val arr = JSONArray(json)
-            val result = ArrayList<MaterialCategory>()
-            for (i in 0 until arr.length()) {
-                val o = arr.optJSONObject(i) ?: continue
-                result.add(MaterialCategory.fromJson(o))
-            }
-            result
-        } catch (e: Exception) {
-            emptyList()
-        }
+        val arr = parseJsonArray(json) ?: return emptyList()
+        return arr.objects().map { MaterialCategory.fromJson(it) }
     }
+
+    private fun categoriesToJson(list: List<MaterialCategory>): String = buildJsonArray {
+        for (c in list) add(c.toJson())
+    }.toString()
 
     suspend fun snapshot(id: String): MaterialBackup {
         val item = all().firstOrNull { it.id == id }
@@ -378,18 +361,16 @@ object MaterialStore {
                 } else next.add(m)
             }
             if (!existing && backup.item != null) next.add(backup.item)
-            val itemsOk = StorageService.putStringChecked(KEY_ITEMS, itemsToJson(next))
+            val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(next))
             if (!itemsOk) return@withLock
-            val catsArr = JSONArray()
-            for (c in backup.categories) catsArr.put(c.toJson())
-            val catsOk = StorageService.putStringChecked(KEY_CATEGORIES, catsArr.toString())
+            val catsOk = SettingsStore.putString(KEY_CATEGORIES, categoriesToJson(backup.categories))
             if (!catsOk) {
-                StorageService.putStringChecked(KEY_ITEMS, prevItems)
+                SettingsStore.putString(KEY_ITEMS, prevItems)
                 return@withLock
             }
             if (!bumpVersion()) {
-                StorageService.putStringChecked(KEY_ITEMS, prevItems)
-                StorageService.putStringChecked(KEY_CATEGORIES, prevCats)
+                SettingsStore.putString(KEY_ITEMS, prevItems)
+                SettingsStore.putString(KEY_CATEGORIES, prevCats)
                 return@withLock
             }
             ok = true
@@ -407,7 +388,7 @@ object MaterialStore {
             val prevCats = categoriesJsonString()
             val list = all()
             val next = list.filter { !ids.contains(it.id) }
-            val itemsOk = StorageService.putStringChecked(KEY_ITEMS, itemsToJson(next))
+            val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(next))
             if (!itemsOk) return@withLock
             var catsOk = true
             var catsChanged = false
@@ -425,19 +406,17 @@ object MaterialStore {
                     }
                 }
                 if (changed) {
-                    val arr = JSONArray()
-                    for (c in nextCats) arr.put(c.toJson())
-                    catsOk = StorageService.putStringChecked(KEY_CATEGORIES, arr.toString())
+                    catsOk = SettingsStore.putString(KEY_CATEGORIES, categoriesToJson(nextCats))
                     catsChanged = true
                 }
             }
             if (!catsOk) {
-                StorageService.putStringChecked(KEY_ITEMS, prevItems)
+                SettingsStore.putString(KEY_ITEMS, prevItems)
                 return@withLock
             }
             if (!bumpVersion()) {
-                StorageService.putStringChecked(KEY_ITEMS, prevItems)
-                if (catsChanged) StorageService.putStringChecked(KEY_CATEGORIES, prevCats)
+                SettingsStore.putString(KEY_ITEMS, prevItems)
+                if (catsChanged) SettingsStore.putString(KEY_CATEGORIES, prevCats)
                 return@withLock
             }
             ok = true
@@ -450,16 +429,16 @@ object MaterialStore {
         mutex.withLock {
             val prevItems = itemsJsonString()
             val prevCats = categoriesJsonString()
-            val itemsOk = StorageService.putStringChecked(KEY_ITEMS, "")
-            val catsOk = StorageService.putStringChecked(KEY_CATEGORIES, "")
+            val itemsOk = SettingsStore.putString(KEY_ITEMS, "")
+            val catsOk = SettingsStore.putString(KEY_CATEGORIES, "")
             if (!itemsOk || !catsOk) {
-                if (itemsOk) StorageService.putStringChecked(KEY_ITEMS, prevItems)
-                if (catsOk) StorageService.putStringChecked(KEY_CATEGORIES, prevCats)
+                if (itemsOk) SettingsStore.putString(KEY_ITEMS, prevItems)
+                if (catsOk) SettingsStore.putString(KEY_CATEGORIES, prevCats)
                 return@withLock
             }
             if (!bumpVersion()) {
-                StorageService.putStringChecked(KEY_ITEMS, prevItems)
-                StorageService.putStringChecked(KEY_CATEGORIES, prevCats)
+                SettingsStore.putString(KEY_ITEMS, prevItems)
+                SettingsStore.putString(KEY_CATEGORIES, prevCats)
                 return@withLock
             }
             ok = true
@@ -494,12 +473,12 @@ object MaterialStore {
     }
 
     suspend fun version(): Int {
-        val raw = StorageService.getString(KEY_VERSION, "0")
+        val raw = SettingsStore.getString(KEY_VERSION, "0")
         return raw.trim().toIntOrNull() ?: 0
     }
 
     private suspend fun bumpVersion(): Boolean {
         val v = version()
-        return StorageService.putStringChecked(KEY_VERSION, (v + 1).toString())
+        return SettingsStore.putString(KEY_VERSION, (v + 1).toString())
     }
 }

@@ -1,6 +1,7 @@
 package com.flownote.learning.model
 
-import org.json.JSONObject
+import com.flownote.learning.R
+import com.flownote.learning.model.SessionStore
 
 data class DoubtItem(
     var id: String = "",
@@ -56,9 +57,9 @@ object DoubtDiscoveryService {
         val baseBundle = PromptBuilder.doubt(note.text, profile)
         val canCloud = LLMConfigService.isFeatureEnabled(config, LLM_FEATURE_DOUBT_DISCOVERY)
         if (!canCloud) {
-            var reason = t("疑点发现的云端调用已在详细功能设置中关闭")
-            if (!config.enabled) reason = t("云端大模型已关闭")
-            else if (!LLMConfigService.ready(config)) reason = t("在线大模型尚未配置好")
+            var reason = t(R.string.doubtdiscovery_cloud_call_for_doubt_discovery_is_turned)
+            if (!config.enabled) reason = t(R.string.doubtdiscovery_cloud_llm_is_off)
+            else if (!LLMConfigService.ready(config)) reason = t(R.string.doubtdiscovery_online_llm_is_not_configured_yet)
             return localFallback(note, sessions, profile, baseBundle, reason)
         }
         val isCancelled = { cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey) }
@@ -70,20 +71,20 @@ object DoubtDiscoveryService {
             if (result.cancelled || (cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey))) {
                 return DoubtResult(
                     ok = false, items = emptyList(), source = "", citation = "", usedDimensions = emptyList(),
-                    degraded = false, error = t("请求已取消"), cancelled = true
+                    degraded = false, error = t(R.string.cloudllm_request_cancelled), cancelled = true
                 )
             }
             return localFallback(note, sessions, profile, baseBundle, result.error)
         }
         val outcome = parseOutcome(result.content, note)
         if (!outcome.valid) {
-            return localFallback(note, sessions, profile, baseBundle, t("模型返回内容无法解析或无法定位到原文"))
+            return localFallback(note, sessions, profile, baseBundle, t(R.string.doubtdiscovery_the_model_response_could_not_be_parsed_o))
         }
         val items = outcome.items
         return DoubtResult(
-            ok = true, items = items, source = t("云端生成"), citation = bundle.citation,
+            ok = true, items = items, source = t(R.string.doubtdiscovery_cloud_generated), citation = bundle.citation,
             usedDimensions = bundle.usedDimensions, degraded = false,
-            error = if (items.isEmpty()) t("模型未发现可定位到原文的疑点") else ""
+            error = if (items.isEmpty()) t(R.string.doubtdiscovery_the_model_found_no_doubts_locatable_in_t) else ""
         )
     }
 
@@ -93,25 +94,20 @@ object DoubtDiscoveryService {
 
     private fun parseOutcome(raw: String, note: NoteItem): ParseOutcome {
         val cleaned = cleanJson(raw)
-        val payload = try {
-            JSONObject(cleaned)
-        } catch (e: Exception) {
-            return ParseOutcome(emptyList(), false)
-        }
-        val rawItems = payload.optJSONArray("items") ?: return ParseOutcome(emptyList(), false)
+        val payload = parseJsonObject(cleaned) ?: return ParseOutcome(emptyList(), false)
+        val rawItems = payload.array("items") ?: return ParseOutcome(emptyList(), false)
         val result = ArrayList<DoubtItem>()
         var index = 0
         var considered = 0
-        for (i in 0 until rawItems.length()) {
+        for (rawItem in rawItems.objects()) {
             if (result.size >= 3) break
-            val rawItem = rawItems.optJSONObject(i) ?: continue
             considered++
-            val quote = (rawItem.opt("quote") as? String)?.trim() ?: ""
-            val reason = (rawItem.opt("reason") as? String)?.trim() ?: ""
-            val suggestion = (rawItem.opt("suggestion") as? String)?.trim() ?: ""
+            val quote = rawItem.stringStrictOrNull("quote")?.trim() ?: ""
+            val reason = rawItem.stringStrictOrNull("reason")?.trim() ?: ""
+            val suggestion = rawItem.stringStrictOrNull("suggestion")?.trim() ?: ""
             if (quote.length < 2 || !note.text.contains(quote)) continue
             if (reason.isEmpty()) continue
-            var dim = (rawItem.opt("dimension") as? String)?.trim() ?: ""
+            var dim = rawItem.stringStrictOrNull("dimension")?.trim() ?: ""
             if (!ProfileDim.all().contains(dim)) dim = ProfileDim.WEAK
             index++
             result.add(
@@ -121,7 +117,7 @@ object DoubtDiscoveryService {
                     quote = quote,
                     reason = reason,
                     dimension = dim,
-                    suggestion = suggestion.ifEmpty { t("回到来源位置核对，或请老师同学确认。") }
+                    suggestion = suggestion.ifEmpty { t(R.string.doubtdiscovery_go_back_to_the_source_and_verify_or_ask) }
                 )
             )
         }
@@ -240,15 +236,15 @@ object DoubtDiscoveryService {
         var noteLevelScore = 0.0
         if (lowConfidence) {
             noteLevelScore += 0.5
-            noteLevelReasons.add(t("识别置信度 {0}% 低于 75%（+0.50）", note.confidencePercent().toString()))
+            noteLevelReasons.add(t(R.string.doubtdiscovery_recognition_confidence_0_is_below_75_0_5, note.confidencePercent().toString()))
         }
         if (doubtMarked) {
             noteLevelScore += 0.45
-            noteLevelReasons.add(t("该条已标记为存疑/待确认（+0.45）"))
+            noteLevelReasons.add(t(R.string.doubtdiscovery_marked_as_doubtful_to_confirm_0_45))
         }
         if (corrected) {
             noteLevelScore += 0.15
-            noteLevelReasons.add(t("该条存在人工修正留痕（+0.15）"))
+            noteLevelReasons.add(t(R.string.doubtdiscovery_manual_correction_history_exists_0_15))
         }
         var bestSpanIndex = -1
         var bestSpanScore = -1.0
@@ -261,26 +257,26 @@ object DoubtDiscoveryService {
             val qHits = containsAny(span.text, ALL_QUESTION_WORDS)
             if (qHits.isNotEmpty()) {
                 score += 0.45
-                reasons.add(t("疑问词「{0}」（+0.45）", qHits[0]))
+                reasons.add(t(R.string.doubtdiscovery_question_word_0_0_45, qHits[0]))
             }
             val cHits = containsAny(span.text, ALL_CONTRAST_WORDS)
             if (cHits.isNotEmpty()) {
                 score += 0.35
-                reasons.add(t("转折/提示词「{0}」（+0.35）", cHits[0]))
+                reasons.add(t(R.string.doubtdiscovery_contrast_hint_word_0_0_35, cHits[0]))
             }
             val uHits = containsAny(span.text, ALL_UNCERTAIN_WORDS)
             if (uHits.isNotEmpty()) {
                 score += 0.30
-                reasons.add(t("不确定表述「{0}」（+0.30）", uHits[0]))
+                reasons.add(t(R.string.doubtdiscovery_uncertain_expression_0_0_30, uHits[0]))
             }
             for (term in terms) {
                 if (!span.text.contains(term)) continue
                 val freq = termFreq[term] ?: 0
                 if (!noteConfirmed || freq <= 1) {
                     var add = 0.30
-                    var why = t("术语「{0}」在已确认库出现 {1} 次", term, freq.toString())
+                    var why = t(R.string.doubtdiscovery_term_0_appears_1_times_in_confirmed_reco, term, freq.toString())
                     if (!noteConfirmed) {
-                        why += t("且本条尚未确认入库")
+                        why += t(R.string.doubtdiscovery_and_this_note_is_not_yet_confirmed)
                         add += 0.10
                     }
                     score += add
@@ -291,12 +287,12 @@ object DoubtDiscoveryService {
             for (wt in weakTerms) {
                 if (!span.text.contains(wt.term)) continue
                 var add = 0.30
-                var why = t("关联知识点「{0}」", wt.term)
+                var why = t(R.string.doubtdiscovery_related_topic_0, wt.term)
                 if (wt.lapses > 0) {
-                    why += t("复习遗忘 {0} 次", wt.lapses.toString())
+                    why += t(R.string.doubtdiscovery_forgotten_0_times_in_review, wt.lapses.toString())
                     if (wt.lapses > 1) add += 0.10
                 } else {
-                    why += t("难度因子低于 2.2")
+                    why += t(R.string.doubtdiscovery_ease_factor_below_2_2)
                 }
                 score += add
                 reasons.add(why + "（+" + String.format(java.util.Locale.US, "%.2f", add) + "）")
@@ -349,16 +345,16 @@ object DoubtDiscoveryService {
                 c.hasTerm -> ProfileDim.TERM
                 else -> ProfileDim.WEAK
             }
-            var suggestion = t("回到原文标注位置，结合教材/回放录音逐句核对。")
-            if (c.hasWeak) suggestion = t("该知识点在复习中反复遗忘，建议回看原文后重做对应复习卡。")
-            else if (c.hasTerm) suggestion = t("核对术语写法与含义，确认无误后再入库，避免错误进入画像。")
+            var suggestion = t(R.string.doubtdiscovery_go_back_to_the_marked_location_in_the_or)
+            if (c.hasWeak) suggestion = t(R.string.doubtdiscovery_this_topic_is_repeatedly_forgotten_in_re)
+            else if (c.hasTerm) suggestion = t(R.string.doubtdiscovery_check_the_spelling_and_meaning_of_the_te)
             items.add(
                 DoubtItem(
                     id = "local-" + System.currentTimeMillis().toString() + "-" + index.toString(),
                     noteId = note.id,
                     quote = c.quote,
-                    reason = t("命中信号：") + c.reasons.joinToString(t("；")) + t("；综合得分 ") +
-                        String.format(java.util.Locale.US, "%.2f", c.score) + t("（端侧规则与学习统计）"),
+                    reason = t(R.string.doubtdiscovery_matched_signals) + c.reasons.joinToString(t(R.string.doubtdiscovery_k370f31)) + t(R.string.doubtdiscovery_composite_score) +
+                        String.format(java.util.Locale.US, "%.2f", c.score) + t(R.string.doubtdiscovery_on_device_rules_learning_statistics),
                     dimension = dim,
                     suggestion = suggestion
                 )
@@ -367,10 +363,10 @@ object DoubtDiscoveryService {
         val localDims = bundle.usedDimensions.toMutableList()
         if (!localDims.contains(ProfileDim.MASTERY)) localDims.add(ProfileDim.MASTERY)
         return DoubtResult(
-            ok = true, items = items, source = t("端侧规则与学习统计"),
+            ok = true, items = items, source = t(R.string.doubtdiscovery_on_device_rules_learning_statistics_2),
             citation = PromptBuilder.citation(localDims), usedDimensions = localDims, degraded = true,
-            error = t("云端未参与：") + reason + t("。以下为端侧多信号加权结果（非 AI 语义推断），") +
-                (if (items.isEmpty()) t("未命中可定位的疑点信号。") else t("请核对后逐条采纳或忽略。"))
+            error = t(R.string.doubtdiscovery_cloud_not_involved) + reason + t(R.string.doubtdiscovery_the_following_are_on_device_multi_signal) +
+                (if (items.isEmpty()) t(R.string.doubtdiscovery_no_locatable_doubt_signals_were_matched) else t(R.string.doubtdiscovery_review_and_adopt_or_ignore_each_item))
         )
     }
 
@@ -426,9 +422,9 @@ object DoubtDiscoveryService {
             }
             note.verify = VerifyState.DOUBT
             note.doubtAdopted = true
-            val line = t("【AI 疑点 · 用户采纳】") + "\"" + item.quote + "\" → " + item.reason
+            val line = t(R.string.doubtdiscovery_ai_doubt_user_adopted) + "\"" + item.quote + "\" → " + item.reason
             note.editHistory = if (note.editHistory.isNotEmpty()) note.editHistory + "\n" + line else line
-            val saved = StorageService.saveSessionsChecked(sessions)
+            val saved = SessionStore.save(sessions)
             if (!saved) {
                 note.verify = prevVerify
                 note.doubtAdopted = prevDoubtAdopted
@@ -448,7 +444,7 @@ object DoubtDiscoveryService {
                 if (removedConfirmed || removedMaterial) {
                     restoreAdoptStores(note.id, prevConfirmed, prevMaterial)
                 }
-                StorageService.saveSessionsChecked(sessions)
+                SessionStore.save(sessions)
             }
             return false
         }

@@ -24,6 +24,7 @@ import android.nfc.tech.Ndef
 import android.nfc.tech.NdefFormatable
 import android.os.Build
 import androidx.core.content.ContextCompat
+import com.flownote.learning.R
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -202,7 +203,7 @@ object WifiRelayChannel {
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         if (!isWifiEnabled(appContext)) {
-            return@withContext RelayChannelResult(false, t("Wi-Fi 未开启，请先连接同一 Wi-Fi 或开启热点"))
+            return@withContext RelayChannelResult(false, t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
         }
         var server: ServerSocket? = null
         var nsdManager: NsdManager? = null
@@ -215,7 +216,7 @@ object WifiRelayChannel {
             val port = server.localPort
             val serviceName = "FlowNote-" + (Build.MODEL ?: "Android").take(12)
             nsdManager = appContext.getSystemService(Context.NSD_SERVICE) as? NsdManager
-                ?: return@withContext RelayChannelResult(false, t("当前设备不支持局域网服务发现"))
+                ?: return@withContext RelayChannelResult(false, t(R.string.relaychannel_this_device_does_not_support_lan_service))
             val info = NsdServiceInfo().apply {
                 this.serviceName = serviceName
                 this.serviceType = SERVICE_TYPE
@@ -242,16 +243,16 @@ object WifiRelayChannel {
                 false
             }
             if (!registeredOk) {
-                return@withContext RelayChannelResult(false, t("局域网服务注册失败，请重试"))
+                return@withContext RelayChannelResult(false, t(R.string.relaychannel_failed_to_register_the_lan_service_pleas))
             }
-            onStatus(t("正在等待附近的 FlowNote 设备连接（端口 {0}）…", port.toString()))
+            onStatus(t(R.string.relaychannel_waiting_for_nearby_flownote_devices_port, port.toString()))
             server.soTimeout = timeoutMs.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
             val socket: Socket = try {
                 server.accept()
             } catch (e: SocketTimeoutException) {
-                return@withContext RelayChannelResult(false, t("等待 Wi-Fi 连接超时"))
+                return@withContext RelayChannelResult(false, t(R.string.relaychannel_wi_fi_receive_timed_out))
             } catch (e: Exception) {
-                return@withContext RelayChannelResult(false, t("Wi-Fi 接收已取消或失败：") + (e.message ?: ""))
+                return@withContext RelayChannelResult(false, t(R.string.relaychannel_wi_fi_receive_cancelled_or_failed) + (e.message ?: ""))
             }
             socket.use { s ->
                 s.soTimeout = 15000
@@ -263,7 +264,7 @@ object WifiRelayChannel {
                     } catch (e: Exception) {
                     }
                     return@use RelayChannelResult(
-                        false, t("接力数据接收不完整或格式异常"),
+                        false, t(R.string.relaychannel_relay_data_was_incomplete_or_malformed),
                         peer = s.inetAddress?.hostAddress ?: ""
                     )
                 }
@@ -273,12 +274,12 @@ object WifiRelayChannel {
                 } catch (e: Exception) {
                 }
                 RelayChannelResult(
-                    true, t("已通过 Wi-Fi 接收接力包"),
+                    true, t(R.string.relaychannel_relay_package_received_via_wi_fi),
                     payload = payload, peer = s.inetAddress?.hostAddress ?: ""
                 )
             }
         } catch (e: Exception) {
-            RelayChannelResult(false, t("Wi-Fi 接收失败：") + (e.message ?: ""))
+            RelayChannelResult(false, t(R.string.relaychannel_wi_fi_receive_failed) + (e.message ?: ""))
         } finally {
             try {
                 if (nsdManager != null && regListener != null) nsdManager.unregisterService(regListener)
@@ -404,13 +405,13 @@ object WifiRelayChannel {
                         readAckLine(socket.getInputStream()) ?: ""
                     } ?: ""
                     if (ack == "OK") {
-                        RelayChannelResult(true, t("已通过 Wi-Fi 发送到 ") + peer.name, peer = peer.name)
+                        RelayChannelResult(true, t(R.string.relaychannel_sent_via_wi_fi_to) + peer.name, peer = peer.name)
                     } else {
-                        RelayChannelResult(false, t("Wi-Fi 发送失败：") + t("对端未确认接收"), peer = peer.name)
+                        RelayChannelResult(false, t(R.string.relaychannel_wi_fi_send_failed) + t(R.string.relaychannel_peer_did_not_confirm_receipt), peer = peer.name)
                     }
                 }
             } catch (e: Exception) {
-                RelayChannelResult(false, t("Wi-Fi 发送失败：") + (e.message ?: ""))
+                RelayChannelResult(false, t(R.string.relaychannel_wi_fi_send_failed) + (e.message ?: ""))
             }
         }
 }
@@ -509,14 +510,14 @@ object BluetoothRelayChannel {
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         val bt = adapter(appContext)
-            ?: return@withContext RelayChannelResult(false, t("当前设备不支持蓝牙"))
-        if (!isEnabled(appContext)) return@withContext RelayChannelResult(false, t("蓝牙未开启，请先开启蓝牙"))
+            ?: return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_not_supported_on_this_devic))
+        if (!isEnabled(appContext)) return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_off_enable_bluetooth_first))
         var server: BluetoothServerSocket? = null
         try {
             server = bt.listenUsingRfcommWithServiceRecord(SDP_NAME, SERVICE_UUID)
             activeServerSocket = server
             val name = localName(appContext)
-            onStatus(t("正在等待蓝牙配对设备连接（本机：{0}）…", name))
+            onStatus(t(R.string.relaychannel_waiting_for_a_paired_bluetooth_device_th, name))
             val accepted: BluetoothServerSocket = server
             var timedOut = false
             val closer = launch {
@@ -537,13 +538,13 @@ object BluetoothRelayChannel {
             if (socket == null) {
                 return@withContext RelayChannelResult(
                     false,
-                    if (timedOut) t("等待蓝牙连接超时") else t("蓝牙接收已取消或失败")
+                    if (timedOut) t(R.string.relaychannel_bluetooth_receive_timed_out) else t(R.string.relaychannel_bluetooth_receive_cancelled_or_failed)
                 )
             }
             socket.use { s ->
                 val payload = withTimeoutAndClose(s, 15000) { readFramedText(s.inputStream) }
                 if (payload == null) {
-                    return@withContext RelayChannelResult(false, t("蓝牙接收失败：") + t("接力数据接收不完整或格式异常"))
+                    return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_receive_failed) + t(R.string.relaychannel_relay_data_was_incomplete_or_malformed))
                 }
                 try {
                     s.outputStream.write("OK\n".toByteArray(Charsets.UTF_8))
@@ -555,12 +556,12 @@ object BluetoothRelayChannel {
                 } catch (e: Exception) {
                     ""
                 }
-                RelayChannelResult(true, t("已通过蓝牙接收接力包"), payload = payload, peer = peer)
+                RelayChannelResult(true, t(R.string.relaychannel_relay_package_received_via_bluetooth), payload = payload, peer = peer)
             }
         } catch (e: SecurityException) {
-            RelayChannelResult(false, t("未获得蓝牙权限，请在系统设置中允许附近设备权限"))
+            RelayChannelResult(false, t(R.string.relaychannel_bluetooth_permission_not_granted_allow_n))
         } catch (e: Exception) {
-            RelayChannelResult(false, t("蓝牙接收失败：") + (e.message ?: ""))
+            RelayChannelResult(false, t(R.string.relaychannel_bluetooth_receive_failed) + (e.message ?: ""))
         } finally {
             if (activeServerSocket === server) activeServerSocket = null
             try {
@@ -578,8 +579,8 @@ object BluetoothRelayChannel {
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         val bt = adapter(appContext)
-            ?: return@withContext RelayChannelResult(false, t("当前设备不支持蓝牙"))
-        if (!isEnabled(appContext)) return@withContext RelayChannelResult(false, t("蓝牙未开启，请先开启蓝牙"))
+            ?: return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_not_supported_on_this_devic))
+        if (!isEnabled(appContext)) return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_off_enable_bluetooth_first))
         try {
             val device = bt.getRemoteDevice(address)
             try {
@@ -612,7 +613,7 @@ object BluetoothRelayChannel {
                     }
                     return@withContext RelayChannelResult(
                         false,
-                        if (timedOut) t("蓝牙连接超时，请确认对端已开启蓝牙接收") else t("蓝牙连接失败，请确认对端已开启蓝牙接收")
+                        if (timedOut) t(R.string.relaychannel_bluetooth_connection_timed_out_make_sure) else t(R.string.relaychannel_bluetooth_connection_failed_make_sure_th)
                     )
                 }
                 socket.use { s ->
@@ -626,11 +627,11 @@ object BluetoothRelayChannel {
                         address
                     }
                     if (ack == null) {
-                        RelayChannelResult(false, t("蓝牙发送失败：") + t("等待对端确认超时"), peer = peerName)
+                        RelayChannelResult(false, t(R.string.relaychannel_bluetooth_send_failed) + t(R.string.relaychannel_timed_out_waiting_for_the_peer_to_confir), peer = peerName)
                     } else if (ack == "OK") {
-                        RelayChannelResult(true, t("已通过蓝牙发送到 ") + peerName, peer = peerName)
+                        RelayChannelResult(true, t(R.string.relaychannel_sent_via_bluetooth_to) + peerName, peer = peerName)
                     } else {
-                        RelayChannelResult(false, t("蓝牙发送失败：") + t("对端未确认接收"), peer = peerName)
+                        RelayChannelResult(false, t(R.string.relaychannel_bluetooth_send_failed) + t(R.string.relaychannel_peer_did_not_confirm_receipt), peer = peerName)
                     }
                 }
             } catch (e: Exception) {
@@ -641,9 +642,9 @@ object BluetoothRelayChannel {
                 throw e
             }
         } catch (e: SecurityException) {
-            RelayChannelResult(false, t("未获得蓝牙权限，请在系统设置中允许附近设备权限"))
+            RelayChannelResult(false, t(R.string.relaychannel_bluetooth_permission_not_granted_allow_n))
         } catch (e: Exception) {
-            RelayChannelResult(false, t("蓝牙发送失败：") + (e.message ?: ""))
+            RelayChannelResult(false, t(R.string.relaychannel_bluetooth_send_failed) + (e.message ?: ""))
         }
     }
 
@@ -819,7 +820,7 @@ object NfcRelayChannel {
             nfc.enableReaderMode(activity, { tag: Tag ->
                 val ok = writeTag(tag, message)
                 disableReader(activity)
-                onResult(ok, if (ok) t("已写入 NFC 标签") else t("写入 NFC 标签失败"))
+                onResult(ok, if (ok) t(R.string.relaychannel_nfc_tag_written) else t(R.string.relaychannel_failed_to_write_nfc_tag))
             }, readerFlags(), null)
             true
         } catch (e: Exception) {

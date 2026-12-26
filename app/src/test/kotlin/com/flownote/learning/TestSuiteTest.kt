@@ -1,7 +1,6 @@
 package com.flownote.learning
 
 import com.flownote.learning.model.AIService
-import com.flownote.learning.model.AppStorage
 import com.flownote.learning.model.CardKind
 import com.flownote.learning.model.ConfirmedNoteStore
 import com.flownote.learning.model.DataResetService
@@ -10,8 +9,11 @@ import com.flownote.learning.model.GoalPlanService
 import com.flownote.learning.model.GoalPeriod
 import com.flownote.learning.model.GoalStore
 import com.flownote.learning.model.I18nService
+import com.flownote.learning.model.currentLanguage
 import com.flownote.learning.model.LANG_EN
 import com.flownote.learning.model.LANG_ZH
+import java.io.File
+import java.util.Locale
 import com.flownote.learning.model.LLMConfigService
 import com.flownote.learning.model.LearnerProfile
 import com.flownote.learning.model.LearnerProfileStore
@@ -19,6 +21,7 @@ import com.flownote.learning.model.MaterialItem
 import com.flownote.learning.model.MaterialLang
 import com.flownote.learning.model.MaterialStore
 import com.flownote.learning.model.ProfileDim
+import com.flownote.learning.model.SessionStore
 import com.flownote.learning.model.StudyGoal
 import com.flownote.learning.model.StudyPlan
 import com.flownote.learning.model.sanitizeMaterialTitle
@@ -39,16 +42,16 @@ import com.flownote.learning.model.SceneUtil
 import com.flownote.learning.model.SkillCall
 import com.flownote.learning.model.SkillContext
 import com.flownote.learning.model.SkillExecutor
-import com.flownote.learning.model.StorageService
+import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.HapticService
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VerifyState
 import com.flownote.learning.model.WebSearchService
 import com.flownote.learning.model.formatElapsedMinutes
+import com.flownote.learning.model.parseJsonObject
 import com.flownote.learning.model.t
 import kotlinx.coroutines.runBlocking
-import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -58,18 +61,83 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
+/** 纯 JVM 单元测试没有 Android Resources：直接读两份 strings.xml，并按 R.string 字段名把资源 id 反查成键。 */
+private object TestStringResources {
+    private val moduleDir: File by lazy {
+        var dir = File(System.getProperty("user.dir"))
+        while (dir.parentFile != null &&
+            !File(dir, "src/main/res/values/strings.xml").exists() &&
+            !File(dir, "app/src/main/res/values/strings.xml").exists()
+        ) dir = dir.parentFile
+        if (File(dir, "src/main/res/values/strings.xml").exists()) dir else File(dir, "app")
+    }
+
+    val zh: Map<String, String> by lazy { parse(File(moduleDir, "src/main/res/values/strings.xml")) }
+    val en: Map<String, String> by lazy { parse(File(moduleDir, "src/main/res/values-en/strings.xml")) }
+
+    /** 代码里通过 R.string.xxx 引用的全部键。 */
+    val usedKeys: Set<String> by lazy {
+        val re = Regex("R\\.string\\.([A-Za-z0-9_]+)")
+        val keys = LinkedHashSet<String>()
+        File(moduleDir, "src/main/kotlin").walkTopDown().filter { it.extension == "kt" }.forEach { file ->
+            re.findAll(file.readText(Charsets.UTF_8)).forEach { keys.add(it.groupValues[1]) }
+        }
+        keys
+    }
+
+    private val idToKey: Map<Int, String> by lazy {
+        val map = HashMap<Int, String>()
+        for (field in R.string::class.java.fields) map[field.getInt(null)] = field.name
+        map
+    }
+
+    fun provide(resId: Int, args: Array<out String>): String {
+        val key = idToKey[resId] ?: error("未知的字符串资源 id=$resId")
+        val table = if (currentLanguage() == LANG_EN) en else zh
+        val raw = table[key] ?: error("缺少字符串：$key")
+        return if (args.isEmpty()) raw else String.format(Locale.US, raw, *args)
+    }
+
+    fun placeholders(value: String): List<String> =
+        Regex("%(\\d+)\\$[sd]").findAll(value).map { it.groupValues[1] }.sorted().toList()
+
+    private fun parse(file: File): Map<String, String> {
+        val re = Regex("<string name=\"([^\"]+)\"[^>]*>(.*?)</string>", RegexOption.DOT_MATCHES_ALL)
+        return re.findAll(file.readText(Charsets.UTF_8)).associate { it.groupValues[1] to unescape(it.groupValues[2]) }
+    }
+
+    private fun unescape(raw: String): String {
+        var s = raw.trim()
+        if (s.length >= 2 && s.startsWith("\"") && s.endsWith("\"")) s = s.substring(1, s.length - 1)
+        s = s.replace("&quot;", "\"").replace("&apos;", "'").replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+        s = Regex("\\\\u([0-9a-fA-F]{4})").replace(s) { it.groupValues[1].toInt(16).toChar().toString() }
+        return s.replace("\\n", "\n").replace("\\t", "\t").replace("\\'", "'").replace("\\\"", "\"")
+    }
+}
+
 class TestSuiteTest {
     @Before
     fun setUp() {
-        StorageService.resetForTest()
-        AppStorage.clear()
-        AppStorage.setOrCreate("flownote_lang", LANG_ZH)
+        SettingsStore.clearBackend()
+        I18nService.setTestProvider { resId, args -> TestStringResources.provide(resId, args) }
+        I18nService.setTestLanguage(LANG_ZH)
     }
 
     @After
     fun tearDown() {
-        StorageService.resetForTest()
-        AppStorage.clear()
+        I18nService.setTestProvider(null)
+        I18nService.setTestLanguage(null)
+        SettingsStore.clearBackend()
+    }
+
+    /** 每个用例使用独立的内存后端。 */
+    private fun useFreshStore() {
+        SettingsStore.useBackend(InMemorySettingsBackend())
+    }
+
+    /** 存储不可用：读取回落默认值、写入如实返回 false。 */
+    private fun useBrokenStore() {
+        SettingsStore.useBackend(UnavailableSettingsBackend())
     }
 
     private fun findNote(sessions: List<StudySession>, noteId: String): NoteItem? {
@@ -160,8 +228,8 @@ class TestSuiteTest {
             it.mediaUri = "file://sandbox/a1.jpg"
             it.doubtAdopted = true
         }
-        val encoded = StorageService.encodeSessions(original)
-        val decoded = StorageService.decodeSessions(encoded)
+        val encoded = SessionStore.encode(original)
+        val decoded = SessionStore.decode(encoded)
         assertEquals(4, decoded.size)
         assertEquals(14, decoded.sumOf { it.notes.size })
         val dA1 = findNote(decoded, "A1")
@@ -175,7 +243,7 @@ class TestSuiteTest {
 
         val dirty = "[{\"id\":123},{\"id\":\"ok\",\"title\":\"标题\",\"scene\":\"bad\"," +
             "\"notes\":[null,{\"id\":\"n1\",\"text\":5,\"source\":\"unknown\",\"confidence\":9,\"tags\":7}]}]"
-        val parsed = StorageService.decodeSessions(dirty)
+        val parsed = SessionStore.decode(dirty)
         assertEquals(1, parsed.size)
         assertEquals(StudyScene.IN_CLASS, parsed[0].scene)
         assertEquals(1, parsed[0].notes.size)
@@ -337,7 +405,7 @@ class TestSuiteTest {
 
     @Test
     fun test24_reviewCardStoreMistakeLifecycle() = runBlocking {
-        StorageService.initInMemoryForTest()
+        useFreshStore()
         val session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test")
         val confirmed = NoteItem("k1", "二叉树是指每个节点最多有两个子节点的树结构。", NoteSource.OCR, "板书", 0, 0.95)
         confirmed.tags = "二叉树"
@@ -429,27 +497,31 @@ class TestSuiteTest {
     }
 
     @Test
-    fun test10_i18nAndDynamicKeys() {
-        assertFalse(I18nService.hasEnglish("__not_exists__"))
-        assertTrue(I18nService.englishKeyCount() >= 1000)
-        assertEquals(0, I18nService.auditPlaceholders().size)
-        AppStorage.setOrCreate("flownote_lang", LANG_EN)
-        assertEquals("Cancel", t("取消"))
-        assertEquals("2 d 3 h 4 min", t("{0}天{1}小时{2}分钟", "2", "3", "4"))
-        assertTrue(t("请简述：{0} 的含义", "A$&B").contains("A$&B"))
-        val dynamicKeys = listOf(
-            "发起接力", "接收接力", "打包成功", "超限(跨设备同步)", "恢复成功", "等待跨设备同步",
-            "仅恢复ID", "已恢复内容", "本机", "正在识别…", "不可折叠", "直板设备",
-            "手机", "平板", "电脑", "通过", "失败", "测试入口（临时）", "用户手动移出分类"
-        )
-        for (key in dynamicKeys) assertTrue("动态键缺少英文翻译：$key", I18nService.hasEnglish(key))
-        assertEquals(t("发起接力"), RelayService.logModeLabel(RelayLogMode.SEND))
-        assertEquals(t("接收接力"), RelayService.logModeLabel(RelayLogMode.RECEIVE))
+    fun test10_i18nResources() {
+        val zh = TestStringResources.zh
+        val en = TestStringResources.en
+        val missing = TestStringResources.usedKeys.filter { !zh.containsKey(it) || !en.containsKey(it) }
+        assertTrue("代码引用的键缺少中文或英文：$missing", missing.isEmpty())
+        assertEquals("中英键集合不一致", zh.keys.sorted(), en.keys.sorted())
+        val placeholderMismatch = zh.keys.filter {
+            TestStringResources.placeholders(zh.getValue(it)) != TestStringResources.placeholders(en.getValue(it))
+        }
+        assertTrue("中英占位符不一致：$placeholderMismatch", placeholderMismatch.isEmpty())
+
+        assertEquals("取消", t(R.string.apppanels_cancel))
+        I18nService.setTestLanguage(LANG_EN)
+        assertEquals("Cancel", t(R.string.apppanels_cancel))
+        assertEquals("2 d 3 h 4 min", t(R.string.data_s_0_d_1_h_2_min, "2", "3", "4"))
+        assertTrue(t(R.string.ai_please_briefly_describe_the_meaning_of_0, "A$&B").contains("A$&B"))
+        I18nService.setTestLanguage(LANG_ZH)
+
+        assertEquals(t(R.string.relay_send_relay), RelayService.logModeLabel(RelayLogMode.SEND))
+        assertEquals(t(R.string.relay_receive_relay), RelayService.logModeLabel(RelayLogMode.RECEIVE))
         assertTrue(RelayService.isReceiveLog(RelayLogMode.RECEIVE))
         assertFalse(RelayService.isReceiveLog(RelayLogMode.SEND))
-        assertEquals(t("超限(跨设备同步)"), RelayService.logResultLabel(RelayLogResult.TRIMMED))
-        assertEquals(t("恢复成功"), RelayService.logResultLabel(RelayLogResult.RESTORED))
-        assertEquals(t("仅恢复ID"), RelayService.logResultLabel(RelayLogResult.ID_ONLY))
+        assertEquals(t(R.string.relay_over_limit_cross_device_sync), RelayService.logResultLabel(RelayLogResult.TRIMMED))
+        assertEquals(t(R.string.relay_restored), RelayService.logResultLabel(RelayLogResult.RESTORED))
+        assertEquals(t(R.string.relay_id_only), RelayService.logResultLabel(RelayLogResult.ID_ONLY))
     }
 
     @Test
@@ -462,7 +534,7 @@ class TestSuiteTest {
         assertEquals("23小时59分钟", formatElapsedMinutes(23 * 3600000L + 59 * 60000L))
         assertEquals("1天0小时1分钟", formatElapsedMinutes(24 * 3600000L + 60000L))
         assertEquals("1天1小时3分钟", formatElapsedMinutes(25 * 3600000L + 3 * 60000L))
-        AppStorage.setOrCreate("flownote_lang", LANG_EN)
+        I18nService.setTestLanguage(LANG_EN)
         assertEquals("1 h 30 min", formatElapsedMinutes(90 * 60000L))
         assertEquals("1 d 0 h 5 min", formatElapsedMinutes(24 * 3600000L + 5 * 60000L))
         assertEquals("30 min", formatElapsedMinutes(30 * 60000L))
@@ -471,7 +543,7 @@ class TestSuiteTest {
     @Test
     fun test12_englishPrompts() {
         val profile = makePromptProfile()
-        AppStorage.setOrCreate("flownote_lang", LANG_EN)
+        I18nService.setTestLanguage(LANG_EN)
         val planEn = PromptBuilder.plan("How should I study?", profile)
         val planSystemEn = planEn.messages[0].content
         assertTrue(planSystemEn.contains("Respond in English"))
@@ -491,7 +563,7 @@ class TestSuiteTest {
         assertTrue(compactEn.contains("[Learner Profile"))
         assertFalse(compactEn.contains("学习者画像"))
 
-        AppStorage.setOrCreate("flownote_lang", LANG_ZH)
+        I18nService.setTestLanguage(LANG_ZH)
         val planZh = PromptBuilder.plan("我该怎么复习？", profile)
         assertTrue(planZh.messages[0].content.contains("用中文"))
         val doubtZh = PromptBuilder.doubt("二叉树是指每个节点最多有两个子节点的树结构。", profile)
@@ -505,7 +577,7 @@ class TestSuiteTest {
 
     @Test
     fun test13_englishRules() = runBlocking {
-        AppStorage.setOrCreate("flownote_lang", LANG_EN)
+        I18nService.setTestLanguage(LANG_EN)
         val defined = NoteItem("en-1", "A binary tree is defined as a tree structure where each node has at most two children.", NoteSource.OCR, "board #1", 0, 0.95)
         defined.tags = "binary tree"
         defined.verify = VerifyState.CONFIRMED
@@ -535,13 +607,13 @@ class TestSuiteTest {
 
     @Test
     fun test14_storageFailureHonesty() = runBlocking {
-        assertEquals("[]", StorageService.encodeSessions(emptyList()))
-        assertEquals(0, StorageService.decodeSessions("[]").size)
-        assertEquals(0, StorageService.decodeSessions("{}").size)
-        StorageService.setSimulateWriteFailure(true)
+        assertEquals("[]", SessionStore.encode(emptyList()))
+        assertEquals(0, SessionStore.decode("[]").size)
+        assertEquals(0, SessionStore.decode("{}").size)
+        useBrokenStore()
         try {
-            assertFalse(StorageService.putStringChecked("__flownote_test_key__", "1"))
-            assertFalse(StorageService.saveSessionsChecked(emptyList()))
+            assertFalse(SettingsStore.putString("__flownote_test_key__", "1"))
+            assertFalse(SessionStore.save(emptyList()))
             assertFalse(DataResetService.clearLearningData())
             val testNote = NoteItem("t-fail", "写入失败测试", NoteSource.AUDIO, "录音", 0, 0.9)
             assertFalse(ConfirmedNoteStore.put(testNote, "s", "课程", "in_class", 0))
@@ -557,12 +629,11 @@ class TestSuiteTest {
             assertFalse(LearnerProfileStore.recordFeedback("vark", true))
             assertFalse(LearnerProfileStore.saveOverrideWithVersion("visual"))
             assertFalse(LearnerProfileStore.reset())
-            assertFalse(I18nService.save(LANG_ZH))
             assertFalse(LLMConfigService.clear())
             assertFalse(WebSearchService.clear())
             assertFalse(RelayService.savePackage(RelayPackage()))
         } finally {
-            StorageService.setSimulateWriteFailure(false)
+            useFreshStore()
         }
     }
 
@@ -623,7 +694,7 @@ class TestSuiteTest {
 
     @Test
     fun test18_profileDoesNotDoubleCountNoteMirrors() = runBlocking {
-        StorageService.initInMemoryForTest()
+        useFreshStore()
         val session = StudySession("s1", "积分", "高数", 1_700_000_000_000L, "test")
         session.scene = StudyScene.AFTER_CLASS
         for (i in 1..3) {
@@ -662,9 +733,9 @@ class TestSuiteTest {
 
     @Test
     fun test19_reviewStatePurgeAndStaleMasteryFiltered() = runBlocking {
-        StorageService.initInMemoryForTest()
-        StorageService.putStringChecked("review_mastery", "{\"card-gone\":3,\"card-keep\":1}")
-        StorageService.putStringChecked("review_counts_v1", "{\"card-gone\":4,\"card-keep\":2}")
+        useFreshStore()
+        SettingsStore.putString("review_mastery", "{\"card-gone\":3,\"card-keep\":1}")
+        SettingsStore.putString("review_counts_v1", "{\"card-gone\":4,\"card-keep\":2}")
         ReviewScheduler.saveAll(
             mapOf(
                 "card-gone" to ReviewScheduler.emptySchedule("card-gone"),
@@ -681,8 +752,8 @@ class TestSuiteTest {
         assertEquals(1, mastery.slices.sumOf { it.count })
 
         assertTrue(ReviewScheduler.purgeNoteStates(listOf("gone", "keep")))
-        val masteryJson = StorageService.getString("review_mastery", "")
-        val countsJson = StorageService.getString("review_counts_v1", "")
+        val masteryJson = SettingsStore.getString("review_mastery", "")
+        val countsJson = SettingsStore.getString("review_counts_v1", "")
         assertFalse(masteryJson.contains("card-gone"))
         assertFalse(masteryJson.contains("card-keep"))
         assertFalse(countsJson.contains("card-gone"))
@@ -692,7 +763,7 @@ class TestSuiteTest {
 
     @Test
     fun test25_varkCalibrationActuallyChangesProfileAndRestores() = runBlocking {
-        StorageService.initInMemoryForTest()
+        useFreshStore()
         val session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test")
         // 三条已确认记录全部来自语音/录音（默认推断为听觉型 A）。
         for (i in 1..3) {
@@ -704,7 +775,7 @@ class TestSuiteTest {
 
         val defaultProfile = ProfileEngine.build(listOf(session))
         val defaultVark = defaultProfile.dimensions.first { it.key == ProfileDim.VARK }
-        assertEquals(t("听觉型 A"), defaultVark.slices[0].label)
+        assertEquals(t(R.string.profile_auditory_a), defaultVark.slices[0].label)
         assertEquals(1.0, defaultVark.slices[0].ratio, 0.0001)
 
         // 校准为视觉型 V：必须真正改写主导偏向与切片占比，而不仅是调换顺序。
@@ -713,14 +784,14 @@ class TestSuiteTest {
         assertEquals("V", calibrated.varkOverride)
         val calibratedVark = calibrated.dimensions.first { it.key == ProfileDim.VARK }
         assertEquals(1, calibratedVark.slices.size)
-        assertEquals(t("视觉型 V"), calibratedVark.slices[0].label)
+        assertEquals(t(R.string.profile_visual_v), calibratedVark.slices[0].label)
         assertEquals(1.0, calibratedVark.slices[0].ratio, 0.0001)
         assertEquals(3, calibratedVark.slices[0].count)
         assertFalse(calibratedVark.inferred)
-        assertTrue(calibratedVark.evidence.contains(t("听觉型 A")))
-        assertTrue(calibrated.summary.contains(t("视觉型 V")))
-        assertTrue(calibrated.compact.contains("User-calibrated preference") || calibrated.compact.contains(t("用户校准偏向：")))
-        assertTrue(calibrated.compact.contains(t("视觉型 V")))
+        assertTrue(calibratedVark.evidence.contains(t(R.string.profile_auditory_a)))
+        assertTrue(calibrated.summary.contains(t(R.string.profile_visual_v)))
+        assertTrue(calibrated.compact.contains("User-calibrated preference") || calibrated.compact.contains(t(R.string.profile_user_calibrated_preference)))
+        assertTrue(calibrated.compact.contains(t(R.string.profile_visual_v)))
 
         // 恢复到默认推断来源：清除校准但保留反馈权重，恢复原始统计结果。
         assertTrue(LearnerProfileStore.applyFeedback(listOf(ProfileDim.VARK), true))
@@ -728,7 +799,7 @@ class TestSuiteTest {
         val restored = ProfileEngine.build(listOf(session))
         assertEquals("", restored.varkOverride)
         val restoredVark = restored.dimensions.first { it.key == ProfileDim.VARK }
-        assertEquals(t("听觉型 A"), restoredVark.slices[0].label)
+        assertEquals(t(R.string.profile_auditory_a), restoredVark.slices[0].label)
         assertTrue(restoredVark.inferred)
         assertEquals(1.1, restoredVark.weight, 0.0001)
         assertEquals(1, restored.feedback[ProfileDim.VARK])
@@ -736,7 +807,7 @@ class TestSuiteTest {
 
     @Test
     fun test20_goalPlanCannotBeAddedForMissingGoal() = runBlocking {
-        StorageService.initInMemoryForTest()
+        useFreshStore()
         val plan = StudyPlan(id = "p1", goalId = "missing-goal", goalTitle = "x", content = "y")
         assertFalse(GoalStore.addPlan(plan))
         assertTrue(GoalStore.plans().isEmpty())
@@ -770,7 +841,7 @@ class TestSuiteTest {
         assertTrue(plans.all { it.startMillis > 0L && it.endMillis > it.startMillis && it.date.isNotEmpty() && it.content.isNotEmpty() })
         assertTrue(plans[0].startMillis < plans[1].startMillis)
         val plan = StudyPlan(id = "p1", goalId = "g1", goalTitle = "高数", content = "existing", generatedAt = now, dailyPlans = plans)
-        val restored = StudyPlan.fromJson(JSONObject(plan.toJson().toString()))
+        val restored = StudyPlan.fromJson(parseJsonObject(plan.toJson().toString())!!)
         assertEquals("existing", restored.content)
         assertEquals(7, restored.dailyPlans.size)
         assertEquals(plans[0].date, restored.dailyPlans[0].date)
@@ -779,7 +850,7 @@ class TestSuiteTest {
 
     @Test
     fun test27_deleteReviewCardPersistsAndRevivesWhenContentChanges() = runBlocking {
-        StorageService.initInMemoryForTest()
+        useFreshStore()
         val session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test")
         val note = NoteItem("k2", "光合作用是植物利用光能合成有机物的过程。", NoteSource.OCR, "板书", 0, 0.95)
         note.tags = "光合作用"
@@ -797,10 +868,10 @@ class TestSuiteTest {
         assertTrue(resynced.none { it.id == card.id })
 
         // 清理单卡复习进度（掌握度 + 排期）。
-        assertTrue(StorageService.putStringChecked("review_mastery", "{\"card-k2\":3}"))
+        assertTrue(SettingsStore.putString("review_mastery", "{\"card-k2\":3}"))
         assertTrue(ReviewScheduler.saveAll(mapOf("card-k2" to ReviewScheduler.emptySchedule("card-k2"))))
         assertTrue(ReviewScheduler.purgeCardIds(listOf("card-k2")))
-        assertEquals("", StorageService.getString("review_mastery", ""))
+        assertEquals("", SettingsStore.getString("review_mastery", ""))
         assertTrue(ReviewScheduler.loadAll().isEmpty())
 
         // 笔记正文变化后生成新的内容哈希，卡片可重新生成。
@@ -812,7 +883,7 @@ class TestSuiteTest {
 
     @Test
     fun test26_removeSinglePlanKeepsGoalAndOtherPlans() = runBlocking {
-        StorageService.initInMemoryForTest()
+        useFreshStore()
         val goal = StudyGoal(id = "g1", title = "目标", course = "数学", scene = "all", createdAt = 1)
         assertTrue(GoalStore.addGoal(goal))
         assertTrue(GoalStore.addPlan(StudyPlan(id = "p1", goalId = "g1", goalTitle = "目标", content = "a", generatedAt = 10)))
@@ -827,16 +898,17 @@ class TestSuiteTest {
 
     @Test
     fun test23_hapticFeedbackToggleDefaultPersistenceAndFailure() = runBlocking {
-        StorageService.initInMemoryForTest()
+        useFreshStore()
         assertTrue(HapticService.load())
         assertTrue(HapticService.save(false))
         assertFalse(HapticService.load())
-        StorageService.setSimulateWriteFailure(true)
+        useBrokenStore()
         try {
             assertFalse(HapticService.save(true))
-            assertFalse(HapticService.load())
+            // 存储不可写时读取回落默认值，不会谎报上一次写入的结果
+            assertTrue(HapticService.load())
         } finally {
-            StorageService.setSimulateWriteFailure(false)
+            useFreshStore()
         }
         assertTrue(HapticService.save(true))
         assertTrue(HapticService.load())

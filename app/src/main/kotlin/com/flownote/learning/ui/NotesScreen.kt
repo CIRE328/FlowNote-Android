@@ -28,6 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,6 +46,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.flownote.learning.R
 import com.flownote.learning.model.AIService
 import com.flownote.learning.model.AudioFilePlayer
 import com.flownote.learning.model.CloudLLMService
@@ -65,7 +69,8 @@ import com.flownote.learning.model.NoteSource
 import com.flownote.learning.model.ProfileSnapshotStore
 import com.flownote.learning.model.ReviewScheduler
 import com.flownote.learning.model.SceneUtil
-import com.flownote.learning.model.StorageService
+import com.flownote.learning.model.SessionStore
+import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.SystemAudioTranscriber
 import com.flownote.learning.model.StudySession
@@ -87,14 +92,17 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     val toast = rememberToast()
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
-    val sessions = AppState.sessions
-    val activeId = AppState.activeId
-    val rev = AppState.rev
-    val lang = AppState.language
+    val vm: FlowNoteViewModel = viewModel()
+    val sessions by vm.sessions.collectAsState()
+    val activeId by vm.activeId.collectAsState()
+    val rev by vm.rev.collectAsState()
+    val dataRev by vm.dataRev.collectAsState()
+    val pendingScroll by vm.pendingScroll.collectAsState()
+    val pendingNoteId by vm.pendingNoteId.collectAsState()
 
     val currentSession: StudySession = sessions.firstOrNull { it.id == activeId }
         ?: sessions.firstOrNull()
-        ?: StudySession("", t("本机暂无笔记"), "", 0, "")
+        ?: StudySession("", t(R.string.notes_no_notes_on_this_device), "", 0, "")
 
     var confirmedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
     var correctionTarget by remember { mutableStateOf("") }
@@ -141,12 +149,12 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         confirmedIds = ConfirmedNoteStore.all().map { it.noteId }.toSet()
     }
 
-    LaunchedEffect(AppState.rev, AppState.dataRev) { loadConfirmed() }
+    LaunchedEffect(rev, dataRev) { loadConfirmed() }
 
     LaunchedEffect(Unit) {
         // 首次进入恢复上次阅读位置（首项索引 + 项内偏移），之后持续保存；读取 LazyListState 避免滚动重组。
-        val restoredIndex = AppState.notesIndex
-        val restoredOffset = AppState.notesOffset
+        val restoredIndex = vm.notesIndex
+        val restoredOffset = vm.notesOffset
         if (restoredIndex > 0 || restoredOffset > 0) {
             try {
                 listState.scrollToItem(restoredIndex.coerceAtLeast(0), restoredOffset.coerceAtLeast(0))
@@ -154,18 +162,18 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             }
         }
         snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }
-            .collect { (index, offset) -> AppState.updateNotesPosition(index, offset) }
+            .collect { (index, offset) -> vm.updateNotesPosition(index, offset) }
     }
 
-    LaunchedEffect(AppState.pendingScroll) {
-        val target = AppState.pendingScroll
+    LaunchedEffect(pendingScroll) {
+        val target = pendingScroll
         if (target > 0) {
             delay(120)
             try {
                 listState.animateScrollToItem(0, target)
             } catch (e: Exception) {
             }
-            AppState.consumePendingScroll()
+            vm.consumePendingScroll()
         }
     }
 
@@ -174,7 +182,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             tts.shutdown()
             audioPlayer.stop()
             if (doubtCancelKey.isNotEmpty()) CloudLLMService.cancel(doubtCancelKey)
-            AppState.scope.launch { AppState.persistNotesOffset() }
+            vm.viewModelScope.launch { vm.persistNotesOffset() }
         }
     }
 
@@ -197,7 +205,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
 
     suspend fun confirmNote(note: NoteItem) {
         if (note.source == NoteSource.RECORDING && note.text.trim().isEmpty()) {
-            toast(t("请先转写录音内容再确认入库"))
+            toast(t(R.string.notes_transcribe_the_recording_before_confirmi))
             return
         }
         if (confirmBusy || noteMutationBusy) return
@@ -225,19 +233,19 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             note.verify = if (note.hasHistory()) VerifyState.CORRECTED else VerifyState.CONFIRMED
             val matOk = MaterialStore.ensureFromNote(note, session.course, session.scene, session.createdAt)
             if (!matOk) throw IllegalStateException("material ensure failed")
-            val saved = StorageService.saveSessionsChecked(AppState.sessions)
+            val saved = SessionStore.save(vm.sessions.value)
             if (!saved) throw IllegalStateException("save sessions failed")
-            AppState.touchSessions()
+            vm.touchSessions()
             loadConfirmed()
-            ProfileSnapshotStore.refresh(AppState.sessions)
-            AppState.refreshReviewWidget()
+            ProfileSnapshotStore.refresh(vm.sessions.value)
+            vm.refreshReviewWidget()
         } catch (e: Exception) {
             note.verify = prevVerify
             note.tags = prevTags
             if (stored) restoreConfirmedAndMaterial(note.id, prevConfirmed, prevMaterial)
-            AppState.touchSessions()
+            vm.touchSessions()
             loadConfirmed()
-            toast(t("入库失败，请重试"))
+            toast(t(R.string.notes_save_failed_please_retry))
         } finally {
             confirmBusy = false
             noteMutationBusy = false
@@ -246,7 +254,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
 
     fun openCorrection(note: NoteItem) {
         if (noteInDb(note)) {
-            toast(t("已入库笔记请先撤销入库后再修正"))
+            toast(t(R.string.notes_undo_saving_before_correcting_a_saved_no))
             return
         }
         correctionTarget = note.id
@@ -259,7 +267,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         if (noteMutationBusy) return false
         val trimmed = newText.trim()
         if (trimmed.isEmpty()) {
-            toast(t("修正内容不能为空"))
+            toast(t(R.string.notes_correction_cannot_be_empty))
             return false
         }
         noteMutationBusy = true
@@ -275,7 +283,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             for (note in session.notes) {
                 if (note.id == noteId) {
                     if (noteInDb(note)) {
-                        toast(t("已入库笔记请先撤销入库后再修正"))
+                        toast(t(R.string.notes_undo_saving_before_correcting_a_saved_no))
                         return false
                     }
                     target = note
@@ -294,11 +302,11 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                     break
                 }
             }
-            val saved = StorageService.saveSessionsChecked(AppState.sessions)
+            val saved = SessionStore.save(vm.sessions.value)
             if (!saved) throw IllegalStateException("save sessions failed")
             showCorrection = false
-            AppState.touchSessions()
-            toast(t("已保存修正，尚未入库"))
+            vm.touchSessions()
+            toast(t(R.string.notes_correction_saved_not_yet_ingested))
             true
         } catch (e: Exception) {
             if (target != null) {
@@ -309,8 +317,8 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                 target.confidence = prevConfidence
                 target.tags = prevTags
             }
-            AppState.touchSessions()
-            toast(t("保存修正失败，请重试"))
+            vm.touchSessions()
+            toast(t(R.string.notes_failed_to_save_correction_please_try_aga))
             false
         } finally {
             noteMutationBusy = false
@@ -321,7 +329,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         if (noteMutationBusy) return false
         val trimmed = newText.trim()
         if (trimmed.isEmpty()) {
-            toast(t("修正内容不能为空"))
+            toast(t(R.string.notes_correction_cannot_be_empty))
             return false
         }
         noteMutationBusy = true
@@ -363,14 +371,14 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                     break
                 }
             }
-            val saved = StorageService.saveSessionsChecked(AppState.sessions)
+            val saved = SessionStore.save(vm.sessions.value)
             if (!saved) throw IllegalStateException("save sessions failed")
             showCorrection = false
             showOptSheet = false
-            AppState.touchSessions()
+            vm.touchSessions()
             loadConfirmed()
-            ProfileSnapshotStore.refresh(AppState.sessions)
-            AppState.refreshReviewWidget()
+            ProfileSnapshotStore.refresh(vm.sessions.value)
+            vm.refreshReviewWidget()
             true
         } catch (e: Exception) {
             if (target != null) {
@@ -382,9 +390,9 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                 target.tags = prevTags
                 if (stored) restoreConfirmedAndMaterial(target.id, prevConfirmed, prevMaterial)
             }
-            AppState.touchSessions()
+            vm.touchSessions()
             loadConfirmed()
-            toast(t("保存修正失败，请重试"))
+            toast(t(R.string.notes_failed_to_save_correction_please_try_aga))
             false
         } finally {
             noteMutationBusy = false
@@ -395,7 +403,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         if (correctionBusy || noteMutationBusy) return
         val trimmed = correctionText.trim()
         if (trimmed.isEmpty()) {
-            toast(t("修正内容不能为空"))
+            toast(t(R.string.notes_correction_cannot_be_empty))
             return
         }
         correctionBusy = true
@@ -410,21 +418,21 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         if (optBusyId.isNotEmpty() || noteMutationBusy) return
         val text = note.text.trim()
         if (text.isEmpty()) {
-            toast(t("这条笔记没有可优化的文字"))
+            toast(t(R.string.notes_this_note_has_no_text_to_optimize))
             return
         }
         optBusyId = note.id
-        toast(t("正在用云端大模型优化笔记…"))
-        AppState.scope.launch {
+        toast(t(R.string.notes_optimizing_note_with_the_cloud_llm))
+        vm.viewModelScope.launch {
             try {
                 val config = LLMConfigService.load()
                 if (!LLMConfigService.isFeatureEnabled(config, LLM_FEATURE_NOTE_OPTIMIZE)) {
                     val reason = when {
-                        !config.enabled -> t("云端大模型已关闭")
-                        !LLMConfigService.ready(config) -> t("在线大模型尚未配置好")
-                        else -> t("笔记 AI 优化已在详细功能设置中关闭")
+                        !config.enabled -> t(R.string.doubtdiscovery_cloud_llm_is_off)
+                        !LLMConfigService.ready(config) -> t(R.string.doubtdiscovery_online_llm_is_not_configured_yet)
+                        else -> t(R.string.notes_ai_note_optimization_is_turned_off_in_fe)
                     }
-                    toast(reason + t("，无法优化笔记"))
+                    toast(reason + t(R.string.notes_so_the_note_cannot_be_optimized))
                     return@launch
                 }
                 val cancelKey = "note-optimize-" + System.currentTimeMillis()
@@ -437,10 +445,10 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                     optText = result.content.trim()
                     showOptSheet = true
                 } else if (!result.cancelled) {
-                    toast(t("AI 优化失败：") + result.error)
+                    toast(t(R.string.notes_ai_optimization_failed) + result.error)
                 }
             } catch (e: Exception) {
-                toast(t("AI 优化失败，请重试"))
+                toast(t(R.string.notes_ai_optimization_failed_please_try_again))
             } finally {
                 optBusyId = ""
             }
@@ -458,33 +466,33 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             val matRemoved = if (removed) MaterialStore.remove(note.id) else false
             if (!removed || !matRemoved) {
                 restoreConfirmedAndMaterial(note.id, prevConfirmed, prevMaterial)
-                AppState.touchSessions()
+                vm.touchSessions()
                 loadConfirmed()
-                toast(t("操作失败，请重试"))
+                toast(t(R.string.capture_operation_failed_please_try_again))
                 return
             }
             note.verify = VerifyState.UNCHECKED
-            AppState.touchSessions()
-            val saved = StorageService.saveSessionsChecked(AppState.sessions)
+            vm.touchSessions()
+            val saved = SessionStore.save(vm.sessions.value)
             if (!saved) {
                 note.verify = prevVerify
-                AppState.touchSessions()
+                vm.touchSessions()
                 restoreConfirmedAndMaterial(note.id, prevConfirmed, prevMaterial)
                 loadConfirmed()
-                toast(t("操作失败，请重试"))
+                toast(t(R.string.capture_operation_failed_please_try_again))
                 return
             }
             ReviewScheduler.purgeNoteStates(listOf(note.id))
             loadConfirmed()
-            ProfileSnapshotStore.refresh(AppState.sessions)
-            AppState.refreshReviewWidget()
+            ProfileSnapshotStore.refresh(vm.sessions.value)
+            vm.refreshReviewWidget()
         } finally {
             noteMutationBusy = false
         }
     }
 
     fun isMediaUsedByOthers(uri: String, excludeNoteId: String): Boolean {
-        for (session in AppState.sessions) {
+        for (session in vm.sessions.value) {
             for (n in session.notes) {
                 if (n.id != excludeNoteId && n.mediaUri == uri) return true
             }
@@ -505,22 +513,22 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             val removedMat = if (removedConfirmed) MaterialStore.remove(note.id) else false
             if (!removedConfirmed || !removedMat) {
                 restoreConfirmedAndMaterial(note.id, prevConfirmed, prevMaterial)
-                AppState.touchSessions()
+                vm.touchSessions()
                 loadConfirmed()
-                toast(t("操作失败，请重试"))
+                toast(t(R.string.capture_operation_failed_please_try_again))
                 return
             }
             session.notes.clear()
             session.notes.addAll(next)
-            AppState.touchSessions()
-            val saved = StorageService.saveSessionsChecked(AppState.sessions)
+            vm.touchSessions()
+            val saved = SessionStore.save(vm.sessions.value)
             if (!saved) {
                 session.notes.clear()
                 session.notes.addAll(prevNotes)
-                AppState.touchSessions()
+                vm.touchSessions()
                 restoreConfirmedAndMaterial(note.id, prevConfirmed, prevMaterial)
                 loadConfirmed()
-                toast(t("操作失败，请重试"))
+                toast(t(R.string.capture_operation_failed_please_try_again))
                 return
             }
             if (note.mediaUri.isNotEmpty() && note.mediaType != MediaType.NONE && !isMediaUsedByOthers(note.mediaUri, note.id)) {
@@ -528,9 +536,9 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             }
             ReviewScheduler.purgeNoteStates(listOf(note.id))
             loadConfirmed()
-            ProfileSnapshotStore.refresh(AppState.sessions)
-            AppState.refreshReviewWidget()
-            toast(t("笔记已删除"))
+            ProfileSnapshotStore.refresh(vm.sessions.value)
+            vm.refreshReviewWidget()
+            toast(t(R.string.notes_note_deleted))
         } finally {
             noteMutationBusy = false
         }
@@ -539,19 +547,19 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     fun discoverDoubts(note: NoteItem) {
         if (doubtBusy) return
         doubtBusy = true
-        toast(t("正在结合画像分析疑点…"))
-        AppState.scope.launch {
+        toast(t(R.string.notes_analyzing_doubts_with_your_profile))
+        vm.viewModelScope.launch {
             try {
                 val config = LLMConfigService.load()
                 val runKey = "doubt-discover-" + System.currentTimeMillis()
                 doubtCancelKey = runKey
-                val result = DoubtDiscoveryService.discover(note, AppState.sessions, config, runKey)
+                val result = DoubtDiscoveryService.discover(note, vm.sessions.value, config, runKey)
                 if (!result.cancelled) {
                     doubtResult = result
                     showDoubt = true
                 }
             } catch (e: Exception) {
-                toast(t("疑点分析失败，请重试"))
+                toast(t(R.string.notes_doubt_analysis_failed_please_retry))
             } finally {
                 doubtBusy = false
             }
@@ -559,23 +567,23 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     }
 
     suspend fun decideDoubt(item: DoubtItem, adopt: Boolean): Boolean {
-        val changed = DoubtDiscoveryService.apply(item, adopt, AppState.sessions)
-        AppState.touchSessions()
+        val changed = DoubtDiscoveryService.apply(item, adopt, vm.sessions.value)
+        vm.touchSessions()
         if (!changed) {
             loadConfirmed()
-            toast(t("操作失败，请重试"))
+            toast(t(R.string.capture_operation_failed_please_try_again))
             return false
         }
         loadConfirmed()
-        ProfileSnapshotStore.refresh(AppState.sessions)
-        AppState.refreshReviewWidget()
-        toast(if (adopt) t("已标记待确认，复习页将生成错题卡") else t("已忽略，画像权重已调整"))
+        ProfileSnapshotStore.refresh(vm.sessions.value)
+        vm.refreshReviewWidget()
+        toast(if (adopt) t(R.string.notes_marked_to_confirm_a_mistake_card_will_be) else t(R.string.notes_ignored_profile_weights_adjusted))
         return true
     }
 
     fun previewImage(uri: String) {
         if (uri.isNotEmpty()) {
-            AppState.previewImageUri = uri
+            vm.setPreviewImageUri(uri)
         }
     }
 
@@ -584,31 +592,31 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             ttsSeq[0]++
             ttsSpeakingId = ""
             tts.stop()
-            toast(t("已停止朗读"))
+            toast(t(R.string.notes_reading_stopped))
             return
         }
         val seq = ttsSeq[0] + 1
         ttsSeq[0] = seq
         if (tts.isSpeaking()) tts.stop()
         ttsSpeakingId = note.id
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             val ok = tts.speak(note.text) { state, message ->
                 if (seq != ttsSeq[0]) return@speak
                 if (state == TtsState.COMPLETED) {
                     ttsSpeakingId = ""
-                    toast(t("朗读完成"))
+                    toast(t(R.string.notes_reading_finished))
                 } else if (state == TtsState.ERROR) {
                     ttsSpeakingId = ""
-                    toast(message.ifEmpty { t("语音朗读失败") })
+                    toast(message.ifEmpty { t(R.string.aicapability_tts_failed) })
                 } else if (state == TtsState.STOPPED) {
                     ttsSpeakingId = ""
-                    toast(t("已停止朗读"))
+                    toast(t(R.string.notes_reading_stopped))
                 }
             }
             if (seq != ttsSeq[0]) return@launch
             if (!ok && ttsSpeakingId == note.id) {
                 ttsSpeakingId = ""
-                toast(t("当前设备不支持语音朗读"))
+                toast(t(R.string.notes_tts_is_not_supported_on_this_device))
             }
         }
     }
@@ -636,7 +644,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         audioPaused = false
         audioProgress.positionMs = 0
         audioProgress.durationMs = 0
-        toast(t("正在播放音频…"))
+        toast(t(R.string.notes_playing_audio))
         val started = audioPlayer.play(note.mediaUri) { state, message ->
             when (state) {
                 "paused" -> {
@@ -644,18 +652,18 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                     val d = audioPlayer.durationMs()
                     if (d > 0) audioProgress.durationMs = d
                     audioProgress.positionMs = audioPlayer.currentPositionMs()
-                    toast(t("已暂停播放"))
+                    toast(t(R.string.notes_playback_paused))
                 }
                 "resumed" -> {
                     audioPaused = false
-                    toast(t("继续播放音频"))
+                    toast(t(R.string.notes_resume_audio))
                 }
                 "completed" -> {
                     audioPlayingUri = ""
                     audioPaused = false
                     audioProgress.positionMs = 0
                     audioProgress.durationMs = 0
-                    toast(t("音频播放完成"))
+                    toast(t(R.string.notes_audio_playback_finished))
                 }
                 "stopped" -> {
                     audioPlayingUri = ""
@@ -668,7 +676,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                     audioPaused = false
                     audioProgress.positionMs = 0
                     audioProgress.durationMs = 0
-                    toast(message.ifEmpty { t("音频播放失败") })
+                    toast(message.ifEmpty { t(R.string.aicapability_audio_playback_failed) })
                 }
             }
         }
@@ -707,16 +715,16 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         audioPaused = false
         audioProgress.positionMs = 0
         audioProgress.durationMs = 0
-        if (wasPlaying) toast(t("已停止播放"))
+        if (wasPlaying) toast(t(R.string.notes_playback_stopped))
     }
 
     suspend fun applyTranscribedText(note: NoteItem, text: String, engineLabel: String): Boolean {
-        val liveSession = AppState.sessions.firstOrNull { s -> s.notes.any { it.id == note.id } }
-            ?: AppState.sessions.firstOrNull { it.id == AppState.activeId }
-            ?: AppState.sessions.firstOrNull() ?: currentSession
+        val liveSession = vm.sessions.value.firstOrNull { s -> s.notes.any { it.id == note.id } }
+            ?: vm.sessions.value.firstOrNull { it.id == vm.activeId.value }
+            ?: vm.sessions.value.firstOrNull() ?: currentSession
         val target = liveSession.notes.firstOrNull { it.id == note.id } ?: return false
         if (noteInDb(target)) {
-            toast(t("已入库笔记请先撤销入库后再转写"))
+            toast(t(R.string.notes_undo_ingestion_before_transcribing_this))
             return false
         }
         if (target.mediaType != MediaType.AUDIO || target.mediaUri.isEmpty()) return false
@@ -727,19 +735,19 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         val prevSourceRef = target.sourceRef
         if (target.originalText.isBlank() && prevText.isNotBlank()) target.originalText = prevText
         target.text = text
-        target.sourceRef = t("现场录音 · ") + engineLabel
+        target.sourceRef = t(R.string.capture_live_recording) + engineLabel
         target.confidence = 0.78
         target.verify = VerifyState.DOUBT
-        AppState.touchSessions()
-        val saved = StorageService.saveSessionsChecked(AppState.sessions)
+        vm.touchSessions()
+        val saved = SessionStore.save(vm.sessions.value)
         if (!saved) {
             target.text = prevText
             target.originalText = prevOriginal
             target.verify = prevVerify
             target.confidence = prevConfidence
             target.sourceRef = prevSourceRef
-            AppState.touchSessions()
-            toast(t("保存转写结果失败，请重试"))
+            vm.touchSessions()
+            toast(t(R.string.notes_failed_to_save_transcription_please_try))
             return false
         }
         return true
@@ -748,20 +756,20 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     fun transcribeRecordingNote(note: NoteItem) {
         if (transcribeBusyIds.contains(note.id)) return
         if (note.mediaType != MediaType.AUDIO || note.mediaUri.isEmpty()) {
-            toast(t("音频文件为空或已失效"))
+            toast(t(R.string.aicapability_audio_file_is_empty_or_expired))
             return
         }
         val audioFile = java.io.File(note.mediaUri.removePrefix("file://"))
         if (!audioFile.exists() || audioFile.length() <= 0) {
-            toast(t("音频文件为空或已失效"))
+            toast(t(R.string.aicapability_audio_file_is_empty_or_expired))
             return
         }
         if (noteInDb(note)) {
-            toast(t("已入库笔记请先撤销入库后再转写"))
+            toast(t(R.string.notes_undo_ingestion_before_transcribing_this))
             return
         }
         transcribeBusyIds = transcribeBusyIds + note.id
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 var resultText = ""
                 var engineLabel = ""
@@ -774,38 +782,38 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                 }
                 if (config != null && LLMConfigService.isFeatureEnabled(config, LLM_FEATURE_AUDIO_TRANSCRIBE)) {
                     cloudReady = true
-                    toast(t("正在使用在线大模型转写…"))
+                    toast(t(R.string.notes_transcribing_with_online_llm))
                     val cloudResult = CloudLLMService.transcribeAudio(note.mediaUri, config)
                     if (cloudResult.ok && cloudResult.content.trim().isNotEmpty()) {
                         resultText = cloudResult.content.trim()
-                        engineLabel = t("大模型转写")
+                        engineLabel = t(R.string.notes_llm_transcribe)
                     } else {
                         cloudError = cloudResult.error
                     }
                 }
                 if (resultText.isEmpty()) {
                     // 在线大模型不可用/失败：尝试系统离线音频文件转写（Android 13+ 端侧识别，不支持则提示需要在线大模型）。
-                    val sysResult = SystemAudioTranscriber.transcribe(note.mediaUri, AppState.voiceLanguage)
+                    val sysResult = SystemAudioTranscriber.transcribe(note.mediaUri, vm.voiceLanguage.value)
                     if (sysResult.ok && sysResult.text.trim().isNotEmpty()) {
                         resultText = sysResult.text.trim()
-                        engineLabel = t("系统离线转写")
+                        engineLabel = t(R.string.notes_system_offline_transcription)
                     } else {
                         val message = if (!cloudReady) {
-                            t("在线大模型不可用，且系统不支持音频文件转写，请先在「设置 → 在线大模型」配置后再试")
+                            t(R.string.notes_the_online_llm_is_unavailable_and_system)
                         } else {
-                            t("在线大模型转写失败（{0}），系统离线转写也不可用，请检查在线大模型配置后重试", cloudError.ifEmpty { t("未知错误") })
+                            t(R.string.notes_online_llm_transcription_failed_0_and_sy, cloudError.ifEmpty { t(R.string.cloudllm_unknown_error) })
                         }
                         toast(message)
                         return@launch
                     }
                 }
                 if (applyTranscribedText(note, resultText, engineLabel)) {
-                    toast(t("转写完成，录音文件已保留，请核对文字"))
+                    toast(t(R.string.notes_transcription_complete_the_audio_file_is))
                 }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                toast(t("转写失败：") + (e.message ?: t("请稍后重试")))
+                toast(t(R.string.capture_transcription_failed) + (e.message ?: t(R.string.notes_please_try_again_later)))
             } finally {
                 transcribeBusyIds = transcribeBusyIds - note.id
             }
@@ -824,30 +832,30 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         if (sessionBusy) return
         val title = newSessionTitle.trim()
         if (title.isEmpty()) {
-            toast(t("请填写会话名称"))
+            toast(t(R.string.capture_please_enter_a_session_name))
             return
         }
         sessionBusy = true
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val now = System.currentTimeMillis()
-                val device = AppState.localDeviceName()
+                val device = vm.localDeviceName()
                 val session = StudySession(
                     "s_" + now + "_" + (0..999).random(), title, newSessionCourse.trim(), now, device
                 )
                 session.scene = SceneUtil.normalize(newSessionScene)
-                val prevSessions = AppState.sessions
-                val prevActive = AppState.activeId
-                AppState.updateSessions(listOf(session) + prevSessions)
-                AppState.updateActiveId(session.id)
-                val saved = StorageService.saveSessionsChecked(AppState.sessions)
+                val prevSessions = vm.sessions.value
+                val prevActive = vm.activeId.value
+                vm.updateSessions(listOf(session) + prevSessions)
+                vm.updateActiveId(session.id)
+                val saved = SessionStore.save(vm.sessions.value)
                 if (!saved) {
-                    AppState.updateSessions(prevSessions)
-                    AppState.updateActiveId(prevActive)
-                    toast(t("操作失败，请重试"))
+                    vm.updateSessions(prevSessions)
+                    vm.updateActiveId(prevActive)
+                    toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
-                ProfileSnapshotStore.refresh(AppState.sessions)
+                ProfileSnapshotStore.refresh(vm.sessions.value)
                 newSessionTitle = ""
                 newSessionCourse = ""
                 showSessionSheet = false
@@ -868,17 +876,17 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         if (sessionBusy) return
         val title = renameTitle.trim()
         if (title.isEmpty()) {
-            toast(t("会话名称不能为空"))
+            toast(t(R.string.capture_session_name_cannot_be_empty))
             return
         }
         sessionBusy = true
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 var target: StudySession? = null
                 var prevTitle = ""
                 var prevCourse = ""
                 var prevScene = StudyScene.IN_CLASS
-                for (s in AppState.sessions) {
+                for (s in vm.sessions.value) {
                     if (s.id == renamingId) {
                         target = s
                         prevTitle = s.title
@@ -890,20 +898,20 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                         break
                     }
                 }
-                AppState.touchSessions()
-                val saved = StorageService.saveSessionsChecked(AppState.sessions)
+                vm.touchSessions()
+                val saved = SessionStore.save(vm.sessions.value)
                 if (!saved) {
                     if (target != null) {
                         target.title = prevTitle
                         target.course = prevCourse
                         target.scene = prevScene
                     }
-                    AppState.touchSessions()
-                    toast(t("操作失败，请重试"))
+                    vm.touchSessions()
+                    toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
                 renamingId = ""
-                ProfileSnapshotStore.refresh(AppState.sessions)
+                ProfileSnapshotStore.refresh(vm.sessions.value)
             } finally {
                 sessionBusy = false
             }
@@ -913,19 +921,19 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     fun removeSession(target: StudySession) {
         if (sessionBusy) return
         sessionBusy = true
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val noteIds = target.notes.map { it.id }
                 val mediaUris = target.notes.filter { it.mediaUri.isNotEmpty() && it.mediaType != MediaType.NONE }.map { it.mediaUri }
-                val prevSessions = AppState.sessions
-                val prevActive = AppState.activeId
+                val prevSessions = vm.sessions.value
+                val prevActive = vm.activeId.value
                 // 先备份确认库与资料库记录，删除中途失败时一并恢复
                 val confirmedBackups = noteIds.associateWith { ConfirmedNoteStore.get(it) }
                 val materialBackups = noteIds.associateWith { MaterialStore.snapshot(it) }
-                val next = AppState.sessions.filter { it.id != target.id }
-                AppState.updateSessions(next)
-                if (AppState.activeId == target.id) AppState.updateActiveId(next.firstOrNull()?.id ?: "")
-                var allOk = StorageService.saveSessionsChecked(AppState.sessions)
+                val next = vm.sessions.value.filter { it.id != target.id }
+                vm.updateSessions(next)
+                if (vm.activeId.value == target.id) vm.updateActiveId(next.firstOrNull()?.id ?: "")
+                var allOk = SessionStore.save(vm.sessions.value)
                 if (allOk) {
                     for (id in noteIds) {
                         if (!ConfirmedNoteStore.remove(id)) allOk = false
@@ -934,17 +942,17 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                 }
                 if (!allOk) {
                     // 回滚：重写会话、恢复确认库与资料库
-                    StorageService.saveSessionsChecked(prevSessions)
+                    SessionStore.save(prevSessions)
                     for (id in noteIds) {
                         val record = confirmedBackups[id]
                         if (record != null) ConfirmedNoteStore.restore(record) else ConfirmedNoteStore.remove(id)
                         val snapshot = materialBackups[id]
                         if (snapshot != null) MaterialStore.restoreSnapshot(id, snapshot)
                     }
-                    AppState.updateSessions(prevSessions)
-                    AppState.updateActiveId(prevActive)
+                    vm.updateSessions(prevSessions)
+                    vm.updateActiveId(prevActive)
                     loadConfirmed()
-                    toast(t("操作失败，请重试"))
+                    toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
                 for (uri in mediaUris) {
@@ -953,9 +961,9 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                 if (renamingId == target.id) renamingId = ""
                 ReviewScheduler.purgeNoteStates(noteIds)
                 loadConfirmed()
-                ProfileSnapshotStore.refresh(AppState.sessions)
-                AppState.refreshReviewWidget()
-                toast(t("会话已删除"))
+                ProfileSnapshotStore.refresh(vm.sessions.value)
+                vm.refreshReviewWidget()
+                toast(t(R.string.capture_session_deleted))
             } finally {
                 sessionBusy = false
             }
@@ -991,8 +999,8 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     }
     val totalCount = currentSession.noteCount()
 
-    LaunchedEffect(AppState.pendingNoteId) {
-        val targetId = AppState.pendingNoteId
+    LaunchedEffect(pendingNoteId) {
+        val targetId = pendingNoteId
         if (targetId.isNotEmpty()) {
             val bilingualTarget = if (bilingualOnly) bilingualList.indexOfFirst { it.id == targetId } else -1
             val cardsTarget = noteCardsList.indexOfFirst { it.id == targetId }
@@ -1011,7 +1019,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                 } catch (e: Exception) {
                 }
             }
-            AppState.consumePendingNoteId()
+            vm.consumePendingNoteId()
         }
     }
 
@@ -1032,7 +1040,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     FlowButton(
-                        t("管理"), { openSessionSheet() }, modifier = Modifier.padding(end = 8.dp),
+                        t(R.string.notes_manage), { openSessionSheet() }, modifier = Modifier.padding(end = 8.dp),
                         height = 32.dp, bg = c.accentLight, fg = c.onAccentLight, horizontalPadding = 12.dp
                     )
                     for (s in sessions) {
@@ -1042,10 +1050,10 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                         FlowFilterChip(
                             selected = isSelected,
                             onClick = {
-                                if (AppState.activeId != s.id) {
+                                if (vm.activeId.value != s.id) {
                                     haptics.tick()
-                                    AppState.updateActiveId(s.id)
-                                    AppState.updateNotesPosition(0, 0)
+                                    vm.updateActiveId(s.id)
+                                    vm.updateNotesPosition(0, 0)
                                     uiScope.launch { listState.animateScrollToItem(0) }
                                 }
                             },
@@ -1065,14 +1073,14 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                     Column(modifier = Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                t("已入库 ") + confirmedCount + " / " + totalCount,
+                                t(R.string.notes_saved) + confirmedCount + " / " + totalCount,
                                 style = MaterialTheme.typography.bodyMedium, color = c.text
                             )
                             TagChip(SceneUtil.label(currentSession.scene), c.onAccentLight, c.accentLight, Modifier.padding(start = 8.dp))
                         }
                         if (currentSession.createdAt > 0) {
                             Text(
-                                t("创建时间：") + formatDateTime(currentSession.createdAt),
+                                t(R.string.components_created) + formatDateTime(currentSession.createdAt),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = c.textHint,
                                 modifier = Modifier.padding(top = 2.dp)
@@ -1080,7 +1088,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                         }
                     }
                     FlowButton(
-                        t("资料整理"), onGoLibrary, height = 32.dp, radius = 12.dp,
+                        t(R.string.apppanels_material_organizing), onGoLibrary, height = 32.dp, radius = 12.dp,
                         bg = c.primaryLight, fg = c.onPrimaryLight
                     )
                 }
@@ -1101,8 +1109,8 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             CardBox {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(t("原文-译文对照阅读"), style = MaterialTheme.typography.bodyMedium, color = c.text)
-                        Text(t("共 ") + bilingualList.size + t(" 组"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp))
+                        Text(t(R.string.notes_original_translation_side_by_side), style = MaterialTheme.typography.bodyMedium, color = c.text)
+                        Text(t(R.string.notes_total) + bilingualList.size + t(R.string.notes_groups), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp))
                     }
                     FlowSwitch(bilingualOnly, { bilingualOnly = it })
                 }
@@ -1114,7 +1122,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                 if (bilingualList.isEmpty()) {
                     item(key = "bilingualEmpty") {
                         Text(
-                            t("当前会话暂无译文笔记"), style = MaterialTheme.typography.bodySmall, color = c.textHint,
+                            t(R.string.notes_no_translation_notes_in_this_session), style = MaterialTheme.typography.bodySmall, color = c.textHint,
                             textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)
                         )
                     }
@@ -1131,7 +1139,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                     CardBox {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
                             Text(
-                                t("对照 #") + (index + 1) + " · " + SceneUtil.label(currentSession.scene),
+                                t(R.string.notes_compare) + (index + 1) + " · " + SceneUtil.label(currentSession.scene),
                                 style = MaterialTheme.typography.labelSmall, color = c.primary, modifier = Modifier.weight(1f)
                             )
                             Text(note.verifyLabel(), style = MaterialTheme.typography.labelSmall, color = c.warning)
@@ -1140,34 +1148,34 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                             Column(
                                 modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.small).background(c.bg).padding(8.dp)
                             ) {
-                                Text(t("原文"), style = MaterialTheme.typography.labelSmall, color = c.textHint)
+                                Text(t(R.string.components_original), style = MaterialTheme.typography.labelSmall, color = c.textHint)
                                 Text(note.originalText, style = MaterialTheme.typography.bodySmall, color = c.text, modifier = Modifier.padding(top = 4.dp))
                             }
                             Spacer(Modifier.width(8.dp))
                             Column(
                                 modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.small).background(c.primaryLight).padding(8.dp)
                             ) {
-                                Text(t("译文（云端生成 · 待核对）"), style = MaterialTheme.typography.labelSmall, color = c.textHint)
+                                Text(t(R.string.notes_translation_cloud_generated_to_verify), style = MaterialTheme.typography.labelSmall, color = c.textHint)
                                 Text(note.text, style = MaterialTheme.typography.bodySmall, color = c.text, modifier = Modifier.padding(top = 4.dp))
                             }
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             Text(
-                                t("来源：") + com.flownote.learning.model.sanitizeSourceRef(note.sourceRef), style = MaterialTheme.typography.labelSmall, color = c.textHint,
+                                t(R.string.components_source) + com.flownote.learning.model.sanitizeSourceRef(note.sourceRef), style = MaterialTheme.typography.labelSmall, color = c.textHint,
                                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
                             )
-                            Text(t("置信度 ") + note.confidencePercent() + "%", style = MaterialTheme.typography.labelSmall, color = c.warning)
+                            Text(t(R.string.components_confidence) + note.confidencePercent() + "%", style = MaterialTheme.typography.labelSmall, color = c.warning)
                         }
                         Text(
-                            t("创建时间：") + note.createdAtText(currentSession.createdAt),
+                            t(R.string.components_created) + note.createdAtText(currentSession.createdAt),
                             style = MaterialTheme.typography.labelSmall, color = c.textHint,
                             modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
                         )
                         val inDb = noteInDb(note)
                         Row(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                             FlowButton(
-                                if (inDb) t("已入库 · 参与画像") else t("放入资料库"),
-                                { AppState.scope.launch { confirmNote(note) } },
+                                if (inDb) t(R.string.components_saved_counts_toward_profile) else t(R.string.components_save_to_library),
+                                { vm.viewModelScope.launch { confirmNote(note) } },
                                 modifier = Modifier.weight(0.6f), height = 34.dp,
                                 enabled = !inDb,
                                 bg = if (inDb) c.bg else c.success,
@@ -1176,12 +1184,12 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                             Spacer(Modifier.width(8.dp))
                             if (inDb) {
                                 FlowButton(
-                                    t("撤销入库"), { AppState.scope.launch { revokeNote(note) } }, modifier = Modifier.weight(0.4f),
+                                    t(R.string.components_undo_save), { vm.viewModelScope.launch { revokeNote(note) } }, modifier = Modifier.weight(0.4f),
                                     height = 34.dp, bg = c.primaryLight, fg = c.onPrimaryLight
                                 )
                             } else {
                                 FlowButton(
-                                    t("修订译文"), { openCorrection(note) }, modifier = Modifier.weight(0.4f),
+                                    t(R.string.notes_edit_translation), { openCorrection(note) }, modifier = Modifier.weight(0.4f),
                                     height = 34.dp, bg = c.warningLight, fg = c.onWarningLight
                                 )
                             }
@@ -1209,9 +1217,9 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                             sceneLabel = SceneUtil.label(currentSession.scene),
                             createdAtText = note.createdAtText(currentSession.createdAt),
                             optimizing = optBusyId == note.id,
-                            onConfirm = { AppState.scope.launch { confirmNote(note) } },
+                            onConfirm = { vm.viewModelScope.launch { confirmNote(note) } },
                             onCorrect = { openCorrection(note) },
-                            onRevoke = { AppState.scope.launch { revokeNote(note) } },
+                            onRevoke = { vm.viewModelScope.launch { revokeNote(note) } },
                             onOpenImage = { previewImage(note.mediaUri) },
                             onSpeak = { speakNote(note) },
                             speaking = ttsSpeakingId == note.id,
@@ -1227,7 +1235,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                             onDoubt = { discoverDoubts(note) },
                             onDelete = {
                                 if (isConfirmed(note.id)) {
-                                    toast(t("已入库笔记请先撤销入库后再删除"))
+                                    toast(t(R.string.notes_undo_saving_before_deleting_a_saved_note))
                                 } else {
                                     deleteTarget = note
                                 }
@@ -1249,8 +1257,8 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                             tint = c.divider,
                             modifier = Modifier.padding(bottom = 2.dp).width(46.dp).height(46.dp)
                         )
-                        Text(t("暂无笔记"), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary, modifier = Modifier.padding(top = 12.dp))
-                        Text(t("请先到「采集」页添加内容"), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
+                        Text(t(R.string.notes_no_notes), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary, modifier = Modifier.padding(top = 12.dp))
+                        Text(t(R.string.notes_add_content_on_the_capture_page_first), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
                     }
                 }
             }
@@ -1260,7 +1268,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     // 修正弹层
     if (showCorrection) {
         BottomSheetBox(onDismiss = { showCorrection = false }) {
-            Text(t("修正笔记"), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
+            Text(t(R.string.components_edit_note), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
             // 长 OCR 文字不再无限撑高输入框：编辑区限定最大高度并可独立滚动，底部按钮固定可见。
             Column(
                 modifier = Modifier
@@ -1271,18 +1279,18 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             ) {
                 FlowTextField(
                     value = correctionText, onValueChange = { correctionText = it },
-                    placeholder = t("输入正确内容"), singleLine = false, minHeight = 140.dp, maxHeight = 420.dp, fontSize = 14,
+                    placeholder = t(R.string.notes_enter_the_correct_content), singleLine = false, minHeight = 140.dp, maxHeight = 420.dp, fontSize = 14,
                     modifier = Modifier.padding(bottom = 12.dp)
                 )
             }
             Row(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                 FlowButton(
-                    t("取消"), { showCorrection = false }, modifier = Modifier.weight(1f), height = 42.dp,
+                    t(R.string.apppanels_cancel), { showCorrection = false }, modifier = Modifier.weight(1f), height = 42.dp,
                     bg = c.bg, fg = c.textSecondary, fontSize = 14
                 )
                 Spacer(Modifier.width(12.dp))
                 FlowButton(
-                    t("保存修正"), { AppState.scope.launch { submitCorrection() } },
+                    t(R.string.notes_save_correction), { vm.viewModelScope.launch { submitCorrection() } },
                     modifier = Modifier.weight(1f), height = 42.dp, fontSize = 14, bold = true
                 )
             }
@@ -1300,35 +1308,35 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     if (showOptSheet) {
         BottomSheetBox(onDismiss = { if (optBusyId.isEmpty()) showOptSheet = false }) {
             Column(modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState())) {
-                Text(t("AI 优化结果"), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 8.dp))
-                Text(t("原笔记"), style = MaterialTheme.typography.labelSmall, color = c.textHint)
+                Text(t(R.string.notes_ai_optimization_result), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 8.dp))
+                Text(t(R.string.notes_original_note), style = MaterialTheme.typography.labelSmall, color = c.textHint)
                 Text(
                     optOriginal, style = MaterialTheme.typography.bodySmall, color = c.textSecondary,
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
                         .clip(MaterialTheme.shapes.small).background(c.bg).padding(10.dp)
                 )
                 Spacer(Modifier.height(10.dp))
-                Text(t("优化后（可继续修改）"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(bottom = 4.dp))
+                Text(t(R.string.notes_optimized_you_can_keep_editing), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(bottom = 4.dp))
                 FlowTextField(
                     value = optText, onValueChange = { optText = it },
-                    placeholder = t("优化后的笔记内容"), singleLine = false, minHeight = 140.dp, fontSize = 14
+                    placeholder = t(R.string.notes_optimized_note_content), singleLine = false, minHeight = 140.dp, fontSize = 14
                 )
                 Text(
-                    t("应用后将保存为修正并入库"),
+                    t(R.string.notes_applying_saves_it_as_a_correction_and_in),
                     style = MaterialTheme.typography.labelSmall, color = c.textHint,
                     modifier = Modifier.padding(top = 8.dp)
                 )
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                     FlowButton(
-                        t("取消"), { showOptSheet = false }, modifier = Modifier.weight(1f), height = 42.dp,
+                        t(R.string.apppanels_cancel), { showOptSheet = false }, modifier = Modifier.weight(1f), height = 42.dp,
                         bg = c.bg, fg = c.textSecondary, fontSize = 14
                     )
                     Spacer(Modifier.width(12.dp))
                     FlowButton(
-                        t("应用并入库"),
+                        t(R.string.notes_apply_save),
                         {
                             if (noteMutationBusy) return@FlowButton
-                            AppState.scope.launch {
+                            vm.viewModelScope.launch {
                                 applyTextUpdate(optTargetId, optText)
                             }
                         },
@@ -1344,33 +1352,33 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     if (showSessionSheet) {
         BottomSheetBox(onDismiss = { showSessionSheet = false }) {
             Column(modifier = Modifier.fillMaxWidth().heightIn(max = 520.dp).verticalScroll(rememberScrollState())) {
-                Text(t("会话管理"), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
-                Text(t("新建会话"), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 6.dp))
+                Text(t(R.string.notes_session_management), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
+                Text(t(R.string.capture_new_session), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 6.dp))
                 FlowTextField(
                     value = newSessionTitle, onValueChange = { newSessionTitle = it },
-                    placeholder = t("会话名称，如：高等数学·第3讲"), minHeight = 40.dp, fontSize = 12
+                    placeholder = t(R.string.capture_session_name_e_g_calculus_lecture_3), minHeight = 40.dp, fontSize = 12
                 )
                 Spacer(Modifier.height(8.dp))
                 FlowTextField(
                     value = newSessionCourse, onValueChange = { newSessionCourse = it },
-                    placeholder = t("课程（可选）"), minHeight = 40.dp, fontSize = 12
+                    placeholder = t(R.string.capture_course_optional), minHeight = 40.dp, fontSize = 12
                 )
                 Spacer(Modifier.height(8.dp))
                 FlowSegmented(
-                    options = listOf(t("课堂") to StudyScene.IN_CLASS, t("课下") to StudyScene.AFTER_CLASS),
+                    options = listOf(t(R.string.data_in_class) to StudyScene.IN_CLASS, t(R.string.data_after_class) to StudyScene.AFTER_CLASS),
                     selected = newSessionScene,
                     onSelect = { newSessionScene = it }
                 )
                 Spacer(Modifier.height(12.dp))
                 FlowButton(
-                    if (sessionBusy) t("处理中…") else t("创建并切换"), { createSession() },
+                    if (sessionBusy) t(R.string.capture_processing) else t(R.string.capture_create_switch), { createSession() },
                     modifier = Modifier.fillMaxWidth(), height = 40.dp, fontSize = 12, bold = true, enabled = !sessionBusy
                 )
                 Spacer(Modifier.height(16.dp))
                 FlowDivider()
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    t("已有会话（") + sessions.size + "）", style = MaterialTheme.typography.bodySmall,
+                    t(R.string.notes_existing_sessions) + sessions.size + "）", style = MaterialTheme.typography.bodySmall,
                     color = c.textSecondary, modifier = Modifier.padding(bottom = 8.dp)
                 )
                 AnimatedPlacementColumn(items = sessions, keyOf = { it.id }) { s ->
@@ -1385,27 +1393,27 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                         if (renamingId == s.id) {
                             FlowTextField(
                                 value = renameTitle, onValueChange = { renameTitle = it },
-                                placeholder = t("会话名称"), minHeight = 40.dp, fontSize = 12
+                                placeholder = t(R.string.capture_session_name), minHeight = 40.dp, fontSize = 12
                             )
                             Spacer(Modifier.height(8.dp))
                             FlowTextField(
                                 value = renameCourse, onValueChange = { renameCourse = it },
-                                placeholder = t("课程（可选）"), minHeight = 40.dp, fontSize = 12
+                                placeholder = t(R.string.capture_course_optional), minHeight = 40.dp, fontSize = 12
                             )
                             Spacer(Modifier.height(8.dp))
                             FlowSegmented(
-                                options = listOf(t("课堂") to StudyScene.IN_CLASS, t("课下") to StudyScene.AFTER_CLASS),
+                                options = listOf(t(R.string.data_in_class) to StudyScene.IN_CLASS, t(R.string.data_after_class) to StudyScene.AFTER_CLASS),
                                 selected = renameScene,
                                 onSelect = { renameScene = it }
                             )
                             Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                                 FlowButton(
-                                    t("取消"), { renamingId = "" }, modifier = Modifier.weight(1f), height = 34.dp,
+                                    t(R.string.apppanels_cancel), { renamingId = "" }, modifier = Modifier.weight(1f), height = 34.dp,
                                     bg = c.bg, fg = c.textSecondary, borderColor = c.divider
                                 )
                                 Spacer(Modifier.width(8.dp))
                                 FlowButton(
-                                    t("保存"), { saveRename() }, modifier = Modifier.weight(1f), height = 34.dp,
+                                    t(R.string.material_save), { saveRename() }, modifier = Modifier.weight(1f), height = 34.dp,
                                     fontSize = 12, bold = true
                                 )
                             }
@@ -1417,22 +1425,22 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                                         maxLines = 1, overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        (if (s.course.isNotEmpty()) s.course + " · " else "") + s.notes.size + t(" 条笔记") +
-                                            (if (s.id == activeId) t(" · 当前") else ""),
+                                        (if (s.course.isNotEmpty()) s.course + " · " else "") + s.notes.size + t(R.string.capture_notes) +
+                                            (if (s.id == activeId) t(R.string.notes_current) else ""),
                                         style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                                     )
                                     Text(
-                                        t("创建时间：") + formatDateTime(s.createdAt),
+                                        t(R.string.components_created) + formatDateTime(s.createdAt),
                                         style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                                     )
                                 }
                                 FlowButton(
-                                    t("重命名"), { haptics.tick(); beginRename(s) }, height = 28.dp, radius = 8.dp,
+                                    t(R.string.notes_rename), { haptics.tick(); beginRename(s) }, height = 28.dp, radius = 8.dp,
                                     bg = c.primaryLight, fg = c.onPrimaryLight, fontSize = 11, horizontalPadding = 10.dp
                                 )
                                 Spacer(Modifier.width(6.dp))
                                 FlowButton(
-                                    t("删除"), { haptics.reject(); removeSessionTarget = s }, height = 28.dp, radius = 8.dp,
+                                    t(R.string.capture_delete), { haptics.reject(); removeSessionTarget = s }, height = 28.dp, radius = 8.dp,
                                     bg = c.dangerLight, fg = c.onDangerLight, fontSize = 11, horizontalPadding = 10.dp
                                 )
                             }
@@ -1446,15 +1454,15 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     // 删除笔记确认
     deleteTarget?.let { note ->
         FlowDialog(
-            title = t("删除笔记"),
-            message = t("删除后这条笔记及资料库中的对应记录将一并移除，确定删除吗？"),
-            confirmText = t("删除"),
+            title = t(R.string.components_delete_note),
+            message = t(R.string.notes_deleting_removes_this_note_and_its_libra),
+            confirmText = t(R.string.capture_delete),
             onConfirm = {
                 deleteTarget = null
-                AppState.scope.launch { deleteNote(note) }
+                vm.viewModelScope.launch { deleteNote(note) }
             },
             onDismiss = { deleteTarget = null },
-            dismissText = t("取消"),
+            dismissText = t(R.string.apppanels_cancel),
             danger = true
         )
     }
@@ -1462,16 +1470,16 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     // 删除会话确认
     removeSessionTarget?.let { target ->
         FlowDialog(
-            title = t("删除会话"),
-            message = t("将删除「") + target.title + t("」及其中 ") + target.notes.size +
-                t(" 条笔记，并同步移除入库记录与资料库镜像，不可恢复。确定删除吗？"),
-            confirmText = t("删除"),
+            title = t(R.string.capture_delete_session),
+            message = t(R.string.notes_will_delete) + target.title + t(R.string.capture_and_its) + target.notes.size +
+                t(R.string.capture_notes_and_removes_confirmed_records_and),
+            confirmText = t(R.string.capture_delete),
             onConfirm = {
                 removeSessionTarget = null
                 removeSession(target)
             },
             onDismiss = { removeSessionTarget = null },
-            dismissText = t("取消"),
+            dismissText = t(R.string.apppanels_cancel),
             danger = true
         )
     }

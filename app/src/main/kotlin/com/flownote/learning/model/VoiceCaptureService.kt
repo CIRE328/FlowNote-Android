@@ -1,5 +1,6 @@
 package com.flownote.learning.model
 
+import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -45,9 +46,9 @@ class VoiceCaptureService : Service() {
                 val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
                 if (manager.getNotificationChannel(CHANNEL_ID) != null) return
                 val channel = NotificationChannel(
-                    CHANNEL_ID, t("语音采集通知"), NotificationManager.IMPORTANCE_LOW
+                    CHANNEL_ID, t(R.string.voicecapture_voice_capture), NotificationManager.IMPORTANCE_LOW
                 ).apply {
-                    description = t("实时语音转写与录音进行中的常驻通知")
+                    description = t(R.string.voicecapture_ongoing_notification_while_live_transcri)
                     setShowBadge(false)
                     setSound(null, null)
                     enableVibration(false)
@@ -98,11 +99,13 @@ class VoiceCaptureService : Service() {
         fun startRecording(context: Context) = startCapture(context, MODE_RECORD)
 
         /** 更新常驻通知文案（如录音暂停/继续）。 */
-        fun update(context: Context, title: String, text: String = t("点击返回 FlowNote")) {
+        @SuppressLint("MissingPermission")
+        fun update(context: Context, title: String, text: String = t(R.string.voicecapture_tap_to_return_to_flownote)) {
             if (!running) return
             val app = appContext(context)
             try {
                 ensureChannel(app)
+                if (!NotificationService.hasPermission(app)) return
                 val notification = buildNotification(app, title, text)
                 NotificationManagerCompat.from(app).notify(NOTIF_ID, notification)
             } catch (e: Exception) {
@@ -134,8 +137,8 @@ class VoiceCaptureService : Service() {
             val mode = if (intent.getStringExtra("mode") == MODE_RECORD) MODE_RECORD else MODE_REALTIME
             activeMode = mode
             ensureChannel(this)
-            val title = if (mode == MODE_RECORD) t("正在录音") else t("实时语音转写中")
-            val notification = buildNotification(this, title, t("点击返回 FlowNote"))
+            val title = if (mode == MODE_RECORD) t(R.string.voicecapture_recording) else t(R.string.voicecapture_live_transcription_in_progress)
+            val notification = buildNotification(this, title, t(R.string.voicecapture_tap_to_return_to_flownote))
             try {
                 startForeground(NOTIF_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
                 running = true

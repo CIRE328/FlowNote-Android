@@ -29,6 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.flownote.learning.R
 import com.flownote.learning.model.DoubtItem
 import com.flownote.learning.model.DoubtResult
 import com.flownote.learning.model.ProfileDim
@@ -52,9 +53,9 @@ fun DoubtPanel(result: DoubtResult, onDecide: suspend (DoubtItem, Boolean) -> Bo
     }
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 8.dp)) {
-            Text(t("疑难点建议"), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.weight(1f))
+            Text(t(R.string.doubt_doubt_suggestions), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.weight(1f))
             FlowButton(
-                t("关闭"), onClose, bg = c.card, fg = c.textSecondary,
+                t(R.string.components_close), onClose, bg = c.card, fg = c.textSecondary,
                 height = 28.dp, radius = 8.dp, fontSize = 11, horizontalPadding = 10.dp, borderColor = c.divider
             )
         }
@@ -67,11 +68,11 @@ fun DoubtPanel(result: DoubtResult, onDecide: suspend (DoubtItem, Boolean) -> Bo
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    result.source.ifEmpty { if (result.degraded) t("端侧规则与学习统计") else t("云端生成 · AI 推断") },
+                    result.source.ifEmpty { if (result.degraded) t(R.string.doubtdiscovery_on_device_rules_learning_statistics_2) else t(R.string.doubt_cloud_generated_ai_inference) },
                     style = MaterialTheme.typography.labelSmall,
                     color = if (result.degraded) c.warning else c.primary, modifier = Modifier.weight(1f)
                 )
-                Text(t("待处理 ") + remaining.size.toString() + t(" 条"), style = MaterialTheme.typography.labelSmall, color = c.textHint)
+                Text(t(R.string.doubt_pending) + remaining.size.toString() + t(R.string.edgeskill_items), style = MaterialTheme.typography.labelSmall, color = c.textHint)
             }
             if (result.citation.isNotEmpty()) {
                 Text(result.citation, style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp))
@@ -86,7 +87,7 @@ fun DoubtPanel(result: DoubtResult, onDecide: suspend (DoubtItem, Boolean) -> Bo
         Spacer(Modifier.height(12.dp))
         if (remaining.isEmpty()) {
             Text(
-                t("未发现可定位到原文的疑点。可稍后重试，或直接在笔记页手动标记。"),
+                t(R.string.doubt_no_doubts_locatable_in_the_original_text),
                 style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)
             )
         } else {
@@ -106,21 +107,21 @@ fun DoubtPanel(result: DoubtResult, onDecide: suspend (DoubtItem, Boolean) -> Bo
                             modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).background(c.accentLight).padding(8.dp)
                         )
                         Text(
-                            t("依据维度：") + ProfileDim.label(item.dimension),
+                            t(R.string.doubt_based_on_dimensions) + ProfileDim.label(item.dimension),
                             style = MaterialTheme.typography.labelSmall, color = c.accent, modifier = Modifier.padding(top = 8.dp)
                         )
                         Text(item.reason, style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp))
-                        Text(t("建议：") + item.suggestion, style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp))
+                        Text(t(R.string.doubt_suggestion) + item.suggestion, style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp))
                         Row(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                             FlowButton(
-                                t("忽略"),
+                                t(R.string.doubt_ignore),
                                 { decide(item, false) },
                                 modifier = Modifier.weight(1f), height = 30.dp, bg = c.card, fg = c.textSecondary,
                                 borderColor = c.divider, fontSize = 11, enabled = pendingId.isEmpty()
                             )
                             Spacer(Modifier.width(8.dp))
                             FlowButton(
-                                t("采纳 · 标记待确认"),
+                                t(R.string.doubt_adopt_mark_to_confirm),
                                 { decide(item, true) },
                                 modifier = Modifier.weight(1f), height = 30.dp, bg = c.warning, fg = c.onWarning, fontSize = 11,
                                 enabled = pendingId.isEmpty()

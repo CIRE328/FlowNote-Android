@@ -1,7 +1,6 @@
 package com.flownote.learning.model
 
-import org.json.JSONArray
-import org.json.JSONObject
+import com.flownote.learning.R
 import java.util.concurrent.atomic.AtomicBoolean
 
 data class NlpAnalysis(
@@ -42,10 +41,10 @@ object NlpService {
         referenceTimestamp: Long? = null,
         featureKey: String? = LLM_FEATURE_NOTE_OPTIMIZE
     ): NlpAnalysis {
-        val empty = NlpAnalysis(false, emptyList(), emptyList(), 0, 0, t("端侧语言模型不可用"))
+        val empty = NlpAnalysis(false, emptyList(), emptyList(), 0, 0, t(R.string.nlp_on_device_language_model_unavailable))
         val trimmed = text.trim()
         if (trimmed.length < 2) {
-            return empty.copy(reason = t("文本过短，无需分析"))
+            return empty.copy(reason = t(R.string.nlp_text_too_short_no_analysis_needed))
         }
         // 1) 在线大模型路径（Android 无内置中文分词/实体抽取）；必须同时满足对应功能子开关。
         val config = LLMConfigService.load()
@@ -54,12 +53,12 @@ object NlpService {
             available.set(true)
             val cloud = analyzeByCloud(trimmed, config)
             if (cloud != null) return cloud
-            return empty.copy(reason = t("在线大模型分词与实体抽取失败，本次已降级为规则整理"))
+            return empty.copy(reason = t(R.string.nlp_online_llm_tokenization_ner_failed_fell))
         }
         available.set(false)
         return empty.copy(
-            reason = if (LLMConfigService.ready(config)) t("对应的云端功能子开关已关闭，无法进行分词与实体抽取")
-            else t("在线大模型未配置，无法进行分词与实体抽取")
+            reason = if (LLMConfigService.ready(config)) t(R.string.nlp_the_matching_cloud_feature_switch_is_off)
+            else t(R.string.nlp_online_llm_is_not_configured_tokenizatio)
         )
     }
 
@@ -75,40 +74,29 @@ object NlpService {
         )
         if (!result.ok) return null
         val cleaned = cleanJson(result.content)
-        val payload = try {
-            JSONObject(cleaned)
-        } catch (e: Exception) {
-            return null
-        }
+        val payload = parseJsonObject(cleaned) ?: return null
         val terms = ArrayList<String>()
-        val rawTerms = payload.optJSONArray("terms")
-        if (rawTerms != null) {
-            for (i in 0 until rawTerms.length()) {
-                val w = (rawTerms.opt(i) as? String)?.trim() ?: continue
-                if (w.length >= 2 && w !in STOP_WORDS && !terms.contains(w) && terms.size < 6) terms.add(w)
-            }
+        for (raw in payload.array("terms")?.strings().orEmpty()) {
+            val w = raw.trim()
+            if (w.length >= 2 && w !in STOP_WORDS && !terms.contains(w) && terms.size < 6) terms.add(w)
         }
         val entityTags = ArrayList<String>()
         var entityCount = 0
-        val rawEntities = payload.optJSONArray("entities")
-        if (rawEntities != null) {
-            for (i in 0 until rawEntities.length()) {
-                val e = rawEntities.optJSONObject(i) ?: continue
-                val type = (e.opt("type") as? String)?.trim() ?: continue
-                val value = (e.opt("text") as? String)?.trim() ?: continue
-                if (value.isEmpty() || !text.contains(value)) continue
-                val label = when (type) {
-                    "时间", "DATETIME", "datetime", "time" -> "时间"
-                    "地点", "LOCATION", "location" -> "地点"
-                    "人物", "NAME", "name", "person" -> "人物"
-                    "链接", "URL", "url" -> "链接"
-                    else -> ""
-                }
-                if (label.isEmpty()) continue
-                entityCount++
-                val tagged = "$label·$value"
-                if (!entityTags.contains(tagged)) entityTags.add(tagged)
+        for (e in payload.array("entities")?.objects().orEmpty()) {
+            val type = e.stringStrictOrNull("type")?.trim() ?: continue
+            val value = e.stringStrictOrNull("text")?.trim() ?: continue
+            if (value.isEmpty() || !text.contains(value)) continue
+            val label = when (type) {
+                "时间", "DATETIME", "datetime", "time" -> "时间"
+                "地点", "LOCATION", "location" -> "地点"
+                "人物", "NAME", "name", "person" -> "人物"
+                "链接", "URL", "url" -> "链接"
+                else -> ""
             }
+            if (label.isEmpty()) continue
+            entityCount++
+            val tagged = "$label·$value"
+            if (!entityTags.contains(tagged)) entityTags.add(tagged)
         }
         val tags = ArrayList<String>()
         for (item in entityTags) {
@@ -120,9 +108,9 @@ object NlpService {
             if (!tags.contains(item)) tags.add(item)
         }
         val reason = if (terms.isNotEmpty()) {
-            t("端侧分词 {0} 词，抽出 {1} 个术语、{2} 个实体", terms.size.toString(), terms.size.toString(), entityCount.toString())
+            t(R.string.nlp_on_device_tokenization_0_words_extracted, terms.size.toString(), terms.size.toString(), entityCount.toString())
         } else {
-            t("端侧分词 {0} 词，未抽到高权重术语", "0")
+            t(R.string.nlp_on_device_tokenization_0_words_no_high_w, "0")
         }
         return NlpAnalysis(true, terms, tags, entityCount, terms.size, reason)
     }
@@ -144,11 +132,11 @@ object NlpService {
     /** 全量切词（供 TF-IDF 等端侧统计使用）：本地规则切词 + 停用词过滤；ok=false 表示非模型切词。 */
     suspend fun tokens(text: String): TokenResult {
         val trimmed = text.trim()
-        if (trimmed.length < 2) return TokenResult(false, emptyList(), t("文本过短"))
+        if (trimmed.length < 2) return TokenResult(false, emptyList(), t(R.string.nlp_text_too_short))
         return TokenResult(
             false,
             fallbackTokens(trimmed),
-            t("端侧分词不可用，回退正则切词 + 停用词")
+            t(R.string.nlp_on_device_tokenizer_unavailable_fell_bac)
         )
     }
 

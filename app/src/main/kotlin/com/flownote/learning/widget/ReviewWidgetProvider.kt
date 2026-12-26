@@ -6,7 +6,6 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.widget.RemoteViews
 import androidx.compose.material3.darkColorScheme
@@ -18,23 +17,55 @@ import com.flownote.learning.MainActivity
 import com.flownote.learning.R
 import com.flownote.learning.model.AIService
 import com.flownote.learning.model.ColorSchemeService
+import com.flownote.learning.model.I18nService
+import com.flownote.learning.model.KEY_THEME_MODE
 import com.flownote.learning.model.ReviewCardStore
 import com.flownote.learning.model.ReviewScheduler
-import com.flownote.learning.model.StorageService
+import com.flownote.learning.model.SessionStore
+import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.ThemeModeService
 import com.flownote.learning.ui.generateMaterialScheme
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 class ReviewWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
-        for (id in appWidgetIds) {
-            updateWidget(context, appWidgetManager, id)
-        }
+        updateAsync(context) { updateWidgets(it, appWidgetManager, appWidgetIds.toList()) }
     }
 
     override fun onEnabled(context: Context) {
         super.onEnabled(context)
-        updateAll(context)
+        updateAsync(context) { updateAll(it) }
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: android.os.Bundle
+    ) {
+        super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
+        updateAsync(context) { updateWidgets(it, appWidgetManager, listOf(appWidgetId)) }
+    }
+
+    /** 刷新需要读 DataStore（挂起），用 goAsync 延展广播生命周期，避免主线程阻塞。 */
+    private fun updateAsync(context: Context, block: suspend (Context) -> Unit) {
+        val pending = goAsync()
+        val app = context.applicationContext
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            try {
+                block(app)
+            } catch (e: Exception) {
+            } finally {
+                try {
+                    pending.finish()
+                } catch (e: Exception) {
+                }
+            }
+        }
     }
 
     companion object {
@@ -42,36 +73,29 @@ class ReviewWidgetProvider : AppWidgetProvider() {
         const val ACTION_OPEN_CAPTURE_PAGE = "com.flownote.learning.action.OPEN_CAPTURE_PAGE"
         /** 兼容上一版本小组件已发出的 PendingIntent。 */
         const val ACTION_OPEN_CAPTURE_PAGE_LEGACY = "com.flownote.learning.action.OPEN_DEFAULT_PAGE"
-        private const val STORE_NAME = "flownote_store"
-        private const val KEY_SESSIONS = "sessions_json"
-        private const val KEY_SCHEDULE = "review_schedule_v1"
         private const val KEY_PENDING = "widget_pending_count"
-        private const val KEY_THEME_MODE = "theme_mode"
-        private const val KEY_COLOR_MODE = "color_mode"
-        private const val KEY_SEED_COLOR = "seed_color"
 
         private val textIds = intArrayOf(
             R.id.widget_title, R.id.widget_lang_tag, R.id.widget_count,
             R.id.widget_due_label, R.id.widget_hint
         )
 
-        fun computeDueCount(context: Context): Int {
+        suspend fun computeDueCount(): Int {
             return try {
-                val prefs = context.getSharedPreferences(STORE_NAME, Context.MODE_PRIVATE)
-                val sessionsJson = prefs.getString(KEY_SESSIONS, "") ?: ""
+                val sessionsJson = SettingsStore.getString(SessionStore.KEY_SESSIONS, "")
                 if (sessionsJson.isNotEmpty()) {
-                    val stored = ReviewCardStore.parseAll(prefs.getString(ReviewCardStore.KEY_CARDS, "") ?: "")
+                    val stored = ReviewCardStore.parseAll(SettingsStore.getString(ReviewCardStore.KEY_CARDS, ""))
                     val cards = if (stored.isNotEmpty()) {
                         stored.filter { !it.resolved }
                     } else {
                         // 应用尚未对账落盘时兜底：仅按已入库笔记生成知识点卡。
-                        StorageService.decodeSessions(sessionsJson).flatMap { AIService.generateReviewCards(it.notes) }
+                        SessionStore.decode(sessionsJson).flatMap { AIService.generateReviewCards(it.notes) }
                     }
-                    val schedules = ReviewScheduler.parseAll(prefs.getString(KEY_SCHEDULE, "") ?: "")
+                    val schedules = ReviewScheduler.parseAll(SettingsStore.getString(ReviewScheduler.KEY_SCHEDULE, ""))
                     val now = System.currentTimeMillis()
                     cards.count { ReviewScheduler.isDue(schedules[it.id]?.dueAt ?: 0L, now) }
                 } else {
-                    (prefs.getString(KEY_PENDING, "0") ?: "0").toIntOrNull() ?: 0
+                    SettingsStore.getString(KEY_PENDING, "0").toIntOrNull() ?: 0
                 }
             } catch (e: Exception) {
                 0
@@ -79,8 +103,8 @@ class ReviewWidgetProvider : AppWidgetProvider() {
         }
 
         /** 解析与 App 内部一致的容器色/内容色：跟随浅色/深色设置以及莫奈/自定义取色。 */
-        private fun resolvePalette(context: Context, prefs: SharedPreferences): Pair<Int, Int> {
-            val themeMode = ThemeModeService.parse(prefs.getString(KEY_THEME_MODE, ThemeModeService.SYSTEM) ?: ThemeModeService.SYSTEM)
+        private suspend fun resolvePalette(context: Context): Pair<Int, Int> {
+            val themeMode = ThemeModeService.parse(SettingsStore.getString(KEY_THEME_MODE, ThemeModeService.SYSTEM))
             val systemDark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
                 Configuration.UI_MODE_NIGHT_YES
             val dark = when (themeMode) {
@@ -89,10 +113,12 @@ class ReviewWidgetProvider : AppWidgetProvider() {
                 else -> systemDark
             }
             val scheme = try {
-                val colorMode = ColorSchemeService.normalizeMode(prefs.getString(KEY_COLOR_MODE, "") ?: "")
+                val colorMode = ColorSchemeService.normalizeMode(
+                    SettingsStore.getString(ColorSchemeService.KEY_COLOR_MODE, "")
+                )
                 if (colorMode == ColorSchemeService.MODE_CUSTOM) {
-                    val seed = prefs.getString(KEY_SEED_COLOR, "")?.toLongOrNull()?.toInt()
-                        ?: ColorSchemeService.DEFAULT_SEED_COLOR
+                    val seed = SettingsStore.getString(ColorSchemeService.KEY_SEED_COLOR, "")
+                        .toLongOrNull()?.toInt() ?: ColorSchemeService.DEFAULT_SEED_COLOR
                     generateMaterialScheme(seed, dark)
                 } else if (dark) {
                     dynamicDarkColorScheme(context)
@@ -105,45 +131,38 @@ class ReviewWidgetProvider : AppWidgetProvider() {
             return scheme.secondaryContainer.toArgb() to scheme.onSecondaryContainer.toArgb()
         }
 
-        fun updateAll(context: Context) {
+        suspend fun updateAll(context: Context) {
             val manager = AppWidgetManager.getInstance(context) ?: return
             val ids = manager.getAppWidgetIds(ComponentName(context, ReviewWidgetProvider::class.java))
-            for (id in ids) {
+            updateWidgets(context, manager, ids.toList())
+        }
+
+        private suspend fun updateWidgets(context: Context, manager: AppWidgetManager, widgetIds: List<Int>) {
+            for (id in widgetIds) {
                 updateWidget(context, manager, id)
             }
         }
 
-        private fun updateWidget(context: Context, manager: AppWidgetManager, widgetId: Int) {
+        private suspend fun updateWidget(context: Context, manager: AppWidgetManager, widgetId: Int) {
             val views = RemoteViews(context.packageName, R.layout.widget_review)
-            val prefs = try {
-                context.getSharedPreferences(STORE_NAME, Context.MODE_PRIVATE)
-            } catch (e: Exception) {
-                null
-            }
-            val count = computeDueCount(context)
-            val en = try {
-                prefs?.getString("language", "zh-CN") == "en-US"
-            } catch (e: Exception) {
-                false
-            }
-            if (prefs != null) {
-                try {
-                    val (container, onContainer) = resolvePalette(context, prefs)
-                    views.setInt(R.id.widget_bg_tint, "setBackgroundColor", container)
-                    for (id in textIds) {
-                        views.setTextColor(id, onContainer)
-                    }
-                } catch (e: Exception) {
+            val count = computeDueCount()
+            val res = I18nService.resources(context)
+            try {
+                val (container, onContainer) = resolvePalette(context)
+                views.setInt(R.id.widget_bg_tint, "setBackgroundColor", container)
+                for (id in textIds) {
+                    views.setTextColor(id, onContainer)
                 }
+            } catch (e: Exception) {
             }
+            views.setTextViewText(R.id.widget_title, res.getString(R.string.widget_title))
             views.setTextViewText(R.id.widget_count, count.toString())
-            views.setTextViewText(R.id.widget_lang_tag, if (en) "Review" else context.getString(R.string.widget_tag_default))
-            views.setTextViewText(R.id.widget_due_label, if (en) "due" else context.getString(R.string.widget_due_default))
-            views.setTextViewText(R.id.widget_hint, if (en) "Tap to continue →" else context.getString(R.string.widget_hint_default))
+            views.setTextViewText(R.id.widget_lang_tag, res.getString(R.string.widget_tag_default))
+            views.setTextViewText(R.id.widget_due_label, res.getString(R.string.widget_due_default))
+            views.setTextViewText(R.id.widget_hint, res.getString(R.string.widget_hint_default))
             views.setContentDescription(
                 R.id.widget_root,
-                if (en) "FlowNote: $count due for review. Tap to open Capture."
-                else "FlowNote：$count 张待复习，点击进入采集页"
+                res.getString(R.string.widget_content_description, count)
             )
             val intent = Intent(context, MainActivity::class.java).apply {
                 action = ACTION_OPEN_CAPTURE_PAGE
@@ -160,10 +179,5 @@ class ReviewWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.widget_root, pending)
             manager.updateAppWidget(widgetId, views)
         }
-    }
-
-    override fun onAppWidgetOptionsChanged(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, newOptions: android.os.Bundle) {
-        super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
-        updateWidget(context, appWidgetManager, appWidgetId)
     }
 }

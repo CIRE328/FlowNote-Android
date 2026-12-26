@@ -9,6 +9,7 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import com.flownote.learning.FlowNoteApp
+import com.flownote.learning.R
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -91,7 +92,7 @@ class SpeechSession {
             r.startListening(buildIntent(preferOffline = usingOnDevice, lang = language))
             scheduleRotate()
         } catch (e: Throwable) {
-            notifyError(t("语音识别自动续接失败，请重新开始实时语音转写"))
+            notifyError(t(R.string.speech_failed_to_resume_speech_recognition_plea))
         }
     }
 
@@ -184,7 +185,7 @@ class SpeechSession {
                     scope.launch { degradeEngine(token, error) }
                 }
                 else -> {
-                    notifyError(t("语音识别出错（") + error.toString() + t("）：") + errorMessage(error))
+                    notifyError(t(R.string.speech_speech_recognition_error) + error.toString() + t(R.string.speech_k316e79) + errorMessage(error))
                 }
             }
         }
@@ -212,10 +213,10 @@ class SpeechSession {
 
     private fun degradeErrorMessage(error: Int): String = when (error) {
         SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT ->
-            t("系统语音识别网络异常，请检查网络或系统语音服务，或改用「录音」后再转写")
+            t(R.string.speech_system_speech_recognition_network_error)
         SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ->
-            t("本地语音识别不支持所选语言，请安装或下载系统离线语音包，或改用「录音」后再转写")
-        else -> t("系统语音服务暂时不可用，请稍后重试或改用「录音」后再转写")
+            t(R.string.speech_local_speech_recognition_does_not_suppor)
+        else -> t(R.string.speech_system_speech_service_is_temporarily_una)
     }
 
     private fun retryWithSystemRecognizer(token: Int): Boolean {
@@ -236,13 +237,13 @@ class SpeechSession {
     }
 
     private fun errorMessage(code: Int): String = when (code) {
-        SpeechRecognizer.ERROR_AUDIO -> t("音频错误")
-        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> t("麦克风权限不足")
-        SpeechRecognizer.ERROR_CLIENT -> t("客户端错误")
-        SpeechRecognizer.ERROR_SERVER -> t("服务端错误")
-        SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED -> t("不支持当前语言")
-        SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> t("当前语言不可用")
-        else -> t("错误码 ") + code.toString()
+        SpeechRecognizer.ERROR_AUDIO -> t(R.string.speech_audio_error)
+        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> t(R.string.speech_microphone_permission_denied)
+        SpeechRecognizer.ERROR_CLIENT -> t(R.string.speech_client_error)
+        SpeechRecognizer.ERROR_SERVER -> t(R.string.speech_server_error)
+        SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED -> t(R.string.speech_language_not_supported)
+        SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> t(R.string.speech_language_unavailable)
+        else -> t(R.string.speech_error_code) + code.toString()
     }
 
     private fun notifyError(message: String) {

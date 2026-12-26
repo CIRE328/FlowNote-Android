@@ -34,12 +34,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.flownote.learning.R
 import com.flownote.learning.model.t
 
 @Composable
 fun LibraryScreen() {
     val c = flowColors()
-    val lang = AppState.language
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
     var libTab by remember { mutableStateOf(0) }
@@ -52,7 +52,7 @@ fun LibraryScreen() {
                 .padding(start = 16.dp, end = 16.dp, top = screenTopPadding(), bottom = screenBottomPadding())
         ) {
             FlowSegmented(
-                options = listOf(t("资料整理") to "0", t("目标与计划") to "1"),
+                options = listOf(t(R.string.apppanels_material_organizing) to "0", t(R.string.apppanels_goals_plans) to "1"),
                 selected = libTab.toString(),
                 onSelect = {
                     val next = it.toIntOrNull() ?: 0

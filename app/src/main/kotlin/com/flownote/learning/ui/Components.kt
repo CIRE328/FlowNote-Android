@@ -126,6 +126,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -136,6 +137,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -175,6 +177,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.graphics.shapes.Morph
+import com.flownote.learning.R
 import com.flownote.learning.model.MediaType
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.NoteSource
@@ -266,8 +269,9 @@ class FlowHaptics internal constructor(
 @Composable
 fun rememberFlowHaptics(): FlowHaptics {
     val feedback = LocalHapticFeedback.current
-    // 在调用时读取 AppState.hapticEnabled：切换开关不会引起各页面重组，下一次点击立即使用最新值。
-    return remember(feedback) { FlowHaptics(feedback) { AppState.hapticEnabled } }
+    val vm: FlowNoteViewModel = viewModel()
+    // 在调用时读取触感开关：切换开关不会引起各页面重组，下一次点击立即使用最新值。
+    return remember(feedback) { FlowHaptics(feedback) { vm.hapticEnabled.value } }
 }
 
 /** 将状态读取下沉到最小作用域：只有读取该值的子树会随其变化重组，避免整页随输入/预览等高频状态重组。 */
@@ -779,7 +783,7 @@ fun FlowDialog(
 }
 
 @Composable
-fun InfoDialog(title: String, message: String, buttonText: String = t("知道了"), onDismiss: () -> Unit) {
+fun InfoDialog(title: String, message: String, buttonText: String = t(R.string.components_got_it), onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title, style = MaterialTheme.typography.headlineSmall) },
@@ -926,7 +930,7 @@ fun FullScreenImagePreview(
                 )
             } else if (failed) {
                 Text(
-                    t("图片文件缺失或已失效，无法预览"),
+                    t(R.string.components_image_file_is_missing_or_invalid_and_can),
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.White
                 )
@@ -944,7 +948,7 @@ fun FullScreenImagePreview(
         ) {
             Icon(
                 imageVector = Icons.Rounded.Close,
-                contentDescription = t("关闭"),
+                contentDescription = t(R.string.components_close),
                 modifier = Modifier.size(24.dp)
             )
         }
@@ -996,7 +1000,7 @@ private fun AudioProgressBar(progress: AudioPlaybackProgress, onSeek: (Int) -> U
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 4.dp)
-                .semantics { contentDescription = t("录音播放进度") }
+                .semantics { contentDescription = t(R.string.components_audio_playback_progress) }
         )
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp)) {
             Text(formatAudioTime(shownMs.toLong()), style = MaterialTheme.typography.labelSmall, color = c.textHint)
@@ -1036,6 +1040,7 @@ fun NoteCard(
 ) {
     val c = flowColors()
     val haptics = rememberFlowHaptics()
+    val vm: FlowNoteViewModel = viewModel()
     val sharedScope = LocalSharedTransitionScope.current
     val motion = MaterialTheme.motionScheme
     var showHistory by remember(note.id) { mutableStateOf(false) }
@@ -1048,8 +1053,9 @@ fun NoteCard(
     var textExpanded by remember(note.id, note.text, note.originalText) { mutableStateOf(false) }
     val isInDb = inDb || note.verify == VerifyState.CONFIRMED || note.verify == VerifyState.CORRECTED
     // 用 derivedStateOf 收敛失效范围：只有被预览的那张卡片会随 previewImageUri 变化重组。
-    val previewOpen by remember(note.mediaUri) {
-        derivedStateOf { note.mediaUri.isNotEmpty() && AppState.previewImageUri == note.mediaUri }
+    val previewUri by vm.previewImageUri.collectAsState()
+    val previewOpen by remember(note.mediaUri, vm) {
+        derivedStateOf { note.mediaUri.isNotEmpty() && previewUri == note.mediaUri }
     }
     Card(
         modifier = modifier
@@ -1068,7 +1074,7 @@ fun NoteCard(
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
-                TagChip(sceneLabel.ifEmpty { t("课堂") }, c.onAccentLight, c.accentLight, Modifier.padding(start = 6.dp))
+                TagChip(sceneLabel.ifEmpty { t(R.string.data_in_class) }, c.onAccentLight, c.accentLight, Modifier.padding(start = 6.dp))
                 val verifyColor = when (note.verify) {
                     VerifyState.CONFIRMED, VerifyState.CORRECTED -> c.success
                     VerifyState.DOUBT -> c.warning
@@ -1093,7 +1099,7 @@ fun NoteCard(
             }
             if (createdAtText.isNotEmpty()) {
                 Text(
-                    t("创建时间：") + createdAtText,
+                    t(R.string.components_created) + createdAtText,
                     style = MaterialTheme.typography.labelSmall,
                     color = c.textHint,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp)
@@ -1118,7 +1124,7 @@ fun NoteCard(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            t("图片文件缺失或未随接力迁移，已无法预览"),
+                            t(R.string.components_image_file_is_missing_or_wasn_t_migrated),
                             style = MaterialTheme.typography.labelSmall,
                             color = c.textHint,
                             modifier = Modifier.padding(start = 6.dp)
@@ -1139,7 +1145,7 @@ fun NoteCard(
                             .clickable(
                                 interactionSource = imgInteraction,
                                 indication = LocalIndication.current,
-                                onClickLabel = t("点击查看")
+                                onClickLabel = t(R.string.components_tap_to_view)
                             ) {
                                 haptics.tick()
                                 onOpenImage()
@@ -1147,7 +1153,7 @@ fun NoteCard(
                         Box(modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
                             Image(
                                 bitmap = imageBitmap,
-                                contentDescription = t("点击查看"),
+                                contentDescription = t(R.string.components_tap_to_view),
                                 modifier = if (sharedScope != null) {
                                     with(sharedScope) {
                                         imageBase.sharedElement(
@@ -1160,7 +1166,7 @@ fun NoteCard(
                                 contentScale = ContentScale.Crop
                             )
                             TagChip(
-                                t("点击查看"), Color.White, c.mask,
+                                t(R.string.components_tap_to_view), Color.White, c.mask,
                                 Modifier.align(Alignment.BottomEnd).padding(8.dp)
                             )
                         }
@@ -1170,7 +1176,7 @@ fun NoteCard(
             if (note.mediaType == MediaType.AUDIO && note.mediaUri.isNotEmpty()) {
                 val isRecordingNote = note.source == NoteSource.RECORDING
                 Column(modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
-                    TagChip(t("音频"), c.onAccent, c.accent)
+                    TagChip(t(R.string.capture_audio), c.onAccent, c.accent)
                     Spacer(Modifier.height(6.dp))
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
@@ -1179,9 +1185,9 @@ fun NoteCard(
                     ) {
                         FlowButton(
                             when {
-                                !audioPlaying -> t("播放音频")
-                                audioPaused -> t("继续播放")
-                                else -> t("暂停")
+                                !audioPlaying -> t(R.string.components_play_audio)
+                                audioPaused -> t(R.string.components_resume_playback)
+                                else -> t(R.string.capture_pause)
                             },
                             onPlayAudio,
                             bg = c.primaryLight, fg = c.onPrimaryLight, height = 32.dp, fontSize = 11,
@@ -1190,7 +1196,7 @@ fun NoteCard(
                         )
                         if (isRecordingNote && audioPlaying) {
                             FlowButton(
-                                t("停止播放"),
+                                t(R.string.components_stop_playback),
                                 onStopAudio,
                                 bg = c.dangerLight, fg = c.onDangerLight, height = 32.dp, fontSize = 11,
                                 icon = Icons.Rounded.Stop, iconSize = 13.dp
@@ -1199,9 +1205,9 @@ fun NoteCard(
                         if (isRecordingNote) {
                             FlowButton(
                                 when {
-                                    audioTranscribing -> t("转写中…")
-                                    note.text.trim().isEmpty() -> t("转写为文字")
-                                    else -> t("重新转写")
+                                    audioTranscribing -> t(R.string.components_transcribing)
+                                    note.text.trim().isEmpty() -> t(R.string.components_transcribe_to_text)
+                                    else -> t(R.string.components_transcribe_again)
                                 },
                                 onTranscribeAudio,
                                 bg = c.accentLight, fg = c.onAccentLight, height = 32.dp, fontSize = 11,
@@ -1211,7 +1217,7 @@ fun NoteCard(
                         }
                         if (note.text.trim().isNotEmpty()) {
                             FlowButton(
-                                if (speaking) t("停止朗读") else t("朗读文字"), onSpeak,
+                                if (speaking) t(R.string.components_stop_reading) else t(R.string.components_read_aloud), onSpeak,
                                 bg = if (speaking) c.dangerLight else c.accentLight,
                                 fg = if (speaking) c.onDangerLight else c.onAccentLight,
                                 height = 32.dp, fontSize = 11,
@@ -1227,7 +1233,7 @@ fun NoteCard(
             if (!(note.mediaType == MediaType.AUDIO && note.mediaUri.isNotEmpty()) && note.text.trim().isNotEmpty()) {
                 Row(modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
                     FlowButton(
-                        if (speaking) t("停止朗读") else t("朗读文字"), onSpeak,
+                        if (speaking) t(R.string.components_stop_reading) else t(R.string.components_read_aloud), onSpeak,
                         bg = if (speaking) c.dangerLight else c.accentLight,
                         fg = if (speaking) c.onDangerLight else c.onAccentLight,
                         height = 32.dp, fontSize = 11,
@@ -1237,9 +1243,9 @@ fun NoteCard(
             }
             if (note.mediaType == MediaType.VIDEO && note.mediaUri.isNotEmpty()) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
-                    TagChip(t("视频"), c.onAccent, c.accent)
+                    TagChip(t(R.string.capture_video), c.onAccent, c.accent)
                     Text(
-                        t("当前暂不支持在笔记内播放视频"),
+                        t(R.string.components_in_note_video_playback_is_not_supported),
                         style = MaterialTheme.typography.labelSmall,
                         color = c.textHint, modifier = Modifier.padding(start = 8.dp).weight(1f)
                     )
@@ -1250,18 +1256,18 @@ fun NoteCard(
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Row(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            t("原文 · 译文对照阅读"),
+                            t(R.string.components_original_translation_side_by_side),
                             style = MaterialTheme.typography.labelMedium,
                             color = c.primary,
                             modifier = Modifier.weight(1f)
                         )
-                        Text(t("云端翻译 · 待核对"), style = MaterialTheme.typography.labelSmall, color = c.warning)
+                        Text(t(R.string.components_cloud_translation_to_verify), style = MaterialTheme.typography.labelSmall, color = c.warning)
                     }
                     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                         Column(
                             modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.medium).background(c.inputBg).padding(10.dp)
                         ) {
-                            Text(t("原文"), style = MaterialTheme.typography.labelSmall, color = c.textHint)
+                            Text(t(R.string.components_original), style = MaterialTheme.typography.labelSmall, color = c.textHint)
                             Text(
                                 note.originalText, style = MaterialTheme.typography.bodySmall, color = c.text,
                                 maxLines = if (isLongText && !textExpanded) 6 else Int.MAX_VALUE,
@@ -1273,7 +1279,7 @@ fun NoteCard(
                         Column(
                             modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.medium).background(c.primaryLight).padding(10.dp)
                         ) {
-                            Text(t("译文"), style = MaterialTheme.typography.labelSmall, color = c.textHint)
+                            Text(t(R.string.components_translation), style = MaterialTheme.typography.labelSmall, color = c.textHint)
                             Text(
                                 note.text, style = MaterialTheme.typography.bodySmall, color = c.text,
                                 maxLines = if (isLongText && !textExpanded) 6 else Int.MAX_VALUE,
@@ -1284,7 +1290,7 @@ fun NoteCard(
                     }
                     if (isLongText) {
                         FlowButton(
-                            if (textExpanded) t("收起") else t("展开"),
+                            if (textExpanded) t(R.string.apppanels_collapse) else t(R.string.apppanels_expand),
                             { haptics.tick(); textExpanded = !textExpanded },
                             modifier = Modifier.padding(top = 6.dp), height = 30.dp, fontSize = 11,
                             bg = c.primaryLight, fg = c.onPrimaryLight,
@@ -1296,7 +1302,7 @@ fun NoteCard(
                 note.mediaType == MediaType.AUDIO && note.mediaUri.isNotEmpty() && note.text.trim().isEmpty()
             ) {
                 Text(
-                    t("录音尚未转写，可点击“转写为文字”生成文字"),
+                    t(R.string.components_this_recording_has_not_been_transcribed),
                     style = MaterialTheme.typography.bodySmall,
                     color = c.textHint,
                     modifier = Modifier.fillMaxWidth()
@@ -1312,7 +1318,7 @@ fun NoteCard(
                 )
                 if (isLongText) {
                     FlowButton(
-                        if (textExpanded) t("收起") else t("展开"),
+                        if (textExpanded) t(R.string.apppanels_collapse) else t(R.string.apppanels_expand),
                         { haptics.tick(); textExpanded = !textExpanded },
                         modifier = Modifier.padding(top = 6.dp), height = 30.dp, fontSize = 11,
                         bg = c.primaryLight, fg = c.onPrimaryLight,
@@ -1331,13 +1337,13 @@ fun NoteCard(
 
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 Text(
-                    t("来源：") + com.flownote.learning.model.sanitizeSourceRef(note.sourceRef),
+                    t(R.string.components_source) + com.flownote.learning.model.sanitizeSourceRef(note.sourceRef),
                     style = MaterialTheme.typography.labelSmall,
                     color = c.textHint,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
                 )
                 Text(
-                    t("置信度 ") + note.confidencePercent().toString() + "%",
+                    t(R.string.components_confidence) + note.confidencePercent().toString() + "%",
                     style = MaterialTheme.typography.labelSmall,
                     color = if (note.confidence >= 0.75) c.success else c.warning,
                     modifier = Modifier.padding(start = 8.dp)
@@ -1347,12 +1353,12 @@ fun NoteCard(
             if (note.hasHistory()) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     Text(
-                        t("已修正") + " " + note.historyLines().size.toString() + " " + t("次"),
+                        t(R.string.data_corrected) + " " + note.historyLines().size.toString() + " " + t(R.string.components_times),
                         style = MaterialTheme.typography.labelSmall,
                         color = c.success, modifier = Modifier.weight(1f)
                     )
                     FlowButton(
-                        if (showHistory) t("收起") else t("查看"), { showHistory = !showHistory },
+                        if (showHistory) t(R.string.apppanels_collapse) else t(R.string.components_view), { showHistory = !showHistory },
                         bg = c.primaryLight, fg = c.onPrimaryLight, height = 30.dp, fontSize = 11
                     )
                 }
@@ -1391,7 +1397,7 @@ fun NoteCard(
             )
             Row(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                 FlowButton(
-                    if (isInDb) t("已入库 · 参与画像") else t("放入资料库"),
+                    if (isInDb) t(R.string.components_saved_counts_toward_profile) else t(R.string.components_save_to_library),
                     { if (!isInDb) { haptics.confirm(); onConfirm() } },
                     modifier = Modifier.weight(0.6f), height = 42.dp, fontSize = 13, bold = true,
                     enabled = !isInDb,
@@ -1401,26 +1407,26 @@ fun NoteCard(
                 Spacer(Modifier.width(8.dp))
                 if (isInDb) {
                     FlowButton(
-                        t("撤销入库"), { haptics.reject(); onRevoke() }, modifier = Modifier.weight(0.4f), height = 42.dp, fontSize = 13, bold = true,
+                        t(R.string.components_undo_save), { haptics.reject(); onRevoke() }, modifier = Modifier.weight(0.4f), height = 42.dp, fontSize = 13, bold = true,
                         bg = c.primaryLight, fg = c.onPrimaryLight,
                         icon = Icons.AutoMirrored.Rounded.Undo, iconSize = 15.dp
                     )
                 } else {
                     FlowButton(
-                        t("修正笔记"), { haptics.tick(); onCorrect() }, modifier = Modifier.weight(0.4f), height = 42.dp, fontSize = 13, bold = true,
+                        t(R.string.components_edit_note), { haptics.tick(); onCorrect() }, modifier = Modifier.weight(0.4f), height = 42.dp, fontSize = 13, bold = true,
                         bg = c.warningLight, fg = c.onWarningLight,
                         icon = Icons.Rounded.Edit, iconSize = 15.dp
                     )
                 }
             }
             FlowButton(
-                if (optimizing) t("正在优化…") else t("AI 优化笔记"), { haptics.tick(); onOptimize() },
+                if (optimizing) t(R.string.components_optimizing) else t(R.string.components_ai_optimize_note), { haptics.tick(); onOptimize() },
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 bg = c.primaryLight, fg = c.onPrimaryLight, height = 40.dp, fontSize = 13, bold = true,
                 enabled = !optimizing, icon = Icons.Rounded.AutoAwesome, iconSize = 15.dp
             )
             FlowButton(
-                t("结合画像找疑点"), { haptics.tick(); onDoubt() }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                t(R.string.components_find_doubts_with_profile), { haptics.tick(); onDoubt() }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 bg = c.accentLight, fg = c.onAccentLight, height = 40.dp, fontSize = 13, bold = true,
                 icon = Icons.Rounded.Search, iconSize = 15.dp
             )
@@ -1432,7 +1438,7 @@ fun NoteCard(
                     fadeOut(animationSpec = motion.fastEffectsSpec())
             ) {
                 FlowButton(
-                    t("删除笔记"), { haptics.reject(); onDelete() }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    t(R.string.components_delete_note), { haptics.reject(); onDelete() }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     bg = c.dangerLight, fg = c.onDangerLight, height = 40.dp, fontSize = 13,
                     icon = Icons.Rounded.Delete, iconSize = 15.dp
                 )

@@ -1,6 +1,8 @@
 package com.flownote.learning.model
 
 import android.content.Context
+import com.flownote.learning.model.SessionStore
+import com.flownote.learning.model.SettingsStore
 
 object DataResetService {
     private const val KEY_REVIEW_MASTERY = "review_mastery"
@@ -23,21 +25,21 @@ object DataResetService {
 
     private suspend fun snapshotLearningState(): Map<String, String> {
         val map = LinkedHashMap<String, String>()
-        for (key in learningKeys) map[key] = StorageService.getString(key, "")
-        map["sessions_json"] = StorageService.getString("sessions_json", "")
-        map["flownote_confirmed_db_json"] = StorageService.getString("flownote_confirmed_db_json", "")
-        map["flownote_confirmed_db_version"] = StorageService.getString("flownote_confirmed_db_version", "")
+        for (key in learningKeys) map[key] = SettingsStore.getString(key, "")
+        map["sessions_json"] = SettingsStore.getString("sessions_json", "")
+        map["flownote_confirmed_db_json"] = SettingsStore.getString("flownote_confirmed_db_json", "")
+        map["flownote_confirmed_db_version"] = SettingsStore.getString("flownote_confirmed_db_version", "")
         return map
     }
 
     private suspend fun restoreLearningState(snapshot: Map<String, String>) {
-        for ((key, value) in snapshot) StorageService.putStringChecked(key, value)
+        for ((key, value) in snapshot) SettingsStore.putString(key, value)
     }
 
     suspend fun clearLearningData(context: Context? = null): Boolean {
         return try {
             val snapshot = snapshotLearningState()
-            val sessions = StorageService.loadSessions()
+            val sessions = SessionStore.load()
             val mediaUris = ArrayList<String>()
             for (session in sessions) {
                 for (note in session.notes) {
@@ -50,11 +52,11 @@ object DataResetService {
                 emptySet()
             }
             var allOk = true
-            if (!StorageService.saveSessionsChecked(emptyList())) allOk = false
+            if (!SessionStore.save(emptyList())) allOk = false
             if (!ConfirmedNoteStore.clear()) allOk = false
             for (key in learningKeys) {
                 val target = if (key == KEY_WIDGET_PENDING) "0" else ""
-                if (!StorageService.putStringChecked(key, target)) allOk = false
+                if (!SettingsStore.putString(key, target)) allOk = false
             }
             if (!allOk) {
                 // 任一步失败都回滚已写入的键，避免返回 false 却留下半清空状态。
@@ -78,7 +80,7 @@ object DataResetService {
         val mediaUris = ArrayList<String>()
         if (context != null) {
             try {
-                val sessions = StorageService.loadSessions()
+                val sessions = SessionStore.load()
                 for (session in sessions) {
                     for (note in session.notes) if (note.mediaUri.isNotEmpty()) mediaUris.add(note.mediaUri)
                 }
@@ -93,7 +95,7 @@ object DataResetService {
         val prevSearchKey = SecretStore.readForRollback(SECRET_ALIAS_SEARCH_KEY)
         // 先一次性清空密钥；若随后主存储清理失败，尽量恢复已知密钥，避免“返回失败但配置已丢”。
         if (!SecretStore.clearAll()) return false
-        if (!StorageService.clearAll()) {
+        if (!SettingsStore.clearAll()) {
             if (prevLlmKey.known && prevLlmKey.value.isNotEmpty()) SecretStore.put(SECRET_ALIAS_LLM_KEY, prevLlmKey.value)
             if (prevSearchKey.known && prevSearchKey.value.isNotEmpty()) SecretStore.put(SECRET_ALIAS_SEARCH_KEY, prevSearchKey.value)
             return false

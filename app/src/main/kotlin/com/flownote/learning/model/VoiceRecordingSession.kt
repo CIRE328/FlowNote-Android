@@ -8,6 +8,7 @@ import android.media.AudioRecord
 import android.media.MediaRecorder
 import androidx.core.content.ContextCompat
 import com.flownote.learning.FlowNoteApp
+import com.flownote.learning.R
 import java.io.File
 import java.io.RandomAccessFile
 import kotlin.math.max
@@ -72,7 +73,7 @@ class VoiceRecordingSession {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) !=
             PackageManager.PERMISSION_GRANTED
         ) {
-            lastError = t("未获得麦克风权限")
+            lastError = t(R.string.voicerecording_microphone_permission_not_granted)
             return false
         }
         try {
@@ -100,7 +101,7 @@ class VoiceRecordingSession {
             VoiceCaptureService.startRecording(context)
             return true
         } catch (e: Throwable) {
-            lastError = e.message ?: t("录音启动失败")
+            lastError = e.message ?: t(R.string.voicerecording_failed_to_start_recording)
             cleanupFile()
             return false
         }
@@ -113,7 +114,7 @@ class VoiceRecordingSession {
                 SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT
             )
             if (minBuf <= 0) {
-                lastError = t("当前设备不支持录音")
+                lastError = t(R.string.voicerecording_recording_is_not_supported_on_this_devic)
                 return false
             }
             val rec = AudioRecord(
@@ -125,14 +126,14 @@ class VoiceRecordingSession {
             )
             if (rec.state != AudioRecord.STATE_INITIALIZED) {
                 rec.release()
-                lastError = t("录音初始化失败")
+                lastError = t(R.string.voicerecording_failed_to_initialize_recording)
                 return false
             }
             rec.startRecording()
             audioRecord = rec
             true
         } catch (e: Throwable) {
-            lastError = e.message ?: t("录音启动失败")
+            lastError = e.message ?: t(R.string.voicerecording_failed_to_start_recording)
             false
         }
     }
@@ -189,7 +190,7 @@ class VoiceRecordingSession {
         paused = true
         accumulatedMs += max(0L, System.currentTimeMillis() - segmentStartMs)
         stopAudioSegment()
-        VoiceCaptureService.update(context, t("录音已暂停"))
+        VoiceCaptureService.update(context, t(R.string.voicerecording_recording_paused))
         return true
     }
 
@@ -200,7 +201,7 @@ class VoiceRecordingSession {
         paused = false
         recording = true
         startRecordThread()
-        VoiceCaptureService.update(context, t("正在录音"))
+        VoiceCaptureService.update(context, t(R.string.voicecapture_recording))
         return true
     }
 

@@ -8,11 +8,11 @@ object ThemeModeService {
     fun parse(mode: String): String = if (mode == LIGHT || mode == DARK) mode else SYSTEM
 
     suspend fun load(): String {
-        val saved = StorageService.getString(KEY_THEME_MODE, SYSTEM)
+        val saved = SettingsStore.getString(KEY_THEME_MODE, SYSTEM)
         return parse(saved)
     }
 
     suspend fun save(mode: String): Boolean {
-        return StorageService.putStringChecked(KEY_THEME_MODE, parse(mode))
+        return SettingsStore.putString(KEY_THEME_MODE, parse(mode))
     }
 }

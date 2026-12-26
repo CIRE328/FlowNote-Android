@@ -9,6 +9,7 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import com.flownote.learning.FlowNoteApp
+import com.flownote.learning.R
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -30,12 +31,12 @@ object SystemAudioTranscriber {
 
     suspend fun transcribe(filePath: String, preferredLanguage: String = ""): Result = withContext(Dispatchers.Main) {
         if (Build.VERSION.SDK_INT < 33) {
-            return@withContext Result(false, "", t("当前系统版本不支持离线音频文件转文字"), true)
+            return@withContext Result(false, "", t(R.string.systemaudiotranscriber_this_android_version_does_not_support_of), true)
         }
         val ctx = FlowNoteApp.appContext
         try {
             if (!SpeechRecognizer.isRecognitionAvailable(ctx)) {
-                return@withContext Result(false, "", t("当前设备没有可用的系统语音识别服务"), true)
+                return@withContext Result(false, "", t(R.string.systemaudiotranscriber_no_system_speech_recognition_service_is), true)
             }
             val onDeviceAvailable = try {
                 SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx)
@@ -43,20 +44,20 @@ object SystemAudioTranscriber {
                 false
             }
             if (!onDeviceAvailable) {
-                return@withContext Result(false, "", t("当前设备不支持系统离线音频文件转写"), true)
+                return@withContext Result(false, "", t(R.string.systemaudiotranscriber_this_device_does_not_support_system_offl), true)
             }
         } catch (e: Throwable) {
-            return@withContext Result(false, "", t("当前设备没有可用的系统语音识别服务"), true)
+            return@withContext Result(false, "", t(R.string.systemaudiotranscriber_no_system_speech_recognition_service_is), true)
         }
         val file = File(filePath.removePrefix("file://"))
         if (!file.exists() || file.length() <= 0) {
-            return@withContext Result(false, "", t("音频文件为空或不存在"))
+            return@withContext Result(false, "", t(R.string.systemaudiotranscriber_audio_file_is_empty_or_does_not_exist))
         }
         val recognizer = try {
             SpeechRecognizer.createOnDeviceSpeechRecognizer(ctx)
         } catch (e: Throwable) {
             null
-        } ?: return@withContext Result(false, "", t("当前设备不支持系统离线音频文件转写"), true)
+        } ?: return@withContext Result(false, "", t(R.string.systemaudiotranscriber_this_device_does_not_support_system_offl), true)
 
         val done = CompletableDeferred<String?>()
         val collected = StringBuilder()
@@ -113,16 +114,16 @@ object SystemAudioTranscriber {
             recognizer.startListening(intent)
             val text = withTimeoutOrNull(180_000L) { done.await() }
             when {
-                text == null -> Result(false, "", t("系统音频转写超时"))
+                text == null -> Result(false, "", t(R.string.systemaudiotranscriber_system_audio_transcription_timed_out))
                 text.trim().isNotEmpty() -> Result(true, text.trim(), "")
                 else -> Result(
                     false, "",
-                    if (errorCode >= 0) t("系统音频转写失败（错误码 {0}）", errorCode.toString())
-                    else t("系统音频转写未返回文字")
+                    if (errorCode >= 0) t(R.string.systemaudiotranscriber_system_audio_transcription_failed_error, errorCode.toString())
+                    else t(R.string.systemaudiotranscriber_system_audio_transcription_returned_no_t)
                 )
             }
         } catch (e: Throwable) {
-            Result(false, "", e.message ?: t("系统音频转写失败"))
+            Result(false, "", e.message ?: t(R.string.systemaudiotranscriber_system_audio_transcription_failed))
         } finally {
             try {
                 recognizer.cancel()

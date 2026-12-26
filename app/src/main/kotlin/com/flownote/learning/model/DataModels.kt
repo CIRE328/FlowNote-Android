@@ -1,5 +1,6 @@
 package com.flownote.learning.model
 
+import com.flownote.learning.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -77,7 +78,7 @@ object StudyScene {
 }
 
 object SceneUtil {
-    fun label(scene: String): String = if (scene == StudyScene.AFTER_CLASS) t("课下") else t("课堂")
+    fun label(scene: String): String = if (scene == StudyScene.AFTER_CLASS) t(R.string.data_after_class) else t(R.string.data_in_class)
 
     fun all(): List<String> = listOf(StudyScene.IN_CLASS, StudyScene.AFTER_CLASS)
 
@@ -111,24 +112,24 @@ class NoteItem(
     fun createdAtText(sessionCreatedAt: Long): String = formatDateTime(absoluteCreatedAt(sessionCreatedAt))
 
     fun sourceLabel(): String = when (source) {
-        NoteSource.AUDIO -> t("语音转写")
-        NoteSource.OCR -> t("图片识别")
-        NoteSource.PHOTO -> t("图片识别")
-        NoteSource.RECORDING -> t("现场录音")
-        NoteSource.DOCUMENT -> t("文档解析")
-        NoteSource.MEDIA -> t("音视频")
-        NoteSource.TRANSLATION -> t("翻译")
-        NoteSource.MANUAL -> t("手动存疑")
-        else -> t("手写笔记")
+        NoteSource.AUDIO -> t(R.string.data_voice_transcription)
+        NoteSource.OCR -> t(R.string.data_image_ocr)
+        NoteSource.PHOTO -> t(R.string.data_image_ocr)
+        NoteSource.RECORDING -> t(R.string.data_live_recording)
+        NoteSource.DOCUMENT -> t(R.string.data_document_parse)
+        NoteSource.MEDIA -> t(R.string.data_audio_video)
+        NoteSource.TRANSLATION -> t(R.string.data_translation)
+        NoteSource.MANUAL -> t(R.string.data_mark_doubt)
+        else -> t(R.string.data_handwritten_note)
     }
 
     fun hasMedia(): Boolean = mediaUri.isNotEmpty()
 
     fun verifyLabel(): String = when (verify) {
-        VerifyState.CONFIRMED -> t("已核对")
-        VerifyState.CORRECTED -> t("已修正")
-        VerifyState.DOUBT -> t("待确认")
-        else -> t("未核对")
+        VerifyState.CONFIRMED -> t(R.string.data_verified)
+        VerifyState.CORRECTED -> t(R.string.data_corrected)
+        VerifyState.DOUBT -> t(R.string.data_to_confirm)
+        else -> t(R.string.data_unverified)
     }
 
     fun confidencePercent(): Int = Math.round(confidence * 100).toInt()
@@ -199,10 +200,10 @@ class ReviewCard(
     var lastWrongAt: Long = 0L
 
     fun masteryLabel(level: Int = mastery): String = when {
-        level >= 3 -> t("已掌握")
-        level == 2 -> t("基本掌握")
-        level == 1 -> t("需巩固")
-        else -> t("未复习")
+        level >= 3 -> t(R.string.data_mastered)
+        level == 2 -> t(R.string.data_mostly_mastered)
+        level == 1 -> t(R.string.data_needs_review)
+        else -> t(R.string.data_not_reviewed)
     }
 }
 
@@ -286,8 +287,8 @@ fun formatElapsedMinutes(ms: Long): String {
     val days = totalMinutes / 1440
     val hours = (totalMinutes % 1440) / 60
     val minutes = totalMinutes % 60
-    if (days > 0) return t("{0}天{1}小时{2}分钟", days.toString(), hours.toString(), minutes.toString())
-    if (hours > 0) return t("{0}小时{1}分钟", hours.toString(), minutes.toString())
-    return t("{0}分钟", minutes.toString())
+    if (days > 0) return t(R.string.data_s_0_d_1_h_2_min, days.toString(), hours.toString(), minutes.toString())
+    if (hours > 0) return t(R.string.data_s_0_h_1_min, hours.toString(), minutes.toString())
+    return t(R.string.data_s_0_min, minutes.toString())
 }
 

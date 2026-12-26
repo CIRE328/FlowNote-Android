@@ -2,7 +2,11 @@ package com.flownote.learning.model
 
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import org.json.JSONObject
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import com.flownote.learning.model.SettingsStore
 
 data class LLMFeatureFlags(
     var captureTranslate: Boolean = true,
@@ -45,55 +49,50 @@ object LLMConfigService {
     fun defaultConfig(): LLMConfig = LLMConfig(features = defaultFeatures())
 
     suspend fun load(): LLMConfig {
-        val json = StorageService.getString(KEY_LLM_CONFIG, "")
+        val json = SettingsStore.getString(KEY_LLM_CONFIG, "")
         val secureKey = SecretStore.get(SECRET_ALIAS_LLM_KEY).trim()
-        if (json.isEmpty()) {
-            val empty = defaultConfig()
-            empty.apiKey = secureKey
-            return empty
-        }
+        val fallback = defaultConfig()
+        fallback.apiKey = secureKey
+        if (json.isEmpty()) return fallback
         return try {
-            val raw = JSONObject(json)
+            val raw = parseJsonObject(json) ?: return fallback
             val base = defaultConfig()
             // 安全迁移：旧版本若把明文 apiKey 写进了 JSON，这里迁移到 Keystore 加密存储并清掉明文。
             // 清理写盘失败时保留明文，下次 load() 会再次尝试，而不是因为 effectiveKey 已存在就永久跳过。
             var effectiveKey = secureKey
-            val legacyKey = raw.optString("apiKey", "").trim()
+            val legacyKey = raw.string("apiKey").trim()
             if (legacyKey.isNotEmpty()) {
                 if (effectiveKey.isEmpty() && SecretStore.put(SECRET_ALIAS_LLM_KEY, legacyKey)) {
                     effectiveKey = legacyKey
                 }
                 if (effectiveKey.isNotEmpty()) {
-                    raw.put("apiKey", "")
-                    StorageService.putStringChecked(KEY_LLM_CONFIG, raw.toString())
+                    SettingsStore.putString(KEY_LLM_CONFIG, raw.with("apiKey", JsonPrimitive("")).toString())
                 }
             }
             LLMConfig(
-                enabled = raw.optBoolean("enabled", false),
-                baseUrl = (raw.optString("baseUrl", base.baseUrl)).trim(),
+                enabled = raw.boolean("enabled", false),
+                baseUrl = (raw.string("baseUrl", base.baseUrl)).trim(),
                 apiKey = effectiveKey,
-                model = (raw.optString("model", base.model)).trim(),
-                temperature = raw.optDouble("temperature", base.temperature).let { if (it.isNaN()) base.temperature else it },
-                maxTokens = raw.optInt("maxTokens", base.maxTokens),
-                features = parseFeatures(raw.optJSONObject("features"))
+                model = (raw.string("model", base.model)).trim(),
+                temperature = raw.double("temperature", base.temperature),
+                maxTokens = raw.int("maxTokens", base.maxTokens),
+                features = parseFeatures(raw.obj("features"))
             )
         } catch (e: Exception) {
-            val fallback = defaultConfig()
-            fallback.apiKey = secureKey
             fallback
         }
     }
 
-    private fun parseFeatures(raw: JSONObject?): LLMFeatureFlags {
+    private fun parseFeatures(raw: JsonObject?): LLMFeatureFlags {
         if (raw == null) return defaultFeatures()
         return LLMFeatureFlags(
-            captureTranslate = raw.optBoolean("captureTranslate", true),
-            audioTranscribe = raw.optBoolean("audioTranscribe", true),
-            doubtDiscovery = raw.optBoolean("doubtDiscovery", true),
-            materialOrganize = raw.optBoolean("materialOrganize", true),
-            goalPlan = raw.optBoolean("goalPlan", true),
-            profileQA = raw.optBoolean("profileQA", true),
-            noteOptimize = raw.optBoolean("noteOptimize", true)
+            captureTranslate = raw.boolean("captureTranslate", true),
+            audioTranscribe = raw.boolean("audioTranscribe", true),
+            doubtDiscovery = raw.boolean("doubtDiscovery", true),
+            materialOrganize = raw.boolean("materialOrganize", true),
+            goalPlan = raw.boolean("goalPlan", true),
+            profileQA = raw.boolean("profileQA", true),
+            noteOptimize = raw.boolean("noteOptimize", true)
         )
     }
 
@@ -108,24 +107,25 @@ object LLMConfigService {
         val previousKey = SecretStore.readForRollback(SECRET_ALIAS_LLM_KEY)
         val keyOk = SecretStore.put(SECRET_ALIAS_LLM_KEY, key)
         if (!keyOk) return false
-        val safe = JSONObject()
-        safe.put("enabled", config.enabled)
-        safe.put("baseUrl", config.baseUrl)
-        safe.put("apiKey", "")
-        safe.put("model", config.model)
-        safe.put("temperature", config.temperature)
-        safe.put("maxTokens", config.maxTokens)
-        val f = config.features
-        val fo = JSONObject()
-        fo.put("captureTranslate", f.captureTranslate)
-        fo.put("audioTranscribe", f.audioTranscribe)
-        fo.put("doubtDiscovery", f.doubtDiscovery)
-        fo.put("materialOrganize", f.materialOrganize)
-        fo.put("goalPlan", f.goalPlan)
-        fo.put("profileQA", f.profileQA)
-        fo.put("noteOptimize", f.noteOptimize)
-        safe.put("features", fo)
-        val saved = StorageService.putStringChecked(KEY_LLM_CONFIG, safe.toString())
+        val safe = buildJsonObject {
+            put("enabled", config.enabled)
+            put("baseUrl", config.baseUrl)
+            put("apiKey", "")
+            put("model", config.model)
+            put("temperature", config.temperature)
+            put("maxTokens", config.maxTokens)
+            val f = config.features
+            put("features", buildJsonObject {
+                put("captureTranslate", f.captureTranslate)
+                put("audioTranscribe", f.audioTranscribe)
+                put("doubtDiscovery", f.doubtDiscovery)
+                put("materialOrganize", f.materialOrganize)
+                put("goalPlan", f.goalPlan)
+                put("profileQA", f.profileQA)
+                put("noteOptimize", f.noteOptimize)
+            })
+        }
+        val saved = SettingsStore.putString(KEY_LLM_CONFIG, safe.toString())
         if (!saved) {
             if (previousKey.known) SecretStore.put(SECRET_ALIAS_LLM_KEY, previousKey.value)
             return false
@@ -137,12 +137,12 @@ object LLMConfigService {
     suspend fun clear(): Boolean {
         var ok = false
         writeMutex.withLock {
-            val prevJson = StorageService.getString(KEY_LLM_CONFIG, "")
-            val saved = StorageService.putStringChecked(KEY_LLM_CONFIG, "")
+            val prevJson = SettingsStore.getString(KEY_LLM_CONFIG, "")
+            val saved = SettingsStore.putString(KEY_LLM_CONFIG, "")
             if (!saved) return@withLock
             if (!SecretStore.remove(SECRET_ALIAS_LLM_KEY)) {
                 // 密钥删除失败时恢复原配置，避免“配置已清但密钥残留/复活”。
-                StorageService.putStringChecked(KEY_LLM_CONFIG, prevJson)
+                SettingsStore.putString(KEY_LLM_CONFIG, prevJson)
                 return@withLock
             }
             CloudLLMService.clearAudioCapabilityCache()

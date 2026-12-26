@@ -1,11 +1,16 @@
 package com.flownote.learning.model
 
+import com.flownote.learning.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
-import org.json.JSONObject
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import com.flownote.learning.model.SettingsStore
 
 data class ConfirmedRecord(
     var noteId: String = "",
@@ -21,37 +26,35 @@ data class ConfirmedRecord(
     var confirmedAt: Long = 0,
     var textExcerpt: String = ""
 ) {
-    fun toJson(): JSONObject {
-        val o = JSONObject()
-        o.put("noteId", noteId)
-        o.put("sessionId", sessionId)
-        o.put("course", course)
-        o.put("scene", scene)
-        o.put("source", source)
-        o.put("tags", tags)
-        o.put("confidence", confidence)
-        o.put("corrected", corrected)
-        o.put("hadDoubt", hadDoubt)
-        o.put("createdAt", createdAt)
-        o.put("confirmedAt", confirmedAt)
-        o.put("textExcerpt", textExcerpt)
-        return o
+    fun toJson(): JsonObject = buildJsonObject {
+        put("noteId", noteId)
+        put("sessionId", sessionId)
+        put("course", course)
+        put("scene", scene)
+        put("source", source)
+        put("tags", tags)
+        put("confidence", confidence)
+        put("corrected", corrected)
+        put("hadDoubt", hadDoubt)
+        put("createdAt", createdAt)
+        put("confirmedAt", confirmedAt)
+        put("textExcerpt", textExcerpt)
     }
 
     companion object {
-        fun fromJson(o: JSONObject): ConfirmedRecord = ConfirmedRecord(
-            noteId = o.optString("noteId", ""),
-            sessionId = o.optString("sessionId", ""),
-            course = o.optString("course", ""),
-            scene = o.optString("scene", ""),
-            source = o.optString("source", ""),
-            tags = o.optString("tags", ""),
-            confidence = o.optDouble("confidence", 0.0),
-            corrected = o.optBoolean("corrected", false),
-            hadDoubt = o.optBoolean("hadDoubt", false),
-            createdAt = o.optLong("createdAt", 0),
-            confirmedAt = o.optLong("confirmedAt", 0),
-            textExcerpt = o.optString("textExcerpt", "")
+        fun fromJson(o: JsonObject): ConfirmedRecord = ConfirmedRecord(
+            noteId = o.string("noteId"),
+            sessionId = o.string("sessionId"),
+            course = o.string("course"),
+            scene = o.string("scene"),
+            source = o.string("source"),
+            tags = o.string("tags"),
+            confidence = o.double("confidence", 0.0),
+            corrected = o.boolean("corrected", false),
+            hadDoubt = o.boolean("hadDoubt", false),
+            createdAt = o.long("createdAt", 0),
+            confirmedAt = o.long("confirmedAt", 0),
+            textExcerpt = o.string("textExcerpt")
         )
     }
 }
@@ -62,30 +65,16 @@ object ConfirmedNoteStore {
     private const val EXCERPT_MAX = 60
     private val mutex = Mutex()
 
-    private fun parseList(json: String): List<ConfirmedRecord> {
-        val result = ArrayList<ConfirmedRecord>()
-        try {
-            val arr = JSONArray(json)
-            for (i in 0 until arr.length()) {
-                val o = arr.optJSONObject(i) ?: continue
-                result.add(ConfirmedRecord.fromJson(o))
-            }
-        } catch (e: Exception) {
-            return emptyList()
-        }
-        return result
-    }
-
     suspend fun all(): List<ConfirmedRecord> {
-        val json = StorageService.getString(KEY_DB, "")
+        val json = SettingsStore.getString(KEY_DB, "")
         if (json.isEmpty()) return emptyList()
         return withContext(Dispatchers.IO) {
-            try {
-                JSONArray(json)
-                parseList(json)
-            } catch (e: Exception) {
-                StorageService.putString("flownote_confirmed_db_corrupt", json)
+            val arr = parseJsonArray(json)
+            if (arr == null) {
+                SettingsStore.putString("flownote_confirmed_db_corrupt", json)
                 emptyList()
+            } else {
+                arr.objects().map { ConfirmedRecord.fromJson(it) }
             }
         }
     }
@@ -96,18 +85,16 @@ object ConfirmedNoteStore {
 
     suspend fun get(noteId: String): ConfirmedRecord? = all().firstOrNull { it.noteId == noteId }
 
-    private fun recordsJson(list: List<ConfirmedRecord>): String {
-        val arr = JSONArray()
-        for (r in list) arr.put(r.toJson())
-        return arr.toString()
-    }
+    private fun recordsJson(list: List<ConfirmedRecord>): String = buildJsonArray {
+        for (r in list) add(r.toJson())
+    }.toString()
 
     /** 写入 DB 后递增版本；版本写入失败时回滚 DB 到写入前的内容。 */
     private suspend fun writeDbAndBump(nextJson: String, prevJson: String): Boolean {
-        val dbOk = StorageService.putStringChecked(KEY_DB, nextJson)
+        val dbOk = SettingsStore.putString(KEY_DB, nextJson)
         if (!dbOk) return false
         if (!bumpVersion()) {
-            StorageService.putStringChecked(KEY_DB, prevJson)
+            SettingsStore.putString(KEY_DB, prevJson)
             return false
         }
         return true
@@ -116,7 +103,7 @@ object ConfirmedNoteStore {
     suspend fun restore(record: ConfirmedRecord): Boolean {
         var ok = false
         mutex.withLock {
-            val prevJson = StorageService.getString(KEY_DB, "")
+            val prevJson = SettingsStore.getString(KEY_DB, "")
             val list = all()
             val next = ArrayList<ConfirmedRecord>()
             var replaced = false
@@ -140,7 +127,7 @@ object ConfirmedNoteStore {
         return ConfirmedRecord(
             noteId = note.id,
             sessionId = sessionId,
-            course = if (course.trim().isNotEmpty()) course.trim() else t("未命名课程"),
+            course = if (course.trim().isNotEmpty()) course.trim() else t(R.string.confirmednote_untitled_course),
             scene = if (scene == StudyScene.AFTER_CLASS) StudyScene.AFTER_CLASS else StudyScene.IN_CLASS,
             source = note.source.value,
             tags = note.tags,
@@ -156,7 +143,7 @@ object ConfirmedNoteStore {
     private suspend fun putUnlocked(
         note: NoteItem, sessionId: String, course: String, scene: String, sessionCreatedAt: Long
     ): Boolean {
-        val prevJson = StorageService.getString(KEY_DB, "")
+        val prevJson = SettingsStore.getString(KEY_DB, "")
         val list = all()
         val record = buildRecord(note, sessionId, course, scene, sessionCreatedAt, System.currentTimeMillis())
         val next = ArrayList<ConfirmedRecord>()
@@ -180,7 +167,7 @@ object ConfirmedNoteStore {
     suspend fun remove(noteId: String): Boolean {
         var ok = false
         mutex.withLock {
-            val prevJson = StorageService.getString(KEY_DB, "")
+            val prevJson = SettingsStore.getString(KEY_DB, "")
             val list = all()
             val next = list.filter { it.noteId != noteId }
             ok = writeDbAndBump(recordsJson(next), prevJson)
@@ -191,7 +178,7 @@ object ConfirmedNoteStore {
     suspend fun clear(): Boolean {
         var ok = false
         mutex.withLock {
-            val prevJson = StorageService.getString(KEY_DB, "")
+            val prevJson = SettingsStore.getString(KEY_DB, "")
             ok = writeDbAndBump("", prevJson)
         }
         return ok
@@ -205,7 +192,7 @@ object ConfirmedNoteStore {
         var allOk = true
         mutex.withLock {
             val existing = all()
-            val prevJson = StorageService.getString(KEY_DB, "")
+            val prevJson = SettingsStore.getString(KEY_DB, "")
             val existingMap = existing.associateBy { it.noteId }
             val next = ArrayList<ConfirmedRecord>()
             val confirmedPairs = ArrayList<Pair<NoteItem, StudySession>>()
@@ -243,12 +230,12 @@ object ConfirmedNoteStore {
     }
 
     suspend fun version(): Int {
-        val raw = StorageService.getString(KEY_VERSION, "0")
+        val raw = SettingsStore.getString(KEY_VERSION, "0")
         return raw.trim().toIntOrNull() ?: 0
     }
 
     private suspend fun bumpVersion(): Boolean {
         val v = version()
-        return StorageService.putStringChecked(KEY_VERSION, (v + 1).toString())
+        return SettingsStore.putString(KEY_VERSION, (v + 1).toString())
     }
 }

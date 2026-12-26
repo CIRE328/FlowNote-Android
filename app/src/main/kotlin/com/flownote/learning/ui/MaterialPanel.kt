@@ -38,6 +38,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -54,7 +55,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.core.content.FileProvider
+import com.flownote.learning.R
 import com.flownote.learning.model.CloudLLMService
 import com.flownote.learning.model.ConfirmedNoteStore
 import com.flownote.learning.model.DeviceService
@@ -72,7 +76,8 @@ import com.flownote.learning.model.ProfileSnapshotStore
 import com.flownote.learning.model.ReviewScheduler
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.SceneUtil
-import com.flownote.learning.model.StorageService
+import com.flownote.learning.model.SessionStore
+import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VerifyState
@@ -94,10 +99,13 @@ fun MaterialPanelContent() {
     val toast = rememberToast()
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
-    val sessions = AppState.sessions
-    val activeId = AppState.activeId
-    val rev = AppState.rev
-    val lang = AppState.language
+    val vm: FlowNoteViewModel = viewModel()
+    val sessions by vm.sessions.collectAsState()
+    val activeId by vm.activeId.collectAsState()
+    val rev by vm.rev.collectAsState()
+    val dataRev by vm.dataRev.collectAsState()
+    val libraryEnterRev by vm.libraryEnterRev.collectAsState()
+    val lang by vm.language.collectAsState()
 
     var libItems by remember { mutableStateOf<List<MaterialItem>>(emptyList()) }
     var libResult by remember { mutableStateOf(emptyOrganizeResult()) }
@@ -130,7 +138,7 @@ fun MaterialPanelContent() {
     }
 
     suspend fun loadItems() {
-        val sessionsNow = AppState.sessions
+        val sessionsNow = vm.sessions.value
         libItems = withContext(Dispatchers.Default) {
             val all = MaterialStore.all()
             val noteIds = sessionsNow.flatMap { it.notes }.map { it.id }.toSet()
@@ -141,7 +149,7 @@ fun MaterialPanelContent() {
     }
 
     fun findNoteById(id: String): Pair<StudySession, NoteItem>? {
-        for (s in AppState.sessions) {
+        for (s in vm.sessions.value) {
             for (n in s.notes) {
                 if (n.id == id) return Pair(s, n)
             }
@@ -166,15 +174,15 @@ fun MaterialPanelContent() {
     }
 
     fun categoryDisplay(name: String): String = when (name) {
-        "未分类" -> t("未分类")
-        "其他资料" -> t("其他资料")
+        "未分类" -> t(R.string.material_uncategorized)
+        "其他资料" -> t(R.string.materialorganize_other_materials)
         else -> name
     }
 
     fun renameCategory(index: Int, name: String) {
         val canonical = when (name) {
-            t("未分类") -> "未分类"
-            t("其他资料") -> "其他资料"
+            t(R.string.material_uncategorized) -> "未分类"
+            t(R.string.materialorganize_other_materials) -> "其他资料"
             else -> name
         }
         val next = ArrayList<MaterialCategory>()
@@ -209,7 +217,7 @@ fun MaterialPanelContent() {
             }
         }
         if (!merged && rest.isNotEmpty()) {
-            next.add(MaterialCategory("未分类", rest.toMutableList(), "用户手动移出分类"))
+            next.add(MaterialCategory("未分类", rest.toMutableList(), t(R.string.material_user_manually_moved_out_of_category)))
         }
         libResult = libResult.copy(categories = next)
     }
@@ -258,11 +266,11 @@ fun MaterialPanelContent() {
     fun addItem() {
         if (adding) return
         if (libTitle.trim().isEmpty() || libContent.trim().isEmpty()) {
-            toast(t("请填写标题与内容"))
+            toast(t(R.string.material_please_fill_in_title_and_content))
             return
         }
         adding = true
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val item = MaterialItem(
                     id = nextMaterialId(),
@@ -276,10 +284,10 @@ fun MaterialPanelContent() {
                     createdAt = System.currentTimeMillis()
                 )
                 if (!MaterialStore.add(item)) {
-                    toast(t("资料保存失败，请重试"))
+                    toast(t(R.string.material_failed_to_save_material_please_try_again))
                     return@launch
                 }
-                ProfileSnapshotStore.refresh(AppState.sessions)
+                ProfileSnapshotStore.refresh(vm.sessions.value)
                 libTitle = ""
                 libContent = ""
                 libCourse = ""
@@ -304,18 +312,18 @@ fun MaterialPanelContent() {
         val runKey = "$ORGANIZE_CANCEL_KEY-$seq"
         organizeKey = runKey
         libBusy = true
-        toast(t("正在一键分类资料…"))
-        AppState.scope.launch {
+        toast(t(R.string.material_classifying_materials))
+        vm.viewModelScope.launch {
             try {
                 val config: LLMConfig = LLMConfigService.load()
                 if (seq != libRunSeq[0]) return@launch
-                val result: OrganizeResult = MaterialOrganizeService.organize(libItems, AppState.sessions, config, runKey)
+                val result: OrganizeResult = MaterialOrganizeService.organize(libItems, vm.sessions.value, config, runKey)
                 if (seq != libRunSeq[0]) return@launch
                 libResult = result
             } catch (e: Exception) {
                 if (seq != libRunSeq[0]) return@launch
                 val failed = emptyOrganizeResult()
-                failed.error = t("整理失败，请重试")
+                failed.error = t(R.string.material_organizing_failed_please_retry)
                 libResult = failed
             } finally {
                 if (seq == libRunSeq[0]) libBusy = false
@@ -325,22 +333,22 @@ fun MaterialPanelContent() {
 
     fun applyCategories() {
         if (libResult.categories.isEmpty()) {
-            toast(t("暂无分类结果"))
+            toast(t(R.string.material_no_category_results_yet))
             return
         }
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             val saved = MaterialStore.applyCategories(libResult.categories)
             if (!saved) {
-                toast(t("资料保存失败，请重试"))
+                toast(t(R.string.material_failed_to_save_material_please_try_again))
                 return@launch
             }
-            ProfileSnapshotStore.refresh(AppState.sessions)
+            ProfileSnapshotStore.refresh(vm.sessions.value)
             loadItems()
         }
     }
 
     fun saveItemCategory() {
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             var updatedOk = false
             for (m in libItems) {
                 if (m.id == libEditId) {
@@ -349,12 +357,12 @@ fun MaterialPanelContent() {
                 }
             }
             if (!updatedOk) {
-                toast(t("资料保存失败，请重试"))
+                toast(t(R.string.material_failed_to_save_material_please_try_again))
                 return@launch
             }
             libEditId = ""
             libEditCategory = ""
-            ProfileSnapshotStore.refresh(AppState.sessions)
+            ProfileSnapshotStore.refresh(vm.sessions.value)
             loadItems()
         }
     }
@@ -371,22 +379,22 @@ fun MaterialPanelContent() {
         val title = editMatTitle.trim()
         val content = editMatContent.trim()
         if (title.isEmpty() || content.isEmpty()) {
-            toast(t("标题与内容不能为空"))
+            toast(t(R.string.material_title_and_content_cannot_be_empty))
             return
         }
         val targetId = editMatId
         val course = editMatCourse.trim()
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             val prevItem = libItems.firstOrNull { it.id == targetId }
                 ?: MaterialStore.all().firstOrNull { it.id == targetId }
             if (prevItem == null) {
-                toast(t("资料保存失败，请重试"))
+                toast(t(R.string.material_failed_to_save_material_please_try_again))
                 return@launch
             }
             val updatedItem = prevItem.copy(title = title, content = content, course = course)
             val updatedOk = MaterialStore.update(updatedItem)
             if (!updatedOk) {
-                toast(t("资料保存失败，请重试"))
+                toast(t(R.string.material_failed_to_save_material_please_try_again))
                 return@launch
             }
             // 已入库笔记镜像在资料库中编辑正文时，同步回写笔记正文与确认库（保留修正历史）。
@@ -408,7 +416,7 @@ fun MaterialPanelContent() {
                         )
                         if (!putOk) throw IllegalStateException("confirmed store put failed")
                         confirmedChanged = true
-                        val saved = StorageService.saveSessionsChecked(AppState.sessions)
+                        val saved = SessionStore.save(vm.sessions.value)
                         if (!saved) throw IllegalStateException("save sessions failed")
                     }
                 } catch (e: Exception) {
@@ -425,24 +433,24 @@ fun MaterialPanelContent() {
                     } catch (ignored: Exception) {
                     }
                     MaterialStore.update(prevItem)
-                    AppState.touchSessions()
-                    toast(t("资料保存失败，请重试"))
+                    vm.touchSessions()
+                    toast(t(R.string.material_failed_to_save_material_please_try_again))
                     loadItems()
                     return@launch
                 }
                 if (confirmedChanged) {
-                    AppState.touchSessions()
-                    AppState.refreshReviewWidget()
+                    vm.touchSessions()
+                    vm.refreshReviewWidget()
                 }
             }
             showMatEdit = false
-            ProfileSnapshotStore.refresh(AppState.sessions)
+            ProfileSnapshotStore.refresh(vm.sessions.value)
             loadItems()
         }
     }
 
     fun removeMaterial(item: MaterialItem) {
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             val linked = findNoteById(item.id)
             if (linked != null) {
                 // 笔记镜像：资料库里的「删除」等价于在笔记页撤销入库，不删除笔记本身
@@ -455,37 +463,37 @@ fun MaterialPanelContent() {
                 if (!removedConfirmed || !removedMat) {
                     if (prevConfirmed != null) ConfirmedNoteStore.restore(prevConfirmed) else ConfirmedNoteStore.remove(note.id)
                     MaterialStore.restoreSnapshot(note.id, prevMaterial)
-                    toast(t("操作失败，请重试"))
+                    toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
                 note.verify = VerifyState.UNCHECKED
-                AppState.touchSessions()
-                val saved = StorageService.saveSessionsChecked(AppState.sessions)
+                vm.touchSessions()
+                val saved = SessionStore.save(vm.sessions.value)
                 if (!saved) {
                     note.verify = prevVerify
-                    AppState.touchSessions()
+                    vm.touchSessions()
                     if (prevConfirmed != null) ConfirmedNoteStore.restore(prevConfirmed) else ConfirmedNoteStore.remove(note.id)
                     MaterialStore.restoreSnapshot(note.id, prevMaterial)
-                    toast(t("操作失败，请重试"))
+                    toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
                 if (libResult.source.isNotEmpty()) dropIdFromResult(item.id)
                 ReviewScheduler.purgeNoteStates(listOf(note.id))
-                ProfileSnapshotStore.refresh(AppState.sessions)
-                AppState.refreshReviewWidget()
+                ProfileSnapshotStore.refresh(vm.sessions.value)
+                vm.refreshReviewWidget()
                 loadItems()
-                toast(t("已删除资料，可在「笔记」页重新入库"))
+                toast(t(R.string.material_material_deleted_you_can_re_ingest_it_fr))
                 return@launch
             }
             val removed = MaterialStore.remove(item.id)
             if (!removed) {
-                toast(t("资料删除失败，请重试"))
+                toast(t(R.string.material_failed_to_delete_material_please_try_aga))
                 return@launch
             }
             if (libResult.source.isNotEmpty()) dropIdFromResult(item.id)
             if (item.mediaUri.isNotEmpty()) {
                 var stillUsed = false
-                for (s in AppState.sessions) for (n in s.notes) if (n.mediaUri == item.mediaUri) stillUsed = true
+                for (s in vm.sessions.value) for (n in s.notes) if (n.mediaUri == item.mediaUri) stillUsed = true
                 if (!stillUsed) {
                     for (m in MaterialStore.all()) if (m.mediaUri == item.mediaUri) stillUsed = true
                 }
@@ -496,9 +504,9 @@ fun MaterialPanelContent() {
                 for (m in MaterialStore.all()) if (m.fileUri == item.fileUri) stillUsed = true
                 if (!stillUsed) DeviceService.removeSandboxMedia(item.fileUri, context.filesDir.absolutePath)
             }
-            ProfileSnapshotStore.refresh(AppState.sessions)
+            ProfileSnapshotStore.refresh(vm.sessions.value)
             loadItems()
-            toast(t("资料已删除"))
+            toast(t(R.string.material_material_deleted))
         }
     }
 
@@ -507,7 +515,7 @@ fun MaterialPanelContent() {
         if (uriStr.isEmpty()) return
         val file = File(uriStr.removePrefix("file://"))
         if (!file.exists()) {
-            toast(t("原始文件缺失或已失效"))
+            toast(t(R.string.material_the_original_file_is_missing_or_invalid))
             return
         }
         try {
@@ -525,12 +533,12 @@ fun MaterialPanelContent() {
             }
             context.startActivity(view)
         } catch (e: Exception) {
-            toast(t("未找到可打开该文件的应用"))
+            toast(t(R.string.material_no_app_found_to_open_this_file))
         }
     }
 
     fun handleImport(uri: android.net.Uri) {
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             libImportBusy = true
             var sandboxPath = ""
             var fileSaved = false
@@ -538,7 +546,7 @@ fun MaterialPanelContent() {
                 val fileName = DeviceService.fileNameFromUri(context, uri.toString())
                 val suffix = DeviceService.fileSuffix(fileName)
                 if (suffix != "pdf" && suffix != "docx" && suffix != "pptx" && suffix != "txt" && suffix != "md") {
-                    toast(t("仅支持 PDF / Word / PPT / TXT / MD 文件"))
+                    toast(t(R.string.material_only_pdf_word_ppt_txt_md_files_are_suppo))
                     return@launch
                 }
                 sandboxPath = try {
@@ -548,30 +556,30 @@ fun MaterialPanelContent() {
                     }
                 } catch (e: Exception) {
                     if (e.message == "file_too_large") {
-                        toast(t("文本文件超过 2MB，暂不支持导入"))
+                        toast(t(R.string.material_text_file_exceeds_2mb_import_not_support))
                     } else {
-                        toast(t("读取文件失败"))
+                        toast(t(R.string.aicapability_failed_to_read_file))
                     }
                     return@launch
                 }
                 var text = ""
-                var kindMsg = t("文本导入成功")
+                var kindMsg = t(R.string.material_text_imported)
                 try {
                     if (suffix == "txt" || suffix == "md") {
                         val f = File(sandboxPath)
                         if (f.length() > 2L * 1024 * 1024) {
                             DeviceService.removeSandboxFile(sandboxPath)
-                            toast(t("文本文件超过 2MB，暂不支持导入"))
+                            toast(t(R.string.material_text_file_exceeds_2mb_import_not_support))
                             return@launch
                         }
                         text = withContext(Dispatchers.IO) { f.readText(Charsets.UTF_8) }
-                        kindMsg = t("文本导入成功")
+                        kindMsg = t(R.string.material_text_imported)
                     } else {
                         val parsed = withContext(Dispatchers.IO) { DocumentParseService.parse(sandboxPath, suffix) }
                         if (!parsed.success || parsed.text.trim().isEmpty()) {
                             DeviceService.removeSandboxFile(sandboxPath)
                             if (suffix == "pdf") {
-                                toast(t("PDF 识别失败") + "：" + parsed.message)
+                                toast(t(R.string.capture_pdf_recognition_failed) + "：" + parsed.message)
                             } else {
                                 toast(parsed.message)
                             }
@@ -582,20 +590,20 @@ fun MaterialPanelContent() {
                     }
                 } catch (e: Exception) {
                     DeviceService.removeSandboxFile(sandboxPath)
-                    toast(t("解析文件失败"))
+                    toast(t(R.string.material_failed_to_parse_file))
                     return@launch
                 }
                 if (text.trim().isEmpty()) {
                     DeviceService.removeSandboxFile(sandboxPath)
-                    toast(t("未从文件中解析到文字内容"))
+                    toast(t(R.string.material_no_text_parsed_from_the_file))
                     return@launch
                 }
-                if (text.length > 6000) text = text.take(6000) + t("\n…（内容过长已截断，完整内容见原始文件）")
+                if (text.length > 6000) text = text.take(6000) + t(R.string.capture_content_truncated_see_the_original_file)
                 val dot = fileName.lastIndexOf('.')
                 val title = if (dot > 0) fileName.substring(0, dot) else fileName
                 val item = MaterialItem(
                     id = nextMaterialId(),
-                    title = title.ifEmpty { t("导入资料") },
+                    title = title.ifEmpty { t(R.string.material_import_material) },
                     content = text.trim(),
                     course = if (libCourse.trim().isNotEmpty()) libCourse.trim() else currentCourse(),
                     scene = libScene,
@@ -607,15 +615,15 @@ fun MaterialPanelContent() {
                     fileName = fileName
                 )
                 if (!MaterialStore.add(item)) {
-                    toast(t("资料保存失败，请重试"))
+                    toast(t(R.string.material_failed_to_save_material_please_try_again))
                     return@launch
                 }
                 fileSaved = true
-                ProfileSnapshotStore.refresh(AppState.sessions)
+                ProfileSnapshotStore.refresh(vm.sessions.value)
                 loadItems()
                 libCourse = ""
                 libShowAdd = false
-                toast(kindMsg + t("，已解析并保存到资料库"))
+                toast(kindMsg + t(R.string.material_parsed_and_saved_to_the_library))
             } finally {
                 if (sandboxPath.isNotEmpty() && !fileSaved) DeviceService.removeSandboxFile(sandboxPath)
                 libImportBusy = false
@@ -627,7 +635,7 @@ fun MaterialPanelContent() {
         if (uri != null) handleImport(uri)
     }
 
-    LaunchedEffect(rev, AppState.dataRev, AppState.libraryEnterRev) {
+    LaunchedEffect(rev, dataRev, libraryEnterRev) {
         libEditId = ""
         libEditCategory = ""
         loadItems()
@@ -645,9 +653,9 @@ fun MaterialPanelContent() {
     Column(modifier = Modifier.fillMaxWidth()) {
         // 资料库标题
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-            Text(t("资料库（") + libItems.size + t(" 份）"), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.weight(1f))
+            Text(t(R.string.material_library) + libItems.size + t(R.string.material_sets), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.weight(1f))
             FlowButton(
-                if (libShowAdd) t("收起") else t("+ 添加资料"), { libShowAdd = !libShowAdd },
+                if (libShowAdd) t(R.string.apppanels_collapse) else t(R.string.material_add_material), { libShowAdd = !libShowAdd },
                 height = 32.dp, bg = c.primaryLight, fg = c.onPrimaryLight, horizontalPadding = 12.dp
             )
         }
@@ -657,7 +665,7 @@ fun MaterialPanelContent() {
             FlowTextField(
                 value = queryValue,
                 onValueChange = { libQuery = it },
-                placeholder = t("搜索本地资料"),
+                placeholder = t(R.string.material_search_local_materials),
                 modifier = Modifier.padding(bottom = 12.dp),
                 minHeight = 44.dp, fontSize = 13, leadingIcon = Icons.Rounded.Search
             )
@@ -671,27 +679,27 @@ fun MaterialPanelContent() {
                 fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
         ) {
             CardBox(modifier = Modifier.padding(bottom = 12.dp)) {
-                FlowTextField(libTitle, { libTitle = it }, placeholder = t("资料标题"), minHeight = 40.dp, fontSize = 12)
+                FlowTextField(libTitle, { libTitle = it }, placeholder = t(R.string.material_material_title), minHeight = 40.dp, fontSize = 12)
                 Spacer(Modifier.height(6.dp))
-                FlowTextField(libCourse, { libCourse = it }, placeholder = t("课程（留空则用当前会话课程）"), minHeight = 40.dp, fontSize = 12)
+                FlowTextField(libCourse, { libCourse = it }, placeholder = t(R.string.material_course_leave_blank_to_use_current_sessio), minHeight = 40.dp, fontSize = 12)
                 Spacer(Modifier.height(6.dp))
-                FlowTextField(libContent, { libContent = it }, placeholder = t("粘贴资料正文"), singleLine = false, minHeight = 90.dp, fontSize = 12)
+                FlowTextField(libContent, { libContent = it }, placeholder = t(R.string.material_paste_material_content), singleLine = false, minHeight = 90.dp, fontSize = 12)
                 Spacer(Modifier.height(6.dp))
-                Text(t("语言"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
+                Text(t(R.string.apppanels_language), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
                 FlowSegmented(
-                    options = listOf(t("中文") to MaterialLang.ZH, t("英文") to MaterialLang.EN, t("其他") to MaterialLang.OTHER),
+                    options = listOf(t(R.string.material_chinese) to MaterialLang.ZH, t(R.string.material_english) to MaterialLang.EN, t(R.string.profile_other) to MaterialLang.OTHER),
                     selected = libLang,
                     onSelect = { libLang = it }
                 )
-                Text(t("场景"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
+                Text(t(R.string.capture_scene), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
                 FlowSegmented(
-                    options = listOf(t("课堂") to StudyScene.IN_CLASS, t("课下") to StudyScene.AFTER_CLASS),
+                    options = listOf(t(R.string.data_in_class) to StudyScene.IN_CLASS, t(R.string.data_after_class) to StudyScene.AFTER_CLASS),
                     selected = libScene,
                     onSelect = { libScene = it }
                 )
                 Spacer(Modifier.height(8.dp))
                 FlowButton(
-                    if (libImportBusy) t("正在解析文件…") else t("从文件导入（PDF / Word / PPT / TXT）"),
+                    if (libImportBusy) t(R.string.material_parsing_file) else t(R.string.material_import_from_file_pdf_word_ppt_txt),
                     {
                         importLauncher.launch(
                             arrayOf(
@@ -714,7 +722,7 @@ fun MaterialPanelContent() {
                 }
                 Spacer(Modifier.height(8.dp))
                 FlowButton(
-                    t("保存到资料库"), { addItem() }, modifier = Modifier.fillMaxWidth(), height = 40.dp
+                    t(R.string.material_save_to_library), { addItem() }, modifier = Modifier.fillMaxWidth(), height = 40.dp
                 )
             }
         }
@@ -734,14 +742,14 @@ fun MaterialPanelContent() {
 
         if (libItems.isEmpty()) {
             Text(
-                t("资料库为空，添加或导入资料后即可整理"), style = MaterialTheme.typography.bodySmall, color = c.textHint,
+                t(R.string.material_the_library_is_empty_add_or_import_mater), style = MaterialTheme.typography.bodySmall, color = c.textHint,
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)
             )
         } else {
             StateScoped({ shownItemsState.value }) { shownItems ->
                 if (shownItems.isEmpty()) {
                     Text(
-                        t("没有找到匹配的资料"), style = MaterialTheme.typography.bodySmall, color = c.textHint,
+                        t(R.string.material_no_matching_materials_found), style = MaterialTheme.typography.bodySmall, color = c.textHint,
                         textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)
                     )
                 }
@@ -769,7 +777,7 @@ fun MaterialPanelContent() {
                             .padding(top = 6.dp)
                             .clip(MaterialTheme.shapes.small)
                             .background(c.bg)
-                            .clickable(onClickLabel = t("点击查看")) {
+                            .clickable(onClickLabel = t(R.string.components_tap_to_view)) {
                                 haptics.tick()
                                 openMaterialFile(m)
                             }
@@ -787,7 +795,7 @@ fun MaterialPanelContent() {
                             maxLines = 1, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(start = 6.dp).weight(1f)
                         )
-                        Text(t("点击查看"), style = MaterialTheme.typography.labelSmall, color = c.textHint)
+                        Text(t(R.string.components_tap_to_view), style = MaterialTheme.typography.labelSmall, color = c.textHint)
                     }
                 }
                 if (m.mediaUri.isNotEmpty() && !failedImageIds.contains(m.id)) {
@@ -796,17 +804,17 @@ fun MaterialPanelContent() {
                     if (imageBitmap != null) {
                         Box(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             androidx.compose.foundation.Image(
-                                bitmap = imageBitmap, contentDescription = t("点击查看"),
+                                bitmap = imageBitmap, contentDescription = t(R.string.components_tap_to_view),
                                 modifier = Modifier.fillMaxWidth().height(110.dp)
                                     .clip(MaterialTheme.shapes.small).background(c.bg)
-                                    .clickable(onClickLabel = t("点击查看")) {
+                                    .clickable(onClickLabel = t(R.string.components_tap_to_view)) {
                                         haptics.tick()
-                                        AppState.previewImageUri = m.mediaUri
+                                        vm.setPreviewImageUri(m.mediaUri)
                                     },
                                 contentScale = androidx.compose.ui.layout.ContentScale.Fit
                             )
                             TagChip(
-                                t("点击查看"), Color.White, c.mask,
+                                t(R.string.components_tap_to_view), Color.White, c.mask,
                                 Modifier.align(Alignment.BottomEnd).padding(8.dp)
                             )
                         }
@@ -815,35 +823,35 @@ fun MaterialPanelContent() {
                     }
                 } else if (m.mediaUri.isNotEmpty()) {
                     Text(
-                        t("图片文件缺失或已失效，无法预览"), style = MaterialTheme.typography.labelSmall, color = c.textHint,
+                        t(R.string.components_image_file_is_missing_or_invalid_and_can), style = MaterialTheme.typography.labelSmall, color = c.textHint,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clip(MaterialTheme.shapes.small).background(c.bg).padding(8.dp)
                     )
                 }
                 Text(
                     SceneUtil.label(m.scene) + " · " +
-                        (if (m.category.isNotEmpty()) t("分类：") + categoryDisplay(m.category) else t("未分类")) +
+                        (if (m.category.isNotEmpty()) t(R.string.material_category) + categoryDisplay(m.category) else t(R.string.material_uncategorized)) +
                         " · " + MaterialOrigin.label(m.origin),
                     style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp)
                 )
                 if (m.createdAt > 0) {
                     Text(
-                        t("创建时间：") + formatDateTime(m.createdAt),
+                        t(R.string.components_created) + formatDateTime(m.createdAt),
                         style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                     )
                 }
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     FlowButton(
-                        t("改分类"), { libEditId = m.id; libEditCategory = m.category }, height = 28.dp, radius = 8.dp,
+                        t(R.string.material_change_category), { libEditId = m.id; libEditCategory = m.category }, height = 28.dp, radius = 8.dp,
                         bg = c.primaryLight, fg = c.onPrimaryLight, fontSize = 11, horizontalPadding = 10.dp
                     )
                     Spacer(Modifier.width(6.dp))
                     FlowButton(
-                        t("编辑"), { openEditMaterial(m) }, height = 28.dp, radius = 8.dp,
+                        t(R.string.material_edit), { openEditMaterial(m) }, height = 28.dp, radius = 8.dp,
                         bg = c.accentLight, fg = c.onAccentLight, fontSize = 11, horizontalPadding = 10.dp
                     )
                     Spacer(Modifier.width(6.dp))
                     FlowButton(
-                        t("删除"),
+                        t(R.string.capture_delete),
                         { removeTarget = m }, height = 28.dp,
                         bg = c.dangerLight, fg = c.onDangerLight, fontSize = 11, horizontalPadding = 10.dp
                     )
@@ -857,11 +865,11 @@ fun MaterialPanelContent() {
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
                         FlowTextField(
-                            libEditCategory, { libEditCategory = it }, placeholder = t("输入新分类名"),
+                            libEditCategory, { libEditCategory = it }, placeholder = t(R.string.material_enter_new_category_name),
                             modifier = Modifier.weight(1f), minHeight = 32.dp, fontSize = 11, bg = c.bg, radius = 8.dp
                         )
                         Spacer(Modifier.width(6.dp))
-                        FlowButton(t("保存"), { saveItemCategory() }, height = 32.dp, radius = 8.dp, fontSize = 11, horizontalPadding = 10.dp)
+                        FlowButton(t(R.string.material_save), { saveItemCategory() }, height = 32.dp, radius = 8.dp, fontSize = 11, horizontalPadding = 10.dp)
                     }
                 }
             }
@@ -871,7 +879,7 @@ fun MaterialPanelContent() {
 
         // 一键分类资料
         FlowButton(
-            if (libBusy) t("取消分类") else t("一键分类资料"), { haptics.tick(); organize() },
+            if (libBusy) t(R.string.material_cancel_classification) else t(R.string.material_classify_materials), { haptics.tick(); organize() },
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp), height = 46.dp, fontSize = 14, bold = true,
             bg = if (libBusy) c.dangerLight else c.primary, fg = if (libBusy) c.onDangerLight else c.onPrimary,
             enabled = libBusy || libItems.isNotEmpty()
@@ -902,13 +910,13 @@ fun MaterialPanelContent() {
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        libResult.source.ifEmpty { if (libResult.degraded) t("端侧关键词聚簇/抽取式摘要") else t("云端生成 · 按画像整理") },
+                        libResult.source.ifEmpty { if (libResult.degraded) t(R.string.materialorganize_on_device_keyword_clustering_extractive) else t(R.string.material_cloud_generated_organized_by_profile) },
                         style = MaterialTheme.typography.labelSmall,
                         color = if (libResult.degraded) c.warning else c.primary, modifier = Modifier.weight(1f)
                     )
                     if (libResult.webUsed) {
                         Text(
-                            t("已联网检索"),
+                            t(R.string.material_web_search_used),
                             style = MaterialTheme.typography.labelSmall, color = c.success
                         )
                     }
@@ -924,7 +932,7 @@ fun MaterialPanelContent() {
                 }
                 if (libResult.webUsed && libResult.webSources.isNotEmpty()) {
                     Text(
-                        t("检索：") + libResult.webSources.joinToString(" / "),
+                        t(R.string.material_search) + libResult.webSources.joinToString(" / "),
                         style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp)
                     )
                 }
@@ -941,10 +949,10 @@ fun MaterialPanelContent() {
                         .padding(12.dp)
                 ) {
                     FlowTextField(
-                        categoryDisplay(cat.name), { renameCategory(idx, it) }, placeholder = t("分类名"),
+                        categoryDisplay(cat.name), { renameCategory(idx, it) }, placeholder = t(R.string.material_category_name),
                         minHeight = 34.dp, fontSize = 12
                     )
-                    Text(t("依据：") + t(cat.reason), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
+                    Text(t(R.string.material_basis) + cat.reason, style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
                     FlowRow(modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
                         for (id in cat.itemIds) {
                             Row(
@@ -962,7 +970,7 @@ fun MaterialPanelContent() {
                                 ) {
                                     Icon(
                                         imageVector = Icons.Rounded.Close,
-                                        contentDescription = t("移出分类"),
+                                        contentDescription = t(R.string.material_remove_from_category),
                                         modifier = Modifier.size(18.dp)
                                     )
                                 }
@@ -974,25 +982,25 @@ fun MaterialPanelContent() {
 
             if (libResult.summaries.isNotEmpty()) {
                 ResultNoteBox(
-                    title = if (libResult.degraded) t("长文本摘要 · 端侧抽取式") else t("长文本摘要"),
+                    title = if (libResult.degraded) t(R.string.material_long_text_summary_on_device_extractive) else t(R.string.material_long_text_summary),
                     lines = libResult.summaries, bg = c.accentLight, titleColor = c.accent
                 )
             }
             if (libResult.duplicateHints.isNotEmpty()) {
                 ResultNoteBox(
-                    title = t("疑似重复资料"), lines = libResult.duplicateHints,
+                    title = t(R.string.material_suspected_duplicate), lines = libResult.duplicateHints,
                     bg = c.warningLight, titleColor = c.warning
                 )
             }
             if (libResult.foreignNotes.isNotEmpty()) {
                 ResultNoteBox(
-                    title = if (libResult.degraded) t("外文资料提示（端侧未翻译）") else t("外文资料 · 中文摘要与术语对照（云端生成）"),
+                    title = if (libResult.degraded) t(R.string.material_foreign_material_notice_not_translated_o) else t(R.string.material_foreign_material_summary_terminology_clo),
                     lines = libResult.foreignNotes, bg = c.accentLight, titleColor = c.accent
                 )
             }
 
             FlowButton(
-                t("保存分类结果"), { applyCategories() }, modifier = Modifier.fillMaxWidth(), height = 42.dp,
+                t(R.string.material_save_category_results), { applyCategories() }, modifier = Modifier.fillMaxWidth(), height = 42.dp,
                 bg = c.success, fg = c.onSuccess, bold = true
             )
         }
@@ -1001,21 +1009,21 @@ fun MaterialPanelContent() {
     if (showMatEdit) {
         BottomSheetBox(onDismiss = { showMatEdit = false }) {
             Column(modifier = Modifier.fillMaxWidth().heightIn(max = 480.dp).verticalScroll(rememberScrollState())) {
-                Text(t("编辑资料"), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
-                Text(t("标题"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(bottom = 4.dp))
-                FlowTextField(editMatTitle, { editMatTitle = it }, placeholder = t("资料标题"), minHeight = 40.dp, fontSize = 12)
-                Text(t("课程"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
-                FlowTextField(editMatCourse, { editMatCourse = it }, placeholder = t("课程（可选）"), minHeight = 40.dp, fontSize = 12)
-                Text(t("正文"), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
-                FlowTextField(editMatContent, { editMatContent = it }, placeholder = t("资料正文"), singleLine = false, minHeight = 180.dp, fontSize = 12)
+                Text(t(R.string.material_edit_material), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
+                Text(t(R.string.material_title), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(bottom = 4.dp))
+                FlowTextField(editMatTitle, { editMatTitle = it }, placeholder = t(R.string.material_material_title), minHeight = 40.dp, fontSize = 12)
+                Text(t(R.string.material_course), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
+                FlowTextField(editMatCourse, { editMatCourse = it }, placeholder = t(R.string.capture_course_optional), minHeight = 40.dp, fontSize = 12)
+                Text(t(R.string.material_content), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
+                FlowTextField(editMatContent, { editMatContent = it }, placeholder = t(R.string.material_material_content), singleLine = false, minHeight = 180.dp, fontSize = 12)
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                     FlowButton(
-                        t("取消"), { showMatEdit = false }, modifier = Modifier.weight(1f), height = 40.dp,
+                        t(R.string.apppanels_cancel), { showMatEdit = false }, modifier = Modifier.weight(1f), height = 40.dp,
                         bg = c.bg, fg = c.textSecondary
                     )
                     Spacer(Modifier.width(10.dp))
                     FlowButton(
-                        t("保存修改"), { saveMaterialEdit() }, modifier = Modifier.weight(1f), height = 40.dp, bold = true
+                        t(R.string.capture_save_changes), { saveMaterialEdit() }, modifier = Modifier.weight(1f), height = 40.dp, bold = true
                     )
                 }
             }
@@ -1026,28 +1034,28 @@ fun MaterialPanelContent() {
         val linkedNote = findNoteById(item.id)
         if (linkedNote != null) {
             FlowDialog(
-                title = t("删除资料"),
-                message = t("将删除资料「") + item.title + t("」，删除后你可以重新从“笔记”中入库"),
-                confirmText = t("删除"),
+                title = t(R.string.material_delete_material),
+                message = t(R.string.material_this_will_delete_material) + item.title + t(R.string.material_from_the_library_you_can_re_ingest_it_fr),
+                confirmText = t(R.string.capture_delete),
                 onConfirm = {
                     removeTarget = null
                     removeMaterial(item)
                 },
                 onDismiss = { removeTarget = null },
-                dismissText = t("取消"),
+                dismissText = t(R.string.apppanels_cancel),
                 danger = true
             )
         } else {
             FlowDialog(
-                title = t("删除资料"),
-                message = t("将删除资料「") + item.title + t("」，删除后不可恢复。确定删除吗？"),
-                confirmText = t("删除"),
+                title = t(R.string.material_delete_material),
+                message = t(R.string.material_this_will_delete_material) + item.title + t(R.string.material_this_is_irreversible_delete),
+                confirmText = t(R.string.capture_delete),
                 onConfirm = {
                     removeTarget = null
                     removeMaterial(item)
                 },
                 onDismiss = { removeTarget = null },
-                dismissText = t("取消"),
+                dismissText = t(R.string.apppanels_cancel),
                 danger = true
             )
         }

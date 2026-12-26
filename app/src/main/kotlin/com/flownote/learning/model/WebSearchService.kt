@@ -1,14 +1,14 @@
 package com.flownote.learning.model
 
+import com.flownote.learning.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
-import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
+import com.flownote.learning.model.SettingsStore
 
 data class WebSearchHit(val title: String, val url: String, val snippet: String)
 
@@ -33,14 +33,14 @@ object WebSearchService {
     private const val MAX_HITS = 4
     private val writeMutex = Mutex()
 
-    suspend fun enabled(): Boolean = StorageService.getString(KEY_ENABLED, "true").trim() != "false"
+    suspend fun enabled(): Boolean = SettingsStore.getString(KEY_ENABLED, "true").trim() != "false"
 
-    suspend fun customEnabled(): Boolean = StorageService.getString(KEY_CUSTOM_ENABLED, "false").trim() == "true"
+    suspend fun customEnabled(): Boolean = SettingsStore.getString(KEY_CUSTOM_ENABLED, "false").trim() == "true"
 
     /** 默认必应 RSS 地址固定展示、不可修改。 */
     fun rssUrl(): String = DEFAULT_RSS_URL
 
-    suspend fun endpoint(): String = StorageService.getString(KEY_ENDPOINT, "").trim()
+    suspend fun endpoint(): String = SettingsStore.getString(KEY_ENDPOINT, "").trim()
 
     suspend fun apiKey(): String = SecretStore.get(SECRET_ALIAS_SEARCH_KEY).trim()
 
@@ -65,13 +65,13 @@ object WebSearchService {
         val ep = endpoint.trim()
         if (ep.isNotEmpty() && !isHttpsEndpoint(ep)) return false
         val previousKey = SecretStore.readForRollback(SECRET_ALIAS_SEARCH_KEY)
-        val previousEndpoint = StorageService.getString(KEY_ENDPOINT, "")
+        val previousEndpoint = SettingsStore.getString(KEY_ENDPOINT, "")
         val keyOk = SecretStore.put(SECRET_ALIAS_SEARCH_KEY, apiKey.trim())
         if (!keyOk) return false
-        val saved = StorageService.putStringChecked(KEY_ENDPOINT, ep)
+        val saved = SettingsStore.putString(KEY_ENDPOINT, ep)
         if (!saved) {
             if (previousKey.known) SecretStore.put(SECRET_ALIAS_SEARCH_KEY, previousKey.value)
-            StorageService.putStringChecked(KEY_ENDPOINT, previousEndpoint)
+            SettingsStore.putString(KEY_ENDPOINT, previousEndpoint)
             return false
         }
         return true
@@ -88,23 +88,23 @@ object WebSearchService {
         writeMutex.withLock {
             val ep = endpoint.trim()
             if (customEnabled && ep.isNotEmpty() && !isHttpsEndpoint(ep)) return@withLock
-            val prevEnabled = StorageService.getString(KEY_ENABLED, "true")
-            val prevCustom = StorageService.getString(KEY_CUSTOM_ENABLED, "false")
-            val prevEndpoint = StorageService.getString(KEY_ENDPOINT, "")
-            if (!StorageService.putStringChecked(KEY_ENABLED, if (enabled) "true" else "false")) return@withLock
-            if (!StorageService.putStringChecked(KEY_CUSTOM_ENABLED, if (customEnabled) "true" else "false")) {
-                StorageService.putStringChecked(KEY_ENABLED, prevEnabled)
+            val prevEnabled = SettingsStore.getString(KEY_ENABLED, "true")
+            val prevCustom = SettingsStore.getString(KEY_CUSTOM_ENABLED, "false")
+            val prevEndpoint = SettingsStore.getString(KEY_ENDPOINT, "")
+            if (!SettingsStore.putString(KEY_ENABLED, if (enabled) "true" else "false")) return@withLock
+            if (!SettingsStore.putString(KEY_CUSTOM_ENABLED, if (customEnabled) "true" else "false")) {
+                SettingsStore.putString(KEY_ENABLED, prevEnabled)
                 return@withLock
             }
-            if (!StorageService.putStringChecked(KEY_ENDPOINT, ep)) {
-                StorageService.putStringChecked(KEY_ENABLED, prevEnabled)
-                StorageService.putStringChecked(KEY_CUSTOM_ENABLED, prevCustom)
+            if (!SettingsStore.putString(KEY_ENDPOINT, ep)) {
+                SettingsStore.putString(KEY_ENABLED, prevEnabled)
+                SettingsStore.putString(KEY_CUSTOM_ENABLED, prevCustom)
                 return@withLock
             }
             if (!SecretStore.put(SECRET_ALIAS_SEARCH_KEY, apiKey.trim())) {
-                StorageService.putStringChecked(KEY_ENABLED, prevEnabled)
-                StorageService.putStringChecked(KEY_CUSTOM_ENABLED, prevCustom)
-                StorageService.putStringChecked(KEY_ENDPOINT, prevEndpoint)
+                SettingsStore.putString(KEY_ENABLED, prevEnabled)
+                SettingsStore.putString(KEY_CUSTOM_ENABLED, prevCustom)
+                SettingsStore.putString(KEY_ENDPOINT, prevEndpoint)
                 return@withLock
             }
             ok = true
@@ -115,12 +115,12 @@ object WebSearchService {
     suspend fun clear(): Boolean {
         var ok = false
         writeMutex.withLock {
-            val prevCustom = StorageService.getString(KEY_CUSTOM_ENABLED, "false")
-            val endpointCleared = StorageService.putStringChecked(KEY_ENDPOINT, "")
+            val prevCustom = SettingsStore.getString(KEY_CUSTOM_ENABLED, "false")
+            val endpointCleared = SettingsStore.putString(KEY_ENDPOINT, "")
             if (!endpointCleared) return@withLock
-            val customCleared = StorageService.putStringChecked(KEY_CUSTOM_ENABLED, "false")
+            val customCleared = SettingsStore.putString(KEY_CUSTOM_ENABLED, "false")
             if (!customCleared) {
-                StorageService.putStringChecked(KEY_CUSTOM_ENABLED, prevCustom)
+                SettingsStore.putString(KEY_CUSTOM_ENABLED, prevCustom)
                 return@withLock
             }
             ok = SecretStore.remove(SECRET_ALIAS_SEARCH_KEY)
@@ -153,37 +153,37 @@ object WebSearchService {
         val key = apiKey.trim()
         val rss = DEFAULT_RSS_URL
         if (customEnabled && ep.isNotEmpty() && !isHttpsEndpoint(ep)) {
-            return@withContext WebSearchTestResult(false, 0, t("为了你的数据安全请配置服务地址为以https://开头"))
+            return@withContext WebSearchTestResult(false, 0, t(R.string.cloudllm_for_your_data_security_please_configure))
         }
         val probe = "FlowNote"
         val outcome = try {
             if (customEnabled && ep.isNotEmpty()) customSearch(probe, ep, key) else rssSearch(probe, rss)
         } catch (e: Exception) {
-            WebSearchOutcome(false, emptyList(), t("检索失败：") + (e.message ?: t("未知错误")), ep)
+            WebSearchOutcome(false, emptyList(), t(R.string.websearch_search_failed) + (e.message ?: t(R.string.cloudllm_unknown_error)), ep)
         }
         val latency = System.currentTimeMillis() - started
         if (outcome.ok) {
             WebSearchTestResult(
                 true, latency,
-                (if (customEnabled && ep.isNotEmpty()) t("自定义端点连接成功") else t("必应 RSS 搜索可用")) +
-                    "（" + latency.toString() + t(" ms，命中 ") + outcome.hits.size.toString() + t(" 条）")
+                (if (customEnabled && ep.isNotEmpty()) t(R.string.websearch_custom_endpoint_connected) else t(R.string.websearch_bing_rss_search_is_available)) +
+                    "（" + latency.toString() + t(R.string.websearch_ms_hits) + outcome.hits.size.toString() + t(R.string.websearch_items)
             )
         } else {
-            WebSearchTestResult(false, latency, t("连接失败：") + outcome.reason)
+            WebSearchTestResult(false, latency, t(R.string.websearch_connection_failed) + outcome.reason)
         }
     }
 
     suspend fun search(query: String, shouldCancel: (() -> Boolean)? = null): WebSearchOutcome = withContext(Dispatchers.IO) {
         val q = query.trim()
-        if (q.isEmpty()) return@withContext WebSearchOutcome(false, emptyList(), t("检索关键词为空"), "")
+        if (q.isEmpty()) return@withContext WebSearchOutcome(false, emptyList(), t(R.string.websearch_search_keywords_are_empty), "")
         if (!enabled()) {
-            return@withContext WebSearchOutcome(false, emptyList(), t("联网搜索已关闭"), "")
+            return@withContext WebSearchOutcome(false, emptyList(), t(R.string.websearch_web_search_is_turned_off), "")
         }
         val rss = DEFAULT_RSS_URL
         val endpoint = endpoint()
         val useCustom = customEnabled() && endpoint.isNotEmpty()
         if (shouldCancel != null && shouldCancel()) {
-            return@withContext WebSearchOutcome(false, emptyList(), t("请求已取消"), "")
+            return@withContext WebSearchOutcome(false, emptyList(), t(R.string.cloudllm_request_cancelled), "")
         }
         try {
             if (useCustom) {
@@ -191,14 +191,14 @@ object WebSearchService {
                 val custom = customSearch(q, endpoint, key, shouldCancel)
                 if (custom.ok) return@withContext custom
                 if (shouldCancel != null && shouldCancel()) {
-                    return@withContext WebSearchOutcome(false, emptyList(), t("请求已取消"), endpoint)
+                    return@withContext WebSearchOutcome(false, emptyList(), t(R.string.cloudllm_request_cancelled), endpoint)
                 }
                 // 自定义端点失败不回退内置必应，避免把用户查询词静默发送到未预期的服务。
                 return@withContext custom
             }
             rssSearch(q, rss, shouldCancel)
         } catch (e: Exception) {
-            WebSearchOutcome(false, emptyList(), t("检索失败：") + (e.message ?: t("未知错误")), if (useCustom) endpoint else t("必应 RSS"))
+            WebSearchOutcome(false, emptyList(), t(R.string.websearch_search_failed) + (e.message ?: t(R.string.cloudllm_unknown_error)), if (useCustom) endpoint else t(R.string.websearch_bing_rss))
         }
     }
 
@@ -211,14 +211,14 @@ object WebSearchService {
         q: String, endpoint: String, key: String, shouldCancel: (() -> Boolean)? = null
     ): WebSearchOutcome {
         if (!isHttpsEndpoint(endpoint)) {
-            return WebSearchOutcome(false, emptyList(), t("为了你的数据安全请配置服务地址为以https://开头"), endpoint)
+            return WebSearchOutcome(false, emptyList(), t(R.string.cloudllm_for_your_data_security_please_configure), endpoint)
         }
         val separator = if (endpoint.contains("?")) "&" else "?"
         val url = endpoint + separator + "q=" + URLEncoder.encode(q, "UTF-8")
         var conn: HttpURLConnection? = null
         try {
             if (shouldCancel != null && shouldCancel()) {
-                return WebSearchOutcome(false, emptyList(), t("请求已取消"), endpoint)
+                return WebSearchOutcome(false, emptyList(), t(R.string.cloudllm_request_cancelled), endpoint)
             }
             val c = URL(url).openConnection() as HttpURLConnection
             conn = c
@@ -229,19 +229,19 @@ object WebSearchService {
             if (key.isNotEmpty()) c.setRequestProperty("Authorization", "Bearer $key")
             val code = c.responseCode
             if (shouldCancel != null && shouldCancel()) {
-                return WebSearchOutcome(false, emptyList(), t("请求已取消"), endpoint)
+                return WebSearchOutcome(false, emptyList(), t(R.string.cloudllm_request_cancelled), endpoint)
             }
             if (code != 200) {
-                return WebSearchOutcome(false, emptyList(), t("检索端点返回 ") + code.toString(), endpoint)
+                return WebSearchOutcome(false, emptyList(), t(R.string.websearch_search_endpoint_returned) + code.toString(), endpoint)
             }
             val raw = readBody(c)
             val hits = parseHits(raw)
             if (hits.isEmpty()) {
-                return WebSearchOutcome(false, emptyList(), t("检索端点未返回可解析的结果"), endpoint)
+                return WebSearchOutcome(false, emptyList(), t(R.string.websearch_search_endpoint_returned_no_parseable_re), endpoint)
             }
-            return WebSearchOutcome(true, hits, t("已联网检索到 ") + hits.size.toString() + t(" 条"), endpoint)
+            return WebSearchOutcome(true, hits, t(R.string.websearch_web_search_found) + hits.size.toString() + t(R.string.edgeskill_items), endpoint)
         } catch (e: Exception) {
-            return WebSearchOutcome(false, emptyList(), t("检索失败：") + (e.message ?: t("未知错误")), endpoint)
+            return WebSearchOutcome(false, emptyList(), t(R.string.websearch_search_failed) + (e.message ?: t(R.string.cloudllm_unknown_error)), endpoint)
         } finally {
             try {
                 conn?.disconnect()
@@ -266,9 +266,9 @@ object WebSearchService {
         q: String, rssTemplate: String, shouldCancel: (() -> Boolean)? = null
     ): WebSearchOutcome {
         val encoded = URLEncoder.encode(q, "UTF-8")
-        val label = t("必应 RSS")
+        val label = t(R.string.websearch_bing_rss)
         if (!isHttpsEndpoint(rssTemplate.trim().ifEmpty { DEFAULT_RSS_URL })) {
-            return WebSearchOutcome(false, emptyList(), t("RSS 地址需以 https:// 开头"), label)
+            return WebSearchOutcome(false, emptyList(), t(R.string.websearch_the_rss_url_must_start_with_https), label)
         }
         val urls = ArrayList<String>()
         urls.add(buildRssUrl(rssTemplate, encoded))
@@ -276,10 +276,10 @@ object WebSearchService {
         if (urls[0] != buildRssUrl(DEFAULT_RSS_URL, encoded)) {
             urls.add(buildRssUrl(DEFAULT_RSS_URL, encoded))
         }
-        var lastReason = t("检索未返回可解析的结果")
+        var lastReason = t(R.string.websearch_search_returned_no_parsable_results)
         for (url in urls) {
             if (shouldCancel != null && shouldCancel()) {
-                return WebSearchOutcome(false, emptyList(), t("请求已取消"), label)
+                return WebSearchOutcome(false, emptyList(), t(R.string.cloudllm_request_cancelled), label)
             }
             var conn: HttpURLConnection? = null
             try {
@@ -292,20 +292,20 @@ object WebSearchService {
                 c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) FlowNote/1.7")
                 val code = c.responseCode
                 if (shouldCancel != null && shouldCancel()) {
-                    return WebSearchOutcome(false, emptyList(), t("请求已取消"), label)
+                    return WebSearchOutcome(false, emptyList(), t(R.string.cloudllm_request_cancelled), label)
                 }
                 if (code == 200) {
                     val raw = readBody(c)
                     val hits = parseRss(raw)
                     if (hits.isNotEmpty()) {
-                        return WebSearchOutcome(true, hits, t("已联网检索到 ") + hits.size.toString() + t(" 条"), label)
+                        return WebSearchOutcome(true, hits, t(R.string.websearch_web_search_found) + hits.size.toString() + t(R.string.edgeskill_items), label)
                     }
-                    lastReason = t("检索未返回可解析的结果")
+                    lastReason = t(R.string.websearch_search_returned_no_parsable_results)
                 } else {
-                    lastReason = t("检索服务返回 ") + code.toString()
+                    lastReason = t(R.string.websearch_search_service_returned) + code.toString()
                 }
             } catch (e: Exception) {
-                lastReason = t("联网检索失败：") + (e.message ?: t("未知错误"))
+                lastReason = t(R.string.websearch_web_search_failed) + (e.message ?: t(R.string.cloudllm_unknown_error))
             } finally {
                 try {
                     conn?.disconnect()
@@ -344,25 +344,19 @@ object WebSearchService {
     }
 
     fun parseHits(raw: String): List<WebSearchHit> {
-        var items: JSONArray? = null
-        try {
-            val payload = JSONObject(raw)
-            items = payload.optJSONArray("results")
-                ?: payload.optJSONArray("data")
-                ?: payload.optJSONArray("items")
-                ?: payload.optJSONArray("organic")
-        } catch (e: Exception) {
-            return emptyList()
-        }
-        if (items == null) return emptyList()
+        val payload = parseJsonObject(raw) ?: return emptyList()
+        val items = payload.array("results")
+            ?: payload.array("data")
+            ?: payload.array("items")
+            ?: payload.array("organic")
+            ?: return emptyList()
         val hits = ArrayList<WebSearchHit>()
-        for (i in 0 until items.length()) {
+        for (item in items.objects()) {
             if (hits.size >= MAX_HITS) break
-            val item = items.optJSONObject(i) ?: continue
-            val title = (item.opt("title") as? String) ?: (item.opt("name") as? String) ?: ""
-            val url = (item.opt("url") as? String) ?: (item.opt("link") as? String) ?: ""
-            var snippet = (item.opt("snippet") as? String) ?: (item.opt("content") as? String) ?: ""
-            if (snippet.isEmpty()) snippet = (item.opt("description") as? String) ?: ""
+            val title = item.stringStrictOrNull("title") ?: item.stringStrictOrNull("name") ?: ""
+            val url = item.stringStrictOrNull("url") ?: item.stringStrictOrNull("link") ?: ""
+            var snippet = item.stringStrictOrNull("snippet") ?: item.stringStrictOrNull("content") ?: ""
+            if (snippet.isEmpty()) snippet = item.stringStrictOrNull("description") ?: ""
             if (title.isEmpty() && snippet.isEmpty()) continue
             hits.add(WebSearchHit(title, url, snippet))
         }

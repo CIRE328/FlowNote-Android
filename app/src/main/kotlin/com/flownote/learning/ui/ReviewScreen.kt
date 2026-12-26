@@ -54,6 +54,7 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -68,7 +69,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.core.content.ContextCompat
+import com.flownote.learning.R
 import com.flownote.learning.model.CardKind
 import com.flownote.learning.model.NotificationService
 import com.flownote.learning.model.ReviewCard
@@ -76,7 +80,7 @@ import com.flownote.learning.model.ReviewCardStore
 import com.flownote.learning.model.ReviewReminderScheduler
 import com.flownote.learning.model.ReviewSchedule
 import com.flownote.learning.model.ReviewScheduler
-import com.flownote.learning.model.StorageService
+import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.t
 import com.flownote.learning.widget.ReviewWidgetProvider
 import kotlinx.coroutines.Dispatchers
@@ -85,7 +89,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import com.flownote.learning.model.parseJsonObject
+import com.flownote.learning.model.int
 
 @Composable
 fun ReviewScreen(onGoNotes: () -> Unit) {
@@ -94,10 +102,9 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
     val toast = rememberToast()
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
-    val sessions = AppState.sessions
-    val rev = AppState.rev
-    val dataRev = AppState.dataRev
-    val lang = AppState.language
+    val vm: FlowNoteViewModel = viewModel()
+    val rev by vm.rev.collectAsState()
+    val dataRev by vm.dataRev.collectAsState()
 
     var cards by remember { mutableStateOf<List<ReviewCard>>(emptyList()) }
     var schedules by remember { mutableStateOf<Map<String, ReviewSchedule>>(emptyMap()) }
@@ -131,8 +138,8 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
     fun syncWidgetCount() {
         val count = cards.count { !it.resolved && ReviewScheduler.isDue(dueAt(it), System.currentTimeMillis()) }
         val appContext = context.applicationContext
-        AppState.scope.launch(Dispatchers.IO) {
-            StorageService.putStringChecked("widget_pending_count", count.toString())
+        vm.viewModelScope.launch(Dispatchers.IO) {
+            SettingsStore.putString("widget_pending_count", count.toString())
             withContext(Dispatchers.Main) {
                 try {
                     ReviewWidgetProvider.updateAll(appContext)
@@ -148,81 +155,65 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
 
     suspend fun persistMastery(masters: Map<String, Int>): Boolean {
         val json = withContext(Dispatchers.Default) {
-            val raw = StorageService.getString("review_mastery", "{}")
+            val raw = SettingsStore.getString("review_mastery", "{}")
             val map = LinkedHashMap<String, Int>()
-            try {
-                val parsed = JSONObject(raw)
-                val keys = parsed.keys()
-                while (keys.hasNext()) {
-                    val k = keys.next()
-                    if (parsed.optInt(k, 0) > 0) map[k] = parsed.optInt(k, 0)
+            val parsed = parseJsonObject(raw)
+            if (parsed != null) {
+                for ((k, _) in parsed) {
+                    val v = parsed.int(k, 0)
+                    if (v > 0) map[k] = v
                 }
-            } catch (e: Exception) {
             }
             for ((k, v) in masters) if (v > 0) map[k] = v
-            val o = JSONObject()
-            for ((k, v) in map) o.put(k, v)
-            o.toString()
+            buildJsonObject { for ((k, v) in map) put(k, v) }.toString()
         }
-        return StorageService.putStringChecked("review_mastery", json)
+        return SettingsStore.putString("review_mastery", json)
     }
 
     suspend fun persistReviewCounts(counts: Map<String, Int>): Boolean {
         val json = withContext(Dispatchers.Default) {
-            val raw = StorageService.getString("review_counts_v1", "{}")
+            val raw = SettingsStore.getString("review_counts_v1", "{}")
             val map = LinkedHashMap<String, Int>()
-            try {
-                val parsed = JSONObject(raw)
-                val keys = parsed.keys()
-                while (keys.hasNext()) {
-                    val k = keys.next()
-                    if (parsed.optInt(k, 0) > 0) map[k] = parsed.optInt(k, 0)
+            val parsed = parseJsonObject(raw)
+            if (parsed != null) {
+                for ((k, _) in parsed) {
+                    val v = parsed.int(k, 0)
+                    if (v > 0) map[k] = v
                 }
-            } catch (e: Exception) {
             }
             for ((k, v) in counts) if (v > 0) map[k] = v
-            val o = JSONObject()
-            for ((k, v) in map) o.put(k, v)
-            o.toString()
+            buildJsonObject { for ((k, v) in map) put(k, v) }.toString()
         }
-        return StorageService.putStringChecked("review_counts_v1", json)
+        return SettingsStore.putString("review_counts_v1", json)
     }
 
     suspend fun refreshCards() {
         val seq = ++loadSeqRef[0]
-        val sessionsNow = AppState.sessions
+        val sessionsNow = vm.sessions.value
         val loadedPair = withContext(Dispatchers.Default) {
             val all = ReviewCardStore.sync(sessionsNow)
-            val pushStr = StorageService.getString("review_push_enabled", "true")
-            val masteryJson = StorageService.getString("review_mastery", "{}")
+            val pushStr = SettingsStore.getString("review_push_enabled", "true")
+            val masteryJson = SettingsStore.getString("review_mastery", "{}")
             val mastery = HashMap<String, Int>()
-            try {
-                val o = JSONObject(masteryJson)
-                val keys = o.keys()
-                while (keys.hasNext()) {
-                    val k = keys.next()
-                    val v = o.opt(k)
-                    if (v is Number) {
-                        val d = v.toDouble()
-                        if (d.isFinite() && Math.floor(d) == d && d >= 0 && d <= 3) mastery[k] = d.toInt()
-                    }
+            val masteryObj = parseJsonObject(masteryJson)
+            if (masteryObj != null) {
+                for ((k, v) in masteryObj) {
+                    val p = v as? JsonPrimitive ?: continue
+                    if (p.isString) continue
+                    val d = p.content.toDoubleOrNull() ?: continue
+                    if (d.isFinite() && Math.floor(d) == d && d >= 0 && d <= 3) mastery[k] = d.toInt()
                 }
-            } catch (e: Exception) {
             }
-            val countsJson = StorageService.getString("review_counts_v1", "{}")
+            val countsJson = SettingsStore.getString("review_counts_v1", "{}")
             val counts = HashMap<String, Int>()
-            try {
-                val o = JSONObject(countsJson)
-                val keys = o.keys()
-                while (keys.hasNext()) {
-                    val k = keys.next()
-                    val v = o.opt(k)
-                    if (v is Number) {
-                        val d = v.toDouble()
-                        if (d.isFinite() && Math.floor(d) == d && d > 0) counts[k] = d.toInt()
-                    }
+            val countsObj = parseJsonObject(countsJson)
+            if (countsObj != null) {
+                for ((k, v) in countsObj) {
+                    val p = v as? JsonPrimitive ?: continue
+                    if (p.isString) continue
+                    val d = p.content.toDoubleOrNull() ?: continue
+                    if (d.isFinite() && Math.floor(d) == d && d > 0) counts[k] = d.toInt()
                 }
-            } catch (e: Exception) {
             }
             val loadedSchedules = ReviewScheduler.loadAll()
             ReviewLoadedState(pushStr, mastery, counts, loadedSchedules) to all
@@ -243,8 +234,8 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
         // 重新生成：清空已保存的掌握度、复习次数与排期，新生成的卡片统一从「未复习」开始。
         val cleared = saveMutex.withLock {
             val okDisk = withContext(Dispatchers.IO) {
-                val masteryOk = StorageService.putStringChecked("review_mastery", "{}")
-                val countsOk = StorageService.putStringChecked("review_counts_v1", "{}")
+                val masteryOk = SettingsStore.putString("review_mastery", "{}")
+                val countsOk = SettingsStore.putString("review_counts_v1", "{}")
                 val scheduleOk = ReviewScheduler.clear()
                 masteryOk && countsOk && scheduleOk
             }
@@ -257,19 +248,19 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
             true
         }
         if (!cleared) {
-            toast(t("重新生成失败，请重试"))
+            toast(t(R.string.review_failed_to_regenerate_please_retry))
         }
     }
 
     fun deleteCard(card: ReviewCard) {
         if (deletingIds.contains(card.id) || masteryBusyIds.contains(card.id)) return
         deletingIds = deletingIds + card.id
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val removed = ReviewCardStore.removeCard(card)
                 val purged = if (removed) ReviewScheduler.purgeCardIds(listOf(card.id)) else false
                 if (!removed || !purged) {
-                    toast(t("卡片删除失败，请重试"))
+                    toast(t(R.string.review_failed_to_delete_card_please_retry))
                     refreshCards()
                     return@launch
                 }
@@ -279,7 +270,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                 showAnswer = showAnswer - card.id
                 cards = cards.filter { it.id != card.id }
                 cardsRev++
-                AppState.refreshReviewWidget()
+                vm.refreshReviewWidget()
             } finally {
                 deletingIds = deletingIds - card.id
             }
@@ -307,7 +298,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
         val now = System.currentTimeMillis()
         val prevSchedule = scheduleOf(card)
         if (ReviewScheduler.isRecentlyReviewed(prevSchedule, now)) {
-            toast(t("同一张卡短时间内重复评分，本次不计入排期"))
+            toast(t(R.string.review_this_card_was_rated_again_within_a_short))
             return
         }
         if (masteryBusyIds.contains(card.id)) return
@@ -320,12 +311,12 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
         schedules = schedules + (card.id to next)
         masteryById = masteryById + (card.id to level)
         countsById = countsById + (card.id to nextCount)
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 var storeCard: ReviewCard? = null
                 saveMutex.withLock {
-                    val prevMasteryRaw = StorageService.getString("review_mastery", "{}")
-                    val prevCountsRaw = StorageService.getString("review_counts_v1", "{}")
+                    val prevMasteryRaw = SettingsStore.getString("review_mastery", "{}")
+                    val prevCountsRaw = SettingsStore.getString("review_counts_v1", "{}")
                     val prevScheduleMap = ReviewScheduler.loadAll()
                     val masteryOk = persistMastery(mapOf(card.id to level))
                     val countsOk = persistReviewCounts(mapOf(card.id to nextCount))
@@ -334,14 +325,14 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                     val scheduleOk = if (countsOk) ReviewScheduler.saveAll(latest) else false
                     if (!masteryOk || !countsOk || !scheduleOk) {
                         // 多键写入失败时恢复磁盘旧值，避免“掌握度已存但次数/排期未存”的半提交。
-                        if (masteryOk) StorageService.putStringChecked("review_mastery", prevMasteryRaw)
-                        if (countsOk) StorageService.putStringChecked("review_counts_v1", prevCountsRaw)
+                        if (masteryOk) SettingsStore.putString("review_mastery", prevMasteryRaw)
+                        if (countsOk) SettingsStore.putString("review_counts_v1", prevCountsRaw)
                         if (scheduleOk) ReviewScheduler.saveAll(prevScheduleMap)
                         throw IllegalStateException("save review state failed")
                     }
                     if (level < 3) {
                         // 真实错误证据：知识点卡首次「需巩固」生成错题卡；错题卡再次「需巩固」累计错误次数并恢复激活。
-                        val reason = if (card.kind == CardKind.REVIEW) t("需巩固时未答出") else t("错题再次未答出")
+                        val reason = if (card.kind == CardKind.REVIEW) t(R.string.review_not_recalled_when_marked_needs_review) else t(R.string.review_mistake_card_not_recalled_again)
                         val mistake = ReviewCardStore.recordMistake(card, reason, now)
                             ?: throw IllegalStateException("save mistake card failed")
                         storeCard = mistake
@@ -368,11 +359,11 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                 toast(
                     when {
                         level >= 3 && card.kind == CardKind.WRONG ->
-                            t("已攻克错题 · 排程：下次复习 ") + ReviewScheduler.dueText(next.dueAt, now)
-                        level >= 3 -> t("已掌握 · 排程：下次复习 ") + ReviewScheduler.dueText(next.dueAt, now)
+                            t(R.string.review_mistake_resolved_scheduled_next_review) + ReviewScheduler.dueText(next.dueAt, now)
+                        level >= 3 -> t(R.string.review_mastered_scheduled_next_review) + ReviewScheduler.dueText(next.dueAt, now)
                         card.kind == CardKind.REVIEW ->
-                            t("需巩固 · 已记入错题卡 · 排程：") + ReviewScheduler.dueText(next.dueAt, now) + t("再复习")
-                        else -> t("需巩固 · 排程：") + ReviewScheduler.dueText(next.dueAt, now) + t("再复习")
+                            t(R.string.review_needs_review_added_to_mistake_cards_sche) + ReviewScheduler.dueText(next.dueAt, now) + t(R.string.review_review_again)
+                        else -> t(R.string.review_needs_review_scheduled) + ReviewScheduler.dueText(next.dueAt, now) + t(R.string.review_review_again)
                     }
                 )
             } catch (e: Exception) {
@@ -385,8 +376,8 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                 val rolledBack = schedules.toMutableMap()
                 if (prevSchedule != null) rolledBack[card.id] = prevSchedule else rolledBack.remove(card.id)
                 schedules = rolledBack
-                AppState.refreshReviewWidget()
-                toast(t("掌握度保存失败，请重试"))
+                vm.refreshReviewWidget()
+                toast(t(R.string.review_failed_to_save_mastery_please_try_again))
             } finally {
                 masteryBusyIds = masteryBusyIds - card.id
             }
@@ -397,11 +388,11 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
         if (isOn == pushEnabled) return
         pushEnabled = isOn
         val appContext = context.applicationContext
-        AppState.scope.launch {
-            val saved = StorageService.putStringChecked("review_push_enabled", if (isOn) "true" else "false")
+        vm.viewModelScope.launch {
+            val saved = SettingsStore.putString("review_push_enabled", if (isOn) "true" else "false")
             if (!saved) {
                 pushEnabled = !isOn
-                toast(t("设置保存失败，请重试"))
+                toast(t(R.string.apppanels_failed_to_save_settings_please_try_again))
                 return@launch
             }
             try {
@@ -416,11 +407,11 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
     fun doSendReminder() {
         if (reminderBusy) return
         reminderBusy = true
-        AppState.scope.launch {
+        vm.viewModelScope.launch {
             try {
                 val pending = cards.count { !it.resolved && ReviewScheduler.isDue(dueAt(it), System.currentTimeMillis()) }
                 if (pending <= 0) {
-                    toast(t("当前没有到期需复习的内容"))
+                    toast(t(R.string.review_nothing_due_for_review_right_now))
                     return@launch
                 }
                 val sent = NotificationService.publishReviewReminder(context, pending)
@@ -432,9 +423,9 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                     } catch (e: Exception) {
                     }
                 }
-                toast(if (sent) t("已发送复习提醒（") + pending + t(" 张待巩固）") else t("通知发送失败"))
+                toast(if (sent) t(R.string.review_review_reminder_sent) + pending + t(R.string.review_to_consolidate) else t(R.string.review_failed_to_send_notification))
             } catch (e: Exception) {
-                toast(t("发送复习提醒失败，请重试"))
+                toast(t(R.string.review_failed_to_send_review_reminder_please_tr))
             } finally {
                 reminderBusy = false
             }
@@ -442,13 +433,13 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
     }
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) doSendReminder() else toast(t("未获得通知权限"))
+        if (granted) doSendReminder() else toast(t(R.string.review_notification_permission_not_granted))
     }
 
     fun sendReminder() {
         if (reminderBusy) return
         if (!pushEnabled) {
-            toast(t("复习提醒已关闭，请先开启开关"))
+            toast(t(R.string.review_review_reminders_are_off_turn_on_the_swi))
             return
         }
         if (Build.VERSION.SDK_INT >= 33 &&
@@ -486,10 +477,10 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
             item(key = "overview") {
                 CardBox {
                     Row(modifier = Modifier.fillMaxWidth()) {
-                        ReviewStat(t("今日到期"), dueCount(), c.warning, Modifier.weight(1f))
-                        ReviewStat(t("复习"), reviewCards.size, c.primary, Modifier.weight(1f))
-                        ReviewStat(t("错题"), wrongCards.size, c.danger, Modifier.weight(1f))
-                        ReviewStat(t("已掌握"), masteredCount, c.success, Modifier.weight(1f))
+                        ReviewStat(t(R.string.review_due_today_2), dueCount(), c.warning, Modifier.weight(1f))
+                        ReviewStat(t(R.string.review_review), reviewCards.size, c.primary, Modifier.weight(1f))
+                        ReviewStat(t(R.string.review_mistakes), wrongCards.size, c.danger, Modifier.weight(1f))
+                        ReviewStat(t(R.string.data_mastered), masteredCount, c.success, Modifier.weight(1f))
                     }
                 }
                 Spacer(Modifier.height(12.dp))
@@ -500,7 +491,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                 CardBox(animateSize = true) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                            Text(t("只看今日到期"), style = MaterialTheme.typography.bodyMedium, color = c.text)
+                            Text(t(R.string.review_due_today_only), style = MaterialTheme.typography.bodyMedium, color = c.text)
                             TagChip(dueCount().toString(), c.onWarningLight, c.warningLight, Modifier.padding(start = 6.dp))
                         }
                         FlowSwitch(dueOnly, { haptics.toggle(); dueOnly = it })
@@ -508,9 +499,9 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                     FlowDivider(Modifier.padding(vertical = 8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(t("复习提醒"), style = MaterialTheme.typography.bodyMedium, color = c.text)
+                            Text(t(R.string.notification_review_reminders), style = MaterialTheme.typography.bodyMedium, color = c.text)
                             Text(
-                                if (pushEnabled) t("已开启：到达复习时间自动通知") else t("已关闭，不再发送提醒"),
+                                if (pushEnabled) t(R.string.review_on_automatic_notification_when_due) else t(R.string.review_turned_off_reminders_stopped),
                                 style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                             )
                         }
@@ -526,7 +517,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                         Column {
                             Spacer(Modifier.height(12.dp))
                             FlowButton(
-                                t("立即发送复习提醒"), { haptics.tick(); sendReminder() }, modifier = Modifier.fillMaxWidth(), height = 36.dp,
+                                t(R.string.review_send_review_reminder_now), { haptics.tick(); sendReminder() }, modifier = Modifier.fillMaxWidth(), height = 36.dp,
                                 bg = c.primaryLight, fg = c.onPrimaryLight, enabled = !reminderBusy,
                                 icon = Icons.Rounded.NotificationsActive, iconSize = 14.dp
                             )
@@ -539,17 +530,17 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
             // 今日卡片标题
             item(key = "title") {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-                    Text(t("今日卡片"), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.weight(1f))
+                    Text(t(R.string.review_today_s_cards), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.weight(1f))
                     FlowButton(
-                        t("重新生成"),
+                        t(R.string.profile_regenerate),
                         {
                             if (!regenerating && masteryBusyIds.isEmpty()) {
                                 haptics.tick()
                                 regenerating = true
-                                AppState.scope.launch {
+                                vm.viewModelScope.launch {
                                     try {
                                         regenerateCards()
-                                        toast(t("已根据最新核对结果重新生成"))
+                                        toast(t(R.string.review_regenerated_from_the_latest_verified_res))
                                     } finally {
                                         regenerating = false
                                     }
@@ -564,7 +555,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
             }
 
             if (dueWrongCards.isNotEmpty()) {
-                item(key = "wrongHeader") { ReviewGroupTitle(t("错题卡")) }
+                item(key = "wrongHeader") { ReviewGroupTitle(t(R.string.review_mistake_cards)) }
                 items(dueWrongCards, key = { "wrong_${it.id}" }) { card ->
                     Column(
                         modifier = Modifier.animateItem(
@@ -585,7 +576,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                 }
             }
             if (dueReviewCards.isNotEmpty()) {
-                item(key = "reviewHeader") { ReviewGroupTitle(t("复习卡")) }
+                item(key = "reviewHeader") { ReviewGroupTitle(t(R.string.review_review_cards)) }
                 items(dueReviewCards, key = { "review_${it.id}" }) { card ->
                     Column(
                         modifier = Modifier.animateItem(
@@ -614,8 +605,8 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                             tint = c.success,
                             modifier = Modifier.width(36.dp).height(36.dp)
                         )
-                        Text(t("今日暂无到期卡片"), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary, modifier = Modifier.padding(top = 8.dp))
-                        Text(t("关闭「只看今日到期」可查看全部卡片"), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
+                        Text(t(R.string.review_no_cards_due_today), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary, modifier = Modifier.padding(top = 8.dp))
+                        Text(t(R.string.review_turn_off_due_today_only_to_see_all_cards), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
                     }
                 }
             }
@@ -628,10 +619,10 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                             tint = c.divider,
                             modifier = Modifier.width(42.dp).height(42.dp)
                         )
-                        Text(t("暂无复习卡"), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary, modifier = Modifier.padding(top = 12.dp))
-                        Text(t("先确认或修正至少一条笔记"), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 16.dp))
+                        Text(t(R.string.review_no_review_cards), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary, modifier = Modifier.padding(top = 12.dp))
+                        Text(t(R.string.review_confirm_or_correct_at_least_one_note_fir), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 16.dp))
                         FlowButton(
-                            t("去笔记页核对"), onGoNotes, modifier = Modifier.width(160.dp), height = 38.dp,
+                            t(R.string.review_verify_on_notes_page), onGoNotes, modifier = Modifier.width(160.dp), height = 38.dp,
                             icon = Icons.AutoMirrored.Rounded.ArrowForward, iconSize = 15.dp
                         )
                     }
@@ -684,7 +675,7 @@ private fun ReviewCardItem(
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-                TagChip(if (isWrong) t("错题") else t("考点"), if (isWrong) c.onDanger else c.onPrimary, if (isWrong) c.danger else c.primary)
+                TagChip(if (isWrong) t(R.string.review_mistakes) else t(R.string.review_key_point), if (isWrong) c.onDanger else c.onPrimary, if (isWrong) c.danger else c.primary)
                 Spacer(Modifier.weight(1f))
                 Text(dueText, style = MaterialTheme.typography.labelSmall, color = if (due) c.primary else c.textHint, modifier = Modifier.padding(end = 8.dp))
                 Text(card.masteryLabel(mastery), style = MaterialTheme.typography.labelSmall, color = if (mastery >= 3) c.success else c.warning)
@@ -702,10 +693,10 @@ private fun ReviewCardItem(
                         card.answer, style = MaterialTheme.typography.bodySmall, color = c.textSecondary,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clip(MaterialTheme.shapes.small).background(c.bg).padding(8.dp)
                     )
-                    Text(t("来源：") + com.flownote.learning.model.sanitizeSourceRef(card.sourceRef), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 6.dp))
+                    Text(t(R.string.components_source) + com.flownote.learning.model.sanitizeSourceRef(card.sourceRef), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 6.dp))
                     if (isWrong && card.errorReason.isNotEmpty()) {
                         Text(
-                            t("错因：{0} · 累计 {1} 次", card.errorReason, card.wrongCount.toString()),
+                            t(R.string.review_reason_0_1_time_s_in_total, card.errorReason, card.wrongCount.toString()),
                             style = MaterialTheme.typography.labelSmall, color = c.danger,
                             modifier = Modifier.padding(top = 4.dp)
                         )
@@ -714,7 +705,7 @@ private fun ReviewCardItem(
             }
             Row(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                 FlowButton(
-                    if (answerShown) t("收起答案") else t("查看答案"),
+                    if (answerShown) t(R.string.review_hide_answer) else t(R.string.review_show_answer),
                     { haptics.tick(); onToggleAnswer() },
                     modifier = Modifier.weight(1f), height = 40.dp, fontSize = 11, horizontalPadding = 8.dp,
                     bg = c.primaryLight, fg = c.onPrimaryLight,
@@ -722,7 +713,7 @@ private fun ReviewCardItem(
                 )
                 Spacer(Modifier.width(6.dp))
                 FlowButton(
-                    t("需巩固"),
+                    t(R.string.data_needs_review),
                     { haptics.tick(); onMastery(1) },
                     modifier = Modifier.weight(1f), height = 40.dp, fontSize = 11, horizontalPadding = 8.dp,
                     bg = c.warningLight, fg = c.onWarningLight,
@@ -730,7 +721,7 @@ private fun ReviewCardItem(
                 )
                 Spacer(Modifier.width(6.dp))
                 FlowButton(
-                    if (isWrong) t("已攻克") else t("已掌握"),
+                    if (isWrong) t(R.string.review_resolved) else t(R.string.data_mastered),
                     { haptics.confirm(); onMastery(3) },
                     modifier = Modifier.weight(1f), height = 40.dp, fontSize = 11, horizontalPadding = 8.dp,
                     bg = c.success, fg = c.onSuccess,
@@ -742,7 +733,7 @@ private fun ReviewCardItem(
                 horizontalArrangement = Arrangement.End
             ) {
                 FlowButton(
-                    t("删除卡片"),
+                    t(R.string.review_delete_card),
                     { haptics.reject(); onDelete() },
                     height = 32.dp, fontSize = 11, horizontalPadding = 10.dp,
                     bg = c.dangerLight, fg = c.onDangerLight,

@@ -60,6 +60,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.flownote.learning.R
 import com.flownote.learning.model.t
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -283,17 +284,17 @@ fun PhotoCropPanel(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                t("框选裁剪"),
+                t(R.string.photocrop_crop_by_selection),
                 style = MaterialTheme.typography.titleLarge,
                 color = scheme.onSurface,
                 modifier = Modifier.weight(1f)
             )
             FlowIconButton(onClick = { haptics.tick(); onCancel() }, enabled = !busy) {
-                Icon(Icons.Rounded.Close, contentDescription = t("取消"))
+                Icon(Icons.Rounded.Close, contentDescription = t(R.string.apppanels_cancel))
             }
         }
         Text(
-            t("拖动框选要识别的区域，拖动四角可调整"),
+            t(R.string.photocrop_drag_to_select_the_area_to_recognize_dra),
             style = MaterialTheme.typography.bodySmall,
             color = scheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp)
@@ -308,7 +309,7 @@ fun PhotoCropPanel(
                     modifier = Modifier
                         .fillMaxSize()
                         .semantics {
-                            contentDescription = t("裁剪选区预览。可用下方按钮重新拍摄或使用整张；拖动框选与四角调整请使用触摸操作")
+                            contentDescription = t(R.string.photocrop_crop_selection_preview_use_the_buttons_b)
                         }
                         .onSizeChanged { boxSize = it }
                         .pointerInput(bmp, boxSize) {
@@ -407,7 +408,7 @@ fun PhotoCropPanel(
                 ) {
                     Image(
                         bitmap = bmp.asImageBitmap(),
-                        contentDescription = t("拍照结果预览"),
+                        contentDescription = t(R.string.photocrop_captured_photo_preview),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Fit
                     )
@@ -447,7 +448,7 @@ fun PhotoCropPanel(
                 }
             } else if (loadFailed) {
                 Text(
-                    t("读取照片失败，请重新拍摄"),
+                    t(R.string.photocrop_failed_to_read_the_photo_please_take_it),
                     style = MaterialTheme.typography.bodyMedium,
                     color = scheme.error,
                     textAlign = TextAlign.Center
@@ -456,7 +457,7 @@ fun PhotoCropPanel(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     SmallLoading()
                     Text(
-                        t("正在加载照片…"),
+                        t(R.string.photocrop_loading_photo),
                         style = MaterialTheme.typography.bodySmall,
                         color = scheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp)
@@ -487,7 +488,7 @@ fun PhotoCropPanel(
                     shapes = ButtonDefaults.shapes(),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text(t("重新拍摄"), maxLines = 1)
+                    Text(t(R.string.photocrop_retake), maxLines = 1)
                 }
                 Spacer(Modifier.width(8.dp))
                 OutlinedButton(
@@ -500,7 +501,7 @@ fun PhotoCropPanel(
                             scope.launch {
                                 val uri = withContext(Dispatchers.IO) { saveBitmapJpeg(context, bmp) }
                                 busy = false
-                                if (uri != null) onConfirm(uri) else errorText = t("照片保存失败，请重试")
+                                if (uri != null) onConfirm(uri) else errorText = t(R.string.photocrop_failed_to_save_photo_please_try_again)
                             }
                         }
                     },
@@ -508,7 +509,7 @@ fun PhotoCropPanel(
                     shapes = ButtonDefaults.shapes(),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text(t("使用整张"), maxLines = 1)
+                    Text(t(R.string.photocrop_use_full_image), maxLines = 1)
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -522,7 +523,7 @@ fun PhotoCropPanel(
                         scope.launch {
                             val uri = withContext(Dispatchers.IO) { cropAndSave(context, bmp, selection) }
                             busy = false
-                            if (uri != null) onConfirm(uri) else errorText = t("裁剪失败，请重试")
+                            if (uri != null) onConfirm(uri) else errorText = t(R.string.photocrop_crop_failed_please_try_again)
                         }
                     }
                 },
@@ -536,7 +537,7 @@ fun PhotoCropPanel(
                     Icon(Icons.Rounded.Crop, contentDescription = null)
                 }
                 Spacer(Modifier.width(8.dp))
-                Text(t("完成裁剪"), style = MaterialTheme.typography.titleMedium)
+                Text(t(R.string.photocrop_crop_and_use), style = MaterialTheme.typography.titleMedium)
             }
         }
     }

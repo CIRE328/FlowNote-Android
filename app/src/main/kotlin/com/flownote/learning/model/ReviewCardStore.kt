@@ -2,8 +2,11 @@ package com.flownote.learning.model
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
-import org.json.JSONObject
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import com.flownote.learning.model.SettingsStore
 
 /**
  * 复习卡片持久化仓库：
@@ -16,7 +19,7 @@ object ReviewCardStore {
     const val KEY_DELETED_CARDS = "review_deleted_cards_v1"
 
     suspend fun loadAll(): List<ReviewCard> {
-        val json = StorageService.getString(KEY_CARDS, "")
+        val json = SettingsStore.getString(KEY_CARDS, "")
         return withContext(Dispatchers.Default) { parseAll(json) }
     }
 
@@ -28,14 +31,14 @@ object ReviewCardStore {
      * 4) 跳过用户单独删除且内容未变化的知识点卡。
      */
     suspend fun sync(sessions: List<StudySession>, now: Long = System.currentTimeMillis()): List<ReviewCard> {
-        val prevJson = StorageService.getString(KEY_CARDS, "")
-        val deletedJson = StorageService.getString(KEY_DELETED_CARDS, "")
+        val prevJson = SettingsStore.getString(KEY_CARDS, "")
+        val deletedJson = SettingsStore.getString(KEY_DELETED_CARDS, "")
         val stored = withContext(Dispatchers.Default) { parseAll(prevJson) }
         val deleted = withContext(Dispatchers.Default) { parseDeleted(deletedJson) }
         val reconciled = withContext(Dispatchers.Default) { reconcile(sessions, stored, deleted, now) }
         val nextJson = withContext(Dispatchers.Default) { toJsonString(reconciled) }
         if (nextJson != prevJson) {
-            StorageService.putStringChecked(KEY_CARDS, nextJson)
+            SettingsStore.putString(KEY_CARDS, nextJson)
         }
         return reconciled
     }
@@ -85,20 +88,20 @@ object ReviewCardStore {
 
     /** 单独删除某张卡片：知识点卡记录「id + 内容哈希」避免内容未变时被重新对账生成；错题卡直接移除。 */
     suspend fun removeCard(card: ReviewCard): Boolean {
-        val prevCardsJson = StorageService.getString(KEY_CARDS, "")
+        val prevCardsJson = SettingsStore.getString(KEY_CARDS, "")
         val stored = withContext(Dispatchers.Default) { parseAll(prevCardsJson) }
         val nextCardsJson = withContext(Dispatchers.Default) { toJsonString(stored.filter { it.id != card.id }) }
-        if (!StorageService.putStringChecked(KEY_CARDS, nextCardsJson)) return false
+        if (!SettingsStore.putString(KEY_CARDS, nextCardsJson)) return false
         if (card.kind == CardKind.REVIEW) {
-            val prevDeletedJson = StorageService.getString(KEY_DELETED_CARDS, "")
+            val prevDeletedJson = SettingsStore.getString(KEY_DELETED_CARDS, "")
             val map = withContext(Dispatchers.Default) { parseDeleted(prevDeletedJson).toMutableMap() }
             val hash = card.contentHash
                 .ifEmpty { stored.firstOrNull { it.id == card.id }?.contentHash.orEmpty() }
                 .ifEmpty { "*" }
             map[card.id] = hash
             val nextDeletedJson = withContext(Dispatchers.Default) { deletedToJson(map) }
-            if (!StorageService.putStringChecked(KEY_DELETED_CARDS, nextDeletedJson)) {
-                StorageService.putStringChecked(KEY_CARDS, prevCardsJson)
+            if (!SettingsStore.putString(KEY_DELETED_CARDS, nextDeletedJson)) {
+                SettingsStore.putString(KEY_CARDS, prevCardsJson)
                 return false
             }
         }
@@ -107,29 +110,19 @@ object ReviewCardStore {
 
     private fun parseDeleted(json: String): Map<String, String> {
         if (json.isBlank()) return emptyMap()
-        return try {
-            val o = JSONObject(json)
-            val map = LinkedHashMap<String, String>()
-            val keys = o.keys()
-            while (keys.hasNext()) {
-                val k = keys.next()
-                map[k] = o.optString(k, "")
-            }
-            map
-        } catch (e: Exception) {
-            emptyMap()
-        }
+        val o = parseJsonObject(json) ?: return emptyMap()
+        val map = LinkedHashMap<String, String>()
+        for ((k, _) in o) map[k] = o.string(k)
+        return map
     }
 
-    private fun deletedToJson(map: Map<String, String>): String {
-        val o = JSONObject()
-        for ((k, v) in map) o.put(k, v)
-        return o.toString()
-    }
+    private fun deletedToJson(map: Map<String, String>): String = buildJsonObject {
+        for ((k, v) in map) put(k, v)
+    }.toString()
 
     /** 记录一次真实错误：知识点卡首次出错时创建错题卡，同一知识点再次出错时累计次数并恢复激活。 */
     suspend fun recordMistake(card: ReviewCard, reason: String, now: Long = System.currentTimeMillis()): ReviewCard? {
-        val prevJson = StorageService.getString(KEY_CARDS, "")
+        val prevJson = SettingsStore.getString(KEY_CARDS, "")
         val stored = withContext(Dispatchers.Default) { parseAll(prevJson) }.toMutableList()
         val baseId = if (card.kind == CardKind.WRONG) baseIdOfWrong(card.id) else card.id
         val base = stored.firstOrNull { it.id == baseId && it.kind == CardKind.REVIEW }
@@ -169,19 +162,19 @@ object ReviewCardStore {
             stored.add(wrong)
         }
         val nextJson = withContext(Dispatchers.Default) { toJsonString(stored) }
-        if (!StorageService.putStringChecked(KEY_CARDS, nextJson)) return null
+        if (!SettingsStore.putString(KEY_CARDS, nextJson)) return null
         return wrong
     }
 
     /** 攻克错题：归档错题卡（不再出现在错题列表和待复习统计中）。 */
     suspend fun resolveMistake(cardId: String, now: Long = System.currentTimeMillis()): ReviewCard? {
-        val prevJson = StorageService.getString(KEY_CARDS, "")
+        val prevJson = SettingsStore.getString(KEY_CARDS, "")
         val stored = withContext(Dispatchers.Default) { parseAll(prevJson) }.toMutableList()
         val target = stored.firstOrNull { it.id == cardId && it.kind == CardKind.WRONG } ?: return null
         target.resolved = true
         target.lastWrongAt = if (target.lastWrongAt > 0) target.lastWrongAt else now
         val nextJson = withContext(Dispatchers.Default) { toJsonString(stored) }
-        if (!StorageService.putStringChecked(KEY_CARDS, nextJson)) return null
+        if (!SettingsStore.putString(KEY_CARDS, nextJson)) return null
         return target
     }
 
@@ -191,58 +184,51 @@ object ReviewCardStore {
         if (wrongId.startsWith("wrong-")) "card-" + wrongId.removePrefix("wrong-") else "card-$wrongId"
 
     fun parseAll(json: String): List<ReviewCard> {
+        if (json.isBlank()) return emptyList()
+        val arr = parseJsonArray(json) ?: return emptyList()
         val result = ArrayList<ReviewCard>()
-        if (json.isBlank()) return result
-        try {
-            val arr = JSONArray(json)
-            for (i in 0 until arr.length()) {
-                val o = arr.optJSONObject(i) ?: continue
-                val id = o.optString("id", "")
-                val question = o.optString("question", "")
-                val answer = o.optString("answer", "")
-                if (id.isEmpty()) continue
-                val card = ReviewCard(
-                    id = id,
-                    question = question,
-                    answer = answer,
-                    sourceNoteId = o.optString("sourceNoteId", ""),
-                    sourceRef = o.optString("sourceRef", "")
-                )
-                card.kind = if (o.optString("kind", CardKind.REVIEW.value) == CardKind.WRONG.value) CardKind.WRONG else CardKind.REVIEW
-                card.questionType = o.optString("questionType", "")
-                card.errorReason = o.optString("errorReason", "")
-                card.wrongCount = o.optInt("wrongCount", 0).coerceAtLeast(0)
-                card.resolved = o.optBoolean("resolved", false)
-                card.contentHash = o.optString("contentHash", "")
-                card.createdAt = o.optLong("createdAt", 0L)
-                card.lastWrongAt = o.optLong("lastWrongAt", 0L)
-                result.add(card)
-            }
-        } catch (e: Exception) {
-            return emptyList()
+        for (o in arr.objects()) {
+            val id = o.string("id")
+            val question = o.string("question")
+            val answer = o.string("answer")
+            if (id.isEmpty()) continue
+            val card = ReviewCard(
+                id = id,
+                question = question,
+                answer = answer,
+                sourceNoteId = o.string("sourceNoteId"),
+                sourceRef = o.string("sourceRef")
+            )
+            card.kind = if (o.string("kind", CardKind.REVIEW.value) == CardKind.WRONG.value) CardKind.WRONG else CardKind.REVIEW
+            card.questionType = o.string("questionType")
+            card.errorReason = o.string("errorReason")
+            card.wrongCount = o.int("wrongCount", 0).coerceAtLeast(0)
+            card.resolved = o.boolean("resolved", false)
+            card.contentHash = o.string("contentHash")
+            card.createdAt = o.long("createdAt", 0L)
+            card.lastWrongAt = o.long("lastWrongAt", 0L)
+            result.add(card)
         }
         return result
     }
 
-    fun toJsonString(cards: List<ReviewCard>): String {
-        val arr = JSONArray()
+    fun toJsonString(cards: List<ReviewCard>): String = buildJsonArray {
         for (c in cards) {
-            val o = JSONObject()
-            o.put("id", c.id)
-            o.put("kind", c.kind.value)
-            o.put("question", c.question)
-            o.put("answer", c.answer)
-            o.put("sourceNoteId", c.sourceNoteId)
-            o.put("sourceRef", c.sourceRef)
-            o.put("questionType", c.questionType)
-            o.put("errorReason", c.errorReason)
-            o.put("wrongCount", c.wrongCount)
-            o.put("resolved", c.resolved)
-            o.put("contentHash", c.contentHash)
-            o.put("createdAt", c.createdAt)
-            o.put("lastWrongAt", c.lastWrongAt)
-            arr.put(o)
+            add(buildJsonObject {
+                put("id", c.id)
+                put("kind", c.kind.value)
+                put("question", c.question)
+                put("answer", c.answer)
+                put("sourceNoteId", c.sourceNoteId)
+                put("sourceRef", c.sourceRef)
+                put("questionType", c.questionType)
+                put("errorReason", c.errorReason)
+                put("wrongCount", c.wrongCount)
+                put("resolved", c.resolved)
+                put("contentHash", c.contentHash)
+                put("createdAt", c.createdAt)
+                put("lastWrongAt", c.lastWrongAt)
+            })
         }
-        return arr.toString()
-    }
+    }.toString()
 }

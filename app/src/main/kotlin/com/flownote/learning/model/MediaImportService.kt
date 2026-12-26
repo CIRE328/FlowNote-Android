@@ -3,6 +3,7 @@ package com.flownote.learning.model
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMetadataRetriever
+import com.flownote.learning.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -41,7 +42,7 @@ object MediaImportService {
         try {
             val file = File(sandboxPath)
             if (!file.exists()) {
-                return@withContext MediaMetadataResult(false, message = t("元数据提取失败：") + t("文件为空或读取失败"))
+                return@withContext MediaMetadataResult(false, message = t(R.string.mediaimport_metadata_extraction_failed) + t(R.string.cloudllm_file_is_empty_or_could_not_be_read))
             }
             retriever = MediaMetadataRetriever()
             retriever.setDataSource(sandboxPath)
@@ -75,10 +76,10 @@ object MediaImportService {
                 trackCount = trackCount,
                 hasAudio = hasAudio,
                 hasVideo = hasVideo,
-                message = t("元数据提取成功")
+                message = t(R.string.mediaimport_metadata_extracted)
             )
         } catch (e: Exception) {
-            MediaMetadataResult(false, message = t("元数据提取失败：") + (e.message ?: ""))
+            MediaMetadataResult(false, message = t(R.string.mediaimport_metadata_extraction_failed) + (e.message ?: ""))
         } finally {
             try {
                 retriever?.release()
@@ -102,8 +103,8 @@ object MediaImportService {
         return OfflineTranscribeResult(
             ok = false,
             text = "",
-            source = t("导入音频 · 端侧离线转写"),
-            error = t("当前设备不支持端侧离线文件转写，请使用在线大模型转写"),
+            source = t(R.string.mediaimport_import_audio_on_device_offline_transcrip),
+            error = t(R.string.mediaimport_on_device_offline_file_transcription_is),
             slices = 0,
             durationMs = System.currentTimeMillis() - started,
             cancelled = false
@@ -112,12 +113,12 @@ object MediaImportService {
 
     fun summarize(m: MediaMetadataResult, fileName: String): String {
         val lines = ArrayList<String>()
-        lines.add(t("已导入音视频：") + fileName)
-        if (m.title.isNotEmpty()) lines.add(t("标题：") + m.title)
-        if (m.duration.isNotEmpty()) lines.add(t("时长：") + m.duration)
-        if (m.mimeType.isNotEmpty()) lines.add(t("格式：") + m.mimeType)
-        if (m.sampleRate.isNotEmpty()) lines.add(t("采样率：") + m.sampleRate + " Hz")
-        if (m.trackCount.isNotEmpty()) lines.add(t("轨道数：") + m.trackCount)
+        lines.add(t(R.string.mediaimport_audio_video_imported) + fileName)
+        if (m.title.isNotEmpty()) lines.add(t(R.string.mediaimport_title) + m.title)
+        if (m.duration.isNotEmpty()) lines.add(t(R.string.mediaimport_duration) + m.duration)
+        if (m.mimeType.isNotEmpty()) lines.add(t(R.string.mediaimport_format) + m.mimeType)
+        if (m.sampleRate.isNotEmpty()) lines.add(t(R.string.mediaimport_sample_rate) + m.sampleRate + " Hz")
+        if (m.trackCount.isNotEmpty()) lines.add(t(R.string.mediaimport_tracks) + m.trackCount)
         return lines.joinToString("\n")
     }
 

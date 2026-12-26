@@ -31,18 +31,18 @@ object ColorSchemeService {
     fun normalizeMode(mode: String): String = if (mode == MODE_CUSTOM) MODE_CUSTOM else MODE_MONET
 
     suspend fun loadMode(): String {
-        val saved = StorageService.getString(KEY_COLOR_MODE, "")
+        val saved = SettingsStore.getString(KEY_COLOR_MODE, "")
         return normalizeMode(saved)
     }
 
     suspend fun loadSeed(): Int {
-        val raw = StorageService.getString(KEY_SEED_COLOR, "")
+        val raw = SettingsStore.getString(KEY_SEED_COLOR, "")
         return raw.toLongOrNull()?.toInt() ?: DEFAULT_SEED_COLOR
     }
 
     suspend fun saveMode(mode: String): Boolean =
-        StorageService.putStringChecked(KEY_COLOR_MODE, normalizeMode(mode))
+        SettingsStore.putString(KEY_COLOR_MODE, normalizeMode(mode))
 
     suspend fun saveSeed(color: Int): Boolean =
-        StorageService.putStringChecked(KEY_SEED_COLOR, (color.toLong() and 0xFFFFFFFFL).toString())
+        SettingsStore.putString(KEY_SEED_COLOR, (color.toLong() and 0xFFFFFFFFL).toString())
 }

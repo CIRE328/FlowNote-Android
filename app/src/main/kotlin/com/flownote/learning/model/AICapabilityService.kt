@@ -7,6 +7,7 @@ import android.net.Uri
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import com.flownote.learning.FlowNoteApp
+import com.flownote.learning.R
 import com.google.android.gms.tasks.Task
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
@@ -82,7 +83,7 @@ object AICapabilityService {
             val image = InputImage.fromBitmap(bitmap, 0)
             val result = client.process(image).awaitTask()
             val text = result.text ?: ""
-            OcrResult(true, text, t("识别成功"))
+            OcrResult(true, text, t(R.string.aicapability_recognition_succeeded))
         } catch (e: Throwable) {
             // 单张图片识别失败属于瞬时/输入问题，不永久禁用端侧 OCR，交由本次云端兜底
             null
@@ -92,14 +93,14 @@ object AICapabilityService {
     private suspend fun cloudFallback(imagePath: String): OcrResult {
         val config = LLMConfigService.load()
         if (!LLMConfigService.ready(config)) {
-            return OcrResult(false, "", t("端侧 OCR 不可用：") + t("当前设备不支持端侧文字识别"))
+            return OcrResult(false, "", t(R.string.aicapability_on_device_ocr_unavailable) + t(R.string.aicapability_this_device_does_not_support_on_device_t))
         }
         val result = CloudLLMService.recognizeImageWithCloud(imagePath, config)
         if (result.ok && result.content.isNotBlank()) {
-            return OcrResult(true, result.content, t("识别成功"))
+            return OcrResult(true, result.content, t(R.string.aicapability_recognition_succeeded))
         }
-        val err = if (result.error.isNotEmpty()) result.error else t("当前设备不支持端侧文字识别")
-        return OcrResult(false, "", t("端侧 OCR 不可用：") + err)
+        val err = if (result.error.isNotEmpty()) result.error else t(R.string.aicapability_this_device_does_not_support_on_device_t)
+        return OcrResult(false, "", t(R.string.aicapability_on_device_ocr_unavailable) + err)
     }
 
     /** 识别图片（uri 来自相机拍照 / 相册选图）中的文字：优先 ML Kit 端侧离线 OCR，不可用时走在线视觉大模型。 */
@@ -107,7 +108,7 @@ object AICapabilityService {
         val path = localPath(uri)
         val file = File(path)
         if (!file.exists()) {
-            return@withContext OcrResult(false, "", t("端侧 OCR 不可用：") + t("读取文件失败"))
+            return@withContext OcrResult(false, "", t(R.string.aicapability_on_device_ocr_unavailable) + t(R.string.aicapability_failed_to_read_file))
         }
         val bitmap = loadDownsampledBitmap(path)
         if (bitmap != null) {
@@ -131,7 +132,7 @@ object AICapabilityService {
             tmp.delete()
             result
         } catch (e: Throwable) {
-            OcrResult(false, "", t("端侧 OCR 不可用：") + t("当前设备不支持端侧文字识别"))
+            OcrResult(false, "", t(R.string.aicapability_on_device_ocr_unavailable) + t(R.string.aicapability_this_device_does_not_support_on_device_t))
         }
     }
 }
@@ -198,13 +199,13 @@ class TtsReader {
                             @Deprecated("Deprecated in Java")
                             override fun onError(utteranceId: String?) {
                                 if (utteranceId != null && utteranceId == currentRequestId) {
-                                    resolvePending(TtsState.ERROR, t("语音朗读失败"))
+                                    resolvePending(TtsState.ERROR, t(R.string.aicapability_tts_failed))
                                 }
                             }
 
                             override fun onError(utteranceId: String?, errorCode: Int) {
                                 if (utteranceId != null && utteranceId == currentRequestId) {
-                                    resolvePending(TtsState.ERROR, t("语音朗读出错（") + errorCode.toString() + "）")
+                                    resolvePending(TtsState.ERROR, t(R.string.aicapability_tts_error) + errorCode.toString() + "）")
                                 }
                             }
 
@@ -287,10 +288,10 @@ class TtsReader {
         applyLanguage(tts, text)
         val res = tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, requestId)
         if (res == TextToSpeech.ERROR) {
-            resolvePending(TtsState.ERROR, t("语音朗读启动失败"))
+            resolvePending(TtsState.ERROR, t(R.string.aicapability_failed_to_start_tts))
         }
         return withTimeoutOrNull(120000) { deferred.await() }
-            ?: ChunkOutcome(TtsState.ERROR, t("语音朗读超时"))
+            ?: ChunkOutcome(TtsState.ERROR, t(R.string.aicapability_tts_timed_out))
     }
 
     private suspend fun runQueue(tts: TextToSpeech, chunks: List<String>, gen: Int): Boolean {
@@ -330,7 +331,7 @@ class TtsReader {
         val tts = ensureEngine()
         if (token != sessionToken) return false
         if (tts == null) {
-            emit(TtsState.ERROR, t("当前设备不支持端侧语音朗读"))
+            emit(TtsState.ERROR, t(R.string.aicapability_this_device_does_not_support_on_device_t_2))
             return false
         }
         val chunks = splitChunks(text)
@@ -352,7 +353,7 @@ class TtsReader {
         val tts = ensureEngine()
         if (token != sessionToken) return false
         if (tts == null) {
-            emit(TtsState.ERROR, t("当前设备不支持端侧语音朗读"))
+            emit(TtsState.ERROR, t(R.string.aicapability_this_device_does_not_support_on_device_t_2))
             return false
         }
         val chunks = splitChunks(text)
@@ -541,7 +542,7 @@ class AudioFilePlayer {
         paused = false
         val path = uri.removePrefix("file://")
         if (path.isEmpty()) {
-            onState("error", t("音频文件不存在"))
+            onState("error", t(R.string.aicapability_audio_file_does_not_exist))
             return false
         }
         val fail = { message: String ->
@@ -557,7 +558,7 @@ class AudioFilePlayer {
         return try {
             val file = File(path)
             if (!file.exists() || file.length() <= 0) {
-                fail(t("音频文件为空或已失效"))
+                fail(t(R.string.aicapability_audio_file_is_empty_or_expired))
                 return false
             }
             val mp = MediaPlayer()
@@ -569,7 +570,7 @@ class AudioFilePlayer {
                 try {
                     it.start()
                 } catch (e: Throwable) {
-                    fail(t("音频播放失败"))
+                    fail(t(R.string.aicapability_audio_playback_failed))
                 }
             }
             mp.setOnCompletionListener {
@@ -582,14 +583,14 @@ class AudioFilePlayer {
                 cb?.invoke("completed", "")
             }
             mp.setOnErrorListener { _, _, _ ->
-                if (gen == generation && player === mp) fail(t("音频播放失败，文件可能已失效"))
+                if (gen == generation && player === mp) fail(t(R.string.aicapability_audio_playback_failed_the_file_may_have))
                 true
             }
             mp.prepareAsync()
             true
         } catch (e: Throwable) {
-            val msg = e.message?.takeIf { it.isNotEmpty() } ?: t("无法读取音频文件")
-            fail(t("音频播放失败：") + msg)
+            val msg = e.message?.takeIf { it.isNotEmpty() } ?: t(R.string.aicapability_unable_to_read_audio_file)
+            fail(t(R.string.aicapability_audio_playback_failed_2) + msg)
             false
         }
     }

@@ -15,6 +15,7 @@ import android.net.wifi.p2p.WifiP2pManager
 import android.os.Build
 import android.os.Looper
 import androidx.core.content.ContextCompat
+import com.flownote.learning.R
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -143,22 +144,22 @@ object WifiDirectRelayChannel {
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         val mgr = manager(appContext)
-            ?: return@withContext RelayChannelResult(false, t("当前设备不支持 Wi-Fi 直连"))
+            ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
         if (!appContext.packageManager.hasSystemFeature(FEATURE_WIFI_DIRECT)) {
-            return@withContext RelayChannelResult(false, t("当前设备不支持 Wi-Fi 直连"))
+            return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
         }
         if (!isWifiEnabled(appContext)) {
-            return@withContext RelayChannelResult(false, t("Wi-Fi 未开启，请先连接同一 Wi-Fi 或开启热点"))
+            return@withContext RelayChannelResult(false, t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
         }
         if (!hasPermission(appContext)) {
-            return@withContext RelayChannelResult(false, t("未获得附近设备权限"))
+            return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_nearby_devices_permission_not_granted))
         }
         var channel: WifiP2pManager.Channel? = null
         var receiver: BroadcastReceiver? = null
         var server: ServerSocket? = null
         try {
             channel = mgr.initialize(appContext, Looper.getMainLooper(), null)
-                ?: return@withContext RelayChannelResult(false, t("Wi-Fi 直连初始化失败"))
+                ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_initialization_failed))
             val ch = channel
             server = ServerSocket().apply {
                 reuseAddress = true
@@ -194,7 +195,7 @@ object WifiDirectRelayChannel {
                 }
                 delay(400)
             }
-            onStatus(t("正在创建 Wi-Fi 直连群组…"))
+            onStatus(t(R.string.wifidirectrelay_creating_wi_fi_direct_group))
             var created = false
             val retryDelays = longArrayOf(600L, 1200L, 2000L)
             for (attempt in 0..retryDelays.size) {
@@ -215,20 +216,20 @@ object WifiDirectRelayChannel {
                 }
             }
             if (!created) {
-                return@withContext RelayChannelResult(false, t("创建 Wi-Fi 直连群组失败"))
+                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_failed_to_create_wi_fi_direct_group))
             }
-            onStatus(t("Wi-Fi 直连已开启：请在对端设备选择本机发送"))
+            onStatus(t(R.string.wifidirectrelay_wi_fi_direct_ready_select_this_device_on))
             val info = withTimeoutOrNull(timeoutMs) { connected.await() }
             if (info == null) {
-                return@withContext RelayChannelResult(false, t("等待 Wi-Fi 直连设备超时"))
+                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_timed_out_waiting_for_a_wi_fi_direct_dev))
             }
-            onStatus(t("已有设备加入，正在接收接力包…"))
+            onStatus(t(R.string.wifidirectrelay_a_device_joined_receiving_relay_package))
             val socket: Socket = try {
                 server.accept()
             } catch (e: SocketTimeoutException) {
-                return@withContext RelayChannelResult(false, t("等待 Wi-Fi 直连数据超时"))
+                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_timed_out_waiting_for_wi_fi_direct_data))
             } catch (e: Exception) {
-                return@withContext RelayChannelResult(false, t("Wi-Fi 直连接收已取消或失败：") + (e.message ?: ""))
+                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed) + (e.message ?: ""))
             }
             socket.use { s ->
                 s.soTimeout = 15000
@@ -239,7 +240,7 @@ object WifiDirectRelayChannel {
                         s.getOutputStream().flush()
                     } catch (e: Exception) {
                     }
-                    return@use RelayChannelResult(false, t("接力数据接收不完整或格式异常"), peer = s.inetAddress?.hostAddress ?: "")
+                    return@use RelayChannelResult(false, t(R.string.relaychannel_relay_data_was_incomplete_or_malformed), peer = s.inetAddress?.hostAddress ?: "")
                 }
                 try {
                     s.getOutputStream().write("OK\n".toByteArray(Charsets.UTF_8))
@@ -247,12 +248,12 @@ object WifiDirectRelayChannel {
                 } catch (e: Exception) {
                 }
                 val peer = s.inetAddress?.hostAddress ?: ""
-                RelayChannelResult(true, t("已通过 Wi-Fi 直连接收接力包"), payload = payload, peer = peer)
+                RelayChannelResult(true, t(R.string.wifidirectrelay_relay_package_received_via_wi_fi_direct), payload = payload, peer = peer)
             }
         } catch (e: SecurityException) {
-            RelayChannelResult(false, t("未获得附近设备权限"))
+            RelayChannelResult(false, t(R.string.wifidirectrelay_nearby_devices_permission_not_granted))
         } catch (e: Exception) {
-            RelayChannelResult(false, t("Wi-Fi 直连接收失败：") + (e.message ?: ""))
+            RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_receive_failed) + (e.message ?: ""))
         } finally {
             try {
                 if (receiver != null) appContext.unregisterReceiver(receiver)
@@ -329,21 +330,21 @@ object WifiDirectRelayChannel {
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         val mgr = manager(appContext)
-            ?: return@withContext RelayChannelResult(false, t("当前设备不支持 Wi-Fi 直连"))
+            ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
         if (!appContext.packageManager.hasSystemFeature(FEATURE_WIFI_DIRECT)) {
-            return@withContext RelayChannelResult(false, t("当前设备不支持 Wi-Fi 直连"))
+            return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
         }
         if (!isWifiEnabled(appContext)) {
-            return@withContext RelayChannelResult(false, t("Wi-Fi 未开启，请先连接同一 Wi-Fi 或开启热点"))
+            return@withContext RelayChannelResult(false, t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
         }
         if (!hasPermission(appContext)) {
-            return@withContext RelayChannelResult(false, t("未获得附近设备权限"))
+            return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_nearby_devices_permission_not_granted))
         }
         var channel: WifiP2pManager.Channel? = null
         var receiver: BroadcastReceiver? = null
         try {
             channel = mgr.initialize(appContext, Looper.getMainLooper(), null)
-                ?: return@withContext RelayChannelResult(false, t("Wi-Fi 直连初始化失败"))
+                ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_initialization_failed))
             val ch = channel
             val connected = CompletableDeferred<WifiP2pInfo>()
             val rcv = object : BroadcastReceiver() {
@@ -382,15 +383,15 @@ object WifiDirectRelayChannel {
                 }
             } ?: false
             if (!connectOk) {
-                return@withContext RelayChannelResult(false, t("发起 Wi-Fi 直连失败，请确认对端已开启接收"))
+                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_failed_to_connect_via_wi_fi_direct_make))
             }
             val info = withTimeoutOrNull(timeoutMs) { connected.await() }
-                ?: return@withContext RelayChannelResult(false, t("等待 Wi-Fi 直连建立超时"))
+                ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_timed_out_establishing_wi_fi_direct_conn))
             if (info.isGroupOwner) {
-                return@withContext RelayChannelResult(false, t("本机成为 Wi-Fi 直连群主，无法作为发送端，请在对端设备发起接收"))
+                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_this_device_became_the_wi_fi_direct_grou))
             }
             val host = info.groupOwnerAddress?.hostAddress
-                ?: return@withContext RelayChannelResult(false, t("无法获取 Wi-Fi 直连主机地址"))
+                ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_unable_to_get_wi_fi_direct_host_address))
             Socket().use { socket ->
                 socket.connect(InetSocketAddress(host, PORT), 15000)
                 socket.soTimeout = 15000
@@ -400,15 +401,15 @@ object WifiDirectRelayChannel {
                 } ?: ""
                 val name = peerName.ifEmpty { peerAddress }
                 if (ack == "OK") {
-                    RelayChannelResult(true, t("已通过 Wi-Fi 直连发送"), peer = name)
+                    RelayChannelResult(true, t(R.string.wifidirectrelay_sent_via_wi_fi_direct), peer = name)
                 } else {
-                    RelayChannelResult(false, t("Wi-Fi 直连发送失败：") + t("对端未确认接收"), peer = name)
+                    RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_send_failed) + t(R.string.relaychannel_peer_did_not_confirm_receipt), peer = name)
                 }
             }
         } catch (e: SecurityException) {
-            RelayChannelResult(false, t("未获得附近设备权限"))
+            RelayChannelResult(false, t(R.string.wifidirectrelay_nearby_devices_permission_not_granted))
         } catch (e: Exception) {
-            RelayChannelResult(false, t("Wi-Fi 直连发送失败：") + (e.message ?: ""))
+            RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_send_failed) + (e.message ?: ""))
         } finally {
             try {
                 if (receiver != null) appContext.unregisterReceiver(receiver)
