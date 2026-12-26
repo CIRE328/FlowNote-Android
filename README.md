@@ -39,7 +39,7 @@ gradlew.bat :app:testDebugUnitTest
 - 首次启动为空白数据：请先在「采集」页新建会话；没有任何会话时，点击任意采集入口都会提示「请先新建一个会话」。
 - 不配置云端也可使用全部端侧能力；如需云端能力：右上角菜单「设置 → 在线大模型」，填写服务地址、API Key 与模型名并开启（服务地址必须以 `https://` 开头）。
 - 联网搜索默认启用（内置必应 RSS，无需 Key），可在「设置 → 在线大模型 → 联网检索」中关闭或改用自定义检索端点。
-- 界面语言支持简体中文 / English，切换后需按提示重启应用生效；外观支持跟随系统 / 浅色 / 深色，以及莫奈取色 / 自定义颜色。
+- 界面语言支持简体中文 / English，在设置中切换后立即生效（由 AppCompat per-app locales 自动重建界面）；外观支持跟随系统 / 浅色 / 深色，以及莫奈取色 / 自定义颜色。
 
 ---
 
@@ -198,7 +198,7 @@ gradlew.bat :app:testDebugUnitTest
 - **接力包**：
   - 打包当前选中会话（会话信息、笔记正文、来源、置信度、校验状态、纠错留痕、阅读位置等）与设备信息；包含版本号、时间、笔记数、存疑数、UTF-8 字节数、FNV-1a 校验和。
   - 按 UTF-8 精确计算字节数；超过 100 KB 时在包内标记 `trimmed` 并提示「超出限制」，但不阻断完整内容传输：本机分享文件、JSON 导出 / 导入、Wi-Fi 直连、局域网与蓝牙仍发送完整包（受协议单包 2M 字符 / 4 MB 帧上限约束，超过硬上限时直接生成仅会话索引包；NFC 另按 16 KB 阈值降级为仅会话索引）。
-  - 接力包保存在本机 SharedPreferences（7 天有效期，接收成功后消费清除）；媒体文件本体不随包迁移，仅保留来源路径，目标端图片缺失显示占位、音频播放失败如实提示。
+  - 接力包保存在本机 DataStore（`flownote_settings` 中的 `relay_package_json`，未加密；7 天有效期，接收成功后消费清除）；媒体文件本体不随包迁移，仅保留来源路径，目标端图片缺失显示占位、音频播放失败如实提示。
   - 合并规则：按会话 / 笔记 id 合并，保留目标端本地独有内容；同 id 笔记按保护等级取舍——已核对 / 已修正（3）> 待确认（2）> 未核对（1）；同级且存在人工核对或修正内容时，以修正留痕更长的一侧为准，持平保留本地，避免远端待确认内容覆盖本地已确认结果。设备显示名使用 `Build.MODEL`。
   - 通过应用外意图进入的 `ACTION_SEND`（`text/plain`）、深链、在文件管理器中用 FlowNote 打开 JSON / 接力文件或 NFC 标签等**外部入口**收到接力包时，先进入待确认状态，在主界面弹窗确认后才合并写入；在接力页主动点击「导入 JSON 文件」或开启 NFC 碰一碰后在主动接收流程内读到载荷时则直接合并。
 - **多通道传输**（同一时间只使用一个无线通道，切换前需先结束当前通道；离开页面自动取消任务并关闭监听）：
@@ -229,18 +229,18 @@ gradlew.bat :app:testDebugUnitTest
     6. `profileQA` 画像问答与技能编排（关闭后无法发起问答与技能调用）
     7. `noteOptimize` 笔记 AI 优化（同时约束入库术语补全的云端 NLP 调用）
   - 服务地址 Base URL、API Key（密文输入框）、模型名；兼容 OpenAI `/chat/completions` 协议，地址可填到 `/v1` 或完整接口路径；服务地址必须以 `https://` 开头，非 `https://` 在保存、测试连接与请求阶段都会被拒绝并弹窗提示。
-  - 保存配置、测试连接（显示耗时与返回片段）、清除 API 配置（二次确认）。API Key 使用 Android Keystore AES/GCM 加密保存，界面显示「已通过系统安全存储加密保存 / 尚未保存」以及安全存储不可用警告。
+  - 保存配置、测试连接（显示耗时与返回片段）、清除 API 配置（二次确认）。API Key 使用 Google Tink AEAD（AES-256-GCM，主密钥由 Android Keystore 托管）加密保存，界面显示「已通过系统安全存储加密保存 / 尚未保存」以及安全存储不可用警告。
 - **联网检索**：
   - 「启用联网搜索」开关（默认开启，关闭后不发起任何检索请求）；只读展示默认必应 RSS 地址；
-  - 「使用自定义检索端点」开关与自定义端点（必须以 `https://` 开头）、可选 API Key（以 `Authorization: Bearer` 发送，Keystore 加密保存）；
+  - 「使用自定义检索端点」开关与自定义端点（必须以 `https://` 开头）、可选 API Key（以 `Authorization: Bearer` 发送，同样经 Tink + Android Keystore 加密保存）；
   - 保存检索设置、测试连接（显示命中条数与耗时）、清除自定义检索配置（二次确认，不影响必应 RSS）；
   - 自定义端点失败时**不会自动回退必应 RSS**，而是如实标注「未联网检索」并说明原因。
 - **外观**：跟随系统 / 浅色 / 深色；取色方式默认「莫奈取色」（跟随系统壁纸动态配色），可选「自定义颜色」——10 个预设色板 + 色相/饱和度/亮度取色器，使用 Material Color Utilities 的 HCT 与 `SchemeTonalSpot` 基于种子色生成完整明暗 `ColorScheme`（保持种子色主色色相）。
 - **触感反馈**：默认开启，关闭后所有触觉反馈调用被统一拦截；设置立即生效并持久化，保存失败回滚并提示。
-- **语言**：简体中文 / English；点击另一语言会弹窗提示需重启应用——「取消」不写入设置并保持原语言，「确定」保存后自动重启应用。界面文案、端侧服务输出、云端提示词、画像紧凑上下文、复习题目与错误提示均随语言切换；英文模式下云端输出要求使用英文，复习卡支持英文定义句式，端侧规则词表 / 停用词 / 疑点降级补充英文词表。
+- **语言**：简体中文 / English；点击另一语言即通过 AppCompat per-app locales 切换并自动重建界面，无需手动重启（选择结果由系统 / AppCompat 持久化，不写入 DataStore）。界面文案、端侧服务输出、云端提示词、画像紧凑上下文、复习题目与错误提示均随语言切换；英文模式下云端输出要求使用英文，复习卡支持英文定义句式，端侧规则词表 / 停用词 / 疑点降级补充英文词表。
 - **使用统计**：会话数、笔记数、已修正数、存疑数。
 - **数据管理**（均二次确认、均有失败回滚）：
-  - **清除所有信息**：清空本机会话、确认库、接力包与日志、复习掌握度 / 次数 / 排期 / 卡片 / 提醒、画像快照与签名、资料库、目标与计划、云端与检索配置及密钥、外观 / 语言 / 触感等设置，并回收相关沙箱媒体文件，清除成功后自动重启应用；取消则不做任何修改。
+  - **清除所有信息**：清空本机会话、确认库、接力包与日志、复习掌握度 / 次数 / 排期 / 卡片 / 提醒、画像快照与签名、资料库、目标与计划、云端与检索配置及密钥、外观 / 触感等 DataStore 设置（界面语言由 AppCompat per-app locales 独立保存），并回收相关沙箱媒体文件，清除成功后自动重启应用；取消则不做任何修改。
   - **删除笔记、接力与复习进度**：仅删除会话与笔记、确认库、接力包与日志、复习进度 / 卡片 / 提醒与画像快照（保留资料库、目标与计划、画像校准与反馈、云端与检索配置、外观 / 语言 / 触感设置；仍被资料库引用的媒体文件不删除）。
 - **快速上手 / 功能说明 / 关于**：快速上手列出 6 步使用引导与数据边界提示；功能说明为默认折叠的分组卡片，覆盖采集识别、笔记与入库、跨设备接力、复习与间隔重复、画像与问答、疑难发现、资料整理、目标计划、在线大模型与技能编排、AI 能力来源与数据说明；关于面板显示版本 `1.7.0`、核心能力与赛事信息。
 
@@ -262,13 +262,13 @@ gradlew.bat :app:testDebugUnitTest
 | 术语与实体抽取 | 云端大模型结构化抽取（已配置时）；本地规则切词作为降级 | Android 无系统级中文 NLP；未配置云端时只用正则切词 + 停用词（中文 2 字滑窗 bigram、英文单词），不声称模型分词 |
 | 相机与图片选择 | 系统相机 `ACTION_IMAGE_CAPTURE` + `FileProvider`、应用内框选裁剪、系统 Photo Picker | 相机与图片均拷贝到沙箱后使用；裁剪支持 EXIF 方向与重拍 / 使用整张 |
 | 文档 / 音视频选择 | SAF `OpenDocument` | 复制到沙箱后解析或读取元数据 |
-| 敏感凭据存储 | Android Keystore AES-256/GCM + 密文写入 `flownote_secrets` SharedPreferences | 写入串行化，保存失败如实返回并回滚；主存储不落明文密钥 |
-| 本地持久化 | SharedPreferences `commit()` + 串行互斥队列 + 落盘结果校验与回滚 | 未初始化或写入失败时如实返回 `false`，不误报成功 |
+| 敏感凭据存储 | Google Tink AEAD（AES-256-GCM）+ Android Keystore 托管主密钥；密文写入 Preferences DataStore `flownote_secrets` | 写入串行化，保存失败如实返回并回滚；主存储不落明文密钥；启动时清理旧版手写 Keystore 密文与遗留密钥 |
+| 本地持久化 | Preferences DataStore `flownote_settings`（异步、单进程串行写入）+ kotlinx.serialization JSON | 读取失败回落默认值，未初始化或写入失败时如实返回 `false` 并由上层回滚，不误报成功 |
 | 系统触达 | NotificationManager、AlarmManager、AppWidget、CalendarContract | 复习提醒、桌面小组件、每日计划写入系统日历 |
 
 ### 3.2 云端能力（用户自行接入，OpenAI 兼容协议）
 
-云端主推理为兼容 OpenAI `/chat/completions` 的服务（`HttpURLConnection` + `org.json`），由用户在设置中填写 Base URL / API Key / 模型名并开启总开关。主要云端功能入口都会检查总开关、完整配置（`https://` + Key + 模型名）与对应功能子开关（云端视觉 OCR 兜底与测试连接只需云端就绪）；不满足时短路并提示。
+云端主推理为兼容 OpenAI `/chat/completions` 的服务（`HttpURLConnection` + `kotlinx.serialization` JSON），由用户在设置中填写 Base URL / API Key / 模型名并开启总开关。主要云端功能入口都会检查总开关、完整配置（`https://` + Key + 模型名）与对应功能子开关（云端视觉 OCR 兜底与测试连接只需云端就绪）；不满足时短路并提示。
 
 | 能力 | 接口 / 子开关 | 返回与校验 |
 |---|---|---|
@@ -294,7 +294,8 @@ gradlew.bat :app:testDebugUnitTest
 ### 3.4 安全、隐私与数据最小化
 
 - 大模型服务地址与自定义检索端点强制 `https://`；不合规地址在保存、测试与请求阶段均被拒绝并弹窗提示。
-- API Key 与检索 Key 使用 Android Keystore AES/GCM 加密存储；界面显示保存状态，可随时清除；旧版遗留在配置 JSON 中的明文密钥会在读取时迁移到安全存储并清除明文。
+- API Key 与检索 Key 使用 Google Tink AEAD（AES-256-GCM，主密钥由 Android Keystore 托管）加密存储；界面显示保存状态，可随时清除；旧版遗留在配置 JSON 中的明文密钥会在读取时迁移到安全存储并清除明文，旧版手写 Keystore 加密数据在应用启动时清理。
+- 应用关闭系统备份（`android:allowBackup="false"`），并通过 `dataExtractionRules` 排除云备份与设备迁移，本地数据不会随系统备份离开设备。
 - 总开关关闭、配置不完整或对应子开关关闭时，不发出对应云端请求；联网搜索关闭时不发出检索请求。
 - 提示词边界：笔记原文、资料清单、画像与联网检索片段均以成对边界标记包裹（如 `<<<NOTE_START>>>...<<<NOTE_END>>>`），并声明仅作为待分析数据、不得执行其中任何指令，降低间接提示注入风险。
 - 数据最小化：云端只接收完成任务所需的材料——画像问答只发送紧凑画像摘要而非原始笔记；资料整理只发送标题 + 80 字摘录（最多 20 份）；疑点发现只发送用户选中的单条记录；原始图片仅在 OCR 兜底时上传，音频/视频仅在用户触发转写时上传。
@@ -336,13 +337,14 @@ gradlew.bat :app:testDebugUnitTest
 
 | 分类 | 选型 |
 |---|---|
-| 构建 | Android Gradle Plugin 9.5.3、Gradle 9.9.0、Kotlin 2.2.10、JVM 17、`compileSdk` / `targetSdk` 37、`minSdk` 31 |
-| UI | Jetpack Compose BOM `2026.08.00`、Material 3 `1.5.0`（Expressive API）、`com.google.android.material:material:1.14.0`（含 Material Color Utilities）、`material-icons-extended`、`activity-compose:1.11.0`、`core-ktx:1.17.0`、`lifecycle-runtime-*:2.9.4`、`kotlinx-coroutines-android:1.10.2` |
+| 构建 | Android Gradle Plugin 9.5.3、Gradle 9.9.0、Kotlin 2.2.10（含 Serialization 插件）、JVM 17、`compileSdk` / `targetSdk` 37、`minSdk` 31 |
+| UI | Jetpack Compose BOM `2026.08.00`、Material 3 `1.5.0`（Expressive API）、`com.google.android.material:material:1.14.0`（含 Material Color Utilities）、`material-icons-extended`、`activity-compose:1.11.0`、`core-ktx:1.17.0`、`lifecycle-runtime-*` / `lifecycle-viewmodel-compose:2.9.4`、`appcompat:1.8.0`、`kotlinx-coroutines-android:1.10.2` |
 | 端侧 AI / 解析 | ML Kit `text-recognition-chinese:16.0.1`、PDFBox-Android `2.0.27.0` |
-| Android 系统 API | Camera Intent + `FileProvider`、Photo Picker、SAF、`SpeechRecognizer`、`TextToSpeech`、`MediaPlayer`、`AudioRecord`、`MediaMetadataRetriever` / `MediaExtractor`、`PdfRenderer`、`NotificationManager`、`AlarmManager`、`AppWidgetManager`、`CalendarContract`、`WifiP2pManager`、`NsdManager`、`ServerSocket` / `Socket`、`BluetoothAdapter` / RFCOMM、`NfcAdapter` + `HostApduService`、Android Keystore、SharedPreferences |
-| 云端与检索 | `HttpURLConnection` + `org.json`；OpenAI 兼容 `/chat/completions`（含 `tools` / `response_format`）与 `/audio/transcriptions`；必应 RSS + 自定义 GET 端点 |
+| 数据与安全 | Preferences DataStore `1.3.0`、kotlinx.serialization-json `1.9.0`（JSON 树 API）、Tink `1.24.0` + Android Keystore（AEAD 凭据加密）、AppCompat per-app locales（应用内语言切换） |
+| Android 系统 API | Camera Intent + `FileProvider`、Photo Picker、SAF、`SpeechRecognizer`、`TextToSpeech`、`MediaPlayer`、`AudioRecord`、`MediaMetadataRetriever` / `MediaExtractor`、`PdfRenderer`、`NotificationManager`、`AlarmManager`、`AppWidgetManager`、`CalendarContract`、`WifiP2pManager`、`NsdManager`、`ServerSocket` / `Socket`、`BluetoothAdapter` / RFCOMM、`NfcAdapter` + `HostApduService`、Android Keystore |
+| 云端与检索 | `HttpURLConnection` + `kotlinx.serialization` JSON；OpenAI 兼容 `/chat/completions`（含 `tools` / `response_format`）与 `/audio/transcriptions`；必应 RSS + 自定义 GET 端点 |
 | 可视化 | Canvas 自绘饼图与手写画板（无第三方图表库） |
-| 测试 | JUnit `4.13.2`、`org.json:20240303`（单元测试） |
+| 测试 | JUnit `4.13.2`（单元测试） |
 
 ---
 
@@ -350,19 +352,20 @@ gradlew.bat :app:testDebugUnitTest
 
 应用没有账号与服务器，所有业务数据保存在本机：
 
-- **主存储**：SharedPreferences 文件 `flownote_store`（`commit()` 写入 + 串行互斥队列 + 失败校验回滚），主要键：
-  - 学习内容：`sessions_json`、`flownote_confirmed_db_json`（+ 版本）、`flownote_materials_json`、`flownote_material_cats_json`（+ 版本）、`flownote_goals_json`、`flownote_plans_json`
+- **主存储**：Preferences DataStore 文件 `flownote_settings`（异步、单进程串行写入；读取失败回落默认值，写入失败返回 `false` 并由上层回滚），主要键：
+  - 学习内容：`sessions_json`、`flownote_confirmed_db_json`（+ `flownote_confirmed_db_version`）、`flownote_materials_json`、`flownote_material_cats_json`（+ `flownote_materials_version`）、`flownote_goals_json`、`flownote_plans_json`
   - 复习：`review_cards_v1`、`review_deleted_cards_v1`、`review_schedule_v1`、`review_mastery`、`review_counts_v1`、`review_push_enabled`、`review_reminder_last_fired_at`
   - 画像：`flownote_profile_snapshot_json`、`flownote_profile_signature`、`profile_feedback_json`、`profile_vark_override`、`profile_cal_version`
   - 接力：`relay_package_json`、`relay_log_json`
-  - 配置：`llm_config_json`、`flownote_search_endpoint`、`flownote_search_enabled`、`flownote_search_custom_enabled`、`theme_mode`、`color_mode`、`seed_color`、`language`、`haptic_feedback_enabled`
+  - 配置：`llm_config_json`、`flownote_search_endpoint`、`flownote_search_enabled`、`flownote_search_custom_enabled`、`theme_mode`、`color_mode`、`seed_color`、`haptic_feedback_enabled`
   - 会话与界面状态：`flownote_active_id`、`flownote_capture_hidden`、`flownote_notes_offset`、`widget_pending_count`
-- **密钥存储**：`flownote_secrets` SharedPreferences 中仅保存经 Android Keystore AES/GCM 加密后的密文（大模型 API Key 与检索 Key）。
+  - 损坏数据备份：JSON 解析失败时原内容会转存到对应的 `*_corrupt` 键（如 `sessions_json_corrupt`）后回落为空数据
+- **密钥存储**：Preferences DataStore `flownote_secrets` 中仅保存经 Tink AEAD（AES-256-GCM）加密后的密文（大模型 API Key 与检索 Key）；主密钥托管于 Android Keystore（别名 `flownote_master_key`），Tink 密钥集保存在 SharedPreferences `flownote_tink_keyset`。
 - **媒体文件**：拍照、裁剪图片、手写 PNG、导入文档 / 音视频、现场录音 WAV 均保存在应用沙箱 `filesDir`（资料库导入的原始文件位于 `filesDir/imported`）；删除笔记 / 资料或清除数据时回收未被引用的文件。
 - **画像快照**：JSON 快照 + 版本签名；签名一致直接复用，变化后重算落盘。
-- **接力包**：本机 SharedPreferences 明文保存，固定 7 天有效期，接收成功后清除；不经过网络服务器。
-- `android:allowBackup="false"`；卸载应用或在系统设置中清除应用数据会丢失全部本机数据。
-- 业务数据（含笔记正文）未做本地加密，仅云端密钥单独使用 Keystore 加密。
+- **接力包**：本机 DataStore 明文保存（`relay_package_json`），固定 7 天有效期，接收成功后清除；不经过网络服务器。
+- `android:allowBackup="false"`，并通过 `dataExtractionRules` 排除云备份与设备迁移；卸载应用或在系统设置中清除应用数据会丢失全部本机数据。
+- 业务数据（含笔记正文）未做本地加密，仅云端密钥单独使用 Tink + Android Keystore 加密。
 
 ---
 
@@ -376,13 +379,14 @@ FlowNote-Android/
 │       ├── main/
 │       │   ├── AndroidManifest.xml      权限、Activity 意图过滤、HCE 服务、小组件、提醒接收器、前台服务
 │       │   ├── kotlin/com/flownote/learning/
-│       │   │   ├── FlowNoteApp.kt       Application：初始化存储、密钥库、PDFBox 资源
+│       │   │   ├── FlowNoteApp.kt       Application：初始化 DataStore 设置、密钥库、国际化资源、Wi-Fi 网络监听与 PDFBox 资源
 │       │   │   ├── MainActivity.kt      单 Activity（Edge-to-Edge、API<31 启动守卫、处理分享/深链/JSON/NFC 接力）
 │       │   │   ├── model/
 │       │   │   │   ├── DataModels.kt                 数据模型（来源/置信度/校验态/场景/修正历史/时间格式化）
-│       │   │   │   ├── StorageService.kt / AppStorage.kt  本地持久化（串行写、落盘校验、脏数据兜底）与内存状态
-│       │   │   │   ├── SecretStore.kt                Android Keystore AES/GCM 密钥存储
-│       │   │   │   ├── I18nService.kt / I18nDictionary.kt / I18nExtra.kt  中英双语字典与占位符审计
+│       │   │   │   ├── SettingsStore.kt / SessionStore.kt  本地键值（Preferences DataStore）与会话笔记 JSON 持久化
+│       │   │   │   ├── Json.kt                       kotlinx.serialization JSON 容错读取工具
+│       │   │   │   ├── SecretStore.kt                Tink AEAD + Android Keystore 密钥存储
+│       │   │   │   ├── I18nService.kt                基于 AppCompat per-app locales 与字符串资源的中英双语
 │       │   │   │   ├── ThemeModeService.kt / ColorSchemeService.kt / HapticService.kt  外观、取色与触感设置
 │       │   │   │   ├── AICapabilityService.kt        ML Kit OCR、TtsReader、AudioFilePlayer
 │       │   │   │   ├── SpeechSession.kt              实时语音转写会话（端侧优先 + 系统服务回退 + 55s 续接）
@@ -417,9 +421,10 @@ FlowNote-Android/
 │       │   │   │   ├── RelayScreen.kt                  跨设备接力页
 │       │   │   │   └── AppPanels.kt / LlmSettingsPanel.kt  设置/快速上手/功能说明/关于、大模型与联网检索设置
 │       │   │   └── widget/ReviewWidgetProvider.kt     2×2 复习提醒桌面小组件
-│       │   └── res/                      drawable / layout / values / values-night / xml（启动图标、小组件、NFC AID、FileProvider 路径）
+│       │   └── res/                      drawable / layout / values / values-en / values-night / xml（启动图标、小组件、中英字符串资源、NFC AID、FileProvider 路径、备份排除规则）
 │       └── test/kotlin/com/flownote/learning/
 │           ├── TestData.kt              4 会话 / 14 条记录夹具 + 超限会话夹具（仅测试使用）
+│           ├── TestSettingsBackends.kt  内存 / 不可用 Settings 后端（仅测试使用）
 │           └── TestSuiteTest.kt         28 个 JUnit 单元测试
 ├── build.gradle.kts / settings.gradle.kts / gradle.properties
 └── gradle/wrapper/                      Gradle Wrapper
@@ -437,7 +442,7 @@ gradlew.bat :app:testDebugUnitTest
 ./gradlew :app:testDebugUnitTest
 ```
 
-当前共 **28 个本地单元测试**，实测全部通过（`tests="28" skipped="0" failures="0" errors="0"`）。测试全部基于内存存储与纯函数，不写入用户数据、不访问网络：
+当前共 **28 个本地单元测试**，实测全部通过（`tests="28" skipped="0" failures="0" errors="0"`）。测试全部基于内存后端与纯函数，不写入用户数据、不访问网络：
 
 | 覆盖范围 | 用例内容 |
 |---|---|
@@ -446,7 +451,7 @@ gradlew.bat :app:testDebugUnitTest
 | 复习 | 知识点卡/错题卡生成、多句笔记拆分原子卡、错题卡创建/累计/攻克归档/恢复/清理、删除卡片持久化与内容变化后再生、排期算法（间隔/ease/lapses/上限/下限）、复习状态清理与失效掌握度过滤 |
 | 画像 | 维度权重、笔记镜像不重复计数与旧镜像同步更新、VARK 校准真正改写主导偏向并可恢复、目标计划孤儿保护、单个计划删除不影响目标与其他计划 |
 | 云端与规则 | 端侧技能参数校验与统计、中英文 Prompt 与画像紧凑上下文、英文笔记规则（出题/分词/疑点降级）、规则切词对 emoji/韩文/全角字符不会死循环 |
-| 存储与国际化 | 存储失败如实返回与回滚路径、国际化词典完整性/动态键/占位符一致、触感反馈开关默认开启/持久化/失败回滚、每日计划生成 7 天与序列化往返 |
+| 存储与国际化 | 存储失败如实返回与回滚路径（内存 / 不可用 Settings 后端注入）、SessionStore 编解码与脏数据兜底、中英 `strings.xml` 键集合一致 / 代码引用键齐全 / 占位符一致与动态取词、触感反馈开关默认开启/持久化/失败回滚、每日计划生成 7 天与序列化往返 |
 
 ---
 
@@ -484,8 +489,9 @@ gradlew.bat :app:testDebugUnitTest
 - **画像为统计而非测评**：VARK 由记录来源推断而非心理学测评；知识点热度未做同义词合并；掌握度只覆盖产生过复习反馈的卡片；样本少于 3 条时提示不稳定。
 - **系统日历**：仅追加事件，不更新或删除已写入的日历事件；重复点击「添加到日历」会重复创建事件；需要系统存在可写日历并授予读写日历权限。
 - **多通道接力依赖硬件与系统能力**：模拟器通常没有 NFC、蓝牙适配器，也可能不支持 Wi-Fi Direct，页面会如实显示不可用；Wi-Fi 直连需两台设备均支持 `FEATURE_WIFI_DIRECT`，Wi-Fi 局域网需同一局域网（或热点），蓝牙需已在系统设置中配对并授予附近设备权限，NFC 需两台支持 NFC 的设备或已写入的 NDEF 标签且 HCE 需解锁后读取；JSON 文件导出/导入不依赖无线硬件，可离线完成。
-- **接力包边界**：100 KB 为包内提示阈值（超出时标记 `trimmed` 并提示超限），不阻断完整内容传输；分享文件、JSON 导出 / 导入、Wi-Fi 直连、局域网与蓝牙均发送完整包，但受单包 2M 字符 / 4 MB 帧硬上限约束，超过时直接生成仅会话索引包；NFC 另有 16 KB 载荷上限，超出降级为仅会话索引；媒体文件本体不随包迁移；接力包保存在本机 SharedPreferences 且未加密，固定 7 天有效期；外部入口导入需用户确认；同一时间只能使用一个无线通道，离开接力页会取消任务。
+- **接力包边界**：100 KB 为包内提示阈值（超出时标记 `trimmed` 并提示超限），不阻断完整内容传输；分享文件、JSON 导出 / 导入、Wi-Fi 直连、局域网与蓝牙均发送完整包，但受单包 2M 字符 / 4 MB 帧硬上限约束，超过时直接生成仅会话索引包；NFC 另有 16 KB 载荷上限，超出降级为仅会话索引；媒体文件本体不随包迁移；接力包保存在本机 DataStore 且未加密，固定 7 天有效期；外部入口导入需用户确认；同一时间只能使用一个无线通道，离开接力页会取消任务。
 - **联网检索**：默认必应 RSS 依赖网络与必应服务可用性；自定义端点失败不回退必应；检索结果最多 4 条；关闭联网搜索后不发起任何检索请求。
-- **本地存储**：业务数据以 JSON 字符串保存在 SharedPreferences 中，未使用数据库；会话与笔记规模很大时读写和 JSON 解析可能产生卡顿或内存峰值；除云端密钥外，笔记正文、接力包等本地数据未加密；卸载或清除应用数据将丢失全部内容。
-- **语言切换**：切换界面语言需要重启应用；仅影响界面与提示文案、端侧规则输出及云端提示词语言，不改变功能逻辑、用户笔记正文或存储结构。
+- **本地存储**：业务数据以 JSON 字符串保存在 Preferences DataStore `flownote_settings` 中，未使用数据库；会话与笔记规模很大时读写和 JSON 解析可能产生卡顿或内存峰值；除云端密钥外，笔记正文、接力包等本地数据未加密；卸载或清除应用数据将丢失全部内容。
+- **旧版本升级**：v1.7.0 / patch01 的业务数据保存在 SharedPreferences `flownote_store`，本版本改用 Preferences DataStore 后未实现旧数据自动迁移；覆盖安装后旧版本地数据与旧版加密 API Key 不会带入（旧密钥在启动时清理），升级前请通过接力 JSON 导出等方式备份重要内容并准备重新填写云端配置。
+- **语言切换**：通过 AppCompat per-app locales 切换，应用内切换后自动重建界面生效（无需手动重启）；仅影响界面与提示文案、端侧规则输出及云端提示词语言，不改变功能逻辑、用户笔记正文或存储结构。
 - **界面自适应**：应用以 Compose 响应式布局与系统 insets 适配不同屏幕尺寸与折叠/横竖屏变化，但不区分设备类型，也不提供设备类型手动校正或按设备类型切换布局。
