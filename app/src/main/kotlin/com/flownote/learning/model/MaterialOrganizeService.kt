@@ -33,8 +33,7 @@ object MaterialOrganizeService {
     ): OrganizeResult {
         val empty = emptyOrganizeResult()
         if (materials.isEmpty()) {
-            empty.error = t(R.string.materialorganize_the_library_is_empty_add_materials_first)
-            return empty
+            return empty.copy(error = t(R.string.materialorganize_the_library_is_empty_add_materials))
         }
         val profile = ProfileSnapshotStore.resolve(sessions)
         val dims = listOf(ProfileDim.VARK, ProfileDim.COURSE, ProfileDim.TERM, ProfileDim.SCENE, ProfileDim.MATERIAL)
@@ -42,7 +41,7 @@ object MaterialOrganizeService {
         val materialsText = describeMaterials(materials)
         val canCloud = LLMConfigService.isFeatureEnabled(config, LLM_FEATURE_MATERIAL_ORGANIZE)
         if (!canCloud) {
-            var reason = t(R.string.materialorganize_cloud_call_for_material_organizing_is_tu)
+            var reason = t(R.string.materialorganize_cloud_call_for_material_organizing)
             if (!config.enabled) reason = t(R.string.doubtdiscovery_cloud_llm_is_off)
             else if (!LLMConfigService.ready(config)) reason = t(R.string.doubtdiscovery_online_llm_is_not_configured_yet)
             return localFallback(materials, profile, citation, dims, reason, "")
@@ -51,10 +50,10 @@ object MaterialOrganizeService {
         val isCancelled = { cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey) }
         val search = WebSearchService.search(query, isCancelled)
         if (cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey)) {
-            val canceled = emptyOrganizeResult()
-            canceled.error = t(R.string.cloudllm_request_cancelled)
-            canceled.cancelled = true
-            return canceled
+            return emptyOrganizeResult().copy(
+                error = t(R.string.cloudllm_request_cancelled),
+                cancelled = true
+            )
         }
         val webContext = WebSearchService.toContext(search)
         val bundle = PromptBuilder.organize(materialsText, webContext, profile)
@@ -63,10 +62,10 @@ object MaterialOrganizeService {
             (CloudLLMService.isCancelled(cancelKey) || result.cancelled ||
                 (!result.ok && result.error == t(R.string.cloudllm_request_cancelled)))
         ) {
-            val canceled = emptyOrganizeResult()
-            canceled.error = t(R.string.cloudllm_request_cancelled)
-            canceled.cancelled = true
-            return canceled
+            return emptyOrganizeResult().copy(
+                error = t(R.string.cloudllm_request_cancelled),
+                cancelled = true
+            )
         }
         if (!result.ok) {
             return localFallback(materials, profile, citation, dims, result.error, search.reason)
@@ -75,7 +74,7 @@ object MaterialOrganizeService {
         if (!parsed.ok) {
             return localFallback(materials, profile, citation, dims, t(R.string.materialorganize_model_response_could_not_be_parsed), search.reason)
         }
-        val validCategorized = parsed.categories.count { it.name != "未分类" && it.itemIds.isNotEmpty() }
+        val validCategorized = parsed.categories.count { it.name != MaterialBuiltinCategory.UNCATEGORIZED && it.itemIds.isNotEmpty() }
         if (validCategorized == 0 && materials.isNotEmpty()) {
             return localFallback(materials, profile, citation, dims, t(R.string.materialorganize_model_response_could_not_be_parsed), search.reason)
         }
@@ -89,15 +88,15 @@ object MaterialOrganizeService {
             if (title.isNotEmpty()) knownSources[title] = title
             if (url.isNotEmpty()) knownSources[url] = if (title.isNotEmpty()) title else url
         }
-        parsed.webUsed = modelUsedWeb && search.ok && search.hits.isNotEmpty()
-        parsed.webSources = ArrayList()
-        if (parsed.webUsed) {
+        val webUsed = modelUsedWeb && search.ok && search.hits.isNotEmpty()
+        val webSources = ArrayList<String>()
+        if (webUsed) {
             for (s in modelSources) {
                 val normalized = knownSources[s]
-                if (normalized != null && !parsed.webSources.contains(normalized)) parsed.webSources.add(normalized)
+                if (normalized != null && !webSources.contains(normalized)) webSources.add(normalized)
             }
         }
-        return parsed
+        return parsed.copy(webUsed = webUsed, webSources = webSources)
     }
 
     private fun parseModelWebUsed(raw: String): Boolean =
@@ -147,20 +146,21 @@ object MaterialOrganizeService {
     }
 
     fun parse(raw: String, materials: List<MaterialItem>, citation: String, dims: List<String>): OrganizeResult {
-        val result = emptyOrganizeResult()
-        result.ok = true
-        result.source = t(R.string.doubtdiscovery_cloud_generated)
-        result.citation = citation
-        result.usedDimensions = dims
         val cleaned = cleanJson(raw)
         val payload = parseJsonObject(cleaned)
         if (payload == null) {
-            result.ok = false
-            result.degraded = true
-            result.source = t(R.string.materialorganize_on_device_keyword_clustering_extractive)
-            result.error = t(R.string.materialorganize_model_response_is_not_valid_json_fell_ba)
-            return fillUncategorized(result, materials)
+            return fillUncategorized(
+                emptyOrganizeResult().copy(
+                    ok = false,
+                    degraded = true,
+                    source = t(R.string.materialorganize_on_device_keyword_clustering_extractive),
+                    error = t(R.string.materialorganize_model_response_is_not_valid_json_fell)
+                ),
+                materials
+            )
         }
+        val categories = ArrayList<MaterialCategory>()
+        val foreignNotes = ArrayList<String>()
         val knownIds = materials.map { it.id }
         val used = ArrayList<String>()
         var count = 0
@@ -178,7 +178,7 @@ object MaterialOrganizeService {
             if (ids.isEmpty()) continue
             val reason = c.stringStrictOrNull("reason")?.trim() ?: ""
             val maxNameLen = maxCategoryNameLength()
-            result.categories.add(
+            categories.add(
                 MaterialCategory(
                     name = if (name.length > maxNameLen) name.take(maxNameLen) else name,
                     itemIds = ids,
@@ -192,7 +192,7 @@ object MaterialOrganizeService {
             val foreignAllowed = materials.filter { it.lang == MaterialLang.EN || it.lang == MaterialLang.OTHER }.map { it.id }.toSet()
             val seenForeign = HashSet<String>()
             for (f in rawForeign.objects()) {
-                if (result.foreignNotes.size >= 6) break
+                if (foreignNotes.size >= 6) break
                 val id = f.stringStrictOrNull("itemId") ?: continue
                 // 仅接受确实标记为外文的资料，且同一资料只生成一次摘要。
                 if (!knownIds.contains(id) || id !in foreignAllowed || !seenForeign.add(id)) continue
@@ -214,27 +214,34 @@ object MaterialOrganizeService {
                     }
                     if (pairs.isNotEmpty()) line += "\n" + t(R.string.materialorganize_terminology) + pairs.joinToString(t(R.string.doubtdiscovery_k370f31))
                 }
-                result.foreignNotes.add(line)
+                foreignNotes.add(line)
             }
         }
-        return fillUncategorized(result, materials)
+        return fillUncategorized(
+            emptyOrganizeResult().copy(
+                ok = true,
+                source = t(R.string.doubtdiscovery_cloud_generated),
+                citation = citation,
+                usedDimensions = dims,
+                categories = categories,
+                foreignNotes = foreignNotes
+            ),
+            materials
+        )
     }
 
     private fun fillUncategorized(result: OrganizeResult, materials: List<MaterialItem>): OrganizeResult {
-        val used = ArrayList<String>()
+        val used = HashSet<String>()
         for (c in result.categories) used.addAll(c.itemIds)
-        val rest = ArrayList<String>()
-        for (m in materials) if (!used.contains(m.id)) rest.add(m.id)
-        if (rest.isNotEmpty()) {
-            result.categories.add(
-                MaterialCategory(
-                    name = "未分类",
-                    itemIds = rest,
-                    reason = t(R.string.materialorganize_model_did_not_categorize_it_or_returned)
-                )
+        val rest = materials.map { it.id }.filter { !used.contains(it) }
+        if (rest.isEmpty()) return result
+        return result.copy(
+            categories = result.categories + MaterialCategory(
+                name = MaterialBuiltinCategory.UNCATEGORIZED,
+                itemIds = rest,
+                reason = t(R.string.materialorganize_model_did_not_categorize_it_or_returned)
             )
-        }
-        return result
+        )
     }
 
     private fun cleanJson(raw: String): String {
@@ -378,14 +385,10 @@ object MaterialOrganizeService {
         materials: List<MaterialItem>, profile: LearnerProfile, citation: String,
         dims: List<String>, reason: String, webReason: String
     ): OrganizeResult {
-        val result = emptyOrganizeResult()
-        result.ok = true
-        result.source = t(R.string.materialorganize_on_device_keyword_clustering_extractive)
-        result.degraded = true
-        result.citation = citation
-        result.usedDimensions = dims
-        result.webUsed = false
-
+        val categories = ArrayList<MaterialCategory>()
+        val duplicateHints = ArrayList<String>()
+        val summaries = ArrayList<String>()
+        val foreignNotes = ArrayList<String>()
         val tokensList = ArrayList<List<String>>()
         var nlpUsed = false
         for (m in materials) {
@@ -417,7 +420,7 @@ object MaterialOrganizeService {
             val validIds = ArrayList<String>()
             for (id in ids) if (materials.any { it.id == id }) validIds.add(id)
             if (validIds.isEmpty()) continue
-            if (result.categories.size >= 6) {
+            if (categories.size >= 6) {
                 overflowIds.addAll(validIds)
                 continue
             }
@@ -440,44 +443,48 @@ object MaterialOrganizeService {
             val kwJoin = docs[members[0]].keywords.joinToString("、")
             var catReason = t(R.string.materialorganize_on_device_keyword_clustering_keywords) + (if (kwJoin.isNotEmpty()) kwJoin else t(R.string.edgeskill_none)) + "」"
             catReason = if (members.size > 1) {
-                catReason + t(R.string.materialorganize_s_0_materials_in_cluster_with_tf_idf_cos,
+                catReason + t(R.string.materialorganize_materials_in_cluster_with_tf_idf_cosine,
                     members.size.toString(), CLUSTER_COSINE.toString(), CLUSTER_JACCARD.toString()
                 )
             } else {
-                catReason + t(R.string.materialorganize_no_similar_materials_found_forming_its_o)
+                catReason + t(R.string.materialorganize_no_similar_materials_found_forming)
             }
-            result.categories.add(MaterialCategory(name, validIds, catReason))
+            categories.add(MaterialCategory(name, validIds, catReason))
         }
-        val otherName = t(R.string.materialorganize_other_materials)
+        val otherName = MaterialBuiltinCategory.OTHER
         if (overflowIds.isNotEmpty()) {
+            val existingIndex = categories.indexOfFirst { it.name == otherName }
             var merged = false
-            for (c in result.categories) {
-                if (c.name == otherName || c.name == "其他资料") {
-                    for (id in overflowIds) if (!c.itemIds.contains(id)) c.itemIds.add(id)
-                    merged = true
-                    break
-                }
+            if (existingIndex >= 0) {
+                val existing = categories[existingIndex]
+                categories[existingIndex] = existing.copy(
+                    itemIds = existing.itemIds + overflowIds.filter { !existing.itemIds.contains(it) }
+                )
+                merged = true
             }
-            if (!merged && result.categories.size < 6) {
-                result.categories.add(
+            if (!merged && categories.size < 6) {
+                categories.add(
                     MaterialCategory(
                         otherName, overflowIds,
-                        t(R.string.materialorganize_exceeds_the_6_category_limit_merged_into)
+                        t(R.string.materialorganize_exceeds_the_category_limit_merged_into)
                     )
                 )
                 merged = true
             }
-            if (!merged && result.categories.isNotEmpty()) {
-                val last = result.categories.last()
-                for (id in overflowIds) if (!last.itemIds.contains(id)) last.itemIds.add(id)
-                last.reason = last.reason + t(R.string.materialorganize_additional_materials_over_the_limit_were)
+            if (!merged && categories.isNotEmpty()) {
+                val lastIndex = categories.size - 1
+                val last = categories[lastIndex]
+                categories[lastIndex] = last.copy(
+                    itemIds = last.itemIds + overflowIds.filter { !last.itemIds.contains(it) },
+                    reason = last.reason + t(R.string.materialorganize_additional_materials_over_the_limit)
+                )
             }
         }
 
         for (i in 0 until n) {
-            if (result.duplicateHints.size >= 6) break
+            if (duplicateHints.size >= 6) break
             for (j in i + 1 until n) {
-                if (result.duplicateHints.size >= 6) break
+                if (duplicateHints.size >= 6) break
                 val cos = cosine(docs[i], docs[j])
                 val jac = jaccard(docs[i], docs[j])
                 val sameTitle = docs[i].item.title.trim().isNotEmpty() &&
@@ -486,7 +493,7 @@ object MaterialOrganizeService {
                     val pct = (maxOf(cos, jac) * 100).roundToLong()
                     val a = docs[i].item
                     val b = docs[j].item
-                    result.duplicateHints.add(
+                    duplicateHints.add(
                         t(R.string.materialorganize_suspected_duplicate) +
                             (if (a.title.length > 14) a.title.take(14) + "…" else a.title) + t(R.string.materialorganize_and) +
                             (if (b.title.length > 14) b.title.take(14) + "…" else b.title) +
@@ -498,25 +505,39 @@ object MaterialOrganizeService {
         }
 
         for (d in docs) {
-            if (result.summaries.size >= 8) break
+            if (summaries.size >= 8) break
             val summary = extractiveSummary(d)
             if (summary.isNotEmpty()) {
                 val title = if (d.item.title.length > 16) d.item.title.take(16) + "…" else d.item.title
-                result.summaries.add(t(R.string.materialorganize_long_text_extractive_summary) + title + "】" + summary)
+                summaries.add(t(R.string.materialorganize_long_text_extractive_summary) + title + "】" + summary)
             }
         }
 
         val foreignIds = materials.filter { it.lang == MaterialLang.EN || it.lang == MaterialLang.OTHER }.map { it.id }
         if (foreignIds.isNotEmpty()) {
-            result.foreignNotes.add(
-                t(R.string.materialorganize_detected_0_foreign_materials_id_1_on_dev,
+            foreignNotes.add(
+                t(R.string.materialorganize_detected_foreign_materials_id_on_device,
                     foreignIds.size.toString(), foreignIds.joinToString("、")
                 )
             )
         }
-        result.error = t(R.string.doubtdiscovery_cloud_not_involved) + reason + t(R.string.materialorganize_the_following_use_on_device) +
-            (if (nlpUsed) t(R.string.materialorganize_model_tokenization) else t(R.string.materialorganize_rule_based_tokenization_with_stop_word_f)) +
-            t(R.string.materialorganize_plus_tf_idf_keyword_clustering_and_extra)
-        return fillUncategorized(result, materials)
+        return fillUncategorized(
+            emptyOrganizeResult().copy(
+                ok = true,
+                source = t(R.string.materialorganize_on_device_keyword_clustering_extractive),
+                degraded = true,
+                citation = citation,
+                usedDimensions = dims,
+                webUsed = false,
+                categories = categories,
+                duplicateHints = duplicateHints,
+                summaries = summaries,
+                foreignNotes = foreignNotes,
+                error = t(R.string.doubtdiscovery_cloud_not_involved) + reason + t(R.string.materialorganize_the_following_use_on_device) +
+                    (if (nlpUsed) t(R.string.materialorganize_model_tokenization) else t(R.string.materialorganize_rule_based_tokenization_with_stop_word)) +
+                    t(R.string.materialorganize_u0020plus_tf_idf_keyword_clustering)
+            ),
+            materials
+        )
     }
 }

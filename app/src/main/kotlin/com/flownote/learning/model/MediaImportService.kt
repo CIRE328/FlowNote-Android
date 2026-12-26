@@ -51,7 +51,9 @@ object MediaImportService {
                     }
                 }
             } catch (e: Exception) {
+                FlowLog.w("MediaImportService", "swallowed exception", e)
             }
+
             MediaMetadataResult(
                 success = true,
                 title = title,
@@ -69,11 +71,15 @@ object MediaImportService {
             try {
                 retriever?.release()
             } catch (ignored: Exception) {
+                FlowLog.w("MediaImportService", "swallowed exception", ignored)
             }
+
             try {
                 extractor?.release()
             } catch (ignored: Exception) {
+                FlowLog.w("MediaImportService", "swallowed exception", ignored)
             }
+
         }
     }
 

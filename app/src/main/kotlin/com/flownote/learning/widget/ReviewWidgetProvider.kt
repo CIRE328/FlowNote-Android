@@ -1,5 +1,6 @@
 package com.flownote.learning.widget
 
+import com.flownote.learning.model.FlowLog
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -59,11 +60,16 @@ class ReviewWidgetProvider : AppWidgetProvider() {
             try {
                 block(app)
             } catch (e: Exception) {
-            } finally {
+                FlowLog.w("ReviewWidgetProvider", "swallowed exception", e)
+            }
+
+finally {
                 try {
                     pending.finish()
                 } catch (e: Exception) {
+                    FlowLog.w("ReviewWidgetProvider", "swallowed exception", e)
                 }
+
             }
         }
     }
@@ -71,8 +77,6 @@ class ReviewWidgetProvider : AppWidgetProvider() {
     companion object {
         /** 点击桌面小组件「继续复习」时携带的显式动作：由 MainActivity 消费后跳转到采集页。 */
         const val ACTION_OPEN_CAPTURE_PAGE = "com.flownote.learning.action.OPEN_CAPTURE_PAGE"
-        /** 兼容上一版本小组件已发出的 PendingIntent。 */
-        const val ACTION_OPEN_CAPTURE_PAGE_LEGACY = "com.flownote.learning.action.OPEN_DEFAULT_PAGE"
         private const val KEY_PENDING = "widget_pending_count"
 
         private val textIds = intArrayOf(
@@ -82,14 +86,14 @@ class ReviewWidgetProvider : AppWidgetProvider() {
 
         suspend fun computeDueCount(): Int {
             return try {
-                val sessionsJson = SettingsStore.getString(SessionStore.KEY_SESSIONS, "")
-                if (sessionsJson.isNotEmpty()) {
-                    val stored = ReviewCardStore.parseAll(SettingsStore.getString(ReviewCardStore.KEY_CARDS, ""))
+                val sessions = SessionStore.load()
+                if (sessions.isNotEmpty()) {
+                    val stored = ReviewCardStore.loadAll()
                     val cards = if (stored.isNotEmpty()) {
                         stored.filter { !it.resolved }
                     } else {
                         // 应用尚未对账落盘时兜底：仅按已入库笔记生成知识点卡。
-                        SessionStore.decode(sessionsJson).flatMap { AIService.generateReviewCards(it.notes) }
+                        sessions.flatMap { AIService.generateReviewCards(it.notes) }
                     }
                     val schedules = ReviewScheduler.parseAll(SettingsStore.getString(ReviewScheduler.KEY_SCHEDULE, ""))
                     val now = System.currentTimeMillis()
@@ -154,7 +158,9 @@ class ReviewWidgetProvider : AppWidgetProvider() {
                     views.setTextColor(id, onContainer)
                 }
             } catch (e: Exception) {
+                FlowLog.w("ReviewWidgetProvider", "swallowed exception", e)
             }
+
             views.setTextViewText(R.id.widget_title, res.getString(R.string.widget_title))
             views.setTextViewText(R.id.widget_count, count.toString())
             views.setTextViewText(R.id.widget_lang_tag, res.getString(R.string.widget_tag_default))

@@ -36,26 +36,26 @@ object ProfileDim {
 data class ProfileSlice(val label: String, val count: Int, val ratio: Double)
 
 data class ProfileDimension(
-    var key: String,
-    var label: String,
-    var slices: List<ProfileSlice>,
-    var inferred: Boolean,
-    var evidence: String,
-    var weight: Double
+    val key: String,
+    val label: String,
+    val slices: List<ProfileSlice>,
+    val inferred: Boolean,
+    val evidence: String,
+    val weight: Double
 )
 
 data class LearnerProfile(
-    var generatedAt: Long = 0,
-    var sessionCount: Int = 0,
-    var noteCount: Int = 0,
-    var dimensions: List<ProfileDimension> = emptyList(),
-    var varkOverride: String = "",
-    var feedback: Map<String, Int> = emptyMap(),
-    var sampleEnough: Boolean = false,
-    var summary: String = "",
-    var confirmedNoteCount: Int = 0,
-    var materialCount: Int = 0,
-    var compact: String = ""
+    val generatedAt: Long = 0,
+    val sessionCount: Int = 0,
+    val noteCount: Int = 0,
+    val dimensions: List<ProfileDimension> = emptyList(),
+    val varkOverride: String = "",
+    val feedback: Map<String, Int> = emptyMap(),
+    val sampleEnough: Boolean = false,
+    val summary: String = "",
+    val confirmedNoteCount: Int = 0,
+    val materialCount: Int = 0,
+    val compact: String = ""
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         put("generatedAt", generatedAt)

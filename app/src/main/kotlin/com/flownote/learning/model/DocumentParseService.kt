@@ -93,7 +93,9 @@ object DocumentParseService {
             try {
                 doc?.close()
             } catch (ignored: Exception) {
+                FlowLog.w("DocumentParseService", "swallowed exception", ignored)
             }
+
         }
     }
 
@@ -136,28 +138,37 @@ object DocumentParseService {
                     try {
                         page?.close()
                     } catch (ignored: Exception) {
+                        FlowLog.w("DocumentParseService", "swallowed exception", ignored)
                     }
+
                     try {
                         bmp?.recycle()
                     } catch (ignored: Exception) {
+                        FlowLog.w("DocumentParseService", "swallowed exception", ignored)
                     }
+
                 }
             }
         } catch (e: Exception) {
             // 渲染器初始化失败
+            FlowLog.w("DocumentParseService", "renderer init failed", e)
         } finally {
             try {
                 renderer?.close()
             } catch (ignored: Exception) {
+                FlowLog.w("DocumentParseService", "swallowed exception", ignored)
             }
+
             try {
                 pfd?.close()
             } catch (ignored: Exception) {
+                FlowLog.w("DocumentParseService", "swallowed exception", ignored)
             }
+
         }
         if (ocrText.toString().trim().isNotEmpty()) {
             var body: String = ocrText.toString().trim()
-            val msg = t(R.string.documentparse_pdf_has_no_text_layer_automatically_ocr) + okPages.toString() + t(R.string.documentparse_pages) +
+            val msg = t(R.string.documentparse_pdf_has_no_text_layer_automatically) + okPages.toString() + t(R.string.documentparse_pages) +
                 (if (failedPages > 0) t(R.string.documentparse_kd01594) + failedPages.toString() + t(R.string.documentparse_failed_page_s_skipped) else "") +
                 (if (pageCount > limit) t(R.string.documentparse_first) + limit.toString() + t(R.string.documentparse_pages) else "") + "）"
             if (pageCount > limit) {
@@ -166,9 +177,9 @@ object DocumentParseService {
             return DocumentParseResult(true, body, "pdf", msg)
         }
         val failMsg = if (ocrUnavailable) {
-            t(R.string.documentparse_this_pdf_is_scanned_image_based_on_devic)
+            t(R.string.documentparse_this_pdf_is_scanned_image_based_on)
         } else {
-            t(R.string.documentparse_this_pdf_is_scanned_image_based_on_devic_2)
+            t(R.string.documentparse_this_pdf_is_scanned_image_based_on_2)
         }
         return DocumentParseResult(false, "", "pdf", failMsg)
     }
@@ -208,10 +219,10 @@ object DocumentParseService {
     private suspend fun parseOoxml(path: String, entry: String, tag: String, kind: String): DocumentParseResult {
         return try {
             val xml = readZipEntry(path, entry)
-                ?: return DocumentParseResult(false, "", kind, t(R.string.documentparse_document_body_too_large_parsing_not_supp))
+                ?: return DocumentParseResult(false, "", kind, t(R.string.documentparse_document_body_too_large_parsing_not))
             val text = extractParagraphs(xml, "w:p", tag)
             if (text.trim().isEmpty()) {
-                return DocumentParseResult(false, "", kind, t(R.string.documentparse_no_body_text_parsed_may_be_pure_images_s))
+                return DocumentParseResult(false, "", kind, t(R.string.documentparse_no_body_text_parsed_may_be_pure_images))
             }
             DocumentParseResult(true, text, kind, kind + t(R.string.documentparse_parsed_successfully))
         } catch (e: Exception) {
@@ -247,7 +258,7 @@ object DocumentParseService {
                 }
             }
             if (text.trim().isEmpty()) {
-                return DocumentParseResult(false, "", "pptx", t(R.string.documentparse_no_body_text_parsed_may_be_pure_image_sl))
+                return DocumentParseResult(false, "", "pptx", t(R.string.documentparse_no_body_text_parsed_may_be_pure_image))
             }
             DocumentParseResult(true, text, "pptx", t(R.string.documentparse_ppt_parsed_successfully) + found.toString() + t(R.string.documentparse_pages_parsed))
         } catch (e: Exception) {

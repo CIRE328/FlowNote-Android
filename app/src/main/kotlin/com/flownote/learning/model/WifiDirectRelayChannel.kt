@@ -109,7 +109,9 @@ object WifiDirectRelayChannel {
         try {
             activeServer?.close()
         } catch (ignored: Exception) {
+            FlowLog.w("WifiDirectRelayChannel", "swallowed exception", ignored)
         }
+
         activeServer = null
     }
 
@@ -146,12 +148,12 @@ object WifiDirectRelayChannel {
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         val mgr = manager(appContext)
-            ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
+            ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this))
         if (!appContext.packageManager.hasSystemFeature(FEATURE_WIFI_DIRECT)) {
-            return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
+            return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this))
         }
         if (!isWifiEnabled(appContext)) {
-            return@withContext RelayChannelResult(false, t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
+            return@withContext RelayChannelResult(false, t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi))
         }
         if (!hasPermission(appContext)) {
             return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_nearby_devices_permission_not_granted))
@@ -220,16 +222,16 @@ object WifiDirectRelayChannel {
             if (!created) {
                 return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_failed_to_create_wi_fi_direct_group))
             }
-            onStatus(t(R.string.wifidirectrelay_wi_fi_direct_ready_select_this_device_on))
+            onStatus(t(R.string.wifidirectrelay_wi_fi_direct_ready_select_this_device))
             val info = withTimeoutOrNull(timeoutMs.milliseconds) { connected.await() }
             if (info == null) {
-                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_timed_out_waiting_for_a_wi_fi_direct_dev))
+                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_timed_out_waiting_for_a_wi_fi_direct))
             }
             onStatus(t(R.string.wifidirectrelay_a_device_joined_receiving_relay_package))
             val socket: Socket = try {
                 server.accept()
             } catch (e: SocketTimeoutException) {
-                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_timed_out_waiting_for_wi_fi_direct_data))
+                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_timed_out_waiting_for_wi_fi_direct))
             } catch (e: Exception) {
                 return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed) + (e.message ?: ""))
             }
@@ -241,14 +243,18 @@ object WifiDirectRelayChannel {
                         s.getOutputStream().write("ERR\n".toByteArray(Charsets.UTF_8))
                         s.getOutputStream().flush()
                     } catch (e: Exception) {
+                        FlowLog.w("WifiDirectRelayChannel", "swallowed exception", e)
                     }
+
                     return@use RelayChannelResult(false, t(R.string.relaychannel_relay_data_was_incomplete_or_malformed), peer = s.inetAddress?.hostAddress ?: "")
                 }
                 try {
                     s.getOutputStream().write("OK\n".toByteArray(Charsets.UTF_8))
                     s.getOutputStream().flush()
                 } catch (e: Exception) {
+                    FlowLog.w("WifiDirectRelayChannel", "swallowed exception", e)
                 }
+
                 val peer = s.inetAddress?.hostAddress ?: ""
                 RelayChannelResult(true, t(R.string.wifidirectrelay_relay_package_received_via_wi_fi_direct), payload = payload, peer = peer)
             }
@@ -260,16 +266,22 @@ object WifiDirectRelayChannel {
             try {
                 if (receiver != null) appContext.unregisterReceiver(receiver)
             } catch (e: Exception) {
+                FlowLog.w("WifiDirectRelayChannel", "swallowed exception", e)
             }
+
             if (activeServer === server) activeServer = null
             try {
                 server?.close()
             } catch (e: Exception) {
+                FlowLog.w("WifiDirectRelayChannel", "swallowed exception", e)
             }
+
             try {
                 if (channel != null) mgr.removeGroup(channel, noopListener())
             } catch (e: Exception) {
+                FlowLog.w("WifiDirectRelayChannel", "swallowed exception", e)
             }
+
         }
     }
 
@@ -314,11 +326,15 @@ object WifiDirectRelayChannel {
                 val ch = chRef
                 if (ch != null) mgr.stopPeerDiscovery(ch, noopListener())
             } catch (e: Exception) {
+                FlowLog.w("WifiDirectRelayChannel", "swallowed exception", e)
             }
+
             try {
                 if (receiver != null) appContext.unregisterReceiver(receiver)
             } catch (e: Exception) {
+                FlowLog.w("WifiDirectRelayChannel", "swallowed exception", e)
             }
+
         }
     }
 
@@ -332,12 +348,12 @@ object WifiDirectRelayChannel {
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         val mgr = manager(appContext)
-            ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
+            ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this))
         if (!appContext.packageManager.hasSystemFeature(FEATURE_WIFI_DIRECT)) {
-            return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
+            return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this))
         }
         if (!isWifiEnabled(appContext)) {
-            return@withContext RelayChannelResult(false, t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
+            return@withContext RelayChannelResult(false, t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi))
         }
         if (!hasPermission(appContext)) {
             return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_nearby_devices_permission_not_granted))
@@ -385,12 +401,12 @@ object WifiDirectRelayChannel {
                 }
             } ?: false
             if (!connectOk) {
-                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_failed_to_connect_via_wi_fi_direct_make))
+                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_failed_to_connect_via_wi_fi_direct))
             }
             val info = withTimeoutOrNull(timeoutMs.milliseconds) { connected.await() }
-                ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_timed_out_establishing_wi_fi_direct_conn))
+                ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_timed_out_establishing_wi_fi_direct))
             if (info.isGroupOwner) {
-                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_this_device_became_the_wi_fi_direct_grou))
+                return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_this_device_became_the_wi_fi_direct))
             }
             val host = info.groupOwnerAddress?.hostAddress
                 ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_unable_to_get_wi_fi_direct_host_address))
@@ -416,11 +432,15 @@ object WifiDirectRelayChannel {
             try {
                 if (receiver != null) appContext.unregisterReceiver(receiver)
             } catch (e: Exception) {
+                FlowLog.w("WifiDirectRelayChannel", "swallowed exception", e)
             }
+
             try {
                 if (channel != null) mgr.removeGroup(channel, noopListener())
             } catch (e: Exception) {
+                FlowLog.w("WifiDirectRelayChannel", "swallowed exception", e)
             }
+
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.flownote.learning.ui
 
+import com.flownote.learning.model.FlowLog
 import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.foundation.background
@@ -45,9 +46,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.flownote.learning.R
-import com.flownote.learning.model.AIService
 import com.flownote.learning.model.AudioFilePlayer
 import com.flownote.learning.model.CloudLLMService
+import com.flownote.learning.domain.NoteOpResult
 import com.flownote.learning.model.ConfirmedNoteStore
 import com.flownote.learning.model.ConfirmedRecord
 import com.flownote.learning.model.DeviceService
@@ -58,14 +59,11 @@ import com.flownote.learning.model.LLMConfigService
 import com.flownote.learning.model.LLM_FEATURE_AUDIO_TRANSCRIBE
 import com.flownote.learning.model.LLM_FEATURE_NOTE_OPTIMIZE
 import com.flownote.learning.model.MaterialBackup
-import com.flownote.learning.model.MaterialStore
 import com.flownote.learning.model.MediaType
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.NoteSource
 import com.flownote.learning.model.ProfileSnapshotStore
-import com.flownote.learning.model.ReviewScheduler
 import com.flownote.learning.model.SceneUtil
-import com.flownote.learning.model.SessionStore
 import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.SystemAudioTranscriber
 import com.flownote.learning.model.StudySession
@@ -78,6 +76,8 @@ import com.flownote.learning.model.t
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
+import com.flownote.learning.model.findNote
+import com.flownote.learning.model.replaceNote
 
 @Composable
 fun NotesScreen(onGoLibrary: () -> Unit) {
@@ -89,7 +89,6 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     val vm: FlowNoteViewModel = viewModel()
     val sessions by vm.sessions.collectAsState()
     val activeId by vm.activeId.collectAsState()
-    val rev by vm.rev.collectAsState()
     val dataRev by vm.dataRev.collectAsState()
     val pendingScroll by vm.pendingScroll.collectAsState()
     val pendingNoteId by vm.pendingNoteId.collectAsState()
@@ -143,7 +142,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         confirmedIds = ConfirmedNoteStore.all().map { it.noteId }.toSet()
     }
 
-    LaunchedEffect(rev, dataRev) { loadConfirmed() }
+    LaunchedEffect(sessions, dataRev) { loadConfirmed() }
 
     LaunchedEffect(Unit) {
         // 首次进入恢复上次阅读位置（首项索引 + 项内偏移），之后持续保存；读取 LazyListState 避免滚动重组。
@@ -153,6 +152,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             try {
                 listState.scrollToItem(restoredIndex.coerceAtLeast(0), restoredOffset.coerceAtLeast(0))
             } catch (e: Exception) {
+                FlowLog.w("NotesScreen", "swallowed exception", e)
             }
         }
         snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }
@@ -166,6 +166,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             try {
                 listState.animateScrollToItem(0, target)
             } catch (e: Exception) {
+                FlowLog.w("NotesScreen", "swallowed exception", e)
             }
             vm.consumePendingScroll()
         }
@@ -186,60 +187,29 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         isConfirmed(note.id) || note.verify == VerifyState.CONFIRMED || note.verify == VerifyState.CORRECTED
 
     suspend fun restoreConfirmedAndMaterial(noteId: String, prevConfirmed: ConfirmedRecord?, prevMaterial: MaterialBackup) {
-        try {
-            if (prevConfirmed != null) ConfirmedNoteStore.restore(prevConfirmed)
-            else ConfirmedNoteStore.remove(noteId)
-        } catch (e: Exception) {
-        }
-        try {
-            MaterialStore.restoreSnapshot(noteId, prevMaterial)
-        } catch (e: Exception) {
-        }
+        vm.noteUseCases.restoreConfirmedAndMaterial(noteId, prevConfirmed, prevMaterial)
     }
 
     suspend fun confirmNote(note: NoteItem) {
         if (note.source == NoteSource.RECORDING && note.text.trim().isEmpty()) {
-            toast(t(R.string.notes_transcribe_the_recording_before_confirmi))
+            toast(t(R.string.notes_transcribe_the_recording_before))
             return
         }
         if (confirmBusy || noteMutationBusy) return
         confirmBusy = true
         noteMutationBusy = true
-        val prevVerify = note.verify
-        val prevTags = note.tags
-        var stored = false
-        var prevConfirmed: ConfirmedRecord? = null
-        var prevMaterial = MaterialBackup(null, emptyList())
         try {
-            if (isConfirmed(note.id) || ConfirmedNoteStore.has(note.id)) {
-                loadConfirmed()
-                return
+            when (vm.noteUseCases.confirm(note, currentSession)) {
+                NoteOpResult.OK -> {
+                    loadConfirmed()
+                    vm.refreshReviewWidget()
+                }
+                NoteOpResult.ALREADY_CONFIRMED -> loadConfirmed()
+                else -> {
+                    loadConfirmed()
+                    toast(t(R.string.notes_save_failed_please_retry))
+                }
             }
-            val session = currentSession
-            if (!note.hasTags()) {
-                AIService.enrichTags(listOf(note), session.createdAt + note.timestamp)
-            }
-            prevConfirmed = ConfirmedNoteStore.get(note.id)
-            prevMaterial = MaterialStore.snapshot(note.id)
-            val putOk = ConfirmedNoteStore.put(note, session.id, session.course, session.scene, session.createdAt)
-            if (!putOk) throw IllegalStateException("confirmed store put failed")
-            stored = true
-            note.verify = if (note.hasHistory()) VerifyState.CORRECTED else VerifyState.CONFIRMED
-            val matOk = MaterialStore.ensureFromNote(note, session.course, session.scene, session.createdAt)
-            if (!matOk) throw IllegalStateException("material ensure failed")
-            val saved = SessionStore.save(vm.sessions.value)
-            if (!saved) throw IllegalStateException("save sessions failed")
-            vm.touchSessions()
-            loadConfirmed()
-            ProfileSnapshotStore.refresh(vm.sessions.value)
-            vm.refreshReviewWidget()
-        } catch (e: Exception) {
-            note.verify = prevVerify
-            note.tags = prevTags
-            if (stored) restoreConfirmedAndMaterial(note.id, prevConfirmed, prevMaterial)
-            vm.touchSessions()
-            loadConfirmed()
-            toast(t(R.string.notes_save_failed_please_retry))
         } finally {
             confirmBusy = false
             noteMutationBusy = false
@@ -248,7 +218,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
 
     fun openCorrection(note: NoteItem) {
         if (noteInDb(note)) {
-            toast(t(R.string.notes_undo_saving_before_correcting_a_saved_no))
+            toast(t(R.string.notes_undo_saving_before_correcting_a_saved))
             return
         }
         correctionTarget = note.id
@@ -259,61 +229,27 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     /** 仅保存未入库笔记的修正：更新笔记正文与修正历史，不写入确认库/资料库，等待用户手动入库。 */
     suspend fun applyCorrectionOnly(noteId: String, newText: String): Boolean {
         if (noteMutationBusy) return false
-        val trimmed = newText.trim()
-        if (trimmed.isEmpty()) {
+        if (newText.trim().isEmpty()) {
             toast(t(R.string.notes_correction_cannot_be_empty))
             return false
         }
         noteMutationBusy = true
-        var target: NoteItem? = null
-        var prevText = ""
-        var prevOriginal = ""
-        var prevVerify = VerifyState.UNCHECKED
-        var prevHistory = ""
-        var prevConfidence = 1.0
-        var prevTags = ""
         return try {
-            val session = currentSession
-            for (note in session.notes) {
-                if (note.id == noteId) {
-                    if (noteInDb(note)) {
-                        toast(t(R.string.notes_undo_saving_before_correcting_a_saved_no))
-                        return false
-                    }
-                    target = note
-                    prevText = note.text
-                    prevOriginal = note.originalText
-                    prevVerify = note.verify
-                    prevHistory = note.editHistory
-                    prevConfidence = note.confidence
-                    prevTags = note.tags
-                    val wasDoubt = note.verify == VerifyState.DOUBT
-                    note.applyCorrection(trimmed)
-                    // 修正不自动入库：保持未核对/待确认状态，入库由用户手动点击「放入资料库」。
-                    note.verify = if (wasDoubt) VerifyState.DOUBT else VerifyState.UNCHECKED
-                    note.confidence = 1.0
-                    if (!note.hasTags()) AIService.enrichTags(listOf(note), session.createdAt + note.timestamp)
-                    break
+            when (vm.noteUseCases.saveCorrectionOnly(noteId, currentSession, newText)) {
+                NoteOpResult.OK -> {
+                    showCorrection = false
+                    toast(t(R.string.notes_correction_saved_not_yet_ingested))
+                    true
+                }
+                NoteOpResult.LOCKED_IN_DB -> {
+                    toast(t(R.string.notes_undo_saving_before_correcting_a_saved))
+                    false
+                }
+                else -> {
+                    toast(t(R.string.notes_failed_to_save_correction_please_try))
+                    false
                 }
             }
-            val saved = SessionStore.save(vm.sessions.value)
-            if (!saved) throw IllegalStateException("save sessions failed")
-            showCorrection = false
-            vm.touchSessions()
-            toast(t(R.string.notes_correction_saved_not_yet_ingested))
-            true
-        } catch (e: Exception) {
-            if (target != null) {
-                target.text = prevText
-                target.originalText = prevOriginal
-                target.verify = prevVerify
-                target.editHistory = prevHistory
-                target.confidence = prevConfidence
-                target.tags = prevTags
-            }
-            vm.touchSessions()
-            toast(t(R.string.notes_failed_to_save_correction_please_try_aga))
-            false
         } finally {
             noteMutationBusy = false
         }
@@ -321,73 +257,26 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
 
     suspend fun applyTextUpdate(noteId: String, newText: String): Boolean {
         if (noteMutationBusy) return false
-        val trimmed = newText.trim()
-        if (trimmed.isEmpty()) {
+        if (newText.trim().isEmpty()) {
             toast(t(R.string.notes_correction_cannot_be_empty))
             return false
         }
         noteMutationBusy = true
-        var target: NoteItem? = null
-        var prevText = ""
-        var prevOriginal = ""
-        var prevVerify = VerifyState.UNCHECKED
-        var prevHistory = ""
-        var prevConfidence = 1.0
-        var prevTags = ""
-        var stored = false
-        var prevConfirmed: ConfirmedRecord? = null
-        var prevMaterial = MaterialBackup(null, emptyList())
         return try {
-            val session = currentSession
-            for (note in session.notes) {
-                if (note.id == noteId) {
-                    target = note
-                    prevText = note.text
-                    prevOriginal = note.originalText
-                    prevVerify = note.verify
-                    prevHistory = note.editHistory
-                    prevConfidence = note.confidence
-                    prevTags = note.tags
-                    val wasDoubt = note.verify == VerifyState.DOUBT
-                    note.applyCorrection(trimmed)
-                    if (note.verify != VerifyState.CORRECTED) note.verify = VerifyState.CONFIRMED
-                    note.confidence = 1.0
-                    if (!note.hasTags()) AIService.enrichTags(listOf(note), session.createdAt + note.timestamp)
-                    if (wasDoubt) note.verify = VerifyState.DOUBT
-                    prevConfirmed = ConfirmedNoteStore.get(note.id)
-                    prevMaterial = MaterialStore.snapshot(note.id)
-                    val putOk = ConfirmedNoteStore.put(note, session.id, session.course, session.scene, session.createdAt)
-                    if (!putOk) throw IllegalStateException("confirmed store put failed")
-                    stored = true
-                    note.verify = if (trimmed != prevText) VerifyState.CORRECTED else VerifyState.CONFIRMED
-                    val matOk = MaterialStore.ensureFromNote(note, session.course, session.scene, session.createdAt)
-                    if (!matOk) throw IllegalStateException("material ensure failed")
-                    break
+            when (vm.noteUseCases.updateText(noteId, currentSession, newText)) {
+                NoteOpResult.OK -> {
+                    showCorrection = false
+                    showOptSheet = false
+                    loadConfirmed()
+                    vm.refreshReviewWidget()
+                    true
+                }
+                else -> {
+                    loadConfirmed()
+                    toast(t(R.string.notes_failed_to_save_correction_please_try))
+                    false
                 }
             }
-            val saved = SessionStore.save(vm.sessions.value)
-            if (!saved) throw IllegalStateException("save sessions failed")
-            showCorrection = false
-            showOptSheet = false
-            vm.touchSessions()
-            loadConfirmed()
-            ProfileSnapshotStore.refresh(vm.sessions.value)
-            vm.refreshReviewWidget()
-            true
-        } catch (e: Exception) {
-            if (target != null) {
-                target.text = prevText
-                target.originalText = prevOriginal
-                target.verify = prevVerify
-                target.editHistory = prevHistory
-                target.confidence = prevConfidence
-                target.tags = prevTags
-                if (stored) restoreConfirmedAndMaterial(target.id, prevConfirmed, prevMaterial)
-            }
-            vm.touchSessions()
-            loadConfirmed()
-            toast(t(R.string.notes_failed_to_save_correction_please_try_aga))
-            false
         } finally {
             noteMutationBusy = false
         }
@@ -424,7 +313,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                     val reason = when {
                         !config.enabled -> t(R.string.doubtdiscovery_cloud_llm_is_off)
                         !LLMConfigService.ready(config) -> t(R.string.doubtdiscovery_online_llm_is_not_configured_yet)
-                        else -> t(R.string.notes_ai_note_optimization_is_turned_off_in_fe)
+                        else -> t(R.string.notes_ai_note_optimization_is_turned_off)
                     }
                     toast(reason + t(R.string.notes_so_the_note_cannot_be_optimized))
                     return@launch
@@ -453,86 +342,44 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         if (noteMutationBusy) return
         noteMutationBusy = true
         try {
-            val prevVerify = note.verify
-            val prevConfirmed = ConfirmedNoteStore.get(note.id)
-            val prevMaterial = MaterialStore.snapshot(note.id)
-            val removed = ConfirmedNoteStore.remove(note.id)
-            val matRemoved = if (removed) MaterialStore.remove(note.id) else false
-            if (!removed || !matRemoved) {
-                restoreConfirmedAndMaterial(note.id, prevConfirmed, prevMaterial)
-                vm.touchSessions()
-                loadConfirmed()
-                toast(t(R.string.capture_operation_failed_please_try_again))
-                return
+            when (vm.noteUseCases.revoke(note)) {
+                NoteOpResult.OK -> {
+                    loadConfirmed()
+                    vm.refreshReviewWidget()
+                }
+                else -> {
+                    loadConfirmed()
+                    toast(t(R.string.capture_operation_failed_please_try_again))
+                }
             }
-            note.verify = VerifyState.UNCHECKED
-            vm.touchSessions()
-            val saved = SessionStore.save(vm.sessions.value)
-            if (!saved) {
-                note.verify = prevVerify
-                vm.touchSessions()
-                restoreConfirmedAndMaterial(note.id, prevConfirmed, prevMaterial)
-                loadConfirmed()
-                toast(t(R.string.capture_operation_failed_please_try_again))
-                return
-            }
-            ReviewScheduler.purgeNoteStates(listOf(note.id))
-            loadConfirmed()
-            ProfileSnapshotStore.refresh(vm.sessions.value)
-            vm.refreshReviewWidget()
         } finally {
             noteMutationBusy = false
         }
     }
 
-    fun isMediaUsedByOthers(uri: String, excludeNoteId: String): Boolean {
-        for (session in vm.sessions.value) {
-            for (n in session.notes) {
-                if (n.id != excludeNoteId && n.mediaUri == uri) return true
-            }
-        }
-        return false
-    }
+    fun isMediaUsedByOthers(uri: String, excludeNoteId: String): Boolean =
+        vm.noteUseCases.isMediaUsedByOthers(uri, excludeNoteId)
 
     suspend fun deleteNote(note: NoteItem) {
         if (noteMutationBusy) return
         noteMutationBusy = true
         try {
-            val session = currentSession
-            val prevNotes = ArrayList(session.notes)
-            val next = session.notes.filter { it.id != note.id }.toMutableList()
-            val prevConfirmed = ConfirmedNoteStore.get(note.id)
-            val prevMaterial = MaterialStore.snapshot(note.id)
-            val removedConfirmed = ConfirmedNoteStore.remove(note.id)
-            val removedMat = if (removedConfirmed) MaterialStore.remove(note.id) else false
-            if (!removedConfirmed || !removedMat) {
-                restoreConfirmedAndMaterial(note.id, prevConfirmed, prevMaterial)
-                vm.touchSessions()
-                loadConfirmed()
-                toast(t(R.string.capture_operation_failed_please_try_again))
-                return
+            when (vm.noteUseCases.delete(note, currentSession)) {
+                NoteOpResult.OK -> {
+                    if (note.mediaUri.isNotEmpty() && note.mediaType != MediaType.NONE &&
+                        !isMediaUsedByOthers(note.mediaUri, note.id)
+                    ) {
+                        DeviceService.removeSandboxMedia(note.mediaUri, context.filesDir.absolutePath)
+                    }
+                    loadConfirmed()
+                    vm.refreshReviewWidget()
+                    toast(t(R.string.notes_note_deleted))
+                }
+                else -> {
+                    loadConfirmed()
+                    toast(t(R.string.capture_operation_failed_please_try_again))
+                }
             }
-            session.notes.clear()
-            session.notes.addAll(next)
-            vm.touchSessions()
-            val saved = SessionStore.save(vm.sessions.value)
-            if (!saved) {
-                session.notes.clear()
-                session.notes.addAll(prevNotes)
-                vm.touchSessions()
-                restoreConfirmedAndMaterial(note.id, prevConfirmed, prevMaterial)
-                loadConfirmed()
-                toast(t(R.string.capture_operation_failed_please_try_again))
-                return
-            }
-            if (note.mediaUri.isNotEmpty() && note.mediaType != MediaType.NONE && !isMediaUsedByOthers(note.mediaUri, note.id)) {
-                DeviceService.removeSandboxMedia(note.mediaUri, context.filesDir.absolutePath)
-            }
-            ReviewScheduler.purgeNoteStates(listOf(note.id))
-            loadConfirmed()
-            ProfileSnapshotStore.refresh(vm.sessions.value)
-            vm.refreshReviewWidget()
-            toast(t(R.string.notes_note_deleted))
         } finally {
             noteMutationBusy = false
         }
@@ -561,17 +408,17 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     }
 
     suspend fun decideDoubt(item: DoubtItem, adopt: Boolean): Boolean {
-        val changed = DoubtDiscoveryService.apply(item, adopt, vm.sessions.value)
-        vm.touchSessions()
-        if (!changed) {
+        val applied = DoubtDiscoveryService.apply(item, adopt, vm.sessions.value)
+        if (!applied.ok) {
             loadConfirmed()
             toast(t(R.string.capture_operation_failed_please_try_again))
             return false
         }
+        vm.updateSessions(applied.sessions)
         loadConfirmed()
         ProfileSnapshotStore.refresh(vm.sessions.value)
         vm.refreshReviewWidget()
-        toast(if (adopt) t(R.string.notes_marked_to_confirm_a_mistake_card_will_be) else t(R.string.notes_ignored_profile_weights_adjusted))
+        toast(if (adopt) t(R.string.notes_marked_to_confirm_a_mistake_card_will) else t(R.string.notes_ignored_profile_weights_adjusted))
         return true
     }
 
@@ -716,32 +563,22 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         val liveSession = vm.sessions.value.firstOrNull { s -> s.notes.any { it.id == note.id } }
             ?: vm.sessions.value.firstOrNull { it.id == vm.activeId.value }
             ?: vm.sessions.value.firstOrNull() ?: currentSession
-        val target = liveSession.notes.firstOrNull { it.id == note.id } ?: return false
+        val target = liveSession.findNote(note.id) ?: return false
         if (noteInDb(target)) {
-            toast(t(R.string.notes_undo_ingestion_before_transcribing_this))
+            toast(t(R.string.notes_undo_ingestion_before_transcribing))
             return false
         }
         if (target.mediaType != MediaType.AUDIO || target.mediaUri.isEmpty()) return false
-        val prevText = target.text
-        val prevOriginal = target.originalText
-        val prevVerify = target.verify
-        val prevConfidence = target.confidence
-        val prevSourceRef = target.sourceRef
-        if (target.originalText.isBlank() && prevText.isNotBlank()) target.originalText = prevText
-        target.text = text
-        target.sourceRef = t(R.string.capture_live_recording) + engineLabel
-        target.confidence = 0.78
-        target.verify = VerifyState.DOUBT
-        vm.touchSessions()
-        val saved = SessionStore.save(vm.sessions.value)
+        val updated = target.copy(
+            originalText = if (target.originalText.isBlank() && target.text.isNotBlank()) target.text else target.originalText,
+            text = text,
+            sourceRef = t(R.string.capture_live_recording) + engineLabel,
+            confidence = 0.78,
+            verify = VerifyState.DOUBT
+        )
+        val saved = vm.commitSessions { list -> list.replaceNote(updated, liveSession.id) }
         if (!saved) {
-            target.text = prevText
-            target.originalText = prevOriginal
-            target.verify = prevVerify
-            target.confidence = prevConfidence
-            target.sourceRef = prevSourceRef
-            vm.touchSessions()
-            toast(t(R.string.notes_failed_to_save_transcription_please_try))
+            toast(t(R.string.notes_failed_to_save_transcription_please))
             return false
         }
         return true
@@ -759,7 +596,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
             return
         }
         if (noteInDb(note)) {
-            toast(t(R.string.notes_undo_ingestion_before_transcribing_this))
+            toast(t(R.string.notes_undo_ingestion_before_transcribing))
             return
         }
         transcribeBusyIds = transcribeBusyIds + note.id
@@ -795,14 +632,14 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                         val message = if (!cloudReady) {
                             t(R.string.notes_the_online_llm_is_unavailable_and_system)
                         } else {
-                            t(R.string.notes_online_llm_transcription_failed_0_and_sy, cloudError.ifEmpty { t(R.string.cloudllm_unknown_error) })
+                            t(R.string.notes_online_llm_transcription_failed_and, cloudError.ifEmpty { t(R.string.cloudllm_unknown_error) })
                         }
                         toast(message)
                         return@launch
                     }
                 }
                 if (applyTranscribedText(note, resultText, engineLabel)) {
-                    toast(t(R.string.notes_transcription_complete_the_audio_file_is))
+                    toast(t(R.string.notes_transcription_complete_the_audio_file))
                 }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
@@ -832,24 +669,17 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         sessionBusy = true
         vm.viewModelScope.launch {
             try {
-                val now = System.currentTimeMillis()
-                val device = vm.localDeviceName()
-                val session = StudySession(
-                    "s_" + now + "_" + (0..999).random(), title, newSessionCourse.trim(), now, device
+                val session = vm.sessionUseCases.create(
+                    title = title,
+                    course = newSessionCourse,
+                    scene = newSessionScene,
+                    device = vm.localDeviceName()
                 )
-                session.scene = SceneUtil.normalize(newSessionScene)
-                val prevSessions = vm.sessions.value
-                val prevActive = vm.activeId.value
-                vm.updateSessions(listOf(session) + prevSessions)
-                vm.updateActiveId(session.id)
-                val saved = SessionStore.save(vm.sessions.value)
-                if (!saved) {
-                    vm.updateSessions(prevSessions)
-                    vm.updateActiveId(prevActive)
+                if (session == null) {
                     toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
-                ProfileSnapshotStore.refresh(vm.sessions.value)
+                vm.updateActiveId(session.id)
                 newSessionTitle = ""
                 newSessionCourse = ""
                 showSessionSheet = false
@@ -876,36 +706,12 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         sessionBusy = true
         vm.viewModelScope.launch {
             try {
-                var target: StudySession? = null
-                var prevTitle = ""
-                var prevCourse = ""
-                var prevScene = StudyScene.IN_CLASS
-                for (s in vm.sessions.value) {
-                    if (s.id == renamingId) {
-                        target = s
-                        prevTitle = s.title
-                        prevCourse = s.course
-                        prevScene = s.scene
-                        s.title = title
-                        s.course = renameCourse.trim()
-                        s.scene = SceneUtil.normalize(renameScene)
-                        break
-                    }
-                }
-                vm.touchSessions()
-                val saved = SessionStore.save(vm.sessions.value)
+                val saved = vm.sessionUseCases.update(renamingId, title, renameCourse, renameScene)
                 if (!saved) {
-                    if (target != null) {
-                        target.title = prevTitle
-                        target.course = prevCourse
-                        target.scene = prevScene
-                    }
-                    vm.touchSessions()
                     toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
                 renamingId = ""
-                ProfileSnapshotStore.refresh(vm.sessions.value)
             } finally {
                 sessionBusy = false
             }
@@ -917,45 +723,21 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         sessionBusy = true
         vm.viewModelScope.launch {
             try {
-                val noteIds = target.notes.map { it.id }
-                val mediaUris = target.notes.filter { it.mediaUri.isNotEmpty() && it.mediaType != MediaType.NONE }.map { it.mediaUri }
-                val prevSessions = vm.sessions.value
-                val prevActive = vm.activeId.value
-                // 先备份确认库与资料库记录，删除中途失败时一并恢复
-                val confirmedBackups = noteIds.associateWith { ConfirmedNoteStore.get(it) }
-                val materialBackups = noteIds.associateWith { MaterialStore.snapshot(it) }
-                val next = vm.sessions.value.filter { it.id != target.id }
-                vm.updateSessions(next)
-                if (vm.activeId.value == target.id) vm.updateActiveId(next.firstOrNull()?.id ?: "")
-                var allOk = SessionStore.save(vm.sessions.value)
-                if (allOk) {
-                    for (id in noteIds) {
-                        if (!ConfirmedNoteStore.remove(id)) allOk = false
-                    }
-                    if (!MaterialStore.removeMany(noteIds)) allOk = false
-                }
-                if (!allOk) {
-                    // 回滚：重写会话、恢复确认库与资料库
-                    SessionStore.save(prevSessions)
-                    for (id in noteIds) {
-                        val record = confirmedBackups[id]
-                        if (record != null) ConfirmedNoteStore.restore(record) else ConfirmedNoteStore.remove(id)
-                        val snapshot = materialBackups[id]
-                        if (snapshot != null) MaterialStore.restoreSnapshot(id, snapshot)
-                    }
-                    vm.updateSessions(prevSessions)
-                    vm.updateActiveId(prevActive)
+                val wasActive = vm.activeId.value == target.id
+                val result = vm.sessionUseCases.delete(target)
+                if (!result.ok) {
                     loadConfirmed()
                     toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
-                for (uri in mediaUris) {
-                    if (!isMediaUsedByOthers(uri, "")) DeviceService.removeSandboxMedia(uri, context.filesDir.absolutePath)
+                if (wasActive) vm.updateActiveId(result.sessions.firstOrNull()?.id ?: "")
+                for (uri in result.mediaUris) {
+                    if (!isMediaUsedByOthers(uri, "")) {
+                        DeviceService.removeSandboxMedia(uri, context.filesDir.absolutePath)
+                    }
                 }
                 if (renamingId == target.id) renamingId = ""
-                ReviewScheduler.purgeNoteStates(noteIds)
                 loadConfirmed()
-                ProfileSnapshotStore.refresh(vm.sessions.value)
                 vm.refreshReviewWidget()
                 toast(t(R.string.capture_session_deleted))
             } finally {
@@ -972,7 +754,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     }
 
     // 笔记按加入时间倒序展示：最晚加入的笔记排在最上面（与原展示顺序相反）。
-    val orderedNotes = remember(rev, activeId, currentSession) {
+    val orderedNotes = remember(activeId, currentSession) {
         currentSession.notes.reversed()
     }
     val bilingualList = remember(orderedNotes) {
@@ -988,7 +770,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     val noteIndexMap = remember(orderedNotes) {
         orderedNotes.withIndex().associate { it.value.id to it.index }
     }
-    val confirmedCount = remember(confirmedIds, rev, activeId, currentSession) {
+    val confirmedCount = remember(confirmedIds, activeId, currentSession) {
         currentSession.notes.count { isConfirmed(it.id) }
     }
     val totalCount = currentSession.noteCount()
@@ -1011,6 +793,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                 try {
                     listState.animateScrollToItem(targetIndex)
                 } catch (e: Exception) {
+                    FlowLog.w("NotesScreen", "swallowed exception", e)
                 }
             }
             vm.consumePendingNoteId()
@@ -1155,7 +938,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             Text(
-                                t(R.string.components_source) + com.flownote.learning.model.sanitizeSourceRef(note.sourceRef), style = MaterialTheme.typography.labelSmall, color = c.textHint,
+                                t(R.string.components_source) + note.sourceRef, style = MaterialTheme.typography.labelSmall, color = c.textHint,
                                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
                             )
                             Text(t(R.string.components_confidence) + note.confidencePercent() + "%", style = MaterialTheme.typography.labelSmall, color = c.warning)
@@ -1229,7 +1012,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                             onDoubt = { discoverDoubts(note) },
                             onDelete = {
                                 if (isConfirmed(note.id)) {
-                                    toast(t(R.string.notes_undo_saving_before_deleting_a_saved_note))
+                                    toast(t(R.string.notes_undo_saving_before_deleting_a_saved))
                                 } else {
                                     deleteTarget = note
                                 }
@@ -1316,7 +1099,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
                     placeholder = t(R.string.notes_optimized_note_content), singleLine = false, minHeight = 140.dp, fontSize = 14
                 )
                 Text(
-                    t(R.string.notes_applying_saves_it_as_a_correction_and_in),
+                    t(R.string.notes_applying_saves_it_as_a_correction_and),
                     style = MaterialTheme.typography.labelSmall, color = c.textHint,
                     modifier = Modifier.padding(top = 8.dp)
                 )
@@ -1449,7 +1232,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     deleteTarget?.let { note ->
         FlowDialog(
             title = t(R.string.components_delete_note),
-            message = t(R.string.notes_deleting_removes_this_note_and_its_libra),
+            message = t(R.string.notes_deleting_removes_this_note_and_its),
             confirmText = t(R.string.capture_delete),
             onConfirm = {
                 deleteTarget = null
@@ -1466,7 +1249,7 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
         FlowDialog(
             title = t(R.string.capture_delete_session),
             message = t(R.string.notes_will_delete) + target.title + t(R.string.capture_and_its) + target.notes.size +
-                t(R.string.capture_notes_and_removes_confirmed_records_and),
+                t(R.string.capture_u0020notes_and_removes_confirmed_records),
             confirmText = t(R.string.capture_delete),
             onConfirm = {
                 removeSessionTarget = null

@@ -16,21 +16,21 @@ private const val RELAY_MAX_FRAME_BYTES = 4 * 1024 * 1024
 private const val RELAY_WANT_MARGIN = 512
 
 data class RelayPackage(
-    var version: Int = RELAY_PACKAGE_VERSION,
-    var packageId: String = "",
-    var createdAt: Long = 0,
-    var sessionId: String = "",
-    var sessionTitle: String = "",
-    var course: String = "",
-    var noteCount: Int = 0,
-    var doubtCount: Int = 0,
-    var sessionsJson: String = "",
-    var byteSize: Int = 0,
-    var trimmed: Boolean = false,
-    var scrollOffset: Long = 0,
-    var distributedSessionId: String = "",
-    var checksum: String = "",
-    var note: String = ""
+    val version: Int = RELAY_PACKAGE_VERSION,
+    val packageId: String = "",
+    val createdAt: Long = 0,
+    val sessionId: String = "",
+    val sessionTitle: String = "",
+    val course: String = "",
+    val noteCount: Int = 0,
+    val doubtCount: Int = 0,
+    val sessionsJson: String = "",
+    val byteSize: Int = 0,
+    val trimmed: Boolean = false,
+    val scrollOffset: Long = 0,
+    val distributedSessionId: String = "",
+    val checksum: String = "",
+    val note: String = ""
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         put("version", version)
@@ -51,15 +51,15 @@ data class RelayPackage(
     }
 }
 
-class RelayLogItem(
-    var time: String = "",
-    var from: String = "",
-    var to: String = "",
-    var mode: String = "",
-    var noteCount: Int = 0,
-    var byteSize: Int = 0,
-    var result: String = "",
-    var channel: String = RelayChannel.LOCAL
+data class RelayLogItem(
+    val time: String = "",
+    val from: String = "",
+    val to: String = "",
+    val mode: String = "",
+    val noteCount: Int = 0,
+    val byteSize: Int = 0,
+    val result: String = "",
+    val channel: String = RelayChannel.LOCAL
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         put("time", time)
@@ -173,48 +173,50 @@ object RelayService {
     }
 
     fun build(sessions: List<StudySession>, activeId: String, scrollOffset: Long = 0L): RelayPackage {
-        val pkg = RelayPackage()
-        pkg.version = RELAY_PACKAGE_VERSION
-        pkg.packageId = "relay_" + System.currentTimeMillis().toString()
-        pkg.createdAt = System.currentTimeMillis()
-        pkg.scrollOffset = if (scrollOffset > 0) scrollOffset else 0L
+        val now = System.currentTimeMillis()
         val session = findSession(sessions, activeId)
-        val packList = ArrayList<StudySession>()
-        if (session != null) {
-            pkg.sessionId = session.id
-            pkg.sessionTitle = session.title
-            pkg.course = session.course
-            pkg.noteCount = session.noteCount()
-            pkg.doubtCount = session.doubtCount()
-            packList.add(session)
-        }
+        val packList = if (session != null) listOf(session) else emptyList()
         val fullJson = if (packList.isNotEmpty()) SessionStore.encode(packList) else "[]"
         val fullBytes = byteSize(fullJson)
+        val base = RelayPackage(
+            version = RELAY_PACKAGE_VERSION,
+            packageId = "relay_" + now.toString(),
+            createdAt = now,
+            sessionId = session?.id ?: "",
+            sessionTitle = session?.title ?: "",
+            course = session?.course ?: "",
+            noteCount = session?.noteCount() ?: 0,
+            doubtCount = session?.doubtCount() ?: 0,
+            scrollOffset = if (scrollOffset > 0) scrollOffset else 0L,
+            sessionsJson = fullJson,
+            checksum = checksumOf(fullJson),
+            byteSize = fullBytes
+        )
         if (fullJson.length > RELAY_MAX_JSON_CHARS || fullBytes + RELAY_WANT_MARGIN > RELAY_MAX_FRAME_BYTES) {
             // 超出协议/分帧上限：直接降级为索引包，避免发送端生成接收端必然拒绝的数据。
-            pkg.sessionsJson = ""
-            pkg.checksum = ""
-            pkg.byteSize = fullBytes
-            pkg.trimmed = true
-            pkg.note = t(R.string.relay_notes_exceed_the_single_package_limit_so) +
-                t(R.string.relay_media_assets_keep_source_paths_only_file)
-            return pkg
+            return base.copy(
+                sessionsJson = "",
+                checksum = "",
+                trimmed = true,
+                note = t(R.string.relay_notes_exceed_the_single_package_limit) +
+                    t(R.string.relay_media_assets_keep_source_paths_only)
+            )
         }
-        pkg.sessionsJson = fullJson
-        pkg.checksum = checksumOf(fullJson)
-        pkg.byteSize = fullBytes
-        val wantBytes = byteSize(toJson(pkg))
-        if (wantBytes + RELAY_WANT_MARGIN > RELAY_LIMIT_BYTES) {
-            pkg.trimmed = true
-            pkg.note = t(R.string.relay_note_data) + pkg.byteSize.toString() + t(R.string.relay_bytes_exceeding_the_100kb_limit) +
-                t(R.string.relay_full_content_can_be_transferred_via_loca) +
-                t(R.string.relay_media_assets_keep_source_paths_only_file)
+        val wantBytes = byteSize(toJson(base))
+        return if (wantBytes + RELAY_WANT_MARGIN > RELAY_LIMIT_BYTES) {
+            base.copy(
+                trimmed = true,
+                note = t(R.string.relay_note_data) + base.byteSize.toString() + t(R.string.relay_bytes_exceeding_the_100kb_limit) +
+                    t(R.string.relay_full_content_can_be_transferred_via) +
+                    t(R.string.relay_media_assets_keep_source_paths_only)
+            )
         } else {
-            pkg.trimmed = false
-            pkg.note = t(R.string.relay_full_notes_packaged) + pkg.byteSize.toString() + t(R.string.relay_bytes_within_the_100kb_limit) +
-                t(R.string.relay_media_assets_keep_source_paths_only_file)
+            base.copy(
+                trimmed = false,
+                note = t(R.string.relay_full_notes_packaged) + base.byteSize.toString() + t(R.string.relay_bytes_within_the_100kb_limit) +
+                    t(R.string.relay_media_assets_keep_source_paths_only)
+            )
         }
-        return pkg
     }
 
     fun toJson(pkg: RelayPackage): String = pkg.toJson().toString()
@@ -301,39 +303,38 @@ object RelayService {
         sessionId.isNotEmpty() && sessions.any { it.id == sessionId }
 
     fun mergeSessions(local: List<StudySession>, incoming: List<StudySession>, deviceLabel: String): List<StudySession> {
-        val result = ArrayList<StudySession>(local)
+        var result = local
         for (inc in incoming) {
             if (inc.id.isEmpty()) continue
             val targetIndex = result.indexOfFirst { it.id == inc.id }
-            if (targetIndex < 0) {
-                inc.device = deviceLabel
-                result.add(inc)
+            result = if (targetIndex < 0) {
+                result + inc.copy(device = deviceLabel)
             } else {
-                result[targetIndex] = mergeSession(result[targetIndex], inc, deviceLabel)
+                result.toMutableList().also { it[targetIndex] = mergeSession(result[targetIndex], inc, deviceLabel) }
             }
         }
         return result
     }
 
     private fun mergeSession(local: StudySession, incoming: StudySession, deviceLabel: String): StudySession {
-        val merged = StudySession(
-            local.id,
-            if (incoming.title.isNotEmpty()) incoming.title else local.title,
-            if (incoming.course.isNotEmpty()) incoming.course else local.course,
-            if (local.createdAt > 0) local.createdAt else incoming.createdAt,
-            deviceLabel
-        )
-        merged.scene = if (incoming.scene.isNotEmpty()) SceneUtil.normalize(incoming.scene) else local.scene
-        val incomingIds = ArrayList<String>()
+        val incomingIds = HashSet<String>()
+        val mergedNotes = ArrayList<NoteItem>(incoming.notes.size + local.notes.size)
         for (note in incoming.notes) {
             incomingIds.add(note.id)
-            val localNote = local.notes.firstOrNull { it.id == note.id }
-            merged.notes.add(mergeNote(localNote, note))
+            mergedNotes.add(mergeNote(local.findNote(note.id), note))
         }
         for (note in local.notes) {
-            if (!incomingIds.contains(note.id)) merged.notes.add(note)
+            if (!incomingIds.contains(note.id)) mergedNotes.add(note)
         }
-        return merged
+        return StudySession(
+            id = local.id,
+            title = if (incoming.title.isNotEmpty()) incoming.title else local.title,
+            course = if (incoming.course.isNotEmpty()) incoming.course else local.course,
+            createdAt = if (local.createdAt > 0) local.createdAt else incoming.createdAt,
+            device = deviceLabel,
+            scene = if (incoming.scene.isNotEmpty()) SceneUtil.normalize(incoming.scene) else local.scene,
+            notes = mergedNotes
+        )
     }
 
     private fun noteProtectionRank(note: NoteItem): Int = when {
@@ -365,19 +366,11 @@ object RelayService {
 
     fun formatTime(ts: Long): String = formatDateTime(ts)
 
-    private fun normalizeLogTime(raw: String): String {
-        // 旧版本日志精确到秒（yyyy-MM-dd HH:mm:ss），统一截断到分钟显示
-        val m = Regex("^(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}):\\d{2}$").find(raw.trim())
-        return if (m != null) m.groupValues[1] else raw
-    }
-
     private fun toLogItems(json: String): List<RelayLogItem> {
         val result = ArrayList<RelayLogItem>()
         val arr = parseJsonArray(json) ?: return result
         for (o in arr.objects()) {
-            val item = RelayLogItem.fromJson(o)
-            item.time = normalizeLogTime(item.time)
-            result.add(item)
+            result.add(RelayLogItem.fromJson(o))
         }
         return result
     }

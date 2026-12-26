@@ -4,6 +4,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
+    id("com.google.devtools.ksp")
 }
 
 android {
@@ -14,14 +15,16 @@ android {
         applicationId = "com.flownote.learning"
         minSdk = 31
         targetSdk = 37
-        versionCode = 1007000
-        versionName = "1.7.0"
+        versionCode = 1008000
+        versionName = "1.8.0"
         vectorDrawables { useSupportLibrary = true }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // 发布包开启 R8 代码压缩与资源压缩，规则见 app/proguard-rules.pro
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -97,6 +100,11 @@ dependencies {
 
     // JSON：kotlinx.serialization（替代 org.json 手写序列化）
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+
+    // 结构化本地存储：Room（会话/笔记、确认库、资料库、目标计划、复习卡片按行读写，避免全量 JSON 重写）
+    implementation("androidx.room:room-runtime:2.8.5")
+    implementation("androidx.room:room-ktx:2.8.5")
+    ksp("androidx.room:room-compiler:2.8.5")
 
     // 敏感凭据：Tink + Android Keystore（security-crypto 已弃用）
     implementation("com.google.crypto.tink:tink-android:1.24.0")

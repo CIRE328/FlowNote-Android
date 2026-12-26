@@ -3,24 +3,30 @@ package com.flownote.learning.model
 import com.flownote.learning.R
 
 data class DoubtItem(
-    var id: String = "",
-    var noteId: String = "",
-    var quote: String = "",
-    var reason: String = "",
-    var dimension: String = "",
-    var suggestion: String = "",
-    var accepted: Boolean = false
+    val id: String = "",
+    val noteId: String = "",
+    val quote: String = "",
+    val reason: String = "",
+    val dimension: String = "",
+    val suggestion: String = "",
+    val accepted: Boolean = false
 )
 
 data class DoubtResult(
-    var ok: Boolean = false,
-    var items: List<DoubtItem> = emptyList(),
-    var source: String = "",
-    var citation: String = "",
-    var usedDimensions: List<String> = emptyList(),
-    var degraded: Boolean = false,
-    var error: String = "",
-    var cancelled: Boolean = false
+    val ok: Boolean = false,
+    val items: List<DoubtItem> = emptyList(),
+    val source: String = "",
+    val citation: String = "",
+    val usedDimensions: List<String> = emptyList(),
+    val degraded: Boolean = false,
+    val error: String = "",
+    val cancelled: Boolean = false
+)
+
+/** 疑点采纳结果：是否成功，以及应当生效的会话列表（失败时为传入的原始会话）。 */
+data class DoubtApplyResult(
+    val ok: Boolean,
+    val sessions: List<StudySession>
 )
 
 private data class SentenceSpan(val text: String, val start: Int, val end: Int)
@@ -76,13 +82,13 @@ object DoubtDiscoveryService {
         }
         val outcome = parseOutcome(result.content, note)
         if (!outcome.valid) {
-            return localFallback(note, sessions, profile, baseBundle, t(R.string.doubtdiscovery_the_model_response_could_not_be_parsed_o))
+            return localFallback(note, sessions, profile, baseBundle, t(R.string.doubtdiscovery_the_model_response_could_not_be_parsed))
         }
         val items = outcome.items
         return DoubtResult(
             ok = true, items = items, source = t(R.string.doubtdiscovery_cloud_generated), citation = bundle.citation,
             usedDimensions = bundle.usedDimensions, degraded = false,
-            error = if (items.isEmpty()) t(R.string.doubtdiscovery_the_model_found_no_doubts_locatable_in_t) else ""
+            error = if (items.isEmpty()) t(R.string.doubtdiscovery_the_model_found_no_doubts_locatable) else ""
         )
     }
 
@@ -113,7 +119,7 @@ object DoubtDiscoveryService {
                     quote = quote,
                     reason = reason,
                     dimension = dim,
-                    suggestion = suggestion.ifEmpty { t(R.string.doubtdiscovery_go_back_to_the_source_and_verify_or_ask) }
+                    suggestion = suggestion.ifEmpty { t(R.string.doubtdiscovery_go_back_to_the_source_and_verify_or) }
                 )
             )
         }
@@ -270,7 +276,7 @@ object DoubtDiscoveryService {
                 val freq = termFreq[term] ?: 0
                 if (!noteConfirmed || freq <= 1) {
                     var add = 0.30
-                    var why = t(R.string.doubtdiscovery_term_0_appears_1_times_in_confirmed_reco, term, freq.toString())
+                    var why = t(R.string.doubtdiscovery_term_appears_times_in_confirmed_records, term, freq.toString())
                     if (!noteConfirmed) {
                         why += t(R.string.doubtdiscovery_and_this_note_is_not_yet_confirmed)
                         add += 0.10
@@ -341,9 +347,9 @@ object DoubtDiscoveryService {
                 c.hasTerm -> ProfileDim.TERM
                 else -> ProfileDim.WEAK
             }
-            var suggestion = t(R.string.doubtdiscovery_go_back_to_the_marked_location_in_the_or)
-            if (c.hasWeak) suggestion = t(R.string.doubtdiscovery_this_topic_is_repeatedly_forgotten_in_re)
-            else if (c.hasTerm) suggestion = t(R.string.doubtdiscovery_check_the_spelling_and_meaning_of_the_te)
+            var suggestion = t(R.string.doubtdiscovery_go_back_to_the_marked_location_in_the)
+            if (c.hasWeak) suggestion = t(R.string.doubtdiscovery_this_topic_is_repeatedly_forgotten)
+            else if (c.hasTerm) suggestion = t(R.string.doubtdiscovery_check_the_spelling_and_meaning_of_the)
             items.add(
                 DoubtItem(
                     id = "local-" + System.currentTimeMillis().toString() + "-" + index.toString(),
@@ -371,34 +377,30 @@ object DoubtDiscoveryService {
             if (prevConfirmed != null) ConfirmedNoteStore.restore(prevConfirmed)
             else ConfirmedNoteStore.remove(noteId)
         } catch (e: Exception) {
+            FlowLog.w("DoubtDiscoveryService", "swallowed exception", e)
         }
+
         if (prevMaterial != null) {
             try {
                 MaterialStore.restoreSnapshot(noteId, prevMaterial)
             } catch (e: Exception) {
+                FlowLog.w("DoubtDiscoveryService", "swallowed exception", e)
             }
+
         }
     }
 
-    suspend fun apply(item: DoubtItem, adopt: Boolean, sessions: List<StudySession>): Boolean {
-        var target: NoteItem? = null
-        for (session in sessions) {
-            for (note in session.notes) {
-                if (note.id == item.noteId) {
-                    target = note
-                    break
-                }
-            }
-            if (target != null) break
-        }
-        val note = target ?: return false
-        val prevVerify = note.verify
-        val prevDoubtAdopted = note.doubtAdopted
-        val prevHistory = note.editHistory
+    /**
+     * 采纳 / 忽略一条疑点。返回是否成功以及应当生效的会话列表：
+     * 采纳时返回已标记为待确认并留痕的新会话，失败时返回传入的原始会话（不产生任何原地修改）。
+     */
+    suspend fun apply(item: DoubtItem, adopt: Boolean, sessions: List<StudySession>): DoubtApplyResult {
+        val note = sessions.findNote(item.noteId) ?: return DoubtApplyResult(false, sessions)
         var prevConfirmed: ConfirmedRecord? = null
         var prevMaterial: MaterialBackup? = null
         var removedConfirmed = false
         var removedMaterial = false
+        var next = sessions
         if (adopt) {
             if (note.verify == VerifyState.CONFIRMED || note.verify == VerifyState.CORRECTED) {
                 prevConfirmed = ConfirmedNoteStore.get(note.id)
@@ -406,44 +408,41 @@ object DoubtDiscoveryService {
                 val confirmedRemoved = ConfirmedNoteStore.remove(note.id)
                 if (!confirmedRemoved) {
                     restoreAdoptStores(note.id, prevConfirmed, prevMaterial)
-                    return false
+                    return DoubtApplyResult(false, sessions)
                 }
                 removedConfirmed = true
                 val materialRemoved = MaterialStore.remove(note.id)
                 if (!materialRemoved) {
                     restoreAdoptStores(note.id, prevConfirmed, prevMaterial)
-                    return false
+                    return DoubtApplyResult(false, sessions)
                 }
                 removedMaterial = true
             }
-            note.verify = VerifyState.DOUBT
-            note.doubtAdopted = true
             val line = t(R.string.doubtdiscovery_ai_doubt_user_adopted) + "\"" + item.quote + "\" → " + item.reason
-            note.editHistory = if (note.editHistory.isNotEmpty()) note.editHistory + "\n" + line else line
-            val saved = SessionStore.save(sessions)
-            if (!saved) {
-                note.verify = prevVerify
-                note.doubtAdopted = prevDoubtAdopted
-                note.editHistory = prevHistory
+            next = sessions.updateNote(note.id) { current ->
+                current.copy(
+                    verify = VerifyState.DOUBT,
+                    doubtAdopted = true,
+                    editHistory = if (current.editHistory.isNotEmpty()) current.editHistory + "\n" + line else line
+                )
+            }
+            if (!SessionStore.save(next)) {
                 if (removedConfirmed || removedMaterial) {
                     restoreAdoptStores(note.id, prevConfirmed, prevMaterial)
                 }
-                return false
+                return DoubtApplyResult(false, sessions)
             }
         }
         val feedbackOk = LearnerProfileStore.recordFeedback(item.dimension, adopt)
         if (!feedbackOk) {
             if (adopt) {
-                note.verify = prevVerify
-                note.doubtAdopted = prevDoubtAdopted
-                note.editHistory = prevHistory
                 if (removedConfirmed || removedMaterial) {
                     restoreAdoptStores(note.id, prevConfirmed, prevMaterial)
                 }
                 SessionStore.save(sessions)
             }
-            return false
+            return DoubtApplyResult(false, sessions)
         }
-        return true
+        return DoubtApplyResult(true, next)
     }
 }

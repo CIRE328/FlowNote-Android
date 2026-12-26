@@ -111,7 +111,9 @@ internal suspend fun <T> withSocketDeadline(socket: Socket, timeoutMs: Long, blo
         try {
             socket.close()
         } catch (ignored: Exception) {
+            FlowLog.w("RelayChannelService", "swallowed exception", ignored)
         }
+
     }
     try {
         withTimeoutOrNull((timeoutMs + 1000L).milliseconds) {
@@ -168,7 +170,9 @@ object WifiRelayChannel {
                 })
                 networkTrackingStarted = true
             } catch (e: Exception) {
+                FlowLog.w("RelayChannelService", "swallowed exception", e)
             }
+
         }
     }
 
@@ -177,7 +181,9 @@ object WifiRelayChannel {
         try {
             activeServer?.close()
         } catch (ignored: Exception) {
+            FlowLog.w("RelayChannelService", "swallowed exception", ignored)
         }
+
         activeServer = null
     }
 
@@ -225,7 +231,9 @@ object WifiRelayChannel {
         try {
             if (lock?.isHeld == true) lock.release()
         } catch (e: Exception) {
+            FlowLog.w("RelayChannelService", "swallowed exception", e)
         }
+
     }
 
     suspend fun hostAndReceive(
@@ -235,7 +243,7 @@ object WifiRelayChannel {
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         if (!isWifiEnabled(appContext)) {
-            return@withContext RelayChannelResult(false, t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
+            return@withContext RelayChannelResult(false, t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi))
         }
         var server: ServerSocket? = null
         var nsdManager: NsdManager? = null
@@ -275,9 +283,9 @@ object WifiRelayChannel {
                 false
             }
             if (!registeredOk) {
-                return@withContext RelayChannelResult(false, t(R.string.relaychannel_failed_to_register_the_lan_service_pleas))
+                return@withContext RelayChannelResult(false, t(R.string.relaychannel_failed_to_register_the_lan_service))
             }
-            onStatus(t(R.string.relaychannel_waiting_for_nearby_flownote_devices_port, port.toString()))
+            onStatus(t(R.string.relaychannel_waiting_for_nearby_flownote_devices, port.toString()))
             server.soTimeout = timeoutMs.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
             val socket: Socket = try {
                 server.accept()
@@ -294,7 +302,9 @@ object WifiRelayChannel {
                         s.getOutputStream().write("ERR\n".toByteArray(Charsets.UTF_8))
                         s.getOutputStream().flush()
                     } catch (e: Exception) {
+                        FlowLog.w("RelayChannelService", "swallowed exception", e)
                     }
+
                     return@use RelayChannelResult(
                         false, t(R.string.relaychannel_relay_data_was_incomplete_or_malformed),
                         peer = s.inetAddress?.hostAddress ?: ""
@@ -304,7 +314,9 @@ object WifiRelayChannel {
                     s.getOutputStream().write("OK\n".toByteArray(Charsets.UTF_8))
                     s.getOutputStream().flush()
                 } catch (e: Exception) {
+                    FlowLog.w("RelayChannelService", "swallowed exception", e)
                 }
+
                 RelayChannelResult(
                     true, t(R.string.relaychannel_relay_package_received_via_wi_fi),
                     payload = payload, peer = s.inetAddress?.hostAddress ?: ""
@@ -316,13 +328,17 @@ object WifiRelayChannel {
             try {
                 if (nsdManager != null && regListener != null) nsdManager.unregisterService(regListener)
             } catch (e: Exception) {
+                FlowLog.w("RelayChannelService", "swallowed exception", e)
             }
+
             releaseMulticastLock(multicastLock)
             if (activeServer === server) activeServer = null
             try {
                 server?.close()
             } catch (e: Exception) {
+                FlowLog.w("RelayChannelService", "swallowed exception", e)
             }
+
         }
     }
 
@@ -399,7 +415,9 @@ object WifiRelayChannel {
                 try {
                     nsd.stopServiceDiscovery(this)
                 } catch (e: Exception) {
+                    FlowLog.w("RelayChannelService", "swallowed exception", e)
                 }
+
             }
 
             override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) {}
@@ -409,11 +427,16 @@ object WifiRelayChannel {
             nsd.discoverServices(SERVICE_TYPE, NsdManager.PROTOCOL_DNS_SD, listener)
             delay(timeoutMs.milliseconds)
         } catch (e: Exception) {
-        } finally {
+            FlowLog.w("RelayChannelService", "swallowed exception", e)
+        }
+
+finally {
             try {
                 nsd.stopServiceDiscovery(listener)
             } catch (e: Exception) {
+                FlowLog.w("RelayChannelService", "swallowed exception", e)
             }
+
             releaseMulticastLock(multicastLock)
         }
         // 等待已启动的解析协程在各自超时内完成后再返回结果
@@ -421,7 +444,9 @@ object WifiRelayChannel {
             try {
                 job.join()
             } catch (e: Exception) {
+                FlowLog.w("RelayChannelService", "swallowed exception", e)
             }
+
         }
         found.values.toList()
     }
@@ -464,7 +489,9 @@ object BluetoothRelayChannel {
         try {
             activeServerSocket?.close()
         } catch (ignored: Exception) {
+            FlowLog.w("RelayChannelService", "swallowed exception", ignored)
         }
+
         activeServerSocket = null
     }
 
@@ -482,7 +509,9 @@ object BluetoothRelayChannel {
             try {
                 socket.close()
             } catch (ignored: Exception) {
+                FlowLog.w("RelayChannelService", "swallowed exception", ignored)
             }
+
         }
         try {
             withTimeoutOrNull(timeoutMs.milliseconds) { runInterruptible(Dispatchers.IO) { block() } }
@@ -542,14 +571,14 @@ object BluetoothRelayChannel {
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         val bt = adapter(appContext)
-            ?: return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_not_supported_on_this_devic))
+            ?: return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_not_supported_on_this))
         if (!isEnabled(appContext)) return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_off_enable_bluetooth_first))
         var server: BluetoothServerSocket? = null
         try {
             server = bt.listenUsingRfcommWithServiceRecord(SDP_NAME, SERVICE_UUID)
             activeServerSocket = server
             val name = localName(appContext)
-            onStatus(t(R.string.relaychannel_waiting_for_a_paired_bluetooth_device_th, name))
+            onStatus(t(R.string.relaychannel_waiting_for_a_paired_bluetooth_device, name))
             val accepted: BluetoothServerSocket = server
             var timedOut = false
             val closer = launch {
@@ -558,7 +587,9 @@ object BluetoothRelayChannel {
                 try {
                     accepted.close()
                 } catch (ignored: Exception) {
+                    FlowLog.w("RelayChannelService", "swallowed exception", ignored)
                 }
+
             }
             val socket: BluetoothSocket? = try {
                 runInterruptible(Dispatchers.IO) { accepted.accept() }
@@ -582,7 +613,9 @@ object BluetoothRelayChannel {
                     s.outputStream.write("OK\n".toByteArray(Charsets.UTF_8))
                     s.outputStream.flush()
                 } catch (e: Exception) {
+                    FlowLog.w("RelayChannelService", "swallowed exception", e)
                 }
+
                 val peer = try {
                     s.remoteDevice?.name ?: s.remoteDevice?.address ?: ""
                 } catch (e: Exception) {
@@ -591,7 +624,7 @@ object BluetoothRelayChannel {
                 RelayChannelResult(true, t(R.string.relaychannel_relay_package_received_via_bluetooth), payload = payload, peer = peer)
             }
         } catch (e: SecurityException) {
-            RelayChannelResult(false, t(R.string.relaychannel_bluetooth_permission_not_granted_allow_n))
+            RelayChannelResult(false, t(R.string.relaychannel_bluetooth_permission_not_granted_allow))
         } catch (e: Exception) {
             RelayChannelResult(false, t(R.string.relaychannel_bluetooth_receive_failed) + (e.message ?: ""))
         } finally {
@@ -599,7 +632,9 @@ object BluetoothRelayChannel {
             try {
                 server?.close()
             } catch (e: Exception) {
+                FlowLog.w("RelayChannelService", "swallowed exception", e)
             }
+
         }
     }
 
@@ -611,14 +646,16 @@ object BluetoothRelayChannel {
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         val bt = adapter(appContext)
-            ?: return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_not_supported_on_this_devic))
+            ?: return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_not_supported_on_this))
         if (!isEnabled(appContext)) return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_off_enable_bluetooth_first))
         try {
             val device = bt.getRemoteDevice(address)
             try {
                 if (bt.isDiscovering) bt.cancelDiscovery()
             } catch (e: Exception) {
+                FlowLog.w("RelayChannelService", "swallowed exception", e)
             }
+
             val socket = device.createRfcommSocketToServiceRecord(SERVICE_UUID)
             try {
                 var timedOut = false
@@ -628,7 +665,9 @@ object BluetoothRelayChannel {
                     try {
                         socket.close()
                     } catch (ignored: Exception) {
+                        FlowLog.w("RelayChannelService", "swallowed exception", ignored)
                     }
+
                 }
                 val connected = try {
                     runInterruptible(Dispatchers.IO) { socket.connect() }
@@ -642,10 +681,12 @@ object BluetoothRelayChannel {
                     try {
                         socket.close()
                     } catch (e: Exception) {
+                        FlowLog.w("RelayChannelService", "swallowed exception", e)
                     }
+
                     return@withContext RelayChannelResult(
                         false,
-                        if (timedOut) t(R.string.relaychannel_bluetooth_connection_timed_out_make_sure) else t(R.string.relaychannel_bluetooth_connection_failed_make_sure_th)
+                        if (timedOut) t(R.string.relaychannel_bluetooth_connection_timed_out_make) else t(R.string.relaychannel_bluetooth_connection_failed_make_sure)
                     )
                 }
                 socket.use { s ->
@@ -659,7 +700,7 @@ object BluetoothRelayChannel {
                         address
                     }
                     if (ack == null) {
-                        RelayChannelResult(false, t(R.string.relaychannel_bluetooth_send_failed) + t(R.string.relaychannel_timed_out_waiting_for_the_peer_to_confir), peer = peerName)
+                        RelayChannelResult(false, t(R.string.relaychannel_bluetooth_send_failed) + t(R.string.relaychannel_timed_out_waiting_for_the_peer_to), peer = peerName)
                     } else if (ack == "OK") {
                         RelayChannelResult(true, t(R.string.relaychannel_sent_via_bluetooth_to) + peerName, peer = peerName)
                     } else {
@@ -670,11 +711,13 @@ object BluetoothRelayChannel {
                 try {
                     socket.close()
                 } catch (ignored: Exception) {
+                    FlowLog.w("RelayChannelService", "swallowed exception", ignored)
                 }
+
                 throw e
             }
         } catch (e: SecurityException) {
-            RelayChannelResult(false, t(R.string.relaychannel_bluetooth_permission_not_granted_allow_n))
+            RelayChannelResult(false, t(R.string.relaychannel_bluetooth_permission_not_granted_allow))
         } catch (e: Exception) {
             RelayChannelResult(false, t(R.string.relaychannel_bluetooth_send_failed) + (e.message ?: ""))
         }
@@ -772,17 +815,24 @@ object NfcRelayChannel {
                             val msg = ndef.ndefMessage
                             payload = parseNdefMessage(msg)
                         } catch (e: Exception) {
-                        } finally {
+                            FlowLog.w("RelayChannelService", "swallowed exception", e)
+                        }
+
+finally {
                             try {
                                 ndef.close()
                             } catch (ignored: Exception) {
+                                FlowLog.w("RelayChannelService", "swallowed exception", ignored)
                             }
+
                         }
                     }
                     if (payload.isNullOrEmpty()) payload = readHce(tag)
                     if (!payload.isNullOrEmpty()) onPayload(payload)
                 } catch (e: Exception) {
+                    FlowLog.w("RelayChannelService", "swallowed exception", e)
                 }
+
             }, readerFlags(), null)
             true
         } catch (e: Exception) {
@@ -831,7 +881,9 @@ object NfcRelayChannel {
                 try {
                     iso.close()
                 } catch (e: Exception) {
+                    FlowLog.w("RelayChannelService", "swallowed exception", e)
                 }
+
             }
         } catch (e: Exception) {
             null
@@ -842,7 +894,9 @@ object NfcRelayChannel {
         try {
             adapter(activity)?.disableReaderMode(activity)
         } catch (e: Exception) {
+            FlowLog.w("RelayChannelService", "swallowed exception", e)
         }
+
     }
 
     /** 写入 NFC 标签模式：读取模式回调中把接力包 NDEF 写入标签（支持已格式化与可格式化标签）。 */
@@ -874,7 +928,9 @@ object NfcRelayChannel {
                 try {
                     ndef.close()
                 } catch (ignored: Exception) {
+                    FlowLog.w("RelayChannelService", "swallowed exception", ignored)
                 }
+
             }
         }
         val formatable = NdefFormatable.get(tag)
@@ -889,7 +945,9 @@ object NfcRelayChannel {
                 try {
                     formatable.close()
                 } catch (ignored: Exception) {
+                    FlowLog.w("RelayChannelService", "swallowed exception", ignored)
                 }
+
             }
         }
         return false

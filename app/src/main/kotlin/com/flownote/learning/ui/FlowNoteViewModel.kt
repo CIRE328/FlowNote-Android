@@ -12,9 +12,14 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.flownote.learning.MainActivity
 import com.flownote.learning.R
+import com.flownote.learning.di.AppContainer
+import com.flownote.learning.domain.NoteUseCases
+import com.flownote.learning.domain.SessionEditor
+import com.flownote.learning.domain.SessionUseCases
 import com.flownote.learning.model.ColorSchemeService
 import com.flownote.learning.model.ConfirmedNoteStore
 import com.flownote.learning.model.DeviceService
+import com.flownote.learning.model.FlowLog
 import com.flownote.learning.model.HapticService
 import com.flownote.learning.model.LANG_ZH
 import com.flownote.learning.model.MaterialStore
@@ -63,16 +68,13 @@ data class PendingRelayImport(
  * 应用级状态：界面通过 StateFlow 订阅，协程统一走 viewModelScope。
  * 语音/录音会话句柄与滚动位置保持为普通字段，避免高频回调触发重组。
  */
-class FlowNoteViewModel(application: Application) : AndroidViewModel(application) {
+class FlowNoteViewModel(application: Application) : AndroidViewModel(application), SessionEditor {
 
     private val _sessions = MutableStateFlow<List<StudySession>>(emptyList())
     val sessions: StateFlow<List<StudySession>> = _sessions.asStateFlow()
 
     private val _activeId = MutableStateFlow("")
     val activeId: StateFlow<String> = _activeId.asStateFlow()
-
-    private val _rev = MutableStateFlow(0)
-    val rev: StateFlow<Int> = _rev.asStateFlow()
 
     private val _language = MutableStateFlow(LANG_ZH)
     val language: StateFlow<String> = _language.asStateFlow()
@@ -165,6 +167,20 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
     private val relayMutex = Mutex()
     private val colorSettingsMutex = Mutex()
     private var activityRef: WeakReference<Activity>? = null
+    private val widgetRefreshLock = Any()
+    private var widgetRefreshRunning = false
+    private var widgetRefreshQueued = false
+    private var lastWidgetRefreshAt = 0L
+
+    /** 用例层入口（由依赖容器创建并绑定到本 ViewModel 的会话状态）。 */
+    val noteUseCases: NoteUseCases by lazy { AppContainer.noteUseCases(this) }
+    val sessionUseCases: SessionUseCases by lazy { AppContainer.sessionUseCases(this) }
+
+    override val currentSessions: List<StudySession> get() = _sessions.value
+
+    override fun publishSessions(sessions: List<StudySession>) {
+        _sessions.value = sessions
+    }
 
     fun attachActivity(activity: Activity) {
         activityRef = WeakReference(activity)
@@ -178,15 +194,21 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         _colorMode.value = ColorSchemeService.loadMode()
         _seedColor.value = ColorSchemeService.loadSeed()
 
-        val saved = SessionStore.load()
+        // 存储读取与列表组装（groupBy/映射）都在 IO 线程完成，避免冷启动时占用主线程。
+        val (saved, lastActive, hiddenRaw) = withContext(Dispatchers.IO) {
+            val loaded = SessionStore.load()
+            Triple(
+                loaded,
+                SettingsStore.getString("flownote_active_id", ""),
+                SettingsStore.getString("flownote_capture_hidden", "")
+            )
+        }
         _sessions.value = saved
         if (saved.isNotEmpty()) {
             // 打开应用默认恢复上一次使用的会话（「上一个会话」），不存在时回落到最新会话
-            val lastActive = SettingsStore.getString("flownote_active_id", "")
             _activeId.value = if (saved.any { it.id == lastActive }) lastActive else saved[0].id
         }
-        backfillConfirmedMaterials(saved)
-        val hiddenRaw = SettingsStore.getString("flownote_capture_hidden", "")
+        withContext(Dispatchers.IO) { backfillConfirmedMaterials(saved) }
         _captureHiddenIds.value = hiddenRaw.split("\n").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
     }
 
@@ -194,7 +216,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         try {
             val records = ConfirmedNoteStore.all()
             if (records.isEmpty()) return
-            // 对每条已确认记录对账镜像：既能补齐缺失镜像，也能迁移旧版缺 mirrorNoteId/lang/createdAt 的记录。
+            // 对每条已确认记录对账镜像：补齐缺失或缺少 mirrorNoteId/lang/createdAt 的镜像。
             for (r in records) {
                 for (s in sessions) {
                     val found = s.notes.firstOrNull { it.id == r.noteId }
@@ -205,17 +227,24 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                 }
             }
         } catch (e: Exception) {
+            FlowLog.w("FlowNoteViewModel", "swallowed exception", e)
         }
     }
 
     fun updateSessions(list: List<StudySession>) {
-        _sessions.value = ArrayList(list)
-        _rev.value = _rev.value + 1
+        _sessions.value = list
     }
 
-    fun touchSessions() {
-        _sessions.value = ArrayList(_sessions.value)
-        _rev.value = _rev.value + 1
+    /**
+     * 会话唯一写入入口：按变换计算新快照并持久化，成功后替换内存状态。
+     * 持久化失败时返回 false 且不改变任何状态，由调用方回滚其它存储。
+     */
+    override suspend fun commitSessions(transform: (List<StudySession>) -> List<StudySession>): Boolean {
+        val next = transform(_sessions.value)
+        if (next === _sessions.value) return true
+        if (!SessionStore.save(next)) return false
+        _sessions.value = next
+        return true
     }
 
     fun updateActiveId(id: String) {
@@ -321,24 +350,53 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         _previewImageUri.value = value
     }
 
-    /** 刷新桌面小组件待复习数与主题配色，并在数据变化后重排复习提醒自动通知（后台线程执行避免阻塞主线程）。 */
-    fun refreshReviewWidget() {
+    /**
+     * 刷新桌面小组件待复习数与主题配色，并在数据变化后重排复习提醒自动通知（后台线程执行避免阻塞主线程）。
+     * - 刷新进行中再次请求只记一次待执行，结束后补跑一次，避免并发重复对账；
+     * - [minIntervalMs] > 0 时，距上次刷新不足该间隔直接跳过（供 onResume / 配置变化等非数据变更触发使用）。
+     */
+    fun refreshReviewWidget(minIntervalMs: Long = 0L) {
+        val now = System.currentTimeMillis()
+        synchronized(widgetRefreshLock) {
+            if (minIntervalMs > 0L && now - lastWidgetRefreshAt < minIntervalMs) return
+            if (widgetRefreshRunning) {
+                widgetRefreshQueued = true
+                return
+            }
+            widgetRefreshRunning = true
+            lastWidgetRefreshAt = now
+        }
         val app = getApplication<Application>()
         val sessionsSnapshot = _sessions.value
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                ReviewCardStore.sync(sessionsSnapshot)
-            } catch (e: Exception) {
-            }
-            try {
-                withContext(Dispatchers.Main) {
-                    ReviewWidgetProvider.updateAll(app)
+                try {
+                    ReviewCardStore.sync(sessionsSnapshot)
+                } catch (e: Exception) {
+                    FlowLog.w("FlowNoteViewModel", "同步复习卡片失败", e)
                 }
-            } catch (e: Exception) {
-            }
-            try {
-                ReviewReminderScheduler.reschedule(app)
-            } catch (e: Exception) {
+                try {
+                    withContext(Dispatchers.Main) {
+                        ReviewWidgetProvider.updateAll(app)
+                    }
+                } catch (e: Exception) {
+                    FlowLog.w("FlowNoteViewModel", "刷新桌面小组件失败", e)
+                }
+                try {
+                    ReviewReminderScheduler.reschedule(app)
+                } catch (e: Exception) {
+                    FlowLog.w("FlowNoteViewModel", "重排复习提醒失败", e)
+                }
+            } finally {
+                var rerun = false
+                synchronized(widgetRefreshLock) {
+                    widgetRefreshRunning = false
+                    if (widgetRefreshQueued) {
+                        widgetRefreshQueued = false
+                        rerun = true
+                    }
+                }
+                if (rerun) refreshReviewWidget()
             }
         }
     }
@@ -370,11 +428,13 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         try {
             recordSession?.cancel()
         } catch (e: Exception) {
+            FlowLog.w("FlowNoteViewModel", "swallowed exception", e)
         }
         recordSession = null
         try {
             VoiceCaptureService.stop(getApplication())
         } catch (e: Exception) {
+            FlowLog.w("FlowNoteViewModel", "swallowed exception", e)
         }
         _voiceActive.value = false
         _voicePaused.value = false
@@ -419,6 +479,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                 }
             }
         } catch (e: Exception) {
+            FlowLog.w("FlowNoteViewModel", "swallowed exception", e)
         }
     }
 
@@ -483,7 +544,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         val pending = _pendingRelayImport.value ?: return false
         _pendingRelayImport.value = null
         val ok = applyIncomingRelayJson(pending.raw, pending.channel)
-        if (!ok) updateRelayStatus(t(R.string.app_relay_package_data_is_corrupted_and_cann))
+        if (!ok) updateRelayStatus(t(R.string.app_relay_package_data_is_corrupted_and))
         return ok
     }
 
@@ -495,7 +556,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         if (raw.isNullOrBlank()) return false
         return relayMutex.withLock {
             val pkg: RelayPackage = withContext(Dispatchers.Default) { RelayService.fromJson(raw.trim()) } ?: run {
-                android.util.Log.w("FlowNote", "relay parse failed: " + raw.take(200))
+                FlowLog.w("FlowNoteViewModel", "relay parse failed: " + raw.take(200))
                 return@withLock false
             }
             if (System.currentTimeMillis() - pkg.createdAt > RELAY_PACKAGE_MAX_AGE_MS) return@withLock false
@@ -507,7 +568,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                     RelayService.mergeSessions(baseSessions, restored, localName)
                 }
                 if (!SessionStore.save(merged)) {
-                    updateRelayStatus(t(R.string.app_receive_failed_failed_to_save_locally_pl))
+                    updateRelayStatus(t(R.string.app_receive_failed_failed_to_save_locally))
                     return@withLock true
                 }
                 updateSessions(merged)

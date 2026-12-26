@@ -128,7 +128,9 @@ object CloudLLMService {
                 try {
                     entry.conn?.disconnect()
                 } catch (e: Exception) {
+                    FlowLog.w("CloudLLMService", "swallowed exception", e)
                 }
+
             }
         }
     }
@@ -156,29 +158,29 @@ object CloudLLMService {
     private fun isTransientStatus(code: Int): Boolean = code == 429 || code == 502 || code == 503
 
     private fun transientFinalMessage(code: Int, isTimeout: Boolean): String {
-        if (isTimeout) return t(R.string.cloudllm_request_timed_out_server_busy_retried_on)
-        if (code == 429) return t(R.string.cloudllm_rate_limited_429_too_many_requests_retri)
-        return t(R.string.cloudllm_server_busy) + code.toString() + t(R.string.cloudllm_retried_once_automatically_but_still_fai)
+        if (isTimeout) return t(R.string.cloudllm_request_timed_out_server_busy_retried)
+        if (code == 429) return t(R.string.cloudllm_rate_limited_too_many_requests_retried)
+        return t(R.string.cloudllm_server_busy) + code.toString() + t(R.string.cloudllm_retried_once_automatically_but_still)
     }
 
     private fun explainHttp(code: Int, raw: String): String = when {
-        code == 401 || code == 403 -> t(R.string.cloudllm_invalid_api_key_or_insufficient_permissi) + code.toString() + "）"
-        code == 404 -> t(R.string.cloudllm_incorrect_endpoint_url_please_check_the)
+        code == 401 || code == 403 -> t(R.string.cloudllm_invalid_api_key_or_insufficient) + code.toString() + "）"
+        code == 404 -> t(R.string.cloudllm_incorrect_endpoint_url_please_check)
         code == 400 -> {
             val detail = if (raw.isNotEmpty()) raw.take(200) else t(R.string.cloudllm_server_returned_no_detailed_reason)
             t(R.string.cloudllm_request_rejected_400) + detail
         }
-        code == 429 -> t(R.string.cloudllm_server_rate_limited_busy_429_please_try)
+        code == 429 -> t(R.string.cloudllm_server_rate_limited_busy_please_try)
         code == 502 || code == 503 -> t(R.string.cloudllm_server_busy) + code.toString() + t(R.string.cloudllm_please_try_again_later)
         code >= 500 -> t(R.string.cloudllm_service_temporarily_unavailable) + code.toString() + "）"
         else -> t(R.string.cloudllm_request_failed) + code.toString() + "）：" + raw.take(120)
     }
 
     private fun explainException(err: Throwable): String {
-        if (err is SocketTimeoutException) return t(R.string.cloudllm_network_unavailable_or_request_timed_out)
+        if (err is SocketTimeoutException) return t(R.string.cloudllm_network_unavailable_or_request_timed)
         val message = err.message
         if (message != null && (message.contains("timeout", true) || message.contains("timed out", true))) {
-            return t(R.string.cloudllm_network_unavailable_or_request_timed_out)
+            return t(R.string.cloudllm_network_unavailable_or_request_timed)
         }
         return t(R.string.cloudllm_network_request_error) + (message ?: t(R.string.cloudllm_unknown_error))
     }
@@ -257,13 +259,13 @@ object CloudLLMService {
     ): LLMResult = withContext(Dispatchers.IO) {
         val started = System.currentTimeMillis()
         if (!config.enabled) {
-            return@withContext fail(t(R.string.cloudllm_cloud_llm_is_off_enable_it_in_llm_settin), 0, started)
+            return@withContext fail(t(R.string.cloudllm_cloud_llm_is_off_enable_it_in_llm), 0, started)
         }
         if (!LLMConfigService.isHttpsBaseUrl(config.baseUrl)) {
             return@withContext fail(httpsRequiredMsg(), 0, started)
         }
         if (!LLMConfigService.ready(config)) {
-            return@withContext fail(t(R.string.cloudllm_configuration_incomplete_please_fill_in), 0, started)
+            return@withContext fail(t(R.string.cloudllm_configuration_incomplete_please_fill), 0, started)
         }
         val endpoint = buildEndpoint(config.baseUrl)
         val body = buildJsonObject {
@@ -319,7 +321,7 @@ object CloudLLMService {
                         }
                     } else {
                         val parsed = parseJsonObject(raw)
-                            ?: return@withContext fail(t(R.string.cloudllm_server_returned_an_invalid_format_not_va), code, started)
+                            ?: return@withContext fail(t(R.string.cloudllm_server_returned_an_invalid_format_not), code, started)
                         val errObj = parsed.obj("error")
                         if (errObj != null) {
                             val message = errObj.string("message", t(R.string.cloudllm_server_returned_an_error))
@@ -361,7 +363,9 @@ object CloudLLMService {
                     try {
                         conn?.disconnect()
                     } catch (ignored: Exception) {
+                        FlowLog.w("CloudLLMService", "swallowed exception", ignored)
                     }
+
                     entry.conn = null
                 }
                 if (entry.cancelled || isCancelled(cancelKey)) return@withContext failCancelled(started)
@@ -434,10 +438,10 @@ object CloudLLMService {
     suspend fun transcribeAudio(filePath: String, config: LLMConfig, cancelKey: String = ""): LLMResult =
         withContext(Dispatchers.IO) {
             val started = System.currentTimeMillis()
-            if (!config.enabled) return@withContext fail(t(R.string.cloudllm_cloud_llm_is_off_enable_it_in_llm_settin), 0, started)
+            if (!config.enabled) return@withContext fail(t(R.string.cloudllm_cloud_llm_is_off_enable_it_in_llm), 0, started)
             if (!LLMConfigService.isHttpsBaseUrl(config.baseUrl)) return@withContext fail(httpsRequiredMsg(), 0, started)
             if (!LLMConfigService.ready(config)) {
-                return@withContext fail(t(R.string.cloudllm_configuration_incomplete_please_fill_in), 0, started)
+                return@withContext fail(t(R.string.cloudllm_configuration_incomplete_please_fill), 0, started)
             }
             if (cancelKey.isNotEmpty() && isCancelled(cancelKey)) return@withContext failCancelled(started)
             val boundary = "----FlowNoteAudio" + System.currentTimeMillis()
@@ -446,8 +450,8 @@ object CloudLLMService {
                 val file = File(filePath.removePrefix("file://"))
                 if (!file.exists()) return@withContext fail(t(R.string.cloudllm_failed_to_read_audio_file) + t(R.string.cloudllm_file_is_empty_or_could_not_be_read), 0, started)
                 val size = file.length()
-                if (size <= 0) return@withContext fail(t(R.string.cloudllm_audio_file_is_empty_and_cannot_be_transc), 0, started)
-                if (size > 25L * 1024 * 1024) return@withContext fail(t(R.string.cloudllm_audio_file_exceeds_25mb_transcription_no), 0, started)
+                if (size <= 0) return@withContext fail(t(R.string.cloudllm_audio_file_is_empty_and_cannot_be), 0, started)
+                if (size > 25L * 1024 * 1024) return@withContext fail(t(R.string.cloudllm_audio_file_exceeds_25mb_transcription), 0, started)
                 val fileBytes = file.readBytes()
                 val fileName = sanitizeHeaderValue(file.name)
                 val head = "--$boundary\r\n" +
@@ -506,10 +510,10 @@ object CloudLLMService {
                             }
                         } else {
                             val parsed = parseJsonObject(raw)
-                                ?: return@withContext fail(t(R.string.cloudllm_server_returned_an_invalid_format_not_va), code, started)
+                                ?: return@withContext fail(t(R.string.cloudllm_server_returned_an_invalid_format_not), code, started)
                             val text = parsed.stringStrictOrNull("text") ?: ""
                             if (text.trim().isEmpty()) {
-                                return@withContext fail(t(R.string.cloudllm_server_returned_no_transcription_text_th), code, started)
+                                return@withContext fail(t(R.string.cloudllm_server_returned_no_transcription_text), code, started)
                             }
                             return@withContext LLMResult(
                                 ok = true, content = text, toolCalls = emptyList(), error = "",
@@ -534,7 +538,9 @@ object CloudLLMService {
                         try {
                             conn?.disconnect()
                         } catch (ignored: Exception) {
+                            FlowLog.w("CloudLLMService", "swallowed exception", ignored)
                         }
+
                         entry.conn = null
                     }
                     if (!retryable || isLast) return@withContext lastResult
@@ -558,12 +564,12 @@ object CloudLLMService {
     private fun audioCapKey(config: LLMConfig): String = config.baseUrl + "|" + config.model + "|" + hashKey(config.apiKey)
 
     suspend fun probeAudioSupport(config: LLMConfig, cancelKey: String = ""): AudioCapability = withContext(Dispatchers.IO) {
-        if (!config.enabled) return@withContext AudioCapability("unconfigured", t(R.string.cloudllm_cloud_llm_is_off_cannot_transcribe_conte), 0)
+        if (!config.enabled) return@withContext AudioCapability("unconfigured", t(R.string.cloudllm_cloud_llm_is_off_cannot_transcribe), 0)
         if (!LLMConfigService.isHttpsBaseUrl(config.baseUrl)) {
             return@withContext AudioCapability("unconfigured", httpsRequiredMsg(), 0)
         }
         if (!LLMConfigService.ready(config)) {
-            return@withContext AudioCapability("unconfigured", t(R.string.cloudllm_online_llm_is_not_configured_yet_transcr), 0)
+            return@withContext AudioCapability("unconfigured", t(R.string.cloudllm_online_llm_is_not_configured_yet), 0)
         }
         val key = audioCapKey(config)
         audioCapCache[key]?.let { return@withContext it }
@@ -599,8 +605,8 @@ object CloudLLMService {
             }
             cap = when (code) {
                 200, 400, 415, 422 -> AudioCapability("supported", t(R.string.cloudllm_service_provides_the_audio_transcription), code)
-                404, 405, 501 -> AudioCapability("unsupported", t(R.string.cloudllm_service_does_not_provide_the_audio_trans) + code.toString() + "）", code)
-                401, 403 -> AudioCapability("auth_error", t(R.string.cloudllm_invalid_api_key_or_insufficient_permissi) + code.toString() + "）", code)
+                404, 405, 501 -> AudioCapability("unsupported", t(R.string.cloudllm_service_does_not_provide_the_audio) + code.toString() + "）", code)
+                401, 403 -> AudioCapability("auth_error", t(R.string.cloudllm_invalid_api_key_or_insufficient) + code.toString() + "）", code)
                 else -> AudioCapability("unknown", t(R.string.cloudllm_capability_check_returned) + code.toString(), code)
             }
         } catch (e: Exception) {
@@ -612,7 +618,9 @@ object CloudLLMService {
             try {
                 conn?.disconnect()
             } catch (ignored: Exception) {
+                FlowLog.w("CloudLLMService", "swallowed exception", ignored)
             }
+
             entry.conn = null
             unregisterRequest(cancelKey, entry)
         }
@@ -623,7 +631,7 @@ object CloudLLMService {
         cap
     }
 
-    fun markAudioUnsupported(config: LLMConfig, detail: String = t(R.string.cloudllm_the_connected_llm_does_not_support_the_a)) {
+    fun markAudioUnsupported(config: LLMConfig, detail: String = t(R.string.cloudllm_the_connected_llm_does_not_support)) {
         // 不写入永久 unsupported 缓存；下次导入重新探测，允许用户修复服务后恢复。
         audioCapCache.remove(audioCapKey(config))
     }
@@ -635,13 +643,13 @@ object CloudLLMService {
     suspend fun recognizeImageWithCloud(imagePath: String, config: LLMConfig, cancelKey: String = ""): LLMResult {
         val started = System.currentTimeMillis()
         if (!config.enabled) {
-            return fail(t(R.string.cloudllm_cloud_llm_is_off_enable_it_in_llm_settin), 0, started)
+            return fail(t(R.string.cloudllm_cloud_llm_is_off_enable_it_in_llm), 0, started)
         }
         if (!LLMConfigService.isHttpsBaseUrl(config.baseUrl)) {
             return fail(httpsRequiredMsg(), 0, started)
         }
         if (!LLMConfigService.ready(config)) {
-            return fail(t(R.string.cloudllm_configuration_incomplete_please_fill_in), 0, started)
+            return fail(t(R.string.cloudllm_configuration_incomplete_please_fill), 0, started)
         }
         val file = File(imagePath.removePrefix("file://"))
         if (!file.exists() || file.length() <= 0) {
@@ -716,7 +724,7 @@ object CloudLLMService {
                 val raw = readBody(opened)
                 if (code != 200) return@withContext fail(explainHttp(code, raw), code, started)
                 val parsed = parseJsonObject(raw)
-                    ?: return@withContext fail(t(R.string.cloudllm_server_returned_an_invalid_format_not_va), code, started)
+                    ?: return@withContext fail(t(R.string.cloudllm_server_returned_an_invalid_format_not), code, started)
                 val message = parsed.array("choices")?.objects()?.firstOrNull()?.obj("message")
                 val content = message?.stringStrictOrNull("content") ?: ""
                 LLMResult(
@@ -731,7 +739,9 @@ object CloudLLMService {
                 try {
                     conn?.disconnect()
                 } catch (ignored: Exception) {
+                    FlowLog.w("CloudLLMService", "swallowed exception", ignored)
                 }
+
                 entry.conn = null
                 unregisterRequest(cancelKey, entry)
             }

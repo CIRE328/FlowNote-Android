@@ -20,7 +20,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import java.security.KeyStore
 
 const val SECRET_ALIAS_LLM_KEY: String = "flownote_llm_api_key"
 const val SECRET_ALIAS_SEARCH_KEY: String = "flownote_search_api_key"
@@ -37,8 +36,6 @@ object SecretStore {
     private const val KEYSET_NAME = "flownote_master_keyset"
     private const val MASTER_KEY_URI = "android-keystore://flownote_master_key"
     private const val DATASTORE_NAME = "flownote_secrets"
-    private const val LEGACY_PREFS = "flownote_secrets"
-    private const val LEGACY_KEYSTORE_ALIAS = "flownote_master_key"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val writeMutex = Mutex()
@@ -51,7 +48,6 @@ object SecretStore {
 
     fun init(context: Context) {
         val app = context.applicationContext
-        purgeLegacy(app)
         store = PreferenceDataStoreFactory.create(scope = scope) {
             app.preferencesDataStoreFile(DATASTORE_NAME)
         }
@@ -65,20 +61,6 @@ object SecretStore {
             handle.getPrimitive(RegistryConfiguration.get(), Aead::class.java)
         } catch (e: Exception) {
             null
-        }
-    }
-
-    /** 旧版手写 Keystore 加密数据不再使用：删除遗留密文与主密钥，避免明文以外的残留继续留在设备上。 */
-    private fun purgeLegacy(context: Context) {
-        try {
-            val prefs = context.getSharedPreferences(LEGACY_PREFS, Context.MODE_PRIVATE)
-            if (prefs.all.isNotEmpty()) context.deleteSharedPreferences(LEGACY_PREFS)
-        } catch (e: Exception) {
-        }
-        try {
-            val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-            if (ks.containsAlias(LEGACY_KEYSTORE_ALIAS)) ks.deleteEntry(LEGACY_KEYSTORE_ALIAS)
-        } catch (e: Exception) {
         }
     }
 

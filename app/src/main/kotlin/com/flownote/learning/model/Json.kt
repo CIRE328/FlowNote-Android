@@ -2,7 +2,6 @@ package com.flownote.learning.model
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -96,6 +95,3 @@ internal fun JsonObject.boolean(name: String, default: Boolean = false): Boolean
 internal fun JsonObject.array(name: String): JsonArray? = this[name] as? JsonArray
 
 internal fun JsonObject.obj(name: String): JsonObject? = this[name] as? JsonObject
-
-/** 返回替换/新增单个字段后的新对象（JsonObject 不可变）。 */
-internal fun JsonObject.with(name: String, value: JsonElement): JsonObject = JsonObject(this + (name to value))

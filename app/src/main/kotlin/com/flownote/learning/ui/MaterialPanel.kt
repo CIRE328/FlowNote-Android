@@ -1,5 +1,6 @@
 package com.flownote.learning.ui
 
+import com.flownote.learning.model.FlowLog
 import android.content.ClipData
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -60,6 +61,7 @@ import com.flownote.learning.model.DeviceService
 import com.flownote.learning.model.DocumentParseService
 import com.flownote.learning.model.LLMConfig
 import com.flownote.learning.model.LLMConfigService
+import com.flownote.learning.model.MaterialBuiltinCategory
 import com.flownote.learning.model.MaterialCategory
 import com.flownote.learning.model.MaterialItem
 import com.flownote.learning.model.MaterialLang
@@ -71,7 +73,6 @@ import com.flownote.learning.model.ProfileSnapshotStore
 import com.flownote.learning.model.ReviewScheduler
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.SceneUtil
-import com.flownote.learning.model.SessionStore
 import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VerifyState
@@ -82,6 +83,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import com.flownote.learning.model.replaceNote
+import com.flownote.learning.model.updateNote
 
 private const val ORGANIZE_CANCEL_KEY = "material_organize"
 
@@ -95,7 +98,6 @@ fun MaterialPanelContent() {
     val vm: FlowNoteViewModel = viewModel()
     val sessions by vm.sessions.collectAsState()
     val activeId by vm.activeId.collectAsState()
-    val rev by vm.rev.collectAsState()
     val dataRev by vm.dataRev.collectAsState()
     val libraryEnterRev by vm.libraryEnterRev.collectAsState()
     val lang by vm.language.collectAsState()
@@ -167,15 +169,15 @@ fun MaterialPanelContent() {
     }
 
     fun categoryDisplay(name: String): String = when (name) {
-        "未分类" -> t(R.string.material_uncategorized)
-        "其他资料" -> t(R.string.materialorganize_other_materials)
+        MaterialBuiltinCategory.UNCATEGORIZED -> t(R.string.material_uncategorized)
+        MaterialBuiltinCategory.OTHER -> t(R.string.materialorganize_other_materials)
         else -> name
     }
 
     fun renameCategory(index: Int, name: String) {
         val canonical = when (name) {
-            t(R.string.material_uncategorized) -> "未分类"
-            t(R.string.materialorganize_other_materials) -> "其他资料"
+            t(R.string.material_uncategorized) -> MaterialBuiltinCategory.UNCATEGORIZED
+            t(R.string.materialorganize_other_materials) -> MaterialBuiltinCategory.OTHER
             else -> name
         }
         val next = ArrayList<MaterialCategory>()
@@ -201,16 +203,16 @@ fun MaterialPanelContent() {
         }
         var merged = false
         for (i in next.indices) {
-            if (next[i].name == "未分类") {
+            if (next[i].name == MaterialBuiltinCategory.UNCATEGORIZED) {
                 val ids = next[i].itemIds.toMutableList()
                 for (id in rest) if (!ids.contains(id)) ids.add(id)
-                next[i] = MaterialCategory("未分类", ids, next[i].reason)
+                next[i] = MaterialCategory(MaterialBuiltinCategory.UNCATEGORIZED, ids, next[i].reason)
                 merged = true
                 break
             }
         }
         if (!merged && rest.isNotEmpty()) {
-            next.add(MaterialCategory("未分类", rest.toMutableList(), t(R.string.material_user_manually_moved_out_of_category)))
+            next.add(MaterialCategory(MaterialBuiltinCategory.UNCATEGORIZED, rest.toMutableList(), t(R.string.material_user_manually_moved_out_of_category)))
         }
         libResult = libResult.copy(categories = next)
     }
@@ -277,7 +279,7 @@ fun MaterialPanelContent() {
                     createdAt = System.currentTimeMillis()
                 )
                 if (!MaterialStore.add(item)) {
-                    toast(t(R.string.material_failed_to_save_material_please_try_again))
+                    toast(t(R.string.material_failed_to_save_material_please_try))
                     return@launch
                 }
                 ProfileSnapshotStore.refresh(vm.sessions.value)
@@ -315,9 +317,7 @@ fun MaterialPanelContent() {
                 libResult = result
             } catch (e: Exception) {
                 if (seq != libRunSeq[0]) return@launch
-                val failed = emptyOrganizeResult()
-                failed.error = t(R.string.material_organizing_failed_please_retry)
-                libResult = failed
+                libResult = emptyOrganizeResult().copy(error = t(R.string.material_organizing_failed_please_retry))
             } finally {
                 if (seq == libRunSeq[0]) libBusy = false
             }
@@ -332,7 +332,7 @@ fun MaterialPanelContent() {
         vm.viewModelScope.launch {
             val saved = MaterialStore.applyCategories(libResult.categories)
             if (!saved) {
-                toast(t(R.string.material_failed_to_save_material_please_try_again))
+                toast(t(R.string.material_failed_to_save_material_please_try))
                 return@launch
             }
             ProfileSnapshotStore.refresh(vm.sessions.value)
@@ -350,7 +350,7 @@ fun MaterialPanelContent() {
                 }
             }
             if (!updatedOk) {
-                toast(t(R.string.material_failed_to_save_material_please_try_again))
+                toast(t(R.string.material_failed_to_save_material_please_try))
                 return@launch
             }
             libEditId = ""
@@ -381,58 +381,48 @@ fun MaterialPanelContent() {
             val prevItem = libItems.firstOrNull { it.id == targetId }
                 ?: MaterialStore.all().firstOrNull { it.id == targetId }
             if (prevItem == null) {
-                toast(t(R.string.material_failed_to_save_material_please_try_again))
+                toast(t(R.string.material_failed_to_save_material_please_try))
                 return@launch
             }
             val updatedItem = prevItem.copy(title = title, content = content, course = course)
             val updatedOk = MaterialStore.update(updatedItem)
             if (!updatedOk) {
-                toast(t(R.string.material_failed_to_save_material_please_try_again))
+                toast(t(R.string.material_failed_to_save_material_please_try))
                 return@launch
             }
             // 已入库笔记镜像在资料库中编辑正文时，同步回写笔记正文与确认库（保留修正历史）。
             val linked = findNoteById(targetId)
             if (linked != null) {
                 val (session, note) = linked
-                val prevText = note.text
-                val prevOriginal = note.originalText
-                val prevVerify = note.verify
-                val prevHistory = note.editHistory
-                val prevConfidence = note.confidence
                 val prevConfirmed = ConfirmedNoteStore.get(note.id)
                 var confirmedChanged = false
                 try {
                     if (note.text != content) {
-                        note.applyCorrection(content)
+                        val corrected = note.applyCorrection(content)
                         val putOk = ConfirmedNoteStore.put(
-                            note, session.id, session.course, session.scene, session.createdAt
+                            corrected, session.id, session.course, session.scene, session.createdAt
                         )
                         if (!putOk) throw IllegalStateException("confirmed store put failed")
                         confirmedChanged = true
-                        val saved = SessionStore.save(vm.sessions.value)
+                        val saved = vm.commitSessions { list -> list.replaceNote(corrected, session.id) }
                         if (!saved) throw IllegalStateException("save sessions failed")
                     }
                 } catch (e: Exception) {
-                    note.text = prevText
-                    note.originalText = prevOriginal
-                    note.verify = prevVerify
-                    note.editHistory = prevHistory
-                    note.confidence = prevConfidence
                     try {
                         if (confirmedChanged) {
                             if (prevConfirmed != null) ConfirmedNoteStore.restore(prevConfirmed)
                             else ConfirmedNoteStore.remove(note.id)
                         }
                     } catch (ignored: Exception) {
+                        FlowLog.w("MaterialPanel", "swallowed exception", ignored)
                     }
+
                     MaterialStore.update(prevItem)
-                    vm.touchSessions()
-                    toast(t(R.string.material_failed_to_save_material_please_try_again))
+                    toast(t(R.string.material_failed_to_save_material_please_try))
                     loadItems()
                     return@launch
                 }
                 if (confirmedChanged) {
-                    vm.touchSessions()
                     vm.refreshReviewWidget()
                 }
             }
@@ -448,7 +438,6 @@ fun MaterialPanelContent() {
             if (linked != null) {
                 // 笔记镜像：资料库里的「删除」等价于在笔记页撤销入库，不删除笔记本身
                 val (_, note) = linked
-                val prevVerify = note.verify
                 val prevConfirmed = ConfirmedNoteStore.get(note.id)
                 val prevMaterial = MaterialStore.snapshot(note.id)
                 val removedConfirmed = ConfirmedNoteStore.remove(note.id)
@@ -459,12 +448,8 @@ fun MaterialPanelContent() {
                     toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
-                note.verify = VerifyState.UNCHECKED
-                vm.touchSessions()
-                val saved = SessionStore.save(vm.sessions.value)
+                val saved = vm.commitSessions { list -> list.updateNote(note.id) { it.copy(verify = VerifyState.UNCHECKED) } }
                 if (!saved) {
-                    note.verify = prevVerify
-                    vm.touchSessions()
                     if (prevConfirmed != null) ConfirmedNoteStore.restore(prevConfirmed) else ConfirmedNoteStore.remove(note.id)
                     MaterialStore.restoreSnapshot(note.id, prevMaterial)
                     toast(t(R.string.capture_operation_failed_please_try_again))
@@ -475,12 +460,12 @@ fun MaterialPanelContent() {
                 ProfileSnapshotStore.refresh(vm.sessions.value)
                 vm.refreshReviewWidget()
                 loadItems()
-                toast(t(R.string.material_material_deleted_you_can_re_ingest_it_fr))
+                toast(t(R.string.material_material_deleted_you_can_re_ingest))
                 return@launch
             }
             val removed = MaterialStore.remove(item.id)
             if (!removed) {
-                toast(t(R.string.material_failed_to_delete_material_please_try_aga))
+                toast(t(R.string.material_failed_to_delete_material_please_try))
                 return@launch
             }
             if (libResult.source.isNotEmpty()) dropIdFromResult(item.id)
@@ -539,7 +524,7 @@ fun MaterialPanelContent() {
                 val fileName = DeviceService.fileNameFromUri(context, uri.toString())
                 val suffix = DeviceService.fileSuffix(fileName)
                 if (suffix != "pdf" && suffix != "docx" && suffix != "pptx" && suffix != "txt" && suffix != "md") {
-                    toast(t(R.string.material_only_pdf_word_ppt_txt_md_files_are_suppo))
+                    toast(t(R.string.material_only_pdf_word_ppt_txt_md_files_are))
                     return@launch
                 }
                 sandboxPath = try {
@@ -549,7 +534,7 @@ fun MaterialPanelContent() {
                     }
                 } catch (e: Exception) {
                     if (e.message == "file_too_large") {
-                        toast(t(R.string.material_text_file_exceeds_2mb_import_not_support))
+                        toast(t(R.string.material_text_file_exceeds_2mb_import_not))
                     } else {
                         toast(t(R.string.aicapability_failed_to_read_file))
                     }
@@ -562,7 +547,7 @@ fun MaterialPanelContent() {
                         val f = File(sandboxPath)
                         if (f.length() > 2L * 1024 * 1024) {
                             DeviceService.removeSandboxFile(sandboxPath)
-                            toast(t(R.string.material_text_file_exceeds_2mb_import_not_support))
+                            toast(t(R.string.material_text_file_exceeds_2mb_import_not))
                             return@launch
                         }
                         text = withContext(Dispatchers.IO) { f.readText(Charsets.UTF_8) }
@@ -591,7 +576,7 @@ fun MaterialPanelContent() {
                     toast(t(R.string.material_no_text_parsed_from_the_file))
                     return@launch
                 }
-                if (text.length > 6000) text = text.take(6000) + t(R.string.capture_content_truncated_see_the_original_file)
+                if (text.length > 6000) text = text.take(6000) + t(R.string.capture_n_content_truncated_see_the_original)
                 val dot = fileName.lastIndexOf('.')
                 val title = if (dot > 0) fileName.substring(0, dot) else fileName
                 val item = MaterialItem(
@@ -608,7 +593,7 @@ fun MaterialPanelContent() {
                     fileName = fileName
                 )
                 if (!MaterialStore.add(item)) {
-                    toast(t(R.string.material_failed_to_save_material_please_try_again))
+                    toast(t(R.string.material_failed_to_save_material_please_try))
                     return@launch
                 }
                 fileSaved = true
@@ -628,7 +613,7 @@ fun MaterialPanelContent() {
         if (uri != null) handleImport(uri)
     }
 
-    LaunchedEffect(rev, dataRev, libraryEnterRev) {
+    LaunchedEffect(sessions, dataRev, libraryEnterRev) {
         libEditId = ""
         libEditCategory = ""
         loadItems()
@@ -674,7 +659,7 @@ fun MaterialPanelContent() {
             CardBox(modifier = Modifier.padding(bottom = 12.dp)) {
                 FlowTextField(libTitle, { libTitle = it }, placeholder = t(R.string.material_material_title), minHeight = 40.dp, fontSize = 12)
                 Spacer(Modifier.height(6.dp))
-                FlowTextField(libCourse, { libCourse = it }, placeholder = t(R.string.material_course_leave_blank_to_use_current_sessio), minHeight = 40.dp, fontSize = 12)
+                FlowTextField(libCourse, { libCourse = it }, placeholder = t(R.string.material_course_leave_blank_to_use_current), minHeight = 40.dp, fontSize = 12)
                 Spacer(Modifier.height(6.dp))
                 FlowTextField(libContent, { libContent = it }, placeholder = t(R.string.material_paste_material_content), singleLine = false, minHeight = 90.dp, fontSize = 12)
                 Spacer(Modifier.height(6.dp))
@@ -735,7 +720,7 @@ fun MaterialPanelContent() {
 
         if (libItems.isEmpty()) {
             Text(
-                t(R.string.material_the_library_is_empty_add_or_import_mater), style = MaterialTheme.typography.bodySmall, color = c.textHint,
+                t(R.string.material_the_library_is_empty_add_or_import), style = MaterialTheme.typography.bodySmall, color = c.textHint,
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)
             )
         } else {
@@ -816,7 +801,7 @@ fun MaterialPanelContent() {
                     }
                 } else if (m.mediaUri.isNotEmpty()) {
                     Text(
-                        t(R.string.components_image_file_is_missing_or_invalid_and_can), style = MaterialTheme.typography.labelSmall, color = c.textHint,
+                        t(R.string.components_image_file_is_missing_or_invalid_and), style = MaterialTheme.typography.labelSmall, color = c.textHint,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clip(MaterialTheme.shapes.small).background(c.bg).padding(8.dp)
                     )
                 }
@@ -987,7 +972,7 @@ fun MaterialPanelContent() {
             }
             if (libResult.foreignNotes.isNotEmpty()) {
                 ResultNoteBox(
-                    title = if (libResult.degraded) t(R.string.material_foreign_material_notice_not_translated_o) else t(R.string.material_foreign_material_summary_terminology_clo),
+                    title = if (libResult.degraded) t(R.string.material_foreign_material_notice_not_translated) else t(R.string.material_foreign_material_summary_terminology),
                     lines = libResult.foreignNotes, bg = c.accentLight, titleColor = c.accent
                 )
             }
@@ -1028,7 +1013,7 @@ fun MaterialPanelContent() {
         if (linkedNote != null) {
             FlowDialog(
                 title = t(R.string.material_delete_material),
-                message = t(R.string.material_this_will_delete_material) + item.title + t(R.string.material_from_the_library_you_can_re_ingest_it_fr),
+                message = t(R.string.material_this_will_delete_material) + item.title + t(R.string.material_from_the_library_you_can_re_ingest),
                 confirmText = t(R.string.capture_delete),
                 onConfirm = {
                     removeTarget = null

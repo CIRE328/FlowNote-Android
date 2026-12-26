@@ -84,7 +84,7 @@ fun DoubtPanel(result: DoubtResult, onDecide: suspend (DoubtItem, Boolean) -> Bo
         Spacer(Modifier.height(12.dp))
         if (remaining.isEmpty()) {
             Text(
-                t(R.string.doubt_no_doubts_locatable_in_the_original_text),
+                t(R.string.doubt_no_doubts_locatable_in_the_original),
                 style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)
             )
         } else {

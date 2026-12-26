@@ -32,7 +32,9 @@ object DeviceService {
                 }
             }
         } catch (e: Exception) {
+            FlowLog.w("DeviceService", "swallowed exception", e)
         }
+
         return try {
             java.net.URLDecoder.decode(name, "UTF-8")
         } catch (e: Exception) {
@@ -85,7 +87,9 @@ object DeviceService {
             try {
                 dest.delete()
             } catch (ignored: Exception) {
+                FlowLog.w("DeviceService", "swallowed exception", ignored)
             }
+
             throw e
         }
     }
@@ -133,7 +137,9 @@ object DeviceService {
         try {
             File(path).delete()
         } catch (e: Exception) {
+            FlowLog.w("DeviceService", "swallowed exception", e)
         }
+
     }
 
     fun removeSandboxMedia(uri: String, filesDir: String) {
@@ -149,7 +155,9 @@ object DeviceService {
             if (target.isDirectory) return
             if (target.exists()) target.delete()
         } catch (e: Exception) {
+            FlowLog.w("DeviceService", "swallowed exception", e)
         }
+
     }
 
     fun removeSandboxMediaList(uris: List<String>, filesDir: String) {

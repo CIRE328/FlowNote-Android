@@ -1,28 +1,28 @@
 package com.flownote.learning.model
 
 import com.flownote.learning.R
-import kotlinx.coroutines.Dispatchers
+import com.flownote.learning.data.ConfirmedDao
+import com.flownote.learning.data.ConfirmedEntity
+import com.flownote.learning.data.Storage
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 data class ConfirmedRecord(
-    var noteId: String = "",
-    var sessionId: String = "",
-    var course: String = "",
-    var scene: String = "",
-    var source: String = "",
-    var tags: String = "",
-    var confidence: Double = 0.0,
-    var corrected: Boolean = false,
-    var hadDoubt: Boolean = false,
-    var createdAt: Long = 0,
-    var confirmedAt: Long = 0,
-    var textExcerpt: String = ""
+    val noteId: String = "",
+    val sessionId: String = "",
+    val course: String = "",
+    val scene: String = "",
+    val source: String = "",
+    val tags: String = "",
+    val confidence: Double = 0.0,
+    val corrected: Boolean = false,
+    val hadDoubt: Boolean = false,
+    val createdAt: Long = 0,
+    val confirmedAt: Long = 0,
+    val textExcerpt: String = ""
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         put("noteId", noteId)
@@ -57,62 +57,196 @@ data class ConfirmedRecord(
     }
 }
 
+/**
+ * 确认库（已入库笔记登记）：按行存入 Room，写入只落变化的行。
+ * 每次写入成功后递增版本号，供画像快照判断是否需要重建；版本号写入失败时回滚行数据。
+ */
 object ConfirmedNoteStore {
-    private const val KEY_DB = "flownote_confirmed_db_json"
+    private const val TAG = "ConfirmedNoteStore"
     private const val KEY_VERSION = "flownote_confirmed_db_version"
     private const val EXCERPT_MAX = 60
     private val mutex = Mutex()
 
     suspend fun all(): List<ConfirmedRecord> {
-        val json = SettingsStore.getString(KEY_DB, "")
-        if (json.isEmpty()) return emptyList()
-        return withContext(Dispatchers.IO) {
-            val arr = parseJsonArray(json)
-            if (arr == null) {
-                SettingsStore.putString("flownote_confirmed_db_corrupt", json)
-                emptyList()
-            } else {
-                arr.objects().map { ConfirmedRecord.fromJson(it) }
-            }
+        val backend = Storage.backend() ?: return emptyList()
+        return try {
+            backend.confirmedDao.all().map { it.toRecord() }
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取确认库失败", e)
+            emptyList()
         }
     }
 
-    suspend fun has(noteId: String): Boolean = all().any { it.noteId == noteId }
+    suspend fun has(noteId: String): Boolean = get(noteId) != null
 
-    suspend fun get(noteId: String): ConfirmedRecord? = all().firstOrNull { it.noteId == noteId }
-
-    private fun recordsJson(list: List<ConfirmedRecord>): String = buildJsonArray {
-        for (r in list) add(r.toJson())
-    }.toString()
-
-    /** 写入 DB 后递增版本；版本写入失败时回滚 DB 到写入前的内容。 */
-    private suspend fun writeDbAndBump(nextJson: String, prevJson: String): Boolean {
-        val dbOk = SettingsStore.putString(KEY_DB, nextJson)
-        if (!dbOk) return false
-        if (!bumpVersion()) {
-            SettingsStore.putString(KEY_DB, prevJson)
-            return false
+    suspend fun get(noteId: String): ConfirmedRecord? {
+        val backend = Storage.backend() ?: return null
+        return try {
+            backend.confirmedDao.byId(noteId)?.toRecord()
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取确认记录失败", e)
+            null
         }
-        return true
     }
 
-    suspend fun restore(record: ConfirmedRecord): Boolean {
-        var ok = false
+    suspend fun put(note: NoteItem, sessionId: String, course: String, scene: String, sessionCreatedAt: Long): Boolean {
+        val record = buildRecord(note, sessionId, course, scene, sessionCreatedAt, System.currentTimeMillis())
+        return restore(record)
+    }
+
+    /** 写入（或覆盖）一条确认记录，保持原有顺序；不存在时追加到末尾。 */
+    suspend fun restore(record: ConfirmedRecord): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prev = try {
+            backend.confirmedDao.all()
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取确认库失败", e)
+            return@withLock false
+        }
+        val existing = prev.firstOrNull { it.noteId == record.noteId }
+        val next = if (existing != null) {
+            prev.map { if (it.noteId == record.noteId) record.toEntity(existing.sortOrder) else it }
+        } else {
+            prev + record.toEntity(prev.size)
+        }
+        return@withLock commit(backend.confirmedDao, prev, next)
+    }
+
+    suspend fun remove(noteId: String): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prev = try {
+            backend.confirmedDao.all()
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取确认库失败", e)
+            return@withLock false
+        }
+        val next = prev.filter { it.noteId != noteId }
+        if (next.size == prev.size) return@withLock true
+        return@withLock commit(backend.confirmedDao, prev, next)
+    }
+
+    suspend fun clear(): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prev = try {
+            backend.confirmedDao.all()
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取确认库失败", e)
+            return@withLock false
+        }
+        if (prev.isEmpty()) return@withLock true
+        return@withLock commit(backend.confirmedDao, prev, emptyList())
+    }
+
+    /** 整体替换确认库内容（数据重置与回滚用）。 */
+    internal suspend fun replaceAll(records: List<ConfirmedRecord>): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prev = try {
+            backend.confirmedDao.all()
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取确认库失败", e)
+            return@withLock false
+        }
+        val next = records.mapIndexed { index, record -> record.toEntity(index) }
+        return@withLock try {
+            backend.transaction { applyDiff(backend.confirmedDao, prev, next) }
+            true
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "迁移确认库失败", e)
+            false
+        }
+    }
+
+    /**
+     * 以会话中的确认状态为准对账确认库：补齐缺失记录、更新内容变化记录、移除不再处于已确认/已修正状态的记录。
+     * 记录顺序按会话与笔记顺序；随后对所有已确认记录对账/补齐资料库镜像。
+     */
+    suspend fun syncFromSessions(sessions: List<StudySession>): Boolean {
+        var allOk = true
         mutex.withLock {
-            val prevJson = SettingsStore.getString(KEY_DB, "")
-            val list = all()
-            val next = ArrayList<ConfirmedRecord>()
-            var replaced = false
-            for (r in list) {
-                if (r.noteId == record.noteId) {
-                    next.add(record)
-                    replaced = true
-                } else next.add(r)
+            val backend = Storage.backend() ?: return@withLock
+            val prev = try {
+                backend.confirmedDao.all()
+            } catch (e: Exception) {
+                FlowLog.e(TAG, "读取确认库失败", e)
+                allOk = false
+                return@withLock
             }
-            if (!replaced) next.add(record)
-            ok = writeDbAndBump(recordsJson(next), prevJson)
+            val existingMap = prev.associateBy { it.noteId }
+            val next = ArrayList<ConfirmedEntity>()
+            val confirmedPairs = ArrayList<Pair<NoteItem, StudySession>>()
+            val seen = HashSet<String>()
+            for (session in sessions) {
+                for (note in session.notes) {
+                    val inDbState = note.verify == VerifyState.CONFIRMED || note.verify == VerifyState.CORRECTED
+                    if (!inDbState || !seen.add(note.id)) continue
+                    val rebuilt = buildRecord(note, session.id, session.course, session.scene, session.createdAt, System.currentTimeMillis())
+                    val old = existingMap[note.id]
+                    if (old != null) {
+                        val oldRecord = old.toRecord()
+                        val unchanged = oldRecord.sessionId == rebuilt.sessionId && oldRecord.course == rebuilt.course &&
+                            oldRecord.scene == rebuilt.scene && oldRecord.source == rebuilt.source &&
+                            oldRecord.tags == rebuilt.tags && oldRecord.confidence == rebuilt.confidence &&
+                            oldRecord.corrected == rebuilt.corrected && oldRecord.hadDoubt == rebuilt.hadDoubt &&
+                            oldRecord.createdAt == rebuilt.createdAt && oldRecord.textExcerpt == rebuilt.textExcerpt
+                        val record = if (unchanged) oldRecord else rebuilt.copy(confirmedAt = oldRecord.confirmedAt)
+                        next.add(record.toEntity(next.size))
+                    } else {
+                        next.add(rebuilt.toEntity(next.size))
+                    }
+                    confirmedPairs.add(note to session)
+                }
+            }
+            val changed = prev.size != next.size || prev.map { it.noteId } != next.map { it.noteId } ||
+                next.any { existingMap[it.noteId] != it }
+            if (changed && !commit(backend.confirmedDao, prev, next)) {
+                allOk = false
+                return@withLock
+            }
+            // 对所有已确认记录对账/补齐镜像：不仅处理新增记录，也同步接力修正后的旧记录与缺字段镜像。
+            for ((note, session) in confirmedPairs) {
+                if (!MaterialStore.ensureFromNote(note, session.course, session.scene, session.createdAt)) allOk = false
+            }
         }
-        return ok
+        return allOk
+    }
+
+    suspend fun version(): Int {
+        val raw = SettingsStore.getString(KEY_VERSION, "0")
+        return raw.trim().toIntOrNull() ?: 0
+    }
+
+    private suspend fun bumpVersion(): Boolean {
+        val v = version()
+        return SettingsStore.putString(KEY_VERSION, (v + 1).toString())
+    }
+
+    /** 在事务内写入差异并递增版本号；版本号写入失败时回滚行数据并返回 false。 */
+    private suspend fun commit(dao: ConfirmedDao, prev: List<ConfirmedEntity>, next: List<ConfirmedEntity>): Boolean {
+        val backend = Storage.backend() ?: return false
+        val written = try {
+            backend.transaction { applyDiff(dao, prev, next) }
+            true
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "写入确认库失败", e)
+            false
+        }
+        if (!written) return false
+        if (bumpVersion()) return true
+        try {
+            backend.transaction { applyDiff(dao, next, prev) }
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "回滚确认库失败", e)
+        }
+        return false
+    }
+
+    private suspend fun applyDiff(dao: ConfirmedDao, from: List<ConfirmedEntity>, to: List<ConfirmedEntity>) {
+        val fromById = from.associateBy { it.noteId }
+        val toIds = to.map { it.noteId }.toSet()
+        val removed = from.filter { it.noteId !in toIds }.map { it.noteId }
+        if (removed.isNotEmpty()) dao.deleteByIds(removed)
+        val changed = to.filter { fromById[it.noteId] != it }
+        if (changed.isNotEmpty()) dao.upsertAll(changed)
     }
 
     private fun buildRecord(
@@ -136,102 +270,34 @@ object ConfirmedNoteStore {
         )
     }
 
-    private suspend fun putUnlocked(
-        note: NoteItem, sessionId: String, course: String, scene: String, sessionCreatedAt: Long
-    ): Boolean {
-        val prevJson = SettingsStore.getString(KEY_DB, "")
-        val list = all()
-        val record = buildRecord(note, sessionId, course, scene, sessionCreatedAt, System.currentTimeMillis())
-        val next = ArrayList<ConfirmedRecord>()
-        var replaced = false
-        for (r in list) {
-            if (r.noteId == note.id) {
-                next.add(record)
-                replaced = true
-            } else next.add(r)
-        }
-        if (!replaced) next.add(record)
-        return writeDbAndBump(recordsJson(next), prevJson)
-    }
+    private fun ConfirmedRecord.toEntity(sortOrder: Int): ConfirmedEntity = ConfirmedEntity(
+        noteId = noteId,
+        sessionId = sessionId,
+        course = course,
+        scene = scene,
+        source = source,
+        tags = tags,
+        confidence = confidence,
+        corrected = corrected,
+        hadDoubt = hadDoubt,
+        createdAt = createdAt,
+        confirmedAt = confirmedAt,
+        textExcerpt = textExcerpt,
+        sortOrder = sortOrder
+    )
 
-    suspend fun put(note: NoteItem, sessionId: String, course: String, scene: String, sessionCreatedAt: Long): Boolean {
-        var ok = false
-        mutex.withLock { ok = putUnlocked(note, sessionId, course, scene, sessionCreatedAt) }
-        return ok
-    }
-
-    suspend fun remove(noteId: String): Boolean {
-        var ok = false
-        mutex.withLock {
-            val prevJson = SettingsStore.getString(KEY_DB, "")
-            val list = all()
-            val next = list.filter { it.noteId != noteId }
-            ok = writeDbAndBump(recordsJson(next), prevJson)
-        }
-        return ok
-    }
-
-    suspend fun clear(): Boolean {
-        var ok = false
-        mutex.withLock {
-            val prevJson = SettingsStore.getString(KEY_DB, "")
-            ok = writeDbAndBump("", prevJson)
-        }
-        return ok
-    }
-
-    /**
-     * 以会话中的确认状态为准对账确认库：补齐缺失记录、更新内容变化记录、移除不再处于已确认/已修正状态的记录。
-     * 同一批写盘一次，失败时回滚。
-     */
-    suspend fun syncFromSessions(sessions: List<StudySession>): Boolean {
-        var allOk = true
-        mutex.withLock {
-            val existing = all()
-            val prevJson = SettingsStore.getString(KEY_DB, "")
-            val existingMap = existing.associateBy { it.noteId }
-            val next = ArrayList<ConfirmedRecord>()
-            val confirmedPairs = ArrayList<Pair<NoteItem, StudySession>>()
-            val seen = HashSet<String>()
-            for (session in sessions) {
-                for (note in session.notes) {
-                    val inDbState = note.verify == VerifyState.CONFIRMED || note.verify == VerifyState.CORRECTED
-                    if (!inDbState || !seen.add(note.id)) continue
-                    val rebuilt = buildRecord(note, session.id, session.course, session.scene, session.createdAt, System.currentTimeMillis())
-                    val old = existingMap[note.id]
-                    if (old != null) {
-                        val unchanged = old.sessionId == rebuilt.sessionId && old.course == rebuilt.course &&
-                            old.scene == rebuilt.scene && old.source == rebuilt.source && old.tags == rebuilt.tags &&
-                            old.confidence == rebuilt.confidence && old.corrected == rebuilt.corrected &&
-                            old.hadDoubt == rebuilt.hadDoubt && old.createdAt == rebuilt.createdAt &&
-                            old.textExcerpt == rebuilt.textExcerpt
-                        next.add(if (unchanged) old else rebuilt.copy(confirmedAt = old.confirmedAt))
-                    } else {
-                        next.add(rebuilt)
-                    }
-                    confirmedPairs.add(note to session)
-                }
-            }
-            val changed = existing.size != next.size || next.any { existingMap[it.noteId] != it }
-            if (changed && !writeDbAndBump(recordsJson(next), prevJson)) {
-                allOk = false
-                return@withLock
-            }
-            // 对所有已确认记录对账/补齐镜像：不仅处理新增记录，也同步接力修正后的旧记录与旧版缺字段镜像。
-            for ((note, session) in confirmedPairs) {
-                if (!MaterialStore.ensureFromNote(note, session.course, session.scene, session.createdAt)) allOk = false
-            }
-        }
-        return allOk
-    }
-
-    suspend fun version(): Int {
-        val raw = SettingsStore.getString(KEY_VERSION, "0")
-        return raw.trim().toIntOrNull() ?: 0
-    }
-
-    private suspend fun bumpVersion(): Boolean {
-        val v = version()
-        return SettingsStore.putString(KEY_VERSION, (v + 1).toString())
-    }
+    private fun ConfirmedEntity.toRecord(): ConfirmedRecord = ConfirmedRecord(
+        noteId = noteId,
+        sessionId = sessionId,
+        course = course,
+        scene = scene,
+        source = source,
+        tags = tags,
+        confidence = confidence,
+        corrected = corrected,
+        hadDoubt = hadDoubt,
+        createdAt = createdAt,
+        confirmedAt = confirmedAt,
+        textExcerpt = textExcerpt
+    )
 }

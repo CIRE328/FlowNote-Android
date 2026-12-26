@@ -64,18 +64,18 @@ import com.flownote.learning.model.normalizeLanguage
 import com.flownote.learning.model.t
 import kotlinx.coroutines.launch
 
-private const val APP_VERSION = "1.7.0"
+private const val APP_VERSION = "1.8.0"
 
 @Composable
 fun TipsPanel() {
     val c = flowColors()
     val steps = listOf(
-        Triple("1", R.string.capture_capture, R.string.apppanels_on_the_capture_page_choose_or_create_a_s),
-        Triple("2", R.string.components_save_to_library, R.string.apppanels_on_the_notes_page_tap_save_to_library_fo),
-        Triple("3", R.string.review_review, R.string.apppanels_knowledge_cards_are_generated_on_the_rev),
-        Triple("4", R.string.main_profile, R.string.apppanels_view_the_8_dimension_pie_chart_on_the_pr),
+        Triple("1", R.string.capture_capture, R.string.apppanels_on_the_capture_page_choose_or_create),
+        Triple("2", R.string.components_save_to_library, R.string.apppanels_on_the_notes_page_tap_save_to_library),
+        Triple("3", R.string.review_review, R.string.apppanels_knowledge_cards_are_generated_on_the),
+        Triple("4", R.string.main_profile, R.string.apppanels_view_the_dimension_pie_chart_on_the),
         Triple("5", R.string.main_materials_goals, R.string.apppanels_add_or_import_materials_on_the_materials),
-        Triple("6", R.string.apppanels_integration, R.string.apppanels_fill_in_the_service_url_key_and_model_na)
+        Triple("6", R.string.apppanels_integration, R.string.apppanels_fill_in_the_service_url_key_and_model)
     )
     Column(
         modifier = Modifier
@@ -99,9 +99,9 @@ fun TipsPanel() {
             }
         }
         Text(
-            t(R.string.apppanels_note_recognition_results_come_from_on_de) +
+            t(R.string.apppanels_note_recognition_results_come_from) +
                 t(R.string.apppanels_cloud_answers_doubts_organizing_results) +
-                t(R.string.apppanels_no_network_requests_are_made_when_the_cl),
+                t(R.string.apppanels_no_network_requests_are_made_when_the),
             style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
         )
     }
@@ -138,7 +138,7 @@ fun SettingsPanel() {
             val saved = ThemeModeService.save(normalized)
             if (!saved) {
                 vm.updateThemeMode(prev)
-                toast(t(R.string.apppanels_failed_to_save_settings_please_try_again))
+                toast(t(R.string.apppanels_failed_to_save_settings_please_try))
             } else {
                 vm.refreshReviewWidget()
             }
@@ -163,7 +163,7 @@ fun SettingsPanel() {
             val saved = HapticService.save(enabled)
             if (!saved) {
                 vm.updateHapticEnabled(prev)
-                toast(t(R.string.apppanels_failed_to_save_settings_please_try_again))
+                toast(t(R.string.apppanels_failed_to_save_settings_please_try))
             }
         }
     }
@@ -172,7 +172,7 @@ fun SettingsPanel() {
         vm.viewModelScope.launch {
             val saved = vm.updateColorMode(mode)
             if (!saved) {
-                toast(t(R.string.apppanels_failed_to_save_color_settings_please_ret))
+                toast(t(R.string.apppanels_failed_to_save_color_settings_please))
                 return@launch
             }
         }
@@ -182,7 +182,7 @@ fun SettingsPanel() {
         vm.viewModelScope.launch {
             val saved = vm.updateSeedColor(color)
             if (!saved) {
-                toast(t(R.string.apppanels_failed_to_save_color_settings_please_ret))
+                toast(t(R.string.apppanels_failed_to_save_color_settings_please))
                 return@launch
             }
         }
@@ -202,7 +202,7 @@ fun SettingsPanel() {
 
         // 外观
         Text(t(R.string.apppanels_appearance), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 4.dp))
-        Text(t(R.string.apppanels_follows_the_system_by_default_you_can_al), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 12.dp))
+        Text(t(R.string.apppanels_follows_the_system_by_default_you_can), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 12.dp))
         FlowSegmented(
             options = listOf(
                 t(R.string.apppanels_system) to ThemeModeService.SYSTEM,
@@ -225,8 +225,8 @@ fun SettingsPanel() {
             onSelect = { chooseColorMode(it) }
         )
         Text(
-            if (colorMode == ColorSchemeService.MODE_CUSTOM) t(R.string.apppanels_pick_a_primary_color_from_presets_or_hue)
-            else t(R.string.apppanels_follow_wallpaper_dynamic_colors_by_defau),
+            if (colorMode == ColorSchemeService.MODE_CUSTOM) t(R.string.apppanels_pick_a_primary_color_from_presets_or)
+            else t(R.string.apppanels_follow_wallpaper_dynamic_colors_by),
             style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp)
         )
         AnimatedVisibility(
@@ -306,7 +306,7 @@ fun SettingsPanel() {
             Column(modifier = Modifier.weight(1f)) {
                 Text(t(R.string.apppanels_haptic_feedback), style = MaterialTheme.typography.bodyMedium, color = c.text)
                 Text(
-                    t(R.string.apppanels_provide_subtle_vibration_for_button_taps),
+                    t(R.string.apppanels_provide_subtle_vibration_for_button),
                     style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                 )
             }
@@ -340,7 +340,7 @@ fun SettingsPanel() {
         // 数据管理
         Text(t(R.string.apppanels_data_management), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 4.dp))
         Text(
-            t(R.string.apppanels_both_clearing_options_only_affect_this_d),
+            t(R.string.apppanels_both_clearing_options_only_affect_this),
             style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 12.dp)
         )
         FlowButton(
@@ -348,8 +348,8 @@ fun SettingsPanel() {
             bg = c.danger, fg = c.onDanger, fontSize = 12
         )
         Text(
-            t(R.string.apppanels_clears_all_local_data_notes_confirmed_re) +
-                t(R.string.apppanels_material_library_goals_plans_cloud_searc),
+            t(R.string.apppanels_clears_all_local_data_notes_confirmed) +
+                t(R.string.apppanels_material_library_goals_plans_cloud),
             style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 12.dp)
         )
         FlowButton(
@@ -357,7 +357,7 @@ fun SettingsPanel() {
             bg = c.card, fg = c.danger, borderColor = c.danger, fontSize = 12
         )
         Text(
-            t(R.string.apppanels_only_learning_process_data_is_deleted_ma),
+            t(R.string.apppanels_only_learning_process_data_is_deleted),
             style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
         )
     }
@@ -365,9 +365,9 @@ fun SettingsPanel() {
     if (confirmClearAll) {
         FlowDialog(
             title = t(R.string.apppanels_clear_all_information),
-            message = t(R.string.apppanels_this_will_clear_all_local_data_all_notes) +
-                t(R.string.apppanels_learner_profile_snapshots_material_libra) +
-                t(R.string.apppanels_the_app_will_restart_automatically_after),
+            message = t(R.string.apppanels_this_will_clear_all_local_data_all) +
+                t(R.string.apppanels_learner_profile_snapshots_material) +
+                t(R.string.apppanels_the_app_will_restart_automatically),
             confirmText = t(R.string.apppanels_confirm_clear),
             onConfirm = {
                 confirmClearAll = false
@@ -391,7 +391,7 @@ fun SettingsPanel() {
     if (confirmClearLearning) {
         FlowDialog(
             title = t(R.string.apppanels_delete_notes_relay_review_progress),
-            message = t(R.string.apppanels_this_will_delete_all_local_notes_includi) +
+            message = t(R.string.apppanels_this_will_delete_all_local_notes) +
                 t(R.string.apppanels_the_material_library_goals_plans_profile),
             confirmText = t(R.string.apppanels_confirm_delete),
             onConfirm = {
@@ -443,59 +443,59 @@ fun HelpPanel() {
     val topics = listOf(
         HelpTopic(
             "capture", t(R.string.apppanels_capture_recognition),
-            t(R.string.apppanels_before_capturing_choose_or_create_a_stud) + "\n\n" +
-                t(R.string.apppanels_photo_recognition_gallery_images_and_han) + "\n\n" +
-                t(R.string.apppanels_with_translate_after_capture_on_the_clou)
+            t(R.string.apppanels_before_capturing_choose_or_create_a) + "\n\n" +
+                t(R.string.apppanels_photo_recognition_gallery_images_and) + "\n\n" +
+                t(R.string.apppanels_with_translate_after_capture_on_the)
         ),
         HelpTopic(
             "notes", t(R.string.apppanels_notes_confirmation),
-            t(R.string.apppanels_each_note_shows_its_creation_time_to_the) + "\n\n" +
-                t(R.string.apppanels_a_note_counts_toward_your_profile_and_en) + "\n\n" +
-                t(R.string.apppanels_every_note_has_an_ai_optimize_note_butto)
+            t(R.string.apppanels_each_note_shows_its_creation_time_to) + "\n\n" +
+                t(R.string.apppanels_a_note_counts_toward_your_profile_and) + "\n\n" +
+                t(R.string.apppanels_every_note_has_an_ai_optimize_note)
         ),
         HelpTopic(
             "relay", t(R.string.apppanels_cross_device_relay),
-            t(R.string.apppanels_cross_device_relay_packs_the_current_ses) + "\n\n" +
-                t(R.string.apppanels_it_supports_wi_fi_direct_the_same_wi_fi) + "\n\n" +
-                t(R.string.apppanels_relay_logs_are_shown_to_the_minute_long)
+            t(R.string.apppanels_cross_device_relay_packs_the_current) + "\n\n" +
+                t(R.string.apppanels_it_supports_wi_fi_direct_the_same_wi) + "\n\n" +
+                t(R.string.apppanels_relay_logs_are_shown_to_the_minute)
         ),
         HelpTopic(
             "review", t(R.string.apppanels_review_spaced_repetition),
             t(R.string.apppanels_knowledge_cards_come_only_from_confirmed) + "\n\n" +
-                t(R.string.apppanels_marking_mastered_schedules_the_next_revi)
+                t(R.string.apppanels_marking_mastered_schedules_the_next)
         ),
         HelpTopic(
             "profile", t(R.string.apppanels_profile_planning_q_a),
-            t(R.string.apppanels_the_profile_is_computed_on_this_device_f) + "\n\n" +
-                t(R.string.apppanels_the_profile_is_stored_locally_as_a_snaps)
+            t(R.string.apppanels_the_profile_is_computed_on_this_device) + "\n\n" +
+                t(R.string.apppanels_the_profile_is_stored_locally_as_a)
         ),
         HelpTopic(
             "doubt", t(R.string.apppanels_doubt_discovery),
-            t(R.string.apppanels_tap_find_doubts_with_profile_on_a_note_t) + "\n\n" +
-                t(R.string.apppanels_when_web_search_is_on_public_web_referen)
+            t(R.string.apppanels_tap_find_doubts_with_profile_on_a_note) + "\n\n" +
+                t(R.string.apppanels_when_web_search_is_on_public_web)
         ),
         HelpTopic(
             "material", t(R.string.apppanels_material_organizing),
-            t(R.string.apppanels_the_library_supports_pasting_text_and_im) + "\n\n" +
-                t(R.string.apppanels_only_materials_you_add_import_manually_a) + "\n\n" +
-                t(R.string.apppanels_tap_classify_materials_and_the_cloud_llm)
+            t(R.string.apppanels_the_library_supports_pasting_text_and) + "\n\n" +
+                t(R.string.apppanels_only_materials_you_add_import_manually) + "\n\n" +
+                t(R.string.apppanels_tap_classify_materials_and_the_cloud)
         ),
         HelpTopic(
             "goal", t(R.string.apppanels_goals_plans),
-            t(R.string.apppanels_add_periodic_goals_under_goals_plans_on)
+            t(R.string.apppanels_add_periodic_goals_under_goals_plans)
         ),
         HelpTopic(
             "llm", t(R.string.apppanels_online_llm_skill_orchestration),
-            t(R.string.apppanels_fill_in_an_openai_compatible_service_url) + "\n\n" +
-                t(R.string.apppanels_your_api_key_is_encrypted_by_android_key) + "\n\n" +
-                t(R.string.apppanels_profile_q_a_supports_on_device_skill_ass)
+            t(R.string.apppanels_fill_in_an_openai_compatible_service) + "\n\n" +
+                t(R.string.apppanels_your_api_key_is_encrypted_by_android) + "\n\n" +
+                t(R.string.apppanels_profile_q_a_supports_on_device_skill)
         ),
         HelpTopic(
             "ai", t(R.string.apppanels_ai_sources_data_notes),
             t(R.string.apppanels_on_device_capabilities_preferred_locally) + "\n\n" +
-                t(R.string.apppanels_cloud_capabilities_requires_your_own_api) + "\n\n" +
-                t(R.string.apppanels_web_search_uses_bing_rss_by_default_and) + "\n\n" +
-                t(R.string.apppanels_data_clearing_in_settings_only_affects_t)
+                t(R.string.apppanels_cloud_capabilities_requires_your_own) + "\n\n" +
+                t(R.string.apppanels_web_search_uses_bing_rss_by_default) + "\n\n" +
+                t(R.string.apppanels_data_clearing_in_settings_only_affects)
         )
     )
     Column(
@@ -571,15 +571,15 @@ fun AboutPanel() {
     ) {
         Text(t(R.string.apppanels_about), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
         Text(t(R.string.apppanels_relay_style_ai_learning_flow), style = MaterialTheme.typography.titleLarge, color = c.primary)
-        Text(t(R.string.apppanels_flownote_learning_that_never_stops_acros), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp, bottom = 16.dp))
+        Text(t(R.string.apppanels_flownote_learning_that_never_stops), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp, bottom = 16.dp))
         AboutRow(t(R.string.apppanels_version), APP_VERSION)
         AboutRow(
             t(R.string.apppanels_core_capabilities),
-            t(R.string.apppanels_ocr_speech_tts_and_handwriting_cross_dev)
+            t(R.string.apppanels_ocr_speech_tts_and_handwriting_cross)
         )
         FlowDivider(Modifier.padding(vertical = 16.dp))
         Text(
-            t(R.string.apppanels_entry_for_the_20th_national_college_stud),
+            t(R.string.apppanels_entry_for_the_20th_national_college),
             style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
         )
     }

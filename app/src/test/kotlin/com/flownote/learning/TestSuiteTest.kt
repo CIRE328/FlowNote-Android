@@ -1,5 +1,10 @@
 package com.flownote.learning
 
+import com.flownote.learning.data.Storage
+import com.flownote.learning.domain.NoteOpResult
+import com.flownote.learning.domain.NoteUseCases
+import com.flownote.learning.domain.SessionEditor
+import com.flownote.learning.domain.SessionUseCases
 import com.flownote.learning.model.AIService
 import com.flownote.learning.model.CardKind
 import com.flownote.learning.model.ConfirmedNoteStore
@@ -24,7 +29,6 @@ import com.flownote.learning.model.ProfileDim
 import com.flownote.learning.model.SessionStore
 import com.flownote.learning.model.StudyGoal
 import com.flownote.learning.model.StudyPlan
-import com.flownote.learning.model.sanitizeMaterialTitle
 import com.flownote.learning.model.NlpService
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.NoteSource
@@ -118,6 +122,7 @@ class TestSuiteTest {
     @Before
     fun setUp() {
         SettingsStore.clearBackend()
+        Storage.useBackend(InMemoryStorageBackend())
         I18nService.setTestProvider { resId, args -> TestStringResources.provide(resId, args) }
         I18nService.setTestLanguage(LANG_ZH)
     }
@@ -132,11 +137,13 @@ class TestSuiteTest {
     /** 每个用例使用独立的内存后端。 */
     private fun useFreshStore() {
         SettingsStore.useBackend(InMemorySettingsBackend())
+        Storage.useBackend(InMemoryStorageBackend())
     }
 
     /** 存储不可用：读取回落默认值、写入如实返回 false。 */
     private fun useBrokenStore() {
         SettingsStore.useBackend(UnavailableSettingsBackend())
+        Storage.useBackend(null)
     }
 
     private fun findNote(sessions: List<StudySession>, noteId: String): NoteItem? {
@@ -200,19 +207,18 @@ class TestSuiteTest {
     fun test2_noteState() {
         val low = NoteItem("n1", "低置信度内容", NoteSource.OCR, "板书", 0, 0.70)
         assertEquals(VerifyState.DOUBT, low.verify)
-        val ok = NoteItem("n2", "正常置信度内容", NoteSource.OCR, "板书", 0, 0.75)
-        assertEquals(VerifyState.UNCHECKED, ok.verify)
-        ok.applyCorrection("修正后的内容")
+        val base = NoteItem("n2", "正常置信度内容", NoteSource.OCR, "板书", 0, 0.75)
+        assertEquals(VerifyState.UNCHECKED, base.verify)
+        val ok = base.applyCorrection("修正后的内容")
         assertEquals("修正后的内容", ok.text)
         assertEquals("正常置信度内容", ok.originalText)
         assertEquals(VerifyState.CORRECTED, ok.verify)
         assertEquals(1, ok.historyLines().size)
-        ok.applyCorrection("修正后的内容")
-        assertEquals(1, ok.historyLines().size)
+        // 重复提交相同修正不追加留痕
+        assertEquals(1, ok.applyCorrection("修正后的内容").historyLines().size)
         assertEquals(StudyScene.IN_CLASS, SceneUtil.normalize("__bad__"))
         assertEquals(StudyScene.AFTER_CLASS, SceneUtil.normalize(StudyScene.AFTER_CLASS))
-        val tags = NoteItem("n3", "x", NoteSource.AUDIO, "录音", 0, 0.9)
-        tags.tags = " ; 二叉树 ;; 遍历 "
+        val tags = NoteItem("n3", "x", NoteSource.AUDIO, "录音", 0, 0.9, tags = " ; 二叉树 ;; 遍历 ")
         assertEquals(2, tags.tagList().size)
         assertEquals("二叉树", tags.tagList()[0])
         assertEquals("遍历", tags.tagList()[1])
@@ -222,10 +228,10 @@ class TestSuiteTest {
 
     @Test
     fun test3_serialization() {
-        val original = TestData.createDemoSessions()
-        findNote(original, "A1")?.let {
-            it.mediaUri = "file://sandbox/a1.jpg"
-            it.doubtAdopted = true
+        val original = TestData.createDemoSessions().map { session ->
+            session.mapNotes { note ->
+                if (note.id == "A1") note.copy(mediaUri = "file://sandbox/a1.jpg", doubtAdopted = true) else note
+            }
         }
         val encoded = SessionStore.encode(original)
         val decoded = SessionStore.decode(encoded)
@@ -284,10 +290,10 @@ class TestSuiteTest {
         assertEquals(pkg.sessionId, roundTrip?.sessionId)
         assertEquals(pkg.checksum, roundTrip?.checksum)
 
-        val tampered = RelayPackage().apply {
-            sessionsJson = pkg.sessionsJson.replace("二叉树", "被篡改")
+        val tampered = pkg.copy(
+            sessionsJson = pkg.sessionsJson.replace("二叉树", "被篡改"),
             checksum = pkg.checksum
-        }
+        )
         assertNull(RelayService.restoreSessions(tampered))
         assertNull(RelayService.fromJson(RelayService.toJson(tampered)))
 
@@ -313,44 +319,38 @@ class TestSuiteTest {
 
     @Test
     fun test5b_mergeProtectsLocalConfirmed() {
-        val local = StudySession("s1", "本地", "课程", 1, "本机")
-        val confirmed = NoteItem("c", "本地已确认内容", NoteSource.OCR, "板书", 0, 0.9)
-        confirmed.verify = VerifyState.CONFIRMED
-        local.notes.add(confirmed)
-        val incoming = StudySession("s1", "远端", "课程", 1, "远端")
-        val doubt = NoteItem("c", "远端待确认内容", NoteSource.OCR, "板书", 0, 0.9)
-        doubt.verify = VerifyState.DOUBT
-        incoming.notes.add(doubt)
+        val local = StudySession("s1", "本地", "课程", 1, "本机", notes = listOf(
+            NoteItem("c", "本地已确认内容", NoteSource.OCR, "板书", 0, 0.9, verify = VerifyState.CONFIRMED)
+        ))
+        val incoming = StudySession("s1", "远端", "课程", 1, "远端", notes = listOf(
+            NoteItem("c", "远端待确认内容", NoteSource.OCR, "板书", 0, 0.9, verify = VerifyState.DOUBT)
+        ))
         val merged = RelayService.mergeSessions(listOf(local), listOf(incoming), "本机")
         val mergedNote = merged[0].notes.first { it.id == "c" }
         assertEquals(VerifyState.CONFIRMED, mergedNote.verify)
         assertEquals("本地已确认内容", mergedNote.text)
         // 远端修正留痕更长时应覆盖本地
-        val incomingCorrected = StudySession("s1", "远端", "课程", 1, "远端")
-        val better = NoteItem("c", "远端已修正内容", NoteSource.OCR, "板书", 0, 0.9)
-        better.verify = VerifyState.CORRECTED
-        better.editHistory = "旧→新"
-        incomingCorrected.notes.add(better)
+        val incomingCorrected = StudySession("s1", "远端", "课程", 1, "远端", notes = listOf(
+            NoteItem("c", "远端已修正内容", NoteSource.OCR, "板书", 0, 0.9, verify = VerifyState.CORRECTED, editHistory = "旧→新")
+        ))
         val merged2 = RelayService.mergeSessions(listOf(local), listOf(incomingCorrected), "本机")
         assertEquals("远端已修正内容", merged2[0].notes.first { it.id == "c" }.text)
     }
 
     @Test
     fun test6_mergeSessions() {
-        val local = StudySession("s1", "本地会话", "数据结构", 1000, "平板")
-        val localConfirmed = NoteItem("x", "本地已确认内容", NoteSource.OCR, "板书", 0, 0.9)
-        localConfirmed.verify = VerifyState.CONFIRMED
-        local.notes.add(localConfirmed)
-        local.notes.add(NoteItem("l1", "本地独有笔记", NoteSource.AUDIO, "录音", 0, 0.9))
+        val local = StudySession("s1", "本地会话", "数据结构", 1000, "平板", notes = listOf(
+            NoteItem("x", "本地已确认内容", NoteSource.OCR, "板书", 0, 0.9, verify = VerifyState.CONFIRMED),
+            NoteItem("l1", "本地独有笔记", NoteSource.AUDIO, "录音", 0, 0.9)
+        ))
 
-        val incoming = StudySession("s1", "远端会话", "数据结构", 1000, "手机")
-        incoming.scene = StudyScene.AFTER_CLASS
-        incoming.notes.add(NoteItem("x", "远端未确认内容", NoteSource.OCR, "板书", 0, 0.9))
-        val incomingY = NoteItem("y", "远端已确认内容", NoteSource.OCR, "板书", 0, 0.9)
-        incomingY.verify = VerifyState.CONFIRMED
-        incoming.notes.add(incomingY)
-        val incomingOnly = StudySession("s2", "远端新会话", "机器学习导论", 2000, "手机")
-        incomingOnly.notes.add(NoteItem("z", "远端独有笔记", NoteSource.OCR, "板书", 0, 0.9))
+        val incoming = StudySession("s1", "远端会话", "数据结构", 1000, "手机", scene = StudyScene.AFTER_CLASS, notes = listOf(
+            NoteItem("x", "远端未确认内容", NoteSource.OCR, "板书", 0, 0.9),
+            NoteItem("y", "远端已确认内容", NoteSource.OCR, "板书", 0, 0.9, verify = VerifyState.CONFIRMED)
+        ))
+        val incomingOnly = StudySession("s2", "远端新会话", "机器学习导论", 2000, "手机", notes = listOf(
+            NoteItem("z", "远端独有笔记", NoteSource.OCR, "板书", 0, 0.9)
+        ))
 
         val merged = RelayService.mergeSessions(listOf(local), listOf(incoming, incomingOnly), "本机")
         assertEquals(2, merged.size)
@@ -374,26 +374,20 @@ class TestSuiteTest {
         assertEquals("card-B4", cards[0].id)
         assertEquals(CardKind.REVIEW, cards[0].kind)
         assertTrue(cards[0].question.isNotEmpty() && cards[0].answer.isNotEmpty())
-        val confirmed = NoteItem("c1", "二叉树是指每个节点最多有两个子节点的树结构。", NoteSource.OCR, "板书 #1", 0, 0.95)
-        confirmed.tags = "二叉树"
-        confirmed.verify = VerifyState.CONFIRMED
+        val confirmed = NoteItem("c1", "二叉树是指每个节点最多有两个子节点的树结构。", NoteSource.OCR, "板书 #1", 0, 0.95, tags = "二叉树", verify = VerifyState.CONFIRMED)
         val reviewCards = AIService.generateReviewCards(listOf(confirmed))
         assertEquals(1, reviewCards.size)
         assertEquals(CardKind.REVIEW, reviewCards[0].kind)
         assertTrue(reviewCards[0].question.contains("二叉树"))
 
-        val multi = NoteItem("c2", "二叉树包含前序遍历与中序遍历两种常见方式。", NoteSource.OCR, "板书 #2", 0, 0.95)
-        multi.tags = "二叉树;前序遍历;中序遍历"
-        multi.verify = VerifyState.CONFIRMED
+        val multi = NoteItem("c2", "二叉树包含前序遍历与中序遍历两种常见方式。", NoteSource.OCR, "板书 #2", 0, 0.95, tags = "二叉树;前序遍历;中序遍历", verify = VerifyState.CONFIRMED)
         val multiCards = AIService.generateReviewCards(listOf(multi))
         assertEquals(1, multiCards.size)
         assertEquals(CardKind.REVIEW, multiCards[0].kind)
         assertTrue(multiCards[0].question.isNotEmpty())
 
         // 多句笔记按原子知识点拆成多张知识点卡，id 稳定递增。
-        val longNote = NoteItem("c3", "梯度下降沿负梯度更新参数。学习率太大会震荡。学习率太小收敛慢。", NoteSource.AUDIO, "录音", 0, 0.95)
-        longNote.tags = "梯度下降;学习率"
-        longNote.verify = VerifyState.CONFIRMED
+        val longNote = NoteItem("c3", "梯度下降沿负梯度更新参数。学习率太大会震荡。学习率太小收敛慢。", NoteSource.AUDIO, "录音", 0, 0.95, tags = "梯度下降;学习率", verify = VerifyState.CONFIRMED)
         val atomic = AIService.generateKnowledgeCards(longNote)
         assertEquals(3, atomic.size)
         assertEquals("card-c3", atomic[0].id)
@@ -405,14 +399,10 @@ class TestSuiteTest {
     @Test
     fun test24_reviewCardStoreMistakeLifecycle() = runBlocking {
         useFreshStore()
-        val session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test")
-        val confirmed = NoteItem("k1", "二叉树是指每个节点最多有两个子节点的树结构。", NoteSource.OCR, "板书", 0, 0.95)
-        confirmed.tags = "二叉树"
-        confirmed.verify = VerifyState.CONFIRMED
-        val doubt = NoteItem("d1", "待确认笔记不会生成卡片。", NoteSource.OCR, "板书", 0, 0.5)
-        doubt.verify = VerifyState.DOUBT
-        session.notes.add(confirmed)
-        session.notes.add(doubt)
+        val session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test", notes = listOf(
+            NoteItem("k1", "二叉树是指每个节点最多有两个子节点的树结构。", NoteSource.OCR, "板书", 0, 0.95, tags = "二叉树", verify = VerifyState.CONFIRMED),
+            NoteItem("d1", "待确认笔记不会生成卡片。", NoteSource.OCR, "板书", 0, 0.5, verify = VerifyState.DOUBT)
+        ))
         val sessions = listOf(session)
 
         val synced = ReviewCardStore.sync(sessions, 1000L)
@@ -454,8 +444,8 @@ class TestSuiteTest {
         assertEquals(3, revived.wrongCount)
 
         // 笔记被移出/撤销入库后，对应知识点卡与错题卡一并清理。
-        session.notes.remove(confirmed)
-        val afterRemove = ReviewCardStore.sync(listOf(session), 7000L)
+        val withoutK1 = session.copy(notes = session.notes.filter { it.id != "k1" })
+        val afterRemove = ReviewCardStore.sync(listOf(withoutK1), 7000L)
         assertTrue(afterRemove.none { it.id == "card-k1" || it.id == "wrong-k1" })
     }
 
@@ -577,15 +567,12 @@ class TestSuiteTest {
     @Test
     fun test13_englishRules() = runBlocking {
         I18nService.setTestLanguage(LANG_EN)
-        val defined = NoteItem("en-1", "A binary tree is defined as a tree structure where each node has at most two children.", NoteSource.OCR, "board #1", 0, 0.95)
-        defined.tags = "binary tree"
-        defined.verify = VerifyState.CONFIRMED
+        val defined = NoteItem("en-1", "A binary tree is defined as a tree structure where each node has at most two children.", NoteSource.OCR, "board #1", 0, 0.95, tags = "binary tree", verify = VerifyState.CONFIRMED)
         val cards = AIService.generateReviewCards(listOf(defined))
         assertEquals(1, cards.size)
         assertTrue(cards[0].question.lowercase().contains("binary tree"))
         assertTrue(cards[0].question.lowercase().contains("explain"))
-        val fallbackNote = NoteItem("en-2", "Photosynthesis refers to the process by which plants convert light into chemical energy. It occurs in chloroplasts.", NoteSource.AUDIO, "audio", 0, 0.95)
-        fallbackNote.verify = VerifyState.CONFIRMED
+        val fallbackNote = NoteItem("en-2", "Photosynthesis refers to the process by which plants convert light into chemical energy. It occurs in chloroplasts.", NoteSource.AUDIO, "audio", 0, 0.95, verify = VerifyState.CONFIRMED)
         val fallbackCards = AIService.generateReviewCards(listOf(fallbackNote))
         assertEquals(1, fallbackCards.size)
         assertTrue(fallbackCards[0].question.lowercase().contains("photosynthesis"))
@@ -685,8 +672,7 @@ class TestSuiteTest {
         assertEquals(1, lapse.lapses)
         assertEquals(2.3, lapse.ease, 0.0001)
         assertEquals(now + HOUR_MS, lapse.dueAt)
-        val low = ReviewScheduler.emptySchedule("card-2")
-        low.ease = 1.4
+        val low = ReviewScheduler.emptySchedule("card-2").copy(ease = 1.4)
         val floored = ReviewScheduler.grade("card-2", low, 2, now)
         assertEquals(1.3, floored.ease, 0.0001)
     }
@@ -694,13 +680,13 @@ class TestSuiteTest {
     @Test
     fun test18_profileDoesNotDoubleCountNoteMirrors() = runBlocking {
         useFreshStore()
-        val session = StudySession("s1", "积分", "高数", 1_700_000_000_000L, "test")
-        session.scene = StudyScene.AFTER_CLASS
-        for (i in 1..3) {
-            val n = NoteItem("n$i", "定积分定义与性质 $i", NoteSource.OCR, "板书", i * 1000L, 0.9)
-            n.verify = VerifyState.CONFIRMED
-            session.notes.add(n)
-        }
+        var session = StudySession(
+            "s1", "积分", "高数", 1_700_000_000_000L, "test",
+            scene = StudyScene.AFTER_CLASS,
+            notes = (1..3).map { i ->
+                NoteItem("n$i", "定积分定义与性质 $i", NoteSource.OCR, "板书", i * 1000L, 0.9, verify = VerifyState.CONFIRMED)
+            }
+        )
         val sessions = listOf(session)
         assertTrue(ConfirmedNoteStore.syncFromSessions(sessions))
         assertTrue(
@@ -721,9 +707,8 @@ class TestSuiteTest {
         assertEquals(1, material.slices.sumOf { it.count })
 
         // 旧笔记镜像同步更新，且同步调用不能遗漏 sessionCreatedAt/语种。
-        session.notes[0].text = "修正后的定积分定义"
-        session.notes[0].verify = VerifyState.CORRECTED
-        assertTrue(ConfirmedNoteStore.syncFromSessions(sessions))
+        session = session.updateNote("n1") { it.copy(text = "修正后的定积分定义", verify = VerifyState.CORRECTED) }
+        assertTrue(ConfirmedNoteStore.syncFromSessions(listOf(session)))
         val mirror = MaterialStore.all().first { it.id == "n1" }
         assertEquals("修正后的定积分定义", mirror.content)
         assertEquals("n1", mirror.mirrorNoteId)
@@ -741,10 +726,9 @@ class TestSuiteTest {
                 "card-keep" to ReviewScheduler.emptySchedule("card-keep")
             )
         )
-        val session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test")
-        val keep = NoteItem("keep", "保留笔记", NoteSource.OCR, "板书", 0, 0.9)
-        keep.verify = VerifyState.CONFIRMED
-        session.notes.add(keep)
+        val session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test", notes = listOf(
+            NoteItem("keep", "保留笔记", NoteSource.OCR, "板书", 0, 0.9, verify = VerifyState.CONFIRMED)
+        ))
         val profile = ProfileEngine.build(listOf(session))
         val mastery = profile.dimensions.first { it.key == ProfileDim.MASTERY }
         // 已不存在的 card-gone 不应再计入画像掌握度。
@@ -763,13 +747,10 @@ class TestSuiteTest {
     @Test
     fun test25_varkCalibrationActuallyChangesProfileAndRestores() = runBlocking {
         useFreshStore()
-        val session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test")
         // 三条已确认记录全部来自语音/录音（默认推断为听觉型 A）。
-        for (i in 1..3) {
-            val n = NoteItem("n$i", "语音内容 $i", NoteSource.AUDIO, "录音", i * 1000L, 0.9)
-            n.verify = VerifyState.CONFIRMED
-            session.notes.add(n)
-        }
+        val session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test", notes = (1..3).map { i ->
+            NoteItem("n$i", "语音内容 $i", NoteSource.AUDIO, "录音", i * 1000L, 0.9, verify = VerifyState.CONFIRMED)
+        })
         assertTrue(ConfirmedNoteStore.syncFromSessions(listOf(session)))
 
         val defaultProfile = ProfileEngine.build(listOf(session))
@@ -813,14 +794,6 @@ class TestSuiteTest {
     }
 
     @Test
-    fun test21_materialTitleSanitizePreservesUserTitle() {
-        assertEquals("数学 · 01:30", sanitizeMaterialTitle("数学 · 01:30"))
-        assertEquals("语音转写", sanitizeMaterialTitle("语音转写 · 03:12"))
-        assertEquals("手写笔记", sanitizeMaterialTitle("手写笔记 00:12"))
-        assertEquals("语音转写 · 2026-12-24 14:30", sanitizeMaterialTitle("语音转写 · 2026-12-24 14:30"))
-    }
-
-    @Test
     fun test22_relayPackageRejectsMissingCreatedAt() {
         val sessions = TestData.createDemoSessions()
         val pkg = RelayService.build(sessions, "test-session-A")
@@ -850,12 +823,10 @@ class TestSuiteTest {
     @Test
     fun test27_deleteReviewCardPersistsAndRevivesWhenContentChanges() = runBlocking {
         useFreshStore()
-        val session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test")
-        val note = NoteItem("k2", "光合作用是植物利用光能合成有机物的过程。", NoteSource.OCR, "板书", 0, 0.95)
-        note.tags = "光合作用"
-        note.verify = VerifyState.CONFIRMED
-        session.notes.add(note)
-        val sessions = listOf(session)
+        var session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test", notes = listOf(
+            NoteItem("k2", "光合作用是植物利用光能合成有机物的过程。", NoteSource.OCR, "板书", 0, 0.95, tags = "光合作用", verify = VerifyState.CONFIRMED)
+        ))
+        var sessions = listOf(session)
         val synced = ReviewCardStore.sync(sessions, 1000L)
         assertEquals(1, synced.size)
         val card = synced[0]
@@ -874,8 +845,10 @@ class TestSuiteTest {
         assertTrue(ReviewScheduler.loadAll().isEmpty())
 
         // 笔记正文变化后生成新的内容哈希，卡片可重新生成。
-        note.text = "细胞呼吸是细胞分解有机物释放能量的过程。"
-        note.tags = "细胞呼吸"
+        session = session.updateNote("k2") {
+            it.copy(text = "细胞呼吸是细胞分解有机物释放能量的过程。", tags = "细胞呼吸")
+        }
+        sessions = listOf(session)
         val updated = ReviewCardStore.sync(sessions, 3000L)
         assertTrue(updated.any { it.id == card.id })
     }
@@ -911,5 +884,103 @@ class TestSuiteTest {
         }
         assertTrue(HapticService.save(true))
         assertTrue(HapticService.load())
+    }
+
+    @Test
+    fun test28_noteUseCasesConfirmUpdateRevokeDelete() = runBlocking {
+        useFreshStore()
+        val session = StudySession(
+            "s1", "会话", "高数", 1_700_000_000_000L, "test", notes = listOf(
+                NoteItem("n1", "定积分是求和的极限", NoteSource.OCR, "板书", 0, 0.5, verify = VerifyState.DOUBT)
+            )
+        )
+        assertTrue(SessionStore.save(listOf(session)))
+        val editor = TestSessionEditor(listOf(session))
+        val useCases = NoteUseCases(editor)
+
+        // 录音笔记无转写文字：拒绝入库并给出明确结果
+        assertEquals(
+            NoteOpResult.NEED_TRANSCRIBE,
+            useCases.confirm(NoteItem("r1", "   ", NoteSource.RECORDING, "录音", 0, 0.9), session)
+        )
+
+        // 确认入库：写确认库 + 资料库镜像 + 笔记状态
+        assertEquals(NoteOpResult.OK, useCases.confirm(session.notes[0], session))
+        assertTrue(ConfirmedNoteStore.has("n1"))
+        val confirmedNote = editor.currentSessions[0].notes[0]
+        assertEquals(VerifyState.CONFIRMED, confirmedNote.verify)
+        assertEquals("定积分是求和的极限", MaterialStore.all().first { it.id == "n1" }.content)
+
+        // 重复确认不重复写，直接返回已确认
+        assertEquals(NoteOpResult.ALREADY_CONFIRMED, useCases.confirm(confirmedNote, editor.currentSessions[0]))
+
+        // 已入库笔记改正文：确认库与资料库镜像同步更新
+        assertEquals(NoteOpResult.OK, useCases.updateText("n1", editor.currentSessions[0], "修正后的正文"))
+        val corrected = editor.currentSessions[0].notes[0]
+        assertEquals(VerifyState.CORRECTED, corrected.verify)
+        assertEquals("修正后的正文", corrected.text)
+        assertEquals("修正后的正文", MaterialStore.all().first { it.id == "n1" }.content)
+
+        // 撤销入库：退回未核对，移除确认库记录与资料库镜像
+        assertEquals(NoteOpResult.OK, useCases.revoke(corrected))
+        assertEquals(VerifyState.UNCHECKED, editor.currentSessions[0].notes[0].verify)
+        assertFalse(ConfirmedNoteStore.has("n1"))
+        assertTrue(MaterialStore.all().none { it.id == "n1" })
+
+        // 删除笔记
+        assertEquals(NoteOpResult.OK, useCases.delete(editor.currentSessions[0].notes[0], editor.currentSessions[0]))
+        assertTrue(editor.currentSessions[0].notes.isEmpty())
+    }
+
+    @Test
+    fun test29_sessionUseCasesCreateUpdateDeleteCascade() = runBlocking {
+        useFreshStore()
+        val editor = TestSessionEditor(emptyList())
+        val useCases = SessionUseCases(editor)
+
+        val created = useCases.create("  数学复习 ", "高数", StudyScene.AFTER_CLASS, "test", now = 1_700_000_000_000L)
+        assertNotNull(created)
+        assertEquals("数学复习", created!!.title)
+        assertEquals(StudyScene.AFTER_CLASS, created.scene)
+        assertEquals(1, editor.currentSessions.size)
+        assertTrue(SessionStore.load().any { it.id == created.id })
+
+        assertTrue(useCases.update(created.id, "改名", "线代", StudyScene.IN_CLASS))
+        assertEquals("改名", editor.currentSessions[0].title)
+        assertFalse(useCases.update("missing", "x", "y", StudyScene.IN_CLASS))
+
+        // 带已确认笔记的会话：删除时级联清理确认库与资料库镜像
+        val note = NoteItem("n2", "光合作用是植物利用光能合成有机物的过程。", NoteSource.OCR, "板书", 0, 0.9, verify = VerifyState.CONFIRMED)
+        val target = editor.currentSessions[0].copy(notes = listOf(note))
+        assertTrue(editor.commitSessions { listOf(target) })
+        assertTrue(ConfirmedNoteStore.syncFromSessions(listOf(target)))
+        assertTrue(ConfirmedNoteStore.has("n2"))
+        assertTrue(MaterialStore.all().any { it.id == "n2" })
+
+        val deletion = useCases.delete(target)
+        assertTrue(deletion.ok)
+        assertTrue(deletion.sessions.isEmpty())
+        assertTrue(editor.currentSessions.isEmpty())
+        assertFalse(ConfirmedNoteStore.has("n2"))
+        assertTrue(MaterialStore.all().none { it.id == "n2" })
+    }
+
+}
+
+/** 测试用会话状态持有者：沿用生产口径（先落库再更新内存快照）。 */
+private class TestSessionEditor(initial: List<StudySession>) : SessionEditor {
+    private var current: List<StudySession> = initial
+
+    override val currentSessions: List<StudySession> get() = current
+
+    override suspend fun commitSessions(transform: (List<StudySession>) -> List<StudySession>): Boolean {
+        val next = transform(current)
+        if (!SessionStore.save(next)) return false
+        current = next
+        return true
+    }
+
+    override fun publishSessions(sessions: List<StudySession>) {
+        current = sessions
     }
 }

@@ -1,10 +1,12 @@
 package com.flownote.learning.model
 
 import com.flownote.learning.R
-import kotlinx.coroutines.Dispatchers
+import com.flownote.learning.data.GoalEntity
+import com.flownote.learning.data.PlanEntity
+import com.flownote.learning.data.Storage
+import com.flownote.learning.data.StorageBackend
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
@@ -24,15 +26,15 @@ object GoalPeriod {
 }
 
 data class StudyGoal(
-    var id: String = "",
-    var title: String = "",
-    var course: String = "",
-    var scene: String = "",
-    var period: String = GoalPeriod.WEEKLY,
-    var minutesPerPeriod: Int = 120,
-    var note: String = "",
-    var createdAt: Long = 0,
-    var done: Boolean = false
+    val id: String = "",
+    val title: String = "",
+    val course: String = "",
+    val scene: String = "",
+    val period: String = GoalPeriod.WEEKLY,
+    val minutesPerPeriod: Int = 120,
+    val note: String = "",
+    val createdAt: Long = 0,
+    val done: Boolean = false
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         put("id", id)
@@ -62,11 +64,11 @@ data class StudyGoal(
 }
 
 data class DailyPlan(
-    var date: String = "",
-    var title: String = "",
-    var content: String = "",
-    var startMillis: Long = 0L,
-    var endMillis: Long = 0L
+    val date: String = "",
+    val title: String = "",
+    val content: String = "",
+    val startMillis: Long = 0L,
+    val endMillis: Long = 0L
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         put("date", date)
@@ -88,18 +90,18 @@ data class DailyPlan(
 }
 
 data class StudyPlan(
-    var id: String = "",
-    var goalId: String = "",
-    var goalTitle: String = "",
-    var content: String = "",
-    var generatedAt: Long = 0,
-    var source: String = "",
-    var degraded: Boolean = false,
-    var citation: String = "",
-    var usedDimensions: List<String> = emptyList(),
-    var webUsed: Boolean = false,
+    val id: String = "",
+    val goalId: String = "",
+    val goalTitle: String = "",
+    val content: String = "",
+    val generatedAt: Long = 0,
+    val source: String = "",
+    val degraded: Boolean = false,
+    val citation: String = "",
+    val usedDimensions: List<String> = emptyList(),
+    val webUsed: Boolean = false,
     /** 按现有计划拆出的每日计划（含起止时间，用于展示与写入系统日程）。 */
-    var dailyPlans: List<DailyPlan> = emptyList()
+    val dailyPlans: List<DailyPlan> = emptyList()
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         put("id", id)
@@ -133,129 +135,235 @@ data class StudyPlan(
 }
 
 data class PlanResult(
-    var ok: Boolean = false,
-    var plan: StudyPlan? = null,
-    var source: String = "",
-    var degraded: Boolean = false,
-    var error: String = "",
-    var cancelled: Boolean = false
+    val ok: Boolean = false,
+    val plan: StudyPlan? = null,
+    val source: String = "",
+    val degraded: Boolean = false,
+    val error: String = "",
+    val cancelled: Boolean = false
 )
 
 fun emptyPlanResult(): PlanResult = PlanResult()
 
+/**
+ * 目标与学习计划：按行存入 Room，写入只落变化的行；多表改动放在同一事务内，失败整体回滚。
+ */
 object GoalStore {
-    private const val KEY_GOALS = "flownote_goals_json"
-    private const val KEY_PLANS = "flownote_plans_json"
+    private const val TAG = "GoalStore"
     private val mutex = Mutex()
 
     suspend fun goals(): List<StudyGoal> {
-        val json = SettingsStore.getString(KEY_GOALS, "")
-        if (json.isEmpty()) return emptyList()
-        return withContext(Dispatchers.IO) {
-            val arr = parseJsonArray(json)
-            if (arr == null) {
-                SettingsStore.putString("flownote_goals_corrupt", json)
-                emptyList()
-            } else {
-                arr.objects().map { StudyGoal.fromJson(it) }
-            }
+        val backend = Storage.backend() ?: return emptyList()
+        return try {
+            backend.goalDao.allGoals().map { it.toGoal() }
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取目标失败", e)
+            emptyList()
         }
-    }
-
-    private fun goalsJson(list: List<StudyGoal>): String = buildJsonArray {
-        for (g in list) add(g.toJson())
-    }.toString()
-
-    suspend fun addGoal(goal: StudyGoal): Boolean {
-        var ok = false
-        mutex.withLock {
-            val list = goals().toMutableList()
-            list.add(goal)
-            ok = SettingsStore.putString(KEY_GOALS, goalsJson(list))
-        }
-        return ok
-    }
-
-    suspend fun updateGoal(goal: StudyGoal): Boolean {
-        var ok = false
-        mutex.withLock {
-            val list = goals()
-            if (list.none { it.id == goal.id }) return@withLock
-            val next = list.map { if (it.id == goal.id) goal else it }
-            ok = SettingsStore.putString(KEY_GOALS, goalsJson(next))
-        }
-        return ok
-    }
-
-    suspend fun removeGoal(id: String): Boolean {
-        var ok = false
-        mutex.withLock {
-            val prevGoalsJson = SettingsStore.getString(KEY_GOALS, "")
-            val list = goals()
-            val next = list.filter { it.id != id }
-            val goalsOk = SettingsStore.putString(KEY_GOALS, goalsJson(next))
-            if (!goalsOk) return@withLock
-            val planList = plans()
-            val nextPlans = planList.filter { it.goalId != id }
-            val plansOk = SettingsStore.putString(KEY_PLANS, plansJson(nextPlans))
-            if (!plansOk) {
-                SettingsStore.putString(KEY_GOALS, prevGoalsJson)
-                return@withLock
-            }
-            ok = true
-        }
-        return ok
     }
 
     suspend fun plans(): List<StudyPlan> {
-        val json = SettingsStore.getString(KEY_PLANS, "")
-        if (json.isEmpty()) return emptyList()
-        return withContext(Dispatchers.IO) {
-            val arr = parseJsonArray(json)
-            if (arr == null) {
-                SettingsStore.putString("flownote_plans_corrupt", json)
-                emptyList()
-            } else {
-                arr.objects().map { StudyPlan.fromJson(it) }
+        val backend = Storage.backend() ?: return emptyList()
+        return try {
+            backend.goalDao.allPlans().map { it.toPlan() }
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取计划失败", e)
+            emptyList()
+        }
+    }
+
+    suspend fun addGoal(goal: StudyGoal): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prev = readGoals(backend) ?: return@withLock false
+        val next = prev + goal.toEntity(prev.size)
+        return@withLock writeGoals(backend, prev, next)
+    }
+
+    suspend fun updateGoal(goal: StudyGoal): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prev = readGoals(backend) ?: return@withLock false
+        val existing = prev.firstOrNull { it.id == goal.id } ?: return@withLock false
+        val next = prev.map { if (it.id == goal.id) goal.toEntity(existing.sortOrder) else it }
+        return@withLock writeGoals(backend, prev, next)
+    }
+
+    suspend fun removeGoal(id: String): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prevGoals = readGoals(backend) ?: return@withLock false
+        val prevPlans = readPlans(backend) ?: return@withLock false
+        val nextGoals = prevGoals.filter { it.id != id }
+        val nextPlans = prevPlans.filter { it.goalId != id }
+        return@withLock try {
+            backend.transaction {
+                applyGoalsDiff(backend, prevGoals, nextGoals)
+                applyPlansDiff(backend, prevPlans, nextPlans)
             }
+            true
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "删除目标失败", e)
+            false
         }
     }
 
-    private fun plansJson(list: List<StudyPlan>): String = buildJsonArray {
-        for (p in list) add(p.toJson())
-    }.toString()
-
-    suspend fun addPlan(plan: StudyPlan): Boolean {
-        var ok = false
-        mutex.withLock {
-            // 目标可能已在计划生成期间被删除，避免写入孤儿历史计划。
-            if (goals().none { it.id == plan.goalId }) return@withLock
-            val list = plans()
-            val others = list.filter { it.goalId != plan.goalId }
-            val same = list.filter { it.goalId == plan.goalId }.sortedByDescending { it.generatedAt }
-            val kept = same.take(4)
-            val next = others + kept + plan
-            ok = SettingsStore.putString(KEY_PLANS, plansJson(next))
+    suspend fun addPlan(plan: StudyPlan): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prevGoals = readGoals(backend) ?: return@withLock false
+        // 目标可能已在计划生成期间被删除，避免写入孤儿历史计划。
+        if (prevGoals.none { it.id == plan.goalId }) return@withLock false
+        val prevPlans = readPlans(backend) ?: return@withLock false
+        val others = prevPlans.filter { it.goalId != plan.goalId }
+        val kept = prevPlans.filter { it.goalId == plan.goalId }
+            .sortedByDescending { it.generatedAt }
+            .take(4)
+        val keptOrdered = (others + kept).mapIndexed { index, p -> p.copy(sortOrder = index) }
+        val next = keptOrdered + plan.toEntity(keptOrdered.size)
+        return@withLock try {
+            backend.transaction { applyPlansDiff(backend, prevPlans, next) }
+            true
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "保存计划失败", e)
+            false
         }
-        return ok
     }
 
-    suspend fun removePlan(id: String): Boolean {
-        var ok = false
-        mutex.withLock {
-            val list = plans()
-            if (list.none { it.id == id }) return@withLock
-            val prev = SettingsStore.getString(KEY_PLANS, "")
-            val next = list.filter { it.id != id }
-            ok = SettingsStore.putString(KEY_PLANS, plansJson(next))
-            if (!ok) SettingsStore.putString(KEY_PLANS, prev)
+    suspend fun removePlan(id: String): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prevPlans = readPlans(backend) ?: return@withLock false
+        if (prevPlans.none { it.id == id }) return@withLock false
+        val next = prevPlans.filter { it.id != id }
+        return@withLock try {
+            backend.transaction { applyPlansDiff(backend, prevPlans, next) }
+            true
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "删除计划失败", e)
+            false
         }
-        return ok
     }
 
-    suspend fun clearPlans(): Boolean {
-        var ok = false
-        mutex.withLock { ok = SettingsStore.putString(KEY_PLANS, "") }
-        return ok
+    suspend fun clearPlans(): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        return@withLock try {
+            backend.transaction { backend.goalDao.clearPlans() }
+            true
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "清空计划失败", e)
+            false
+        }
     }
+
+    /** 整体替换目标与计划（数据重置与回滚用）。 */
+    internal suspend fun replaceAll(goals: List<StudyGoal>, plans: List<StudyPlan>): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prevGoals = readGoals(backend) ?: return@withLock false
+        val prevPlans = readPlans(backend) ?: return@withLock false
+        val nextGoals = goals.mapIndexed { index, g -> g.toEntity(index) }
+        val nextPlans = plans.mapIndexed { index, p -> p.toEntity(index) }
+        return@withLock try {
+            backend.transaction {
+                applyGoalsDiff(backend, prevGoals, nextGoals)
+                applyPlansDiff(backend, prevPlans, nextPlans)
+            }
+            true
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "迁移目标与计划失败", e)
+            false
+        }
+    }
+
+    private suspend fun readGoals(backend: StorageBackend): List<GoalEntity>? = try {
+        backend.goalDao.allGoals()
+    } catch (e: Exception) {
+        FlowLog.e(TAG, "读取目标失败", e)
+        null
+    }
+
+    private suspend fun readPlans(backend: StorageBackend): List<PlanEntity>? = try {
+        backend.goalDao.allPlans()
+    } catch (e: Exception) {
+        FlowLog.e(TAG, "读取计划失败", e)
+        null
+    }
+
+    private suspend fun writeGoals(backend: StorageBackend, prev: List<GoalEntity>, next: List<GoalEntity>): Boolean =
+        try {
+            backend.transaction { applyGoalsDiff(backend, prev, next) }
+            true
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "保存目标失败", e)
+            false
+        }
+
+    private suspend fun applyGoalsDiff(backend: StorageBackend, from: List<GoalEntity>, to: List<GoalEntity>) {
+        val dao = backend.goalDao
+        val fromById = from.associateBy { it.id }
+        val toIds = to.map { it.id }.toSet()
+        val removed = from.filter { it.id !in toIds }.map { it.id }
+        if (removed.isNotEmpty()) dao.deleteGoals(removed)
+        val changed = to.filter { fromById[it.id] != it }
+        if (changed.isNotEmpty()) dao.upsertGoals(changed)
+    }
+
+    private suspend fun applyPlansDiff(backend: StorageBackend, from: List<PlanEntity>, to: List<PlanEntity>) {
+        val dao = backend.goalDao
+        val fromById = from.associateBy { it.id }
+        val toIds = to.map { it.id }.toSet()
+        val removed = from.filter { it.id !in toIds }.map { it.id }
+        if (removed.isNotEmpty()) dao.deletePlans(removed)
+        val changed = to.filter { fromById[it.id] != it }
+        if (changed.isNotEmpty()) dao.upsertPlans(changed)
+    }
+
+    private fun StudyGoal.toEntity(sortOrder: Int): GoalEntity = GoalEntity(
+        id = id,
+        title = title,
+        course = course,
+        scene = scene,
+        period = period,
+        minutesPerPeriod = minutesPerPeriod,
+        note = note,
+        createdAt = createdAt,
+        done = done,
+        sortOrder = sortOrder
+    )
+
+    private fun GoalEntity.toGoal(): StudyGoal = StudyGoal(
+        id = id,
+        title = title,
+        course = course,
+        scene = scene,
+        period = period,
+        minutesPerPeriod = minutesPerPeriod,
+        note = note,
+        createdAt = createdAt,
+        done = done
+    )
+
+    private fun StudyPlan.toEntity(sortOrder: Int): PlanEntity = PlanEntity(
+        id = id,
+        goalId = goalId,
+        goalTitle = goalTitle,
+        content = content,
+        generatedAt = generatedAt,
+        source = source,
+        degraded = degraded,
+        citation = citation,
+        usedDimensions = buildJsonArray { for (d in usedDimensions) add(d) }.toString(),
+        webUsed = webUsed,
+        dailyPlans = buildJsonArray { for (d in dailyPlans) add(d.toJson()) }.toString(),
+        sortOrder = sortOrder
+    )
+
+    private fun PlanEntity.toPlan(): StudyPlan = StudyPlan(
+        id = id,
+        goalId = goalId,
+        goalTitle = goalTitle,
+        content = content,
+        generatedAt = generatedAt,
+        source = source,
+        degraded = degraded,
+        citation = citation,
+        usedDimensions = parseJsonArray(usedDimensions)?.strings().orEmpty(),
+        webUsed = webUsed,
+        dailyPlans = parseJsonArray(dailyPlans)?.objects()?.map { DailyPlan.fromJson(it) }.orEmpty()
+    )
 }

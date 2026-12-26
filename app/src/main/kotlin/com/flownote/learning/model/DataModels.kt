@@ -86,23 +86,32 @@ object SceneUtil {
 
 const val TAG_SEP: String = ";"
 
-class NoteItem(
-    var id: String,
-    var text: String,
-    var source: NoteSource,
-    var sourceRef: String,
-    var timestamp: Long,
-    var confidence: Double
+/**
+ * 笔记条目：不可变值对象，任何修改都通过 [copy] 产生新实例。
+ * 旧代码里的「先改字段再整表保存」改为「copy 后替换进会话」，由 [StudySession] 的更新辅助函数完成。
+ */
+data class NoteItem(
+    val id: String,
+    val text: String,
+    val source: NoteSource,
+    val sourceRef: String,
+    val timestamp: Long,
+    val confidence: Double,
+    val originalText: String = text,
+    val verify: VerifyState = if (confidence < 0.75) VerifyState.DOUBT else VerifyState.UNCHECKED,
+    val mediaUri: String = "",
+    val mediaType: MediaType = MediaType.NONE,
+    val editHistory: String = "",
+    val tags: String = "",
+    val doubtAdopted: Boolean = false,
+    /** 绝对创建时间（毫秒）；为 0 时由 sessionCreatedAt + timestamp 偏移推算。 */
+    val createdAt: Long = 0L,
+    /**
+     * 占位笔记标记：OCR 未识别到文字时生成的提示占位内容。
+     * 业务判断一律用该标记，不再比较本地化文案（切换语言后判断才会失效）。
+     */
+    val placeholder: Boolean = false
 ) {
-    var originalText: String = text
-    var verify: VerifyState = if (confidence < 0.75) VerifyState.DOUBT else VerifyState.UNCHECKED
-    var mediaUri: String = ""
-    var mediaType: MediaType = MediaType.NONE
-    var editHistory: String = ""
-    var tags: String = ""
-    var doubtAdopted: Boolean = false
-    /** 绝对创建时间（毫秒）；旧数据为 0 时由会话创建时间 + timestamp 偏移推算。 */
-    var createdAt: Long = 0L
 
     /** 返回这条笔记的绝对创建时间。 */
     fun absoluteCreatedAt(sessionCreatedAt: Long): Long =
@@ -133,10 +142,7 @@ class NoteItem(
 
     fun hasHistory(): Boolean = editHistory.isNotEmpty()
 
-    fun historyLines(): List<String> = if (editHistory.isEmpty()) emptyList() else editHistory.split("\n").map { line ->
-        // 旧版修正记录在句尾带 HH:mm:ss，仅保留到分钟
-        line.replace(Regex("(\\d{1,2}:\\d{2}):\\d{2}\\s*$"), "$1")
-    }
+    fun historyLines(): List<String> = if (editHistory.isEmpty()) emptyList() else editHistory.split("\n")
 
     fun tagList(): List<String> {
         if (tags.isEmpty()) return emptyList()
@@ -145,94 +151,140 @@ class NoteItem(
 
     fun hasTags(): Boolean = tags.isNotEmpty()
 
-    fun applyCorrection(newText: String) {
+    /** 记录一次正文修正并返回新实例；内容未变化时返回自身。 */
+    fun applyCorrection(newText: String): NoteItem {
         val trimmed = newText.trim()
-        if (trimmed.isEmpty() || trimmed == text) return
-        if (originalText.isEmpty()) originalText = text
+        if (trimmed.isEmpty() || trimmed == text) return this
         val line = "「" + text + "」→「" + trimmed + "」 " + formatTimeOfDay(System.currentTimeMillis())
-        editHistory = if (editHistory.isNotEmpty()) editHistory + "\n" + line else line
-        text = trimmed
-        verify = VerifyState.CORRECTED
+        return copy(
+            originalText = if (originalText.isEmpty()) text else originalText,
+            editHistory = if (editHistory.isNotEmpty()) editHistory + "\n" + line else line,
+            text = trimmed,
+            verify = VerifyState.CORRECTED
+        )
     }
+
+    /** 在修正历史末尾追加一行并返回新实例（用于疑点采纳等不改写正文的留痕）。 */
+    fun appendHistory(line: String): NoteItem =
+        copy(editHistory = if (editHistory.isNotEmpty()) editHistory + "\n" + line else line)
 }
 
-class StudySession(
-    var id: String,
-    var title: String,
-    var course: String,
-    var createdAt: Long,
-    var device: String
+/**
+ * 学习会话：不可变值对象，笔记列表为只读视图。
+ * 所有增删改都通过下面的辅助函数返回新会话，避免原地修改导致界面状态无法感知变化。
+ */
+data class StudySession(
+    val id: String,
+    val title: String,
+    val course: String,
+    val createdAt: Long,
+    val device: String,
+    val scene: String = StudyScene.IN_CLASS,
+    val notes: List<NoteItem> = emptyList()
 ) {
-    var scene: String = StudyScene.IN_CLASS
-    val notes: MutableList<NoteItem> = ArrayList()
-
     fun sceneLabel(): String = SceneUtil.label(scene)
 
     fun noteCount(): Int = notes.size
 
     fun doubtCount(): Int = notes.count { it.verify == VerifyState.DOUBT || it.verify == VerifyState.UNCHECKED }
+
+    fun findNote(noteId: String): NoteItem? = notes.firstOrNull { it.id == noteId }
+
+    fun addNote(note: NoteItem): StudySession = copy(notes = notes + note)
+
+    fun removeNote(noteId: String): StudySession = copy(notes = notes.filter { it.id != noteId })
+
+    /** 按 id 替换笔记；不存在时追加到末尾。 */
+    fun replaceNote(note: NoteItem): StudySession {
+        val index = notes.indexOfFirst { it.id == note.id }
+        return if (index < 0) {
+            copy(notes = notes + note)
+        } else {
+            copy(notes = notes.toMutableList().also { it[index] = note })
+        }
+    }
+
+    /** 对指定笔记应用变换；笔记不存在时原样返回。 */
+    fun updateNote(noteId: String, transform: (NoteItem) -> NoteItem): StudySession {
+        val index = notes.indexOfFirst { it.id == noteId }
+        if (index < 0) return this
+        val updated = transform(notes[index])
+        if (updated == notes[index]) return this
+        return copy(notes = notes.toMutableList().also { it[index] = updated })
+    }
+
+    /** 对全部笔记应用变换，保持原有顺序。 */
+    fun mapNotes(transform: (NoteItem) -> NoteItem): StudySession {
+        val mapped = notes.map(transform)
+        return if (mapped == notes) this else copy(notes = mapped)
+    }
 }
 
-class ReviewCard(
-    var id: String,
-    var question: String,
-    var answer: String,
-    var sourceNoteId: String,
-    var sourceRef: String
-) {
-    var mastery: Int = 0
-    var kind: CardKind = CardKind.REVIEW
-    /** 题型：definition / cloze / compare / process / function / fallback（知识点卡）或沿用错题来源题型。 */
-    var questionType: String = ""
-    /** 错题卡：最近一次错误原因（例如「需巩固时未答出」）。 */
-    var errorReason: String = ""
-    /** 错题卡：累计错误次数。 */
-    var wrongCount: Int = 0
-    /** 错题卡：是否已攻克归档（归档后不再计入待复习/错题列表，再次出错会自动恢复）。 */
-    var resolved: Boolean = false
-    /** 来源知识点内容哈希，用于笔记正文变化时识别卡片内容更新。 */
-    var contentHash: String = ""
-    var createdAt: Long = 0L
-    var lastWrongAt: Long = 0L
+/** 在会话列表中定位笔记。 */
+fun List<StudySession>.findNote(noteId: String): NoteItem? {
+    for (session in this) {
+        val note = session.findNote(noteId)
+        if (note != null) return note
+    }
+    return null
+}
 
+/** 对指定会话应用变换，返回新的会话列表；会话不存在时原样返回。 */
+fun List<StudySession>.updateSession(sessionId: String, transform: (StudySession) -> StudySession): List<StudySession> {
+    val index = indexOfFirst { it.id == sessionId }
+    if (index < 0) return this
+    val updated = transform(this[index])
+    if (updated == this[index]) return this
+    return toMutableList().also { it[index] = updated }
+}
+
+/** 对指定笔记应用变换（跨会话查找），返回新的会话列表；笔记不存在时原样返回。 */
+fun List<StudySession>.updateNote(noteId: String, transform: (NoteItem) -> NoteItem): List<StudySession> {
+    var changed = false
+    val mapped = map { session ->
+        val updated = session.updateNote(noteId) { transform(it) }
+        if (updated !== session) changed = true
+        updated
+    }
+    return if (changed) mapped else this
+}
+
+/** 按 id 替换或追加一条笔记，返回新的会话列表。 */
+fun List<StudySession>.replaceNote(note: NoteItem, sessionId: String? = null): List<StudySession> {
+    val index = if (sessionId != null) indexOfFirst { it.id == sessionId } else -1
+    if (index >= 0) return toMutableList().also { it[index] = this[index].replaceNote(note) }
+    val ownerIndex = indexOfFirst { it.findNote(note.id) != null }
+    if (ownerIndex < 0) return this
+    return toMutableList().also { it[ownerIndex] = this[ownerIndex].replaceNote(note) }
+}
+
+data class ReviewCard(
+    val id: String,
+    val question: String,
+    val answer: String,
+    val sourceNoteId: String,
+    val sourceRef: String,
+    val mastery: Int = 0,
+    val kind: CardKind = CardKind.REVIEW,
+    /** 题型：definition / cloze / compare / process / function / fallback（知识点卡）或沿用错题来源题型。 */
+    val questionType: String = "",
+    /** 错题卡：最近一次错误原因（例如「需巩固时未答出」）。 */
+    val errorReason: String = "",
+    /** 错题卡：累计错误次数。 */
+    val wrongCount: Int = 0,
+    /** 错题卡：是否已攻克归档（归档后不再计入待复习/错题列表，再次出错会自动恢复）。 */
+    val resolved: Boolean = false,
+    /** 来源知识点内容哈希，用于笔记正文变化时识别卡片内容更新。 */
+    val contentHash: String = "",
+    val createdAt: Long = 0L,
+    val lastWrongAt: Long = 0L
+) {
     fun masteryLabel(level: Int = mastery): String = when {
         level >= 3 -> t(R.string.data_mastered)
         level == 2 -> t(R.string.data_mostly_mastered)
         level == 1 -> t(R.string.data_needs_review)
         else -> t(R.string.data_not_reviewed)
     }
-}
-
-private val DATE_TIME_TAIL = Regex("\\d{4}-\\d{2}-\\d{2}\\s+\\d{1,2}:\\d{2}(\\s*[AaPp][Mm])?\\s*$")
-
-/**
- * 移除旧版本自动追加在来源引用末尾的计时/时间码（例如「语音 · 端侧识别 · 03:12」「录音 00:12」）。
- * 已包含完整日期时间的文本（如新格式创建时间）保持不变，避免误删。
- */
-fun sanitizeSourceRef(raw: String): String {
-    val trimmed = raw.trim()
-    if (trimmed.isEmpty()) return trimmed
-    if (DATE_TIME_TAIL.containsMatchIn(trimmed)) return trimmed
-    val m = Regex("^(.*?)(?:\\s*·\\s*|\\s+)(\\d{1,5}:\\d{2}(?::\\d{2})?)\\s*$").find(trimmed) ?: return trimmed
-    val prefix = m.groupValues[1].trim().trimEnd('·', '-', '—').trim()
-    return prefix.ifEmpty { trimmed }
-}
-
-/**
- * 移除旧版本资料条目标题末尾的计时/时间码（如「语音转写 · 03:12」「手写笔记 00:12」）。
- * 仅处理带间隔符的旧镜像标题或已知来源前缀，保留新格式创建时间与用户自定义标题。
- */
-fun sanitizeMaterialTitle(raw: String): String {
-    val trimmed = raw.trim()
-    if (trimmed.isEmpty()) return trimmed
-    if (DATE_TIME_TAIL.containsMatchIn(trimmed)) return trimmed
-    // 仅清理旧版笔记镜像已知来源前缀 + 计时，避免误伤“数学 · 01:30”这类用户自定义标题。
-    val knownPrefixes = "语音转写|板书识别|现场拍照|现场录音|文档解析|音视频|翻译|手动存疑|手写笔记|手写批注|Handwritten note|ASR|OCR"
-    val dotted = Regex("^($knownPrefixes)\\s*·\\s*\\d{1,5}:\\d{2}(?::\\d{2})?$", RegexOption.IGNORE_CASE).find(trimmed)
-    if (dotted != null) return dotted.groupValues[1].trim()
-    val spaced = Regex("^(手写笔记|Handwritten note|手写批注)\\s+\\d{1,5}:\\d{2}$", RegexOption.IGNORE_CASE).find(trimmed)
-    if (spaced != null) return spaced.groupValues[1].trim()
-    return trimmed
 }
 
 /** 跟随系统 12/24 小时制设置。 */

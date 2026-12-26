@@ -292,7 +292,7 @@ fun PhotoCropPanel(
             }
         }
         Text(
-            t(R.string.photocrop_drag_to_select_the_area_to_recognize_dra),
+            t(R.string.photocrop_drag_to_select_the_area_to_recognize),
             style = MaterialTheme.typography.bodySmall,
             color = scheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp)
@@ -307,7 +307,7 @@ fun PhotoCropPanel(
                     modifier = Modifier
                         .fillMaxSize()
                         .semantics {
-                            contentDescription = t(R.string.photocrop_crop_selection_preview_use_the_buttons_b)
+                            contentDescription = t(R.string.photocrop_crop_selection_preview_use_the_buttons)
                         }
                         .onSizeChanged { boxSize = it }
                         .pointerInput(bmp, boxSize) {
@@ -446,7 +446,7 @@ fun PhotoCropPanel(
                 }
             } else if (loadFailed) {
                 Text(
-                    t(R.string.photocrop_failed_to_read_the_photo_please_take_it),
+                    t(R.string.photocrop_failed_to_read_the_photo_please_take),
                     style = MaterialTheme.typography.bodyMedium,
                     color = scheme.error,
                     textAlign = TextAlign.Center

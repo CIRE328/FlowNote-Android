@@ -71,7 +71,9 @@ class SpeechSession {
                 try {
                     recognizer?.stopListening()
                 } catch (ignored: Throwable) {
+                    FlowLog.w("SpeechSession", "swallowed exception", ignored)
                 }
+
             }
         }
         rotateRunnable = r
@@ -93,7 +95,7 @@ class SpeechSession {
             r.startListening(buildIntent(preferOffline = usingOnDevice, lang = language))
             scheduleRotate()
         } catch (e: Throwable) {
-            notifyError(t(R.string.speech_failed_to_resume_speech_recognition_plea))
+            notifyError(t(R.string.speech_failed_to_resume_speech_recognition))
         }
     }
 
@@ -123,6 +125,7 @@ class SpeechSession {
                     }
                 } catch (e: Throwable) {
                     // 端侧模型不可用：回退系统识别服务
+                    FlowLog.w("SpeechSession", "on-device model unavailable", e)
                 }
             }
             usingOnDevice = false
@@ -216,8 +219,8 @@ class SpeechSession {
         SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT ->
             t(R.string.speech_system_speech_recognition_network_error)
         SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ->
-            t(R.string.speech_local_speech_recognition_does_not_suppor)
-        else -> t(R.string.speech_system_speech_service_is_temporarily_una)
+            t(R.string.speech_local_speech_recognition_does_not)
+        else -> t(R.string.speech_system_speech_service_is_temporarily)
     }
 
     private fun retryWithSystemRecognizer(token: Int): Boolean {
@@ -265,17 +268,23 @@ class SpeechSession {
             try {
                 r.cancel()
             } catch (ignored: Throwable) {
+                FlowLog.w("SpeechSession", "swallowed exception", ignored)
             }
+
             try {
                 r.destroy()
             } catch (ignored: Throwable) {
+                FlowLog.w("SpeechSession", "swallowed exception", ignored)
             }
+
         }
         if (stopService) {
             try {
                 VoiceCaptureService.stop(FlowNoteApp.appContext)
             } catch (ignored: Throwable) {
+                FlowLog.w("SpeechSession", "swallowed exception", ignored)
             }
+
         }
     }
 
@@ -322,7 +331,9 @@ class SpeechSession {
             try {
                 r.stopListening()
             } catch (ignored: Throwable) {
+                FlowLog.w("SpeechSession", "swallowed exception", ignored)
             }
+
         }
         true
     }
@@ -354,12 +365,16 @@ class SpeechSession {
             try {
                 r.stopListening()
             } catch (ignored: Throwable) {
+                FlowLog.w("SpeechSession", "swallowed exception", ignored)
             }
+
             withTimeoutOrNull(1600.milliseconds) { deferred.await() }
             try {
                 r.destroy()
             } catch (ignored: Throwable) {
+                FlowLog.w("SpeechSession", "swallowed exception", ignored)
             }
+
         }
         recognizer = null
         active = false

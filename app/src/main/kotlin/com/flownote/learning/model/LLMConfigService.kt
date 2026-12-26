@@ -3,32 +3,39 @@ package com.flownote.learning.model
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 data class LLMFeatureFlags(
-    var captureTranslate: Boolean = true,
-    var audioTranscribe: Boolean = true,
-    var doubtDiscovery: Boolean = true,
-    var materialOrganize: Boolean = true,
-    var goalPlan: Boolean = true,
-    var profileQA: Boolean = true,
-    var noteOptimize: Boolean = true
+    val captureTranslate: Boolean = true,
+    val audioTranscribe: Boolean = true,
+    val doubtDiscovery: Boolean = true,
+    val materialOrganize: Boolean = true,
+    val goalPlan: Boolean = true,
+    val profileQA: Boolean = true,
+    val noteOptimize: Boolean = true
 ) {
-    fun copyFlags(): LLMFeatureFlags = LLMFeatureFlags(
-        captureTranslate, audioTranscribe, doubtDiscovery, materialOrganize, goalPlan, profileQA, noteOptimize
-    )
+    /** 按功能键返回切换后的新实例；未知键原样返回。 */
+    fun withFeature(key: String, value: Boolean): LLMFeatureFlags = when (key) {
+        LLM_FEATURE_CAPTURE_TRANSLATE -> copy(captureTranslate = value)
+        LLM_FEATURE_AUDIO_TRANSCRIBE -> copy(audioTranscribe = value)
+        LLM_FEATURE_DOUBT_DISCOVERY -> copy(doubtDiscovery = value)
+        LLM_FEATURE_MATERIAL_ORGANIZE -> copy(materialOrganize = value)
+        LLM_FEATURE_GOAL_PLAN -> copy(goalPlan = value)
+        LLM_FEATURE_PROFILE_QA -> copy(profileQA = value)
+        LLM_FEATURE_NOTE_OPTIMIZE -> copy(noteOptimize = value)
+        else -> this
+    }
 }
 
 data class LLMConfig(
-    var enabled: Boolean = false,
-    var baseUrl: String = "",
-    var apiKey: String = "",
-    var model: String = "",
-    var temperature: Double = 0.3,
-    var maxTokens: Int = 1024,
-    var features: LLMFeatureFlags = LLMFeatureFlags()
+    val enabled: Boolean = false,
+    val baseUrl: String = "",
+    val apiKey: String = "",
+    val model: String = "",
+    val temperature: Double = 0.3,
+    val maxTokens: Int = 1024,
+    val features: LLMFeatureFlags = LLMFeatureFlags()
 )
 
 const val LLM_FEATURE_CAPTURE_TRANSLATE = "captureTranslate"
@@ -50,28 +57,15 @@ object LLMConfigService {
     suspend fun load(): LLMConfig {
         val json = SettingsStore.getString(KEY_LLM_CONFIG, "")
         val secureKey = SecretStore.get(SECRET_ALIAS_LLM_KEY).trim()
-        val fallback = defaultConfig()
-        fallback.apiKey = secureKey
+        val fallback = defaultConfig().copy(apiKey = secureKey)
         if (json.isEmpty()) return fallback
         return try {
             val raw = parseJsonObject(json) ?: return fallback
             val base = defaultConfig()
-            // 安全迁移：旧版本若把明文 apiKey 写进了 JSON，这里迁移到 Keystore 加密存储并清掉明文。
-            // 清理写盘失败时保留明文，下次 load() 会再次尝试，而不是因为 effectiveKey 已存在就永久跳过。
-            var effectiveKey = secureKey
-            val legacyKey = raw.string("apiKey").trim()
-            if (legacyKey.isNotEmpty()) {
-                if (effectiveKey.isEmpty() && SecretStore.put(SECRET_ALIAS_LLM_KEY, legacyKey)) {
-                    effectiveKey = legacyKey
-                }
-                if (effectiveKey.isNotEmpty()) {
-                    SettingsStore.putString(KEY_LLM_CONFIG, raw.with("apiKey", JsonPrimitive("")).toString())
-                }
-            }
             LLMConfig(
                 enabled = raw.boolean("enabled", false),
                 baseUrl = (raw.string("baseUrl", base.baseUrl)).trim(),
-                apiKey = effectiveKey,
+                apiKey = secureKey,
                 model = (raw.string("model", base.model)).trim(),
                 temperature = raw.double("temperature", base.temperature),
                 maxTokens = raw.int("maxTokens", base.maxTokens),

@@ -32,12 +32,12 @@ object SystemAudioTranscriber {
 
     suspend fun transcribe(filePath: String, preferredLanguage: String = ""): Result = withContext(Dispatchers.Main) {
         if (Build.VERSION.SDK_INT < 33) {
-            return@withContext Result(false, "", t(R.string.systemaudiotranscriber_this_android_version_does_not_support_of), true)
+            return@withContext Result(false, "", t(R.string.systemaudiotranscriber_this_android_version_does_not_support), true)
         }
         val ctx = FlowNoteApp.appContext
         try {
             if (!SpeechRecognizer.isRecognitionAvailable(ctx)) {
-                return@withContext Result(false, "", t(R.string.systemaudiotranscriber_no_system_speech_recognition_service_is), true)
+                return@withContext Result(false, "", t(R.string.systemaudiotranscriber_no_system_speech_recognition_service), true)
             }
             val onDeviceAvailable = try {
                 SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx)
@@ -45,10 +45,10 @@ object SystemAudioTranscriber {
                 false
             }
             if (!onDeviceAvailable) {
-                return@withContext Result(false, "", t(R.string.systemaudiotranscriber_this_device_does_not_support_system_offl), true)
+                return@withContext Result(false, "", t(R.string.systemaudiotranscriber_this_device_does_not_support_system), true)
             }
         } catch (e: Throwable) {
-            return@withContext Result(false, "", t(R.string.systemaudiotranscriber_no_system_speech_recognition_service_is), true)
+            return@withContext Result(false, "", t(R.string.systemaudiotranscriber_no_system_speech_recognition_service), true)
         }
         val file = File(filePath.removePrefix("file://"))
         if (!file.exists() || file.length() <= 0) {
@@ -58,7 +58,7 @@ object SystemAudioTranscriber {
             SpeechRecognizer.createOnDeviceSpeechRecognizer(ctx)
         } catch (e: Throwable) {
             null
-        } ?: return@withContext Result(false, "", t(R.string.systemaudiotranscriber_this_device_does_not_support_system_offl), true)
+        } ?: return@withContext Result(false, "", t(R.string.systemaudiotranscriber_this_device_does_not_support_system), true)
 
         val done = CompletableDeferred<String?>()
         val collected = StringBuilder()
@@ -120,7 +120,7 @@ object SystemAudioTranscriber {
                 else -> Result(
                     false, "",
                     if (errorCode >= 0) t(R.string.systemaudiotranscriber_system_audio_transcription_failed_error, errorCode.toString())
-                    else t(R.string.systemaudiotranscriber_system_audio_transcription_returned_no_t)
+                    else t(R.string.systemaudiotranscriber_system_audio_transcription_returned)
                 )
             }
         } catch (e: Throwable) {
@@ -129,15 +129,21 @@ object SystemAudioTranscriber {
             try {
                 recognizer.cancel()
             } catch (ignored: Throwable) {
+                FlowLog.w("SystemAudioTranscriber", "swallowed exception", ignored)
             }
+
             try {
                 recognizer.destroy()
             } catch (ignored: Throwable) {
+                FlowLog.w("SystemAudioTranscriber", "swallowed exception", ignored)
             }
+
             try {
                 pfd?.close()
             } catch (ignored: Throwable) {
+                FlowLog.w("SystemAudioTranscriber", "swallowed exception", ignored)
             }
+
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.flownote.learning.ui
 
+import com.flownote.learning.model.FlowLog
 import android.Manifest
 import android.app.Activity
 import android.bluetooth.BluetoothAdapter
@@ -138,7 +139,6 @@ fun RelayScreen(onGoReview: () -> Unit) {
     val vm: FlowNoteViewModel = viewModel()
     val sessions by vm.sessions.collectAsState()
     val activeId by vm.activeId.collectAsState()
-    val rev by vm.rev.collectAsState()
     val dataRev by vm.dataRev.collectAsState()
     val continueDevice by vm.continueDevice.collectAsState()
     val relayStatus by vm.relayStatus.collectAsState()
@@ -209,7 +209,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
             "bt" -> t(R.string.relay_bluetooth)
             else -> t(R.string.relay_nfc)
         }
-        toast(t(R.string.relay_channel_0_is_in_use_finish_it_before_sel, label))
+        toast(t(R.string.relay_channel_is_in_use_finish_it_before, label))
         return true
     }
 
@@ -227,7 +227,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
             permissions.any { it == Manifest.permission.ACCESS_FINE_LOCATION } &&
             !areLocationServicesEnabled(context)
         ) {
-            toast(t(R.string.relay_turn_on_system_location_services_to_disc))
+            toast(t(R.string.relay_turn_on_system_location_services_to))
             return
         }
         val missing = permissions.distinct().filter {
@@ -253,7 +253,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
         }
         val percent = (pkg.byteSize.toDouble() / RELAY_LIMIT_BYTES * 100).roundToLong()
         packageInfo = if (pkg.trimmed) {
-            t(R.string.relay_relay_package_0_notes_1_b_over_100kb_ful, pkg.noteCount.toString(), pkg.byteSize.toString())
+            t(R.string.relay_relay_package_notes_b_over_100kb_full, pkg.noteCount.toString(), pkg.byteSize.toString())
         } else {
             t(R.string.relay_relay_package_0_notes_1_b_2_of_100kb, pkg.noteCount.toString(), pkg.byteSize.toString(), percent.toString())
         }
@@ -343,7 +343,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
 
     suspend fun ensureRelayPackage(): RelayPackage? {
         if (vm.sessions.value.isEmpty()) {
-            toast(t(R.string.relay_no_sessions_on_this_device_cannot_send_r))
+            toast(t(R.string.relay_no_sessions_on_this_device_cannot_send))
             return null
         }
         val active = vm.sessions.value.firstOrNull { it.id == vm.activeId.value } ?: vm.sessions.value.firstOrNull()
@@ -360,7 +360,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
         // 当前会话内容已变化或旧包过期：在后台重新打包，避免主线程编码大 JSON。
         val pkg = withContext(Dispatchers.Default) { RelayService.build(baseSessions, activeIdSnapshot, vm.notesOffset.toLong()) }
         if (!RelayService.savePackage(pkg)) {
-            toast(t(R.string.relay_failed_to_start_relay_please_try_again_l))
+            toast(t(R.string.relay_failed_to_start_relay_please_try_again))
             return null
         }
         refreshPackageInfo()
@@ -411,8 +411,8 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     refreshLogs()
                     refreshPackageInfo()
                     toast(
-                        if (ok) vm.relayStatus.value.ifEmpty { t(R.string.relay_relay_package_restored_from_the_json_fil) }
-                        else t(R.string.relay_import_failed) + t(R.string.app_relay_package_data_is_corrupted_and_cann)
+                        if (ok) vm.relayStatus.value.ifEmpty { t(R.string.relay_relay_package_restored_from_the_json) }
+                        else t(R.string.relay_import_failed) + t(R.string.app_relay_package_data_is_corrupted_and)
                     )
                 } catch (e: Exception) {
                     toast(t(R.string.relay_import_failed) + (e.message ?: ""))
@@ -421,7 +421,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
         }
     }
 
-    LaunchedEffect(rev, dataRev, relayStatus) {
+    LaunchedEffect(sessions, dataRev, relayStatus) {
         refreshLogs()
         refreshPackageInfo()
     }
@@ -462,13 +462,17 @@ fun RelayScreen(onGoReview: () -> Unit) {
         try {
             ContextCompat.registerReceiver(context, channelReceiver, channelFilter, ContextCompat.RECEIVER_EXPORTED)
         } catch (e: Exception) {
+            FlowLog.w("RelayScreen", "swallowed exception", e)
         }
+
         onDispose {
             lifecycle.removeObserver(observer)
             try {
                 context.unregisterReceiver(channelReceiver)
             } catch (e: Exception) {
+                FlowLog.w("RelayScreen", "swallowed exception", e)
             }
+
             val activity = context.findActivity()
             if (activity != null) NfcRelayChannel.disableReader(activity)
             NfcRelayChannel.disableHce()
@@ -504,7 +508,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                 }
                 context.startActivity(Intent.createChooser(send, t(R.string.relay_share_relay_package)))
             } catch (e: Exception) {
-                toast(t(R.string.relay_failed_to_start_relay_please_try_again_l))
+                toast(t(R.string.relay_failed_to_start_relay_please_try_again))
             }
         }
     }
@@ -526,11 +530,11 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (p2pHosting || p2pSearching || p2pSendingAddr.isNotEmpty()) return
         p2pSupported = WifiDirectRelayChannel.isSupported(context)
         if (!p2pSupported) {
-            toast(t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
+            toast(t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this))
             return
         }
         if (!WifiDirectRelayChannel.isWifiEnabled(context)) {
-            toast(t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
+            toast(t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi))
             return
         }
         runWithPermissions(wifiRelayPermissions()) {
@@ -548,7 +552,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                         val ok = vm.applyIncomingRelayJson(res.payload, RelayChannel.WIFI, res.peer)
                         refreshLogs()
                         refreshPackageInfo()
-                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and_cann))
+                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and))
                     } else if (res.message.isNotBlank() && !res.message.contains(t(R.string.relay_cancelled))) {
                         toast(res.message)
                     }
@@ -564,11 +568,11 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (p2pSearching || p2pHosting || p2pSendingAddr.isNotEmpty()) return
         p2pSupported = WifiDirectRelayChannel.isSupported(context)
         if (!p2pSupported) {
-            toast(t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de))
+            toast(t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this))
             return
         }
         if (!WifiDirectRelayChannel.isWifiEnabled(context)) {
-            toast(t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
+            toast(t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi))
             return
         }
         runWithPermissions(wifiRelayPermissions()) {
@@ -590,7 +594,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (blockIfOtherChannel("p2p")) return
         if (p2pSendingAddr.isNotEmpty() || p2pHosting || p2pSearching) return
         if (!WifiDirectRelayChannel.isWifiEnabled(context)) {
-            toast(t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi_fi_o))
+            toast(t(R.string.relaychannel_wi_fi_is_off_connect_to_the_same_wi))
             return
         }
         runWithPermissions(wifiRelayPermissions()) {
@@ -638,7 +642,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                         val ok = vm.applyIncomingRelayJson(res.payload, RelayChannel.WIFI, res.peer)
                         refreshLogs()
                         refreshPackageInfo()
-                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and_cann))
+                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and))
                     } else if (res.message.isNotBlank() && !res.message.contains(t(R.string.relay_cancelled))) {
                         toast(res.message)
                     }
@@ -714,7 +718,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                         val ok = vm.applyIncomingRelayJson(res.payload, RelayChannel.BLUETOOTH, res.peer)
                         refreshLogs()
                         refreshPackageInfo()
-                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and_cann))
+                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and))
                     } else if (res.message.isNotBlank() && !res.message.contains(t(R.string.relay_cancelled))) {
                         toast(res.message)
                     }
@@ -758,7 +762,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
     fun toggleNfc() {
         val activity = context.findActivity()
         if (activity == null) {
-            toast(t(R.string.relay_page_context_unavailable_please_try_agai))
+            toast(t(R.string.relay_page_context_unavailable_please_try))
             return
         }
         if (nfcOn) {
@@ -786,7 +790,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
             try {
                 val pkg = ensureRelayPackage()
                 if (pkg == null) {
-                    toast(t(R.string.relay_start_a_relay_first_then_enable_nfc_tap))
+                    toast(t(R.string.relay_start_a_relay_first_then_enable_nfc))
                     return@launch
                 }
                 val full = RelayService.toJson(pkg)
@@ -797,8 +801,8 @@ fun RelayScreen(onGoReview: () -> Unit) {
                 if (readerOk) {
                     nfcOn = true
                     nfcWriting = false
-                    nfcStatus = if (truncated) t(R.string.relay_nfc_carries_session_index_only_use_wi_fi)
-                    else t(R.string.relay_nfc_tap_is_ready_hold_two_devices_back_t)
+                    nfcStatus = if (truncated) t(R.string.relay_nfc_carries_session_index_only_use)
+                    else t(R.string.relay_nfc_tap_is_ready_hold_two_devices_back)
                 } else {
                     NfcRelayChannel.disableHce()
                     toast(t(R.string.relay_nfc_is_not_supported_on_this_device))
@@ -812,7 +816,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
     fun writeNfcTag() {
         val activity = context.findActivity()
         if (activity == null) {
-            toast(t(R.string.relay_page_context_unavailable_please_try_agai))
+            toast(t(R.string.relay_page_context_unavailable_please_try))
             return
         }
         if (blockIfOtherChannel("nfc")) return
@@ -831,7 +835,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
             val payload = NfcRelayChannel.payloadForPackage(pkg)
             val message = NfcRelayChannel.buildNdefMessage(payload)
             if (message == null) {
-                toast(t(R.string.relay_nfc_carries_session_index_only_use_wi_fi))
+                toast(t(R.string.relay_nfc_carries_session_index_only_use))
                 return@launch
             }
             // 写入标签前先关闭 HCE 载荷，避免 UI 已进入写标签状态但旧载荷仍可被读取。
@@ -927,11 +931,11 @@ fun RelayScreen(onGoReview: () -> Unit) {
             CardBox {
                 Text(t(R.string.relay_multi_channel_relay), style = androidx.compose.material3.MaterialTheme.typography.titleMedium, color = c.text)
                 Text(
-                    t(R.string.relay_pick_or_discover_nearby_devices_phone_ta),
+                    t(R.string.relay_pick_or_discover_nearby_devices_phone),
                     style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp)
                 )
                 Text(
-                    t(R.string.relay_start_receiving_first_then_discover_and),
+                    t(R.string.relay_start_receiving_first_then_discover),
                     style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                 )
 
@@ -947,7 +951,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                         )
                     }
                     if (!p2pSupported) {
-                        Text(t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this_de), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
+                        Text(t(R.string.wifidirectrelay_wi_fi_direct_is_not_supported_on_this), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
                     } else {
                         Spacer(Modifier.height(10.dp))
                         Row(modifier = Modifier.fillMaxWidth()) {
@@ -1074,7 +1078,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                         )
                     }
                     if (!btSupported) {
-                        Text(t(R.string.relaychannel_bluetooth_is_not_supported_on_this_devic), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
+                        Text(t(R.string.relaychannel_bluetooth_is_not_supported_on_this), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
                     } else if (!btEnabled) {
                         Text(t(R.string.relaychannel_bluetooth_is_off_enable_bluetooth_first), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp))
                     } else {
@@ -1113,7 +1117,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                         }
                         if (btDevices.isEmpty()) {
                             Text(
-                                t(R.string.relay_no_paired_bluetooth_devices_pair_them_in),
+                                t(R.string.relay_no_paired_bluetooth_devices_pair_them),
                                 style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp)
                             )
                         } else {
@@ -1274,7 +1278,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     }
                     if (logs.isNotEmpty()) {
                         Text(
-                            t(R.string.relay_long_press_an_entry_to_delete_it_transfe),
+                            t(R.string.relay_long_press_an_entry_to_delete_it),
                             style = MaterialTheme.typography.labelSmall,
                             color = c.textHint,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
@@ -1288,7 +1292,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
     logDeleteTarget?.let { target ->
         FlowDialog(
             title = t(R.string.relay_delete_relay_log),
-            message = t(R.string.relay_this_only_deletes_this_log_entry_and_wil),
+            message = t(R.string.relay_this_only_deletes_this_log_entry_and),
             confirmText = t(R.string.capture_delete),
             onConfirm = {
                 logDeleteTarget = null

@@ -1,5 +1,6 @@
 package com.flownote.learning.ui
 
+import com.flownote.learning.model.FlowLog
 import android.Manifest
 import android.app.Activity
 import android.content.ClipData
@@ -13,19 +14,15 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -34,7 +31,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -45,21 +41,16 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AudioFile
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PhotoLibrary
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
-import androidx.compose.material3.FloatingActionButtonMenu
-import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -67,9 +58,7 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
@@ -85,17 +74,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.flownote.learning.R
@@ -109,20 +94,14 @@ import com.flownote.learning.model.MediaType
 import com.flownote.learning.model.MaterialStore
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.NoteSource
-import com.flownote.learning.model.ProfileSnapshotStore
-import com.flownote.learning.model.ReviewScheduler
 import com.flownote.learning.model.SceneUtil
-import com.flownote.learning.model.SessionStore
 import com.flownote.learning.model.SpeechSession
 import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VerifyState
 import com.flownote.learning.model.VoiceRecordingSession
-import com.flownote.learning.model.formatDateOnly
 import com.flownote.learning.model.formatDateTime
-import com.flownote.learning.model.formatTimeOfDay
 import com.flownote.learning.model.t
-import com.flownote.learning.model.ConfirmedNoteStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -130,8 +109,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
-
-private fun isOcrPlaceholder(text: String): Boolean = text.trim().startsWith(t(R.string.capture_no_text_recognized))
+import com.flownote.learning.model.updateSession
 
 private fun currentCaptureSession(vm: FlowNoteViewModel): StudySession? =
     vm.sessions.value.firstOrNull { it.id == vm.activeId.value } ?: vm.sessions.value.firstOrNull()
@@ -150,23 +128,16 @@ private suspend fun commitCaptureNote(
     if (session == null) return false
     val now = System.currentTimeMillis()
     val offset = maxOf(0L, now - session.createdAt)
-    note.timestamp = offset
-    note.createdAt = now
-    session.notes.add(note)
-    val saved = SessionStore.save(vm.sessions.value)
-    if (!saved) {
-        session.notes.remove(note)
-        vm.touchSessions()
-        return false
-    }
-    vm.touchSessions()
+    val finalized = note.copy(timestamp = offset, createdAt = now)
+    val saved = vm.commitSessions { list -> list.updateSession(session.id) { it.addNote(finalized) } }
+    if (!saved) return false
     vm.refreshReviewWidget()
     // 未确认入库的采集内容只留在笔记页，确认入库后才进入资料库
-    if (allowTranslate && translateEnabled && note.source != NoteSource.TRANSLATION &&
-        note.text.trim().isNotEmpty() && !isOcrPlaceholder(note.text)
+    if (allowTranslate && translateEnabled && finalized.source != NoteSource.TRANSLATION &&
+        finalized.text.trim().isNotEmpty() && !finalized.placeholder
     ) {
         val langLabel = if (targetLang == "en") t(R.string.capture_zh_en) else t(R.string.capture_en_zh)
-        vm.viewModelScope.launch { translateCaptureText(vm, note.text, session.id, langLabel, toast) }
+        vm.viewModelScope.launch { translateCaptureText(vm, finalized.text, session.id, langLabel, toast) }
     }
     return true
 }
@@ -178,18 +149,22 @@ private suspend fun translateCaptureText(
     try {
         val config = LLMConfigService.load()
         if (!LLMConfigService.isFeatureEnabled(config, "captureTranslate")) {
-            toast(t(R.string.capture_auto_translate_after_capture_is_off_mast))
+            toast(t(R.string.capture_auto_translate_after_capture_is_off))
             return
         }
         val target = if (langLabel == t(R.string.capture_zh_en)) t(R.string.apppanels_english) else t(R.string.material_chinese)
         val result = CloudLLMService.translate(text, target, config, cancelKey)
         if (result.ok && result.content.trim().isNotEmpty()) {
             val note = NoteItem(
-                DeviceService.newId("trans-"), result.content.trim(), NoteSource.TRANSLATION,
-                t(R.string.capture_cloud_translation) + langLabel, 0, 0.7
+                id = DeviceService.newId("trans-"),
+                text = result.content.trim(),
+                source = NoteSource.TRANSLATION,
+                sourceRef = t(R.string.capture_cloud_translation) + langLabel,
+                timestamp = 0,
+                confidence = 0.7,
+                originalText = text,
+                verify = VerifyState.DOUBT
             )
-            note.originalText = text
-            note.verify = VerifyState.DOUBT
             if (commitCaptureNote(vm, note, targetSessionId, false, "en", toast, allowTranslate = false)) {
                 toast(t(R.string.capture_translation_note_generated))
             }
@@ -197,7 +172,9 @@ private suspend fun translateCaptureText(
             toast(t(R.string.capture_translation_failed) + result.error)
         }
     } catch (e: Exception) {
+        FlowLog.w("CaptureScreen", "swallowed exception", e)
     }
+
 }
 
 /**
@@ -308,7 +285,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     fun openHandwritingBoard() {
         if (!hasSessionOrPrompt()) return
         if (busy || imagePicking || showCropPanel || pendingCapturePath.isNotEmpty() || handwritingBusy || showHandwriting) {
-            if (!showHandwriting) toast(t(R.string.capture_finish_the_current_photo_gallery_recogni))
+            if (!showHandwriting) toast(t(R.string.capture_finish_the_current_photo_gallery))
             return
         }
         showHandwriting = true
@@ -320,7 +297,9 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             try {
                 File(path).delete()
             } catch (e: Exception) {
+                FlowLog.w("CaptureScreen", "swallowed exception", e)
             }
+
         }
         pendingCapturePath = ""
     }
@@ -345,7 +324,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     fun launchSystemCamera() {
         if (!hasSessionOrPrompt()) return
         if (busy || imagePicking || showHandwriting || handwritingBusy || showCropPanel || pendingCapturePath.isNotEmpty()) {
-            if (!showCropPanel) toast(t(R.string.capture_finish_the_current_photo_gallery_recogni_2))
+            if (!showCropPanel) toast(t(R.string.capture_finish_the_current_photo_gallery_2))
             return
         }
         try {
@@ -367,18 +346,18 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     }
 
     fun markTranscribeClosed(status: String) {
-        transcribeHint = if (status == "unconfigured") t(R.string.capture_content_transcription_cloud_llm_not_conf)
-        else t(R.string.capture_content_transcription_current_model_does)
+        transcribeHint = if (status == "unconfigured") t(R.string.capture_content_transcription_cloud_llm_not)
+        else t(R.string.capture_content_transcription_current_model)
     }
 
     suspend fun checkTranscribeCapability() {
         try {
             val config = LLMConfigService.load()
             if (!LLMConfigService.isFeatureEnabled(config, "audioTranscribe")) {
-                var reason = t(R.string.capture_cloud_transcription_is_turned_off_in_det)
+                var reason = t(R.string.capture_cloud_transcription_is_turned_off_in)
                 if (!config.enabled) reason = t(R.string.capture_cloud_llm_master_switch_is_off)
                 else if (!LLMConfigService.ready(config)) reason = t(R.string.doubtdiscovery_online_llm_is_not_configured_yet)
-                transcribeHint = t(R.string.capture_content_transcription) + reason + t(R.string.capture_using_on_device_offline_transcription_on)
+                transcribeHint = t(R.string.capture_content_transcription) + reason + t(R.string.capture_using_on_device_offline_transcription)
                 return
             }
             val cap = CloudLLMService.probeAudioSupport(config)
@@ -409,15 +388,20 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
         try {
             val ocr = AICapabilityService.recognizeImage(uri)
             val recognized = ocr.success && ocr.text.trim().isNotEmpty()
-            val text = if (recognized) ocr.text.trim() else t(R.string.capture_no_text_recognized_you_can_add_it_manual)
+            val text = if (recognized) ocr.text.trim() else t(R.string.capture_no_text_recognized_you_can_add_it)
             // 拍照识别与相册选图统一标注为「图片识别」，不再区分板书/现场拍照等来源。
             val note = NoteItem(
-                DeviceService.newId("ocr-"), text, NoteSource.OCR, t(R.string.data_image_ocr),
-                0, if (recognized) 0.9 else 0.4
+                id = DeviceService.newId("ocr-"),
+                text = text,
+                source = NoteSource.OCR,
+                sourceRef = t(R.string.data_image_ocr),
+                timestamp = 0,
+                confidence = if (recognized) 0.9 else 0.4,
+                mediaUri = uri,
+                mediaType = MediaType.IMAGE,
+                verify = if (recognized) VerifyState.UNCHECKED else VerifyState.DOUBT,
+                placeholder = !recognized
             )
-            note.mediaUri = uri
-            note.mediaType = MediaType.IMAGE
-            if (!recognized) note.verify = VerifyState.DOUBT
             if (!commitCaptureNote(vm, note, targetSessionId, translateEnabled, targetLang, toast)) {
                 DeviceService.removeSandboxMedia(uri, context.filesDir.absolutePath)
                 return
@@ -434,7 +418,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             throw e
         } catch (e: Exception) {
             DeviceService.removeSandboxMedia(uri, context.filesDir.absolutePath)
-            toast(t(R.string.capture_image_recognition_failed_please_try_agai))
+            toast(t(R.string.capture_image_recognition_failed_please_try))
         } finally {
             busy = false
             busyText = ""
@@ -468,7 +452,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             )
             if (!ok) {
                 speech.cancel()
-                toast(t(R.string.capture_live_transcription_cannot_start_on_this))
+                toast(t(R.string.capture_live_transcription_cannot_start_on))
                 return
             }
             vm.voiceTargetSessionId = targetSessionId
@@ -478,7 +462,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             vm.setVoicePaused(false)
             vm.setVoiceText("")
         } catch (e: Exception) {
-            toast(t(R.string.capture_failed_to_start_live_transcription_pleas))
+            toast(t(R.string.capture_failed_to_start_live_transcription))
         } finally {
             vm.voiceStarting = false
         }
@@ -496,7 +480,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             }
             val session = VoiceRecordingSession()
             if (!session.start()) {
-                toast(session.errorMessage().ifEmpty { t(R.string.capture_failed_to_start_recording_please_try_aga) })
+                toast(session.errorMessage().ifEmpty { t(R.string.capture_failed_to_start_recording_please_try) })
                 return
             }
             vm.voiceTargetSessionId = targetSessionId
@@ -507,7 +491,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             vm.setVoicePaused(false)
             vm.setVoiceText("")
         } catch (e: Exception) {
-            toast(t(R.string.capture_failed_to_start_recording_please_try_aga))
+            toast(t(R.string.capture_failed_to_start_recording_please_try))
         } finally {
             vm.voiceStarting = false
         }
@@ -535,19 +519,23 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                 vm.setVoiceMode("")
                 vm.setRecordElapsedMs(0L)
                 if (result == null) {
-                    toast(t(R.string.capture_recording_is_too_short_or_failed_to_save))
+                    toast(t(R.string.capture_recording_is_too_short_or_failed_to))
                     return
                 }
                 val note = NoteItem(
-                    DeviceService.newId("rec-"), "", NoteSource.RECORDING,
-                    t(R.string.capture_live_recording) + formatRecordDuration(result.durationMs), 0, 0.95
+                    id = DeviceService.newId("rec-"),
+                    text = "",
+                    source = NoteSource.RECORDING,
+                    sourceRef = t(R.string.capture_live_recording) + formatRecordDuration(result.durationMs),
+                    timestamp = 0,
+                    confidence = 0.95,
+                    mediaUri = result.filePath,
+                    mediaType = MediaType.AUDIO
                 )
-                note.mediaUri = result.filePath
-                note.mediaType = MediaType.AUDIO
                 // 纯录音不自动翻译；后续在笔记页可播放、暂停，并按需点击「大模型转写」
                 val committed = commitCaptureNote(vm, note, targetSessionId, false, targetLang, toast, allowTranslate = false)
                 if (committed) {
-                    toast(t(R.string.capture_recording_saved_and_added_to_notes_play))
+                    toast(t(R.string.capture_recording_saved_and_added_to_notes))
                 } else {
                     DeviceService.removeSandboxFile(result.filePath)
                     toast(t(R.string.capture_target_session_was_deleted_the_recording))
@@ -588,14 +576,16 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             try {
                 vm.recordSession?.cancel()
             } catch (ignored: Exception) {
+                FlowLog.w("CaptureScreen", "swallowed exception", ignored)
             }
+
             vm.recordSession = null
             vm.setVoiceActive(false)
             vm.setVoicePaused(false)
             vm.setVoiceMode("")
             vm.setVoiceText("")
             vm.setRecordElapsedMs(0L)
-            toast(t(R.string.capture_failed_to_stop_voice_capture_please_try))
+            toast(t(R.string.capture_failed_to_stop_voice_capture_please))
         } finally {
             vm.voiceStopping = false
         }
@@ -611,24 +601,24 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                             vm.setVoicePaused(false)
                             vm.setRecordElapsedMs(session.elapsedMs())
                         } else {
-                            toast(t(R.string.capture_failed_to_resume_recording_please_try_ag))
+                            toast(t(R.string.capture_failed_to_resume_recording_please_try))
                         }
                     } else {
                         if (session.pause()) {
                             vm.setVoicePaused(true)
                             vm.setRecordElapsedMs(session.elapsedMs())
                         } else {
-                            toast(t(R.string.capture_failed_to_pause_recording_please_try_aga))
+                            toast(t(R.string.capture_failed_to_pause_recording_please_try))
                         }
                     }
                 } else {
                     val speech = vm.voiceSession ?: return@launch
                     if (vm.voicePaused.value) {
                         if (speech.resume()) vm.setVoicePaused(false)
-                        else toast(t(R.string.capture_failed_to_resume_speech_recognition_plea))
+                        else toast(t(R.string.capture_failed_to_resume_speech_recognition))
                     } else {
                         if (speech.pause()) vm.setVoicePaused(true)
-                        else toast(t(R.string.capture_failed_to_pause_speech_recognition_pleas))
+                        else toast(t(R.string.capture_failed_to_pause_speech_recognition))
                     }
                 }
             } catch (e: Exception) {
@@ -640,7 +630,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     val notifPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val mode = pendingVoiceMode
         pendingVoiceMode = ""
-        if (!granted) toast(t(R.string.capture_notification_permission_not_granted_the))
+        if (!granted) toast(t(R.string.capture_notification_permission_not_granted))
         if (mode.isNotEmpty()) {
             vm.viewModelScope.launch { if (mode == "record") startRecording() else startRealtime() }
         }
@@ -687,7 +677,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             if (vm.voiceMode.value == "realtime") {
                 vm.viewModelScope.launch { stopVoice() }
             } else {
-                toast(t(R.string.capture_finish_recording_before_starting_live_tr))
+                toast(t(R.string.capture_finish_recording_before_starting_live))
             }
             return
         }
@@ -702,7 +692,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             if (vm.voiceMode.value == "record") {
                 vm.viewModelScope.launch { stopVoice() }
             } else {
-                toast(t(R.string.capture_finish_live_transcription_before_startin))
+                toast(t(R.string.capture_finish_live_transcription_before))
             }
             return
         }
@@ -717,7 +707,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
         }
         if (busy || showHandwriting || handwritingBusy || showCropPanel || pendingCapturePath.isNotEmpty()) {
             imagePicking = false
-            toast(t(R.string.capture_finish_the_current_photo_gallery_recogni_2))
+            toast(t(R.string.capture_finish_the_current_photo_gallery_2))
             return
         }
         imagePicking = true
@@ -757,7 +747,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     fun launchGalleryPicker() {
         if (!hasSessionOrPrompt()) return
         if (busy || imagePicking || showHandwriting || handwritingBusy || showCropPanel || pendingCapturePath.isNotEmpty()) {
-            toast(t(R.string.capture_finish_the_current_photo_gallery_recogni_2))
+            toast(t(R.string.capture_finish_the_current_photo_gallery_2))
             return
         }
         imagePicking = true
@@ -779,7 +769,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                 val fileName = DeviceService.fileNameFromUri(context, uri.toString())
                 val suffix = DeviceService.fileSuffix(fileName)
                 if (suffix != "pdf" && suffix != "docx" && suffix != "pptx") {
-                    toast(t(R.string.capture_only_pdf_word_ppt_documents_are_supporte))
+                    toast(t(R.string.capture_only_pdf_word_ppt_documents_are))
                     return@launch
                 }
                 val targetSessionId = currentCaptureSession(vm)?.id
@@ -796,13 +786,17 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                 val result = withContext(Dispatchers.IO) { DocumentParseService.parse(sandboxPath, suffix) }
                 if (result.success && result.text.trim().isNotEmpty()) {
                     var text = result.text.trim()
-                    if (text.length > 3000) text = text.take(3000) + t(R.string.capture_content_truncated_see_the_original_file)
+                    if (text.length > 3000) text = text.take(3000) + t(R.string.capture_n_content_truncated_see_the_original)
                     val note = NoteItem(
-                        DeviceService.newId("doc-"), text, NoteSource.DOCUMENT,
-                        t(R.string.capture_imported_document) + fileName + t(R.string.capture_on_device_parsing), 0, 0.85
+                        id = DeviceService.newId("doc-"),
+                        text = text,
+                        source = NoteSource.DOCUMENT,
+                        sourceRef = t(R.string.capture_imported_document) + fileName + t(R.string.capture_on_device_parsing),
+                        timestamp = 0,
+                        confidence = 0.85,
+                        mediaUri = sandboxPath,
+                        mediaType = MediaType.DOCUMENT
                     )
-                    note.mediaUri = sandboxPath
-                    note.mediaType = MediaType.DOCUMENT
                     if (!commitCaptureNote(vm, note, targetSessionId, translateEnabled, targetLang, toast)) {
                         DeviceService.removeSandboxFile(sandboxPath)
                         return@launch
@@ -819,7 +813,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                 if (sandboxPath.isNotEmpty()) DeviceService.removeSandboxFile(sandboxPath)
                 throw e
             } catch (e: Exception) {
-                toast(t(R.string.capture_document_parsing_failed_please_try_again))
+                toast(t(R.string.capture_document_parsing_failed_please_try))
             } finally {
                 importBusy = false
                 importBusyText = ""
@@ -867,18 +861,22 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                 }
                 val summary = withContext(Dispatchers.IO) { MediaImportService.summarize(meta, fileName) }
                 val note = NoteItem(
-                    DeviceService.newId("media-"), summary, NoteSource.MEDIA,
-                    t(R.string.capture_import_audio_video) + fileName, 0, 0.9
+                    id = DeviceService.newId("media-"),
+                    text = summary,
+                    source = NoteSource.MEDIA,
+                    sourceRef = t(R.string.capture_import_audio_video) + fileName,
+                    timestamp = 0,
+                    confidence = 0.9,
+                    mediaUri = sandboxPath,
+                    mediaType = if (isAudio) MediaType.AUDIO else MediaType.VIDEO
                 )
-                note.mediaUri = sandboxPath
-                note.mediaType = if (isAudio) MediaType.AUDIO else MediaType.VIDEO
                 if (!commitCaptureNote(vm, note, targetSessionId, translateEnabled, targetLang, toast)) {
                     DeviceService.removeSandboxFile(sandboxPath)
                     toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
                 // Android 无内置离线文件转写：音频/视频内容转写统一走在线大模型 /audio/transcriptions
-                val offlineReason = if (isAudio) t(R.string.capture_android_has_no_built_in_offline_file_tra) else ""
+                val offlineReason = if (isAudio) t(R.string.capture_android_has_no_built_in_offline_file) else ""
                 importBusyText = t(R.string.capture_checking_cloud_transcription_capability)
                 val transKey = "capture-transcribe-" + System.currentTimeMillis()
                 val config = LLMConfigService.load()
@@ -887,8 +885,8 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                     if (!config.enabled) featureReason = t(R.string.capture_cloud_llm_master_switch_is_off)
                     else if (!LLMConfigService.ready(config)) featureReason = t(R.string.doubtdiscovery_online_llm_is_not_configured_yet)
                     val hint = if (isAudio) {
-                        t(R.string.capture_cloud_transcription) + featureReason + t(R.string.capture_using_on_device_offline_transcription_on) +
-                            (if (offlineReason.isNotEmpty()) t(R.string.capture_on_device_offline_transcription_unavaila) + offlineReason + "）" else "")
+                        t(R.string.capture_cloud_transcription) + featureReason + t(R.string.capture_using_on_device_offline_transcription) +
+                            (if (offlineReason.isNotEmpty()) t(R.string.capture_on_device_offline_transcription) + offlineReason + "）" else "")
                     } else {
                         t(R.string.capture_cloud_video_content_transcription) + featureReason + t(R.string.capture_media_info_only)
                     }
@@ -900,14 +898,14 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                     markTranscribeClosed(cap.status)
                     val kindLabel = if (isAudio) t(R.string.capture_audio) else t(R.string.capture_video)
                     val reason = if (cap.status == "unconfigured") {
-                        t(R.string.capture_cloud_llm_is_not_enabled_or_not_fully_co) + cap.detail + "）。"
+                        t(R.string.capture_cloud_llm_is_not_enabled_or_not_fully) + cap.detail + "）。"
                     } else {
-                        t(R.string.capture_the_connected_llm_service_does_not_suppo) + cap.detail + "）。"
+                        t(R.string.capture_the_connected_llm_service_does_not) + cap.detail + "）。"
                     }
-                    val localHint = if (offlineReason.isNotEmpty()) t(R.string.capture_on_device_offline_transcription_unavaila_2) + offlineReason + "。" else ""
+                    val localHint = if (offlineReason.isNotEmpty()) t(R.string.capture_on_device_offline_transcription_2) + offlineReason + "。" else ""
                     infoDialog = Pair(
-                        t(R.string.capture_content_transcription_is_not_available_y),
-                        localHint + reason + t(R.string.capture_unavailable) + kindLabel + t(R.string.capture_content_transcription_media_info_only_wa)
+                        t(R.string.capture_content_transcription_is_not_available_2),
+                        localHint + reason + t(R.string.capture_unavailable) + kindLabel + t(R.string.capture_content_transcription_media_info_only)
                     )
                     return@launch
                 }
@@ -920,14 +918,16 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                 val trans = CloudLLMService.transcribeAudio(sandboxPath, config, transKey)
                 if (trans.ok && trans.content.trim().isNotEmpty()) {
                     val transNote = NoteItem(
-                        DeviceService.newId("media-asr-"), trans.content.trim(),
-                        if (isAudio) NoteSource.AUDIO else NoteSource.MEDIA,
-                        (if (isAudio) t(R.string.capture_audio_transcription_cloud_generated) else t(R.string.capture_video_transcription_cloud_generated)) + fileName,
-                        0, 0.7
+                        id = DeviceService.newId("media-asr-"),
+                        text = trans.content.trim(),
+                        source = if (isAudio) NoteSource.AUDIO else NoteSource.MEDIA,
+                        sourceRef = (if (isAudio) t(R.string.capture_audio_transcription_cloud_generated) else t(R.string.capture_video_transcription_cloud_generated)) + fileName,
+                        timestamp = 0,
+                        confidence = 0.7,
+                        mediaUri = sandboxPath,
+                        mediaType = if (isAudio) MediaType.AUDIO else MediaType.VIDEO,
+                        verify = VerifyState.DOUBT
                     )
-                    transNote.mediaUri = sandboxPath
-                    transNote.mediaType = if (isAudio) MediaType.AUDIO else MediaType.VIDEO
-                    transNote.verify = VerifyState.DOUBT
                     if (commitCaptureNote(vm, transNote, targetSessionId, translateEnabled, targetLang, toast)) {
                         toast((if (isAudio) t(R.string.capture_audio) else t(R.string.capture_video)) + t(R.string.capture_content_transcribed_and_added_to_notes))
                     } else {
@@ -937,9 +937,9 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                     CloudLLMService.markAudioUnsupported(config, trans.error)
                     markTranscribeClosed("unsupported")
                     infoDialog = Pair(
-                        t(R.string.capture_content_transcription_is_not_available_y),
-                        t(R.string.capture_the_connected_llm_service_does_not_suppo) + trans.error + "）。" +
-                            t(R.string.capture_content_transcription_is_not_available_m)
+                        t(R.string.capture_content_transcription_is_not_available_2),
+                        t(R.string.capture_the_connected_llm_service_does_not) + trans.error + "）。" +
+                            t(R.string.capture_content_transcription_is_not_available)
                     )
                 } else if (!trans.cancelled) {
                     toast((if (isAudio) t(R.string.capture_audio) else t(R.string.capture_video)) + t(R.string.capture_transcription_failed) + trans.error + t(R.string.capture_media_info_kept))
@@ -948,7 +948,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                 if (sandboxPathForCleanup.isNotEmpty()) DeviceService.removeSandboxFile(sandboxPathForCleanup)
                 throw e
             } catch (e: Exception) {
-                toast(t(R.string.capture_audio_video_import_failed_please_try_aga))
+                toast(t(R.string.capture_audio_video_import_failed_please_try))
             } finally {
                 importBusy = false
                 importBusyText = ""
@@ -987,24 +987,17 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
         sessionBusy = true
         vm.viewModelScope.launch {
             try {
-                val now = System.currentTimeMillis()
-                val created = StudySession(
-                    "s_" + now + "_" + (0..999).random(), title, newSessionCourse.trim(), now,
-                    vm.localDeviceName()
+                val created = vm.sessionUseCases.create(
+                    title = title,
+                    course = newSessionCourse,
+                    scene = newSessionScene,
+                    device = vm.localDeviceName()
                 )
-                created.scene = SceneUtil.normalize(newSessionScene)
-                val prevSessions = vm.sessions.value
-                val prevActive = vm.activeId.value
-                vm.updateSessions(listOf(created) + prevSessions)
-                vm.updateActiveId(created.id)
-                val saved = SessionStore.save(vm.sessions.value)
-                if (!saved) {
-                    vm.updateSessions(prevSessions)
-                    vm.updateActiveId(prevActive)
+                if (created == null) {
                     toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
-                ProfileSnapshotStore.refresh(vm.sessions.value)
+                vm.updateActiveId(created.id)
                 showSessionSheet = false
             } finally {
                 sessionBusy = false
@@ -1022,42 +1015,11 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
         sessionBusy = true
         vm.viewModelScope.launch {
             try {
-                var prevTitle = ""
-                var prevCourse = ""
-                var prevScene = StudyScene.IN_CLASS
-                var changed = false
-                for (s in vm.sessions.value) {
-                    if (s.id == activeId) {
-                        prevTitle = s.title
-                        prevCourse = s.course
-                        prevScene = s.scene
-                        s.title = title
-                        s.course = editSessionCourse.trim()
-                        s.scene = SceneUtil.normalize(editSessionScene)
-                        changed = true
-                        break
-                    }
-                }
-                if (!changed) {
-                    toast(t(R.string.capture_operation_failed_please_try_again))
-                    return@launch
-                }
-                vm.touchSessions()
-                val saved = SessionStore.save(vm.sessions.value)
+                val saved = vm.sessionUseCases.update(activeId, title, editSessionCourse, editSessionScene)
                 if (!saved) {
-                    for (s in vm.sessions.value) {
-                        if (s.id == activeId) {
-                            s.title = prevTitle
-                            s.course = prevCourse
-                            s.scene = prevScene
-                            break
-                        }
-                    }
-                    vm.touchSessions()
                     toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
-                ProfileSnapshotStore.refresh(vm.sessions.value)
                 showSessionSheet = false
             } finally {
                 sessionBusy = false
@@ -1071,43 +1033,20 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
         sessionBusy = true
         vm.viewModelScope.launch {
             try {
-                val noteIds = target.notes.map { it.id }
-                val mediaUris = target.notes
-                    .filter { it.mediaUri.isNotEmpty() && it.mediaType != MediaType.NONE }
-                    .map { it.mediaUri }
-                val prevSessions = vm.sessions.value
-                val prevActive = vm.activeId.value
-                val confirmedBackups = noteIds.associateWith { ConfirmedNoteStore.get(it) }
-                val materialBackups = noteIds.associateWith { MaterialStore.snapshot(it) }
-                val next = vm.sessions.value.filter { it.id != target.id }
-                vm.updateSessions(next)
-                vm.updateActiveId(next.firstOrNull()?.id ?: "")
-                var allOk = SessionStore.save(vm.sessions.value)
-                if (allOk) {
-                    for (id in noteIds) {
-                        if (!ConfirmedNoteStore.remove(id)) allOk = false
-                    }
-                    if (!MaterialStore.removeMany(noteIds)) allOk = false
-                }
-                if (!allOk) {
-                    SessionStore.save(prevSessions)
-                    for (id in noteIds) {
-                        val record = confirmedBackups[id]
-                        if (record != null) ConfirmedNoteStore.restore(record) else ConfirmedNoteStore.remove(id)
-                        val snapshot = materialBackups[id]
-                        if (snapshot != null) MaterialStore.restoreSnapshot(id, snapshot)
-                    }
-                    vm.updateSessions(prevSessions)
-                    vm.updateActiveId(prevActive)
+                val result = vm.sessionUseCases.delete(target)
+                if (!result.ok) {
                     toast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
                 }
+                vm.updateActiveId(result.sessions.firstOrNull()?.id ?: "")
                 if (vm.voiceActive.value && vm.voiceTargetSessionId == target.id) {
                     vm.voiceSession?.let { vm.viewModelScope.launch { it.cancel() } }
                     try {
                         vm.recordSession?.cancel()
                     } catch (e: Exception) {
+                        FlowLog.w("CaptureScreen", "swallowed exception", e)
                     }
+
                     vm.voiceSession = null
                     vm.recordSession = null
                     vm.setVoiceActive(false)
@@ -1119,15 +1058,15 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                     try {
                         com.flownote.learning.model.VoiceCaptureService.stop(context.applicationContext)
                     } catch (e: Exception) {
+                        FlowLog.w("CaptureScreen", "swallowed exception", e)
                     }
+
                 }
-                ReviewScheduler.purgeNoteStates(noteIds)
-                for (uri in mediaUris) {
+                for (uri in result.mediaUris) {
                     var stillUsed = vm.sessions.value.any { s -> s.notes.any { it.mediaUri == uri } }
                     if (!stillUsed) stillUsed = MaterialStore.all().any { it.mediaUri == uri }
                     if (!stillUsed) DeviceService.removeSandboxMedia(uri, context.filesDir.absolutePath)
                 }
-                ProfileSnapshotStore.refresh(vm.sessions.value)
                 vm.refreshReviewWidget()
                 showSessionSheet = false
                 toast(t(R.string.capture_session_deleted))
@@ -1279,7 +1218,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                             modifier = Modifier.padding(top = 12.dp)
                         )
                         Text(
-                            t(R.string.capture_create_a_study_session_manually_before_t),
+                            t(R.string.capture_create_a_study_session_manually_before),
                             style = MaterialTheme.typography.bodySmall,
                             color = c.textSecondary,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -1422,7 +1361,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                     selected = voiceLanguage,
                     enabled = !realtimeActive && !recordingActive,
                     onSelect = { value ->
-                        if (vm.voiceActive.value) toast(t(R.string.capture_finish_the_current_live_transcription_be))
+                        if (vm.voiceActive.value) toast(t(R.string.capture_finish_the_current_live_transcription))
                         else vm.setVoiceLanguage(value)
                     }
                 )
@@ -1536,7 +1475,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                                 scope.launch {
                                     val text = doubtText.trim()
                                     if (text.isEmpty()) {
-                                        toast(t(R.string.capture_write_down_what_you_didn_t_understand_fi))
+                                        toast(t(R.string.capture_write_down_what_you_didn_t_understand))
                                         return@launch
                                     }
                                     val targetSessionId = currentCaptureSession(vm)?.id
@@ -1544,14 +1483,21 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                                         needSessionDialog = true
                                         return@launch
                                     }
-                                    val note = NoteItem(DeviceService.newId("doubt-"), text, NoteSource.MANUAL, t(R.string.data_mark_doubt), 0, 0.5)
-                                    note.verify = VerifyState.DOUBT
+                                    val note = NoteItem(
+                                        id = DeviceService.newId("doubt-"),
+                                        text = text,
+                                        source = NoteSource.MANUAL,
+                                        sourceRef = t(R.string.data_mark_doubt),
+                                        timestamp = 0,
+                                        confidence = 0.5,
+                                        verify = VerifyState.DOUBT
+                                    )
                                     if (!commitCaptureNote(vm, note, targetSessionId, translateEnabled, targetLang, toast)) {
                                         toast(t(R.string.capture_operation_failed_please_try_again))
                                         return@launch
                                     }
                                     doubtText = ""
-                                    toast(t(R.string.capture_marked_doubtful_will_be_highlighted_in_n))
+                                    toast(t(R.string.capture_marked_doubtful_will_be_highlighted))
                                 }
                             }
                         },
@@ -1611,7 +1557,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                         }
                     }
                     Text(
-                        t(R.string.capture_tap_to_open_note_long_press_to_remove_re),
+                        t(R.string.capture_tap_to_open_note_long_press_to_remove),
                         style = MaterialTheme.typography.labelSmall,
                         color = c.textHint,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
@@ -1717,7 +1663,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             FlowDialog(
                 title = t(R.string.capture_delete_session),
                 message = t(R.string.capture_this_will_delete_the_current_session) + target.title + t(R.string.capture_and_its) + target.notes.size +
-                    t(R.string.capture_notes_and_removes_confirmed_records_and),
+                    t(R.string.capture_u0020notes_and_removes_confirmed_records),
                 confirmText = t(R.string.capture_delete),
                 onConfirm = {
                     deleteSessionConfirm = false
@@ -1733,7 +1679,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     if (needSessionDialog) {
         FlowDialog(
             title = t(R.string.capture_create_a_session_first),
-            message = t(R.string.capture_there_is_no_study_session_yet_create_one),
+            message = t(R.string.capture_there_is_no_study_session_yet_create),
             confirmText = t(R.string.apppanels_ok),
             onConfirm = {
                 needSessionDialog = false
@@ -1752,7 +1698,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             onConfirm = {
                 captureDeleteTarget = null
                 vm.hideCaptureRecord(note.id)
-                toast(t(R.string.capture_removed_from_recent_capture_the_note_is))
+                toast(t(R.string.capture_removed_from_recent_capture_the_note))
             },
             onDismiss = { captureDeleteTarget = null },
             dismissText = t(R.string.apppanels_cancel)
@@ -1800,15 +1746,22 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                         }
                         val noteId = DeviceService.newId("hw-")
                         val createdText = formatDateTime(System.currentTimeMillis())
-                        val note = NoteItem(noteId, t(R.string.capture_handwritten_note) + createdText, NoteSource.HANDWRITING, t(R.string.capture_handwritten_notes), 0, 0.95)
-                        note.mediaUri = uri
-                        note.mediaType = MediaType.IMAGE
+                        val note = NoteItem(
+                            id = noteId,
+                            text = t(R.string.capture_handwritten_note) + createdText,
+                            source = NoteSource.HANDWRITING,
+                            sourceRef = t(R.string.capture_handwritten_notes),
+                            timestamp = 0,
+                            confidence = 0.95,
+                            mediaUri = uri,
+                            mediaType = MediaType.IMAGE
+                        )
                         if (!commitCaptureNote(vm, note, targetSessionId, translateEnabled, targetLang, toast)) {
                             DeviceService.removeSandboxMedia(uri, context.filesDir.absolutePath)
                             toast(t(R.string.capture_operation_failed_please_try_again))
                             return@launch
                         }
-                        toast(t(R.string.capture_handwritten_note_added_to_notes_it_enter))
+                        toast(t(R.string.capture_handwritten_note_added_to_notes_it))
                     } catch (e: CancellationException) {
                         DeviceService.removeSandboxMedia(uri, context.filesDir.absolutePath)
                         throw e
@@ -1829,393 +1782,3 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
 /**
  * 全屏 Dialog 加缩放/淡入淡出过渡：可见时进入，关闭时保留 Dialog 约 320ms 播放退出动画后再移除。
  */
-@Composable
-fun FullScreenDialog(visible: Boolean, onDismiss: () -> Unit, content: @Composable () -> Unit) {
-    var keep by remember { mutableStateOf(visible) }
-    var shown by remember { mutableStateOf(false) }
-    LaunchedEffect(visible) {
-        if (visible) {
-            keep = true
-            delay(16.milliseconds)
-            shown = true
-        } else {
-            shown = false
-            if (keep) {
-                delay(320.milliseconds)
-                keep = false
-            } else {
-                keep = false
-            }
-        }
-    }
-    if (keep) {
-        val motion = MaterialTheme.motionScheme
-        Dialog(
-            onDismissRequest = onDismiss,
-            properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
-        ) {
-            AnimatedVisibility(
-                visible = shown,
-                enter = fadeIn(animationSpec = motion.fastEffectsSpec<Float>()) +
-                    scaleIn(animationSpec = motion.defaultSpatialSpec<Float>(), initialScale = 0.9f),
-                exit = fadeOut(animationSpec = motion.fastEffectsSpec<Float>()) +
-                    scaleOut(animationSpec = motion.fastSpatialSpec<Float>(), targetScale = 0.92f)
-            ) {
-                Box(modifier = Modifier.fillMaxSize()) { content() }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CaptureCreatedStat(createdAt: Long, modifier: Modifier = Modifier) {
-    val c = flowColors()
-    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            formatDateOnly(createdAt),
-            style = MaterialTheme.typography.labelLarge,
-            color = c.primary,
-            maxLines = 1
-        )
-        Text(
-            formatTimeOfDay(createdAt),
-            style = MaterialTheme.typography.labelLarge,
-            color = c.primary,
-            maxLines = 1,
-            modifier = Modifier.padding(top = 2.dp)
-        )
-        Text(t(R.string.capture_created), style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(top = 2.dp))
-    }
-}
-
-@Composable
-private fun androidx.compose.foundation.layout.RowScope.CaptureStat(label: String, value: Int, color: Color, weight: Float) {
-    val c = flowColors()
-    Column(modifier = Modifier.weight(weight), horizontalAlignment = Alignment.CenterHorizontally) {
-        AnimatedNumber(value = value, style = MaterialTheme.typography.titleLarge, color = color)
-        Text(
-            label,
-            style = MaterialTheme.typography.labelSmall,
-            color = c.textSecondary,
-            maxLines = 1,
-            modifier = Modifier.padding(top = 4.dp)
-        )
-    }
-}
-
-/**
- * 语音识别状态面板：只在该组件作用域内读取 voiceText/voicePaused，
- * 实时转写的中间结果高频更新时只重组这块小面板，不再整页重组采集页。
- */
-@Composable
-private fun VoiceCapturePanel(onTogglePause: () -> Unit) {
-    val c = flowColors()
-    val motion = MaterialTheme.motionScheme
-    val vm: FlowNoteViewModel = viewModel()
-    val vmVoiceActive by vm.voiceActive.collectAsState()
-    val vmVoiceMode by vm.voiceMode.collectAsState()
-    val voicePaused by vm.voicePaused.collectAsState()
-    val vmVoiceText by vm.voiceText.collectAsState()
-    val voiceScroll = rememberScrollState()
-    val voiceActive = vmVoiceActive && vmVoiceMode == "realtime"
-    LaunchedEffect(vmVoiceText, voiceActive) {
-        if (voiceActive) {
-            delay(30.milliseconds)
-            voiceScroll.scrollTo(voiceScroll.maxValue)
-        }
-    }
-    AnimatedVisibility(
-        visible = voiceActive,
-        enter = expandVertically(animationSpec = motion.fastSpatialSpec()) +
-            fadeIn(animationSpec = motion.fastEffectsSpec()),
-        exit = shrinkVertically(animationSpec = motion.fastSpatialSpec()) +
-            fadeOut(animationSpec = motion.fastEffectsSpec())
-    ) {
-        Column {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.large)
-                    .background(c.primaryLight)
-                    .padding(12.dp)
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    if (voicePaused) {
-                        Icon(
-                            imageVector = Icons.Rounded.Pause,
-                            contentDescription = null,
-                            tint = c.primary,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    } else {
-                        SmallWavyLoading(color = c.accent, size = 18.dp)
-                    }
-                    Text(
-                        if (voicePaused) t(R.string.capture_paused_tap_resume_to_continue) else t(R.string.capture_live_transcribing_recognized_text_appear),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = c.primary,
-                        modifier = Modifier.padding(start = 8.dp).weight(1f)
-                    )
-                    FlowButton(
-                        if (voicePaused) t(R.string.capture_resume) else t(R.string.capture_pause),
-                        onTogglePause,
-                        height = 32.dp, fontSize = 11, horizontalPadding = 10.dp,
-                        bg = c.card, fg = c.primary,
-                        icon = if (voicePaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
-                        iconSize = 15.dp
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp)
-                        .heightIn(max = 130.dp)
-                        .clip(MaterialTheme.shapes.small)
-                        .background(c.card.copy(alpha = 0.6f))
-                        .verticalScroll(voiceScroll)
-                        .padding(8.dp)
-                ) {
-                    val voiceText = vmVoiceText
-                    Text(
-                        if (voiceText.isNotEmpty()) voiceText else t(R.string.capture_recognized_text_appears_here_in_real_tim),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = if (voiceText.isNotEmpty()) c.text else c.textHint
-                    )
-                }
-            }
-            Spacer(Modifier.height(12.dp))
-        }
-    }
-}
-
-private fun formatRecordDuration(ms: Long): String {
-    val totalSeconds = maxOf(0L, ms) / 1000L
-    val hours = totalSeconds / 3600L
-    val minutes = (totalSeconds % 3600L) / 60L
-    val seconds = totalSeconds % 60L
-    return if (hours > 0) "%d:%02d:%02d".format(java.util.Locale.US, hours, minutes, seconds)
-    else "%02d:%02d".format(java.util.Locale.US, minutes, seconds)
-}
-
-@Composable
-private fun RecordingCapturePanel(onTogglePause: () -> Unit) {
-    val c = flowColors()
-    val motion = MaterialTheme.motionScheme
-    val vm: FlowNoteViewModel = viewModel()
-    val vmVoiceActive by vm.voiceActive.collectAsState()
-    val vmVoiceMode by vm.voiceMode.collectAsState()
-    val voicePaused by vm.voicePaused.collectAsState()
-    val recordElapsedMs by vm.recordElapsedMs.collectAsState()
-    val recording = vmVoiceActive && vmVoiceMode == "record"
-    AnimatedVisibility(
-        visible = recording,
-        enter = expandVertically(animationSpec = motion.fastSpatialSpec()) +
-            fadeIn(animationSpec = motion.fastEffectsSpec()),
-        exit = shrinkVertically(animationSpec = motion.fastSpatialSpec()) +
-            fadeOut(animationSpec = motion.fastEffectsSpec())
-    ) {
-        Column(modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.large)
-                    .background(c.primaryLight)
-                    .padding(12.dp)
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    if (voicePaused) {
-                        Icon(
-                            imageVector = Icons.Rounded.Pause,
-                            contentDescription = null,
-                            tint = c.primary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    } else {
-                        SmallWavyLoading(color = c.accent, size = 18.dp)
-                    }
-                    Column(modifier = Modifier.padding(start = 8.dp).weight(1f)) {
-                        Text(
-                            if (voicePaused) t(R.string.voicerecording_recording_paused) else t(R.string.voicecapture_recording),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = c.primary
-                        )
-                        Text(
-                            formatRecordDuration(recordElapsedMs),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = c.text
-                        )
-                    }
-                    FlowButton(
-                        if (voicePaused) t(R.string.capture_resume) else t(R.string.capture_pause),
-                        onTogglePause,
-                        height = 32.dp, fontSize = 11, horizontalPadding = 10.dp,
-                        bg = c.card, fg = c.primary,
-                        icon = if (voicePaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
-                        iconSize = 15.dp
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CaptureTile(icon: ImageVector, label: String, active: Boolean, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val c = flowColors()
-    val haptics = rememberFlowHaptics()
-    val motion = MaterialTheme.motionScheme
-    val interaction = remember { MutableInteractionSource() }
-    val bg by animateColorAsState(
-        targetValue = if (active) c.danger else c.card,
-        animationSpec = motion.fastEffectsSpec(),
-        label = "captureTileBg"
-    )
-    val fg by animateColorAsState(
-        targetValue = if (active) c.onDanger else MaterialTheme.colorScheme.onSurface,
-        animationSpec = motion.fastEffectsSpec(),
-        label = "captureTileFg"
-    )
-    Surface(
-        onClick = { haptics.tick(); onClick() },
-        enabled = enabled,
-        modifier = modifier.height(84.dp).pressScale(interaction, pressedScale = 0.95f),
-        shape = MaterialTheme.shapes.small,
-        color = bg,
-        contentColor = fg,
-        interactionSource = interaction
-    ) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 4.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                if (active) {
-                    MorphingShapeBadge(
-                        color = LocalContentColor.current.copy(alpha = 0.28f),
-                        modifier = Modifier.size(42.dp)
-                    )
-                }
-                AnimatedContent(
-                    targetState = icon,
-                    transitionSpec = {
-                        (fadeIn(animationSpec = motion.fastEffectsSpec<Float>()) +
-                            scaleIn(animationSpec = motion.fastSpatialSpec<Float>(), initialScale = 0.6f))
-                            .togetherWith(
-                                fadeOut(animationSpec = motion.fastEffectsSpec<Float>()) +
-                                    scaleOut(animationSpec = motion.fastSpatialSpec<Float>(), targetScale = 0.6f)
-                            )
-                    },
-                    label = "captureTileIcon"
-                ) { vec ->
-                    Icon(
-                        imageVector = vec,
-                        contentDescription = null,
-                        tint = LocalContentColor.current,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
-            }
-            Text(
-                label,
-                style = MaterialTheme.typography.labelMedium,
-                color = LocalContentColor.current,
-                modifier = Modifier.padding(top = 6.dp),
-                maxLines = 2,
-                textAlign = TextAlign.Center,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-    }
-}
-
-/**
- * M3E FloatingActionButtonMenu：快捷采集入口（拍照 / 相册 / 语音 / 手写）。
- * 由 MainScreen 的 Scaffold floatingActionButton 槽位承载，自动避让底部导航栏与 Snackbar，
- * 保留原有展开、图标旋转与触感反馈动画。
- */
-@Composable
-fun CaptureFabMenu(
-    expanded: Boolean,
-    onExpandedChange: (Boolean) -> Unit,
-    voiceActive: Boolean,
-    realtimeActive: Boolean,
-    recordingActive: Boolean,
-    onCamera: () -> Unit,
-    onGallery: () -> Unit,
-    onRealtime: () -> Unit,
-    onRecord: () -> Unit,
-    onHandwriting: () -> Unit
-) {
-    val motion = MaterialTheme.motionScheme
-    val haptics = rememberFlowHaptics()
-    FloatingActionButtonMenu(
-        expanded = expanded,
-        button = {
-            ToggleFloatingActionButton(
-                checked = expanded,
-                onCheckedChange = { haptics.toggle(); onExpandedChange(it) }
-            ) {
-                val progress = checkedProgress
-                val rotation by animateFloatAsState(
-                    targetValue = if (progress > 0.5f) 90f else 0f,
-                    animationSpec = motion.fastSpatialSpec(),
-                    label = "fabRotation"
-                )
-                Icon(
-                    imageVector = if (progress > 0.5f) Icons.Rounded.Close else Icons.Rounded.Add,
-                    contentDescription = t(R.string.capture_quick_capture),
-                    modifier = Modifier
-                        .size(24.dp)
-                        .graphicsLayer { rotationZ = rotation }
-                )
-            }
-        }
-    ) {
-        FloatingActionButtonMenuItem(
-            onClick = {
-                onExpandedChange(false)
-                haptics.confirm()
-                onCamera()
-            },
-            icon = { Icon(Icons.Rounded.CameraAlt, contentDescription = null) },
-            text = { Text(t(R.string.capture_photo_recognition)) }
-        )
-        FloatingActionButtonMenuItem(
-            onClick = {
-                onExpandedChange(false)
-                haptics.tick()
-                onGallery()
-            },
-            icon = { Icon(Icons.Rounded.PhotoLibrary, contentDescription = null) },
-            text = { Text(t(R.string.capture_pick_from_gallery)) }
-        )
-        FloatingActionButtonMenuItem(
-            onClick = {
-                onExpandedChange(false)
-                haptics.toggle()
-                onRealtime()
-            },
-            icon = { Icon(if (realtimeActive) Icons.Rounded.Stop else Icons.Rounded.Mic, contentDescription = null) },
-            text = { Text(if (realtimeActive) t(R.string.capture_stop_transcribing) else t(R.string.capture_live_transcription)) }
-        )
-        FloatingActionButtonMenuItem(
-            onClick = {
-                onExpandedChange(false)
-                haptics.toggle()
-                onRecord()
-            },
-            icon = { Icon(if (recordingActive) Icons.Rounded.Stop else Icons.Rounded.AudioFile, contentDescription = null) },
-            text = { Text(if (recordingActive) t(R.string.capture_stop_recording) else t(R.string.capture_recording)) }
-        )
-        FloatingActionButtonMenuItem(
-            onClick = {
-                onExpandedChange(false)
-                haptics.tick()
-                onHandwriting()
-            },
-            icon = { Icon(Icons.Rounded.Edit, contentDescription = null) },
-            text = { Text(t(R.string.capture_handwritten_notes)) }
-        )
-    }
-}

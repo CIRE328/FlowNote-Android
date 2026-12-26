@@ -1,5 +1,9 @@
 package com.flownote.learning.model
 
+import com.flownote.learning.data.NoteEntity
+import com.flownote.learning.data.SessionEntity
+import com.flownote.learning.data.Storage
+import com.flownote.learning.data.StorageBackend
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonArrayBuilder
@@ -10,32 +14,126 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 /**
- * 会话与笔记的持久化：整表以 JSON 存入 Preferences DataStore（单进程、异步写入）。
- * 编解码使用 kotlinx.serialization 的 JSON 树 API，对历史脏数据保持容错：
- * 字段类型不符时回落默认值，损坏的会话/笔记条目跳过，非法 JSON 抛出由调用方降级。
+ * 会话与笔记的持久化：按行存入 Room（会话表 + 笔记表），写入只落变化的行。
+ * [encode] / [decode] 是纯 JSON 编解码，用于接力包线格式。
  */
 object SessionStore {
-    const val KEY_SESSIONS: String = "sessions_json"
+    private const val TAG = "SessionStore"
 
     suspend fun load(): List<StudySession> {
-        val json = SettingsStore.getString(KEY_SESSIONS, "")
-        if (json.isEmpty()) return emptyList()
+        val backend = Storage.backend() ?: return emptyList()
         return try {
-            decode(json)
+            readAll(backend)
         } catch (e: Exception) {
-            SettingsStore.putString("sessions_json_corrupt", json)
+            FlowLog.e(TAG, "读取会话失败", e)
             emptyList()
         }
     }
 
     suspend fun save(sessions: List<StudySession>): Boolean {
-        val snapshot = try {
-            encode(sessions)
+        val backend = Storage.backend() ?: return false
+        return try {
+            backend.transaction { writeAll(backend, sessions) }
+            true
         } catch (e: Exception) {
-            return false
+            FlowLog.e(TAG, "保存会话失败", e)
+            false
         }
-        return SettingsStore.putString(KEY_SESSIONS, snapshot)
     }
+
+    private suspend fun readAll(backend: StorageBackend): List<StudySession> {
+        val sessionRows = backend.sessionDao.allSessions()
+        val notesBySession = backend.sessionDao.allNotes().groupBy { it.sessionId }
+        return sessionRows.map { row ->
+            StudySession(
+                id = row.id,
+                title = row.title,
+                course = row.course,
+                createdAt = row.createdAt,
+                device = row.device,
+                scene = SceneUtil.normalize(row.scene),
+                notes = notesBySession[row.id].orEmpty().map { it.toNote() }
+            )
+        }
+    }
+
+    /** 只写入变化的行：删除已移除的会话/笔记，upsert 内容或顺序发生变化的行。 */
+    private suspend fun writeAll(backend: StorageBackend, sessions: List<StudySession>) {
+        val dao = backend.sessionDao
+        val existingSessions = dao.allSessions()
+        val existingNotes = dao.allNotes()
+        val targetSessions = sessions.mapIndexed { index, session -> session.toEntity(index) }
+        val targetNotes = sessions.flatMap { session ->
+            session.notes.mapIndexed { index, note -> note.toEntity(session.id, index) }
+        }
+
+        val targetSessionIds = targetSessions.map { it.id }.toSet()
+        val removedSessionIds = existingSessions.map { it.id }.filter { it !in targetSessionIds }
+        if (removedSessionIds.isNotEmpty()) dao.deleteSessions(removedSessionIds)
+
+        val existingSessionById = existingSessions.associateBy { it.id }
+        val changedSessions = targetSessions.filter { existingSessionById[it.id] != it }
+        if (changedSessions.isNotEmpty()) dao.upsertSessions(changedSessions)
+
+        val targetNoteKeys = targetNotes.map { it.key() }.toSet()
+        for (stale in existingNotes) {
+            if (stale.key() !in targetNoteKeys) dao.deleteNote(stale.sessionId, stale.id)
+        }
+
+        val existingNoteByKey = existingNotes.associateBy { it.key() }
+        val changedNotes = targetNotes.filter { existingNoteByKey[it.key()] != it }
+        if (changedNotes.isNotEmpty()) dao.upsertNotes(changedNotes)
+    }
+
+    private fun NoteEntity.key(): String = sessionId + "\u0000" + id
+
+    private fun StudySession.toEntity(sortOrder: Int): SessionEntity = SessionEntity(
+        id = id,
+        title = title,
+        course = course,
+        createdAt = createdAt,
+        device = device,
+        scene = scene,
+        sortOrder = sortOrder
+    )
+
+    private fun NoteItem.toEntity(sessionId: String, sortOrder: Int): NoteEntity = NoteEntity(
+        sessionId = sessionId,
+        id = id,
+        sortOrder = sortOrder,
+        text = text,
+        originalText = originalText,
+        source = source.value,
+        sourceRef = sourceRef,
+        timestamp = timestamp,
+        confidence = confidence,
+        verify = verify.value,
+        mediaUri = mediaUri,
+        mediaType = mediaType.value,
+        editHistory = editHistory,
+        tags = tags,
+        doubtAdopted = doubtAdopted,
+        createdAt = createdAt,
+        placeholder = placeholder
+    )
+
+    private fun NoteEntity.toNote(): NoteItem = NoteItem(
+        id = id,
+        text = text,
+        source = NoteSource.parse(source),
+        sourceRef = sourceRef,
+        timestamp = timestamp,
+        confidence = confidence,
+        originalText = originalText,
+        verify = VerifyState.parse(verify) ?: if (confidence < 0.75) VerifyState.DOUBT else VerifyState.UNCHECKED,
+        mediaUri = mediaUri,
+        mediaType = MediaType.parse(mediaType),
+        editHistory = editHistory,
+        tags = tags,
+        doubtAdopted = doubtAdopted,
+        createdAt = createdAt,
+        placeholder = placeholder
+    )
 
     fun encode(sessions: List<StudySession>): String = buildJsonArray {
         for (s in sessions) {
@@ -53,14 +151,7 @@ object SessionStore {
             val raw = element as? JsonObject ?: continue
             try {
                 val id = raw.stringOrNull("id") ?: continue
-                val session = StudySession(
-                    id,
-                    raw.stringOrNull("title") ?: "",
-                    raw.stringOrNull("course") ?: "",
-                    raw.longOrNull("createdAt") ?: 0L,
-                    raw.stringOrNull("device") ?: ""
-                )
-                session.scene = SceneUtil.normalize(raw.stringOrNull("scene") ?: "")
+                val notes = ArrayList<NoteItem>()
                 val rawNotes = raw["notes"] as? JsonArray
                 if (rawNotes != null) {
                     for (noteElement in rawNotes) {
@@ -68,30 +159,45 @@ object SessionStore {
                         val noteId = rawNote.stringOrNull("id") ?: continue
                         val confidence = rawNote.doubleOrNull("confidence")
                             ?.takeIf { it.isFinite() && it >= 0 && it <= 1 } ?: 0.95
-                        val note = NoteItem(
-                            noteId,
-                            rawNote.stringOrNull("text") ?: "",
-                            NoteSource.parse(rawNote.stringOrNull("source")),
-                            sanitizeSourceRef(rawNote.stringOrNull("sourceRef") ?: ""),
-                            rawNote.doubleOrNull("timestamp")
-                                ?.takeIf { it.isFinite() && it >= 0 }?.toLong() ?: 0L,
-                            confidence
+                        val text = rawNote.stringOrNull("text") ?: ""
+                        notes.add(
+                            NoteItem(
+                                id = noteId,
+                                text = text,
+                                source = NoteSource.parse(rawNote.stringOrNull("source")),
+                                sourceRef = rawNote.stringOrNull("sourceRef") ?: "",
+                                timestamp = rawNote.doubleOrNull("timestamp")
+                                    ?.takeIf { it.isFinite() && it >= 0 }?.toLong() ?: 0L,
+                                confidence = confidence,
+                                originalText = rawNote.stringOrNull("originalText") ?: text,
+                                verify = VerifyState.parse(rawNote.stringOrNull("verify"))
+                                    ?: if (confidence < 0.75) VerifyState.DOUBT else VerifyState.UNCHECKED,
+                                mediaUri = rawNote.stringOrNull("mediaUri") ?: "",
+                                mediaType = MediaType.parse(rawNote.stringOrNull("mediaType")),
+                                editHistory = rawNote.stringOrNull("editHistory") ?: "",
+                                tags = rawNote.stringOrNull("tags") ?: "",
+                                doubtAdopted = rawNote.booleanOrFalse("doubtAdopted"),
+                                createdAt = rawNote.doubleOrNull("createdAt")
+                                    ?.takeIf { it.isFinite() && it > 0 }?.toLong() ?: 0L,
+                                placeholder = rawNote.booleanOrFalse("placeholder")
+                            )
                         )
-                        note.originalText = rawNote.stringOrNull("originalText") ?: note.text
-                        VerifyState.parse(rawNote.stringOrNull("verify"))?.let { note.verify = it }
-                        note.mediaUri = rawNote.stringOrNull("mediaUri") ?: ""
-                        note.mediaType = MediaType.parse(rawNote.stringOrNull("mediaType"))
-                        note.editHistory = rawNote.stringOrNull("editHistory") ?: ""
-                        note.tags = rawNote.stringOrNull("tags") ?: ""
-                        note.doubtAdopted = rawNote.booleanOrFalse("doubtAdopted")
-                        note.createdAt = rawNote.doubleOrNull("createdAt")
-                            ?.takeIf { it.isFinite() && it > 0 }?.toLong() ?: 0L
-                        session.notes.add(note)
                     }
                 }
-                result.add(session)
+                result.add(
+                    StudySession(
+                        id = id,
+                        title = raw.stringOrNull("title") ?: "",
+                        course = raw.stringOrNull("course") ?: "",
+                        createdAt = raw.longOrNull("createdAt") ?: 0L,
+                        device = raw.stringOrNull("device") ?: "",
+                        scene = SceneUtil.normalize(raw.stringOrNull("scene") ?: ""),
+                        notes = notes
+                    )
+                )
             } catch (e: Exception) {
                 // 跳过损坏会话
+                FlowLog.w("SessionStore", "skip corrupt session", e)
             }
         }
         return result
@@ -127,6 +233,7 @@ object SessionStore {
             put("tags", n.tags)
             put("doubtAdopted", n.doubtAdopted)
             put("createdAt", n.createdAt)
+            put("placeholder", n.placeholder)
         })
     }
 

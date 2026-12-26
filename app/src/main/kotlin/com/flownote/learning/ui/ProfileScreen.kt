@@ -76,7 +76,7 @@ fun ProfileScreen() {
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
     val vm: FlowNoteViewModel = viewModel()
-    val rev by vm.rev.collectAsState()
+    val sessions by vm.sessions.collectAsState()
     val dataRev by vm.dataRev.collectAsState()
     val profileEnterRev by vm.profileEnterRev.collectAsState()
 
@@ -119,7 +119,7 @@ fun ProfileScreen() {
         showEvidence = false
     }
 
-    LaunchedEffect(rev, dataRev) { loadProfile(false, false) }
+    LaunchedEffect(sessions, dataRev) { loadProfile(false, false) }
     LaunchedEffect(profileEnterRev) { if (profileEnterRev > 0) loadProfile(false, true) }
 
     fun applyVarkOverride(value: String) {
@@ -169,7 +169,7 @@ fun ProfileScreen() {
                 if (!LLMConfigService.isFeatureEnabled(config, "profileQA")) {
                     val reason = if (!config.enabled) t(R.string.doubtdiscovery_cloud_llm_is_off)
                     else if (!LLMConfigService.ready(config)) t(R.string.doubtdiscovery_online_llm_is_not_configured_yet)
-                    else t(R.string.skill_profile_q_a_and_skill_orchestration_are)
+                    else t(R.string.skill_profile_q_a_and_skill_orchestration)
                     toast(reason + t(R.string.profile_cannot_start_q_a))
                     answering = false
                     return@launch
@@ -208,7 +208,7 @@ fun ProfileScreen() {
                     if (seq != qaSeqRef[0]) return@launch
                     if (result.ok) {
                         answer = result.content
-                        answerSkills = t(R.string.profile_on_device_skill_orchestration_not_enable)
+                        answerSkills = t(R.string.profile_on_device_skill_orchestration_not)
                     } else {
                         answerError = result.error
                     }
@@ -261,7 +261,7 @@ fun ProfileScreen() {
         if (feedbackBusy) return
         if (lastDims.isEmpty()) {
             feedbackDone = true
-            feedbackText = t(R.string.profile_this_answer_did_not_cite_profile_dimensi)
+            feedbackText = t(R.string.profile_this_answer_did_not_cite_profile)
             return
         }
         feedbackBusy = true
@@ -270,10 +270,10 @@ fun ProfileScreen() {
                 val saved = LearnerProfileStore.applyFeedback(lastDims, useful)
                 if (!saved) throw IllegalStateException("record feedback failed")
                 feedbackDone = true
-                feedbackText = if (useful) t(R.string.profile_recorded_suggestion_marked_useful_relate) else t(R.string.profile_recorded_suggestion_marked_not_useful_re)
+                feedbackText = if (useful) t(R.string.profile_recorded_suggestion_marked_useful) else t(R.string.profile_recorded_suggestion_marked_not_useful)
                 loadProfile(false, false)
             } catch (e: Exception) {
-                toast(t(R.string.profile_failed_to_record_feedback_please_try_aga))
+                toast(t(R.string.profile_failed_to_record_feedback_please_try))
             } finally {
                 feedbackBusy = false
             }
@@ -312,7 +312,7 @@ fun ProfileScreen() {
                             tint = c.warning,
                             modifier = Modifier.size(14.dp)
                         )
-                        Text(t(R.string.profile_fewer_than_3_samples_profile_is_for_refe), style = MaterialTheme.typography.labelSmall, color = c.warning, modifier = Modifier.padding(start = 6.dp))
+                        Text(t(R.string.profile_fewer_than_samples_profile_is_for), style = MaterialTheme.typography.labelSmall, color = c.warning, modifier = Modifier.padding(start = 6.dp))
                     }
                 }
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
@@ -461,13 +461,13 @@ fun ProfileScreen() {
                     Text(
                         if (profile.varkOverride.isNotEmpty())
                             t(R.string.profile_calibration_is_in_effect_as_the_dominant)
-                        else t(R.string.profile_currently_inferred_from_the_capture_meth),
+                        else t(R.string.profile_currently_inferred_from_the_capture),
                         style = MaterialTheme.typography.labelSmall, color = c.textSecondary,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     )
                     Spacer(Modifier.height(8.dp))
                     FlowButton(
-                        t(R.string.profile_restore_default_inference_by_capture_met),
+                        t(R.string.profile_restore_default_inference_by_capture),
                         { applyVarkOverride("") },
                         modifier = Modifier.fillMaxWidth(), height = 32.dp, radius = 8.dp, fontSize = 11,
                         bg = if (profile.varkOverride.isEmpty()) c.bg else c.primaryLight,
@@ -558,7 +558,7 @@ fun ProfileScreen() {
                         Text(t(R.string.profile_cloud_generation_failed), style = MaterialTheme.typography.labelSmall, color = c.danger, modifier = Modifier.padding(start = 6.dp))
                     }
                     Text(answerError, style = MaterialTheme.typography.bodySmall, color = c.danger, modifier = Modifier.padding(top = 4.dp))
-                    Text(t(R.string.profile_check_the_configuration_in_the_top_right), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
+                    Text(t(R.string.profile_check_the_configuration_in_the_top), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
                 }
             }
             AnimatedVisibility(
@@ -606,7 +606,7 @@ fun ProfileScreen() {
     if (resetConfirm) {
         FlowDialog(
             title = t(R.string.profile_reset_calibration),
-            message = t(R.string.profile_this_will_clear_the_learning_style_calib),
+            message = t(R.string.profile_this_will_clear_the_learning_style),
             confirmText = t(R.string.profile_reset),
             onConfirm = {
                 resetConfirm = false
@@ -637,7 +637,7 @@ fun ProfileScreen() {
         val skillName = combined.substringAfter("|")
         FlowDialog(
             title = t(R.string.profile_confirm_on_device_skill_execution),
-            message = t(R.string.profile_the_model_requested_to_call) + title + "」（" + skillName + t(R.string.profile_this_action_performs_real_operations_on),
+            message = t(R.string.profile_the_model_requested_to_call) + title + "」（" + skillName + t(R.string.profile_this_action_performs_real_operations),
             confirmText = t(R.string.profile_allow),
             dismissText = t(R.string.profile_deny),
             onConfirm = {

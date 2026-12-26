@@ -1,5 +1,6 @@
 package com.flownote.learning.ui
 
+import com.flownote.learning.model.FlowLog
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
@@ -161,7 +162,9 @@ fun MainScreen() {
                 controller.isAppearanceLightNavigationBars = !dark
             }
         } catch (e: Exception) {
+            FlowLog.w("MainScreen", "swallowed exception", e)
         }
+
     }
 
     fun selectTab(index: Int) {
@@ -454,7 +457,7 @@ fun MainScreen() {
         val sourceLabel = RelayService.logChannelLabel(pending.channel).ifEmpty { t(R.string.main_external_source) }
         FlowDialog(
             title = t(R.string.main_relay_package_received),
-            message = t(R.string.main_source_0_session_1_notes_2_import_and_me,
+            message = t(R.string.main_source_session_notes_import_and_merge,
                 sourceLabel,
                 pending.sessionTitle.ifEmpty { t(R.string.main_untitled_session) },
                 pending.noteCount.toString()

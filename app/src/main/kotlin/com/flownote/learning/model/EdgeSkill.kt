@@ -34,29 +34,29 @@ object EdgeSkillRegistry {
         EdgeSkillSpec(
             name = "edge_ocr",
             title = t(R.string.edgeskill_on_device_ocr),
-            description = t(R.string.edgeskill_recognize_text_in_local_images_blackboar),
-            engine = t(R.string.edgeskill_ml_kit_on_device_offline_ocr_falls_back),
-            params = listOf(SkillParamSpec("uri", "string", t(R.string.edgeskill_local_uri_of_the_image_to_recognize_e_g), true))
+            description = t(R.string.edgeskill_recognize_text_in_local_images),
+            engine = t(R.string.edgeskill_ml_kit_on_device_offline_ocr_falls),
+            params = listOf(SkillParamSpec("uri", "string", t(R.string.edgeskill_local_uri_of_the_image_to_recognize), true))
         ),
         EdgeSkillSpec(
             name = "edge_nlp_terms",
             title = t(R.string.edgeskill_on_device_tokenization_entity_extraction),
-            description = t(R.string.edgeskill_tokenize_a_chinese_text_and_extract_enti),
-            engine = t(R.string.edgeskill_rule_based_tokenizer_online_llm_ner_andr),
+            description = t(R.string.edgeskill_tokenize_a_chinese_text_and_extract),
+            engine = t(R.string.edgeskill_rule_based_tokenizer_online_llm_ner),
             params = listOf(SkillParamSpec("text", "string", t(R.string.edgeskill_chinese_text_to_analyze), true))
         ),
         EdgeSkillSpec(
             name = "edge_read_aloud",
             title = t(R.string.edgeskill_on_device_text_to_speech_tts),
-            description = t(R.string.edgeskill_read_text_aloud_with_the_device_speech_e),
-            engine = t(R.string.edgeskill_android_texttospeech_on_device_offline_t),
+            description = t(R.string.edgeskill_read_text_aloud_with_the_device_speech),
+            engine = t(R.string.edgeskill_android_texttospeech_on_device_offline),
             sideEffect = true,
             params = listOf(SkillParamSpec("text", "string", t(R.string.edgeskill_text_to_read_aloud), true))
         ),
         EdgeSkillSpec(
             name = "edge_note_stats",
             title = t(R.string.edgeskill_local_note_statistics),
-            description = t(R.string.edgeskill_count_notes_source_distribution_items_to),
+            description = t(R.string.edgeskill_count_notes_source_distribution_items),
             engine = t(R.string.edgeskill_local_rule_based_statistics_no_model),
             params = emptyList()
         )
@@ -82,11 +82,11 @@ object EdgeSkillRegistry {
     }
 
     fun describe(): String = buildString {
-        append(t(R.string.edgeskill_the_following_helper_skills_can_be_calle)).append("\n")
+        append(t(R.string.edgeskill_the_following_helper_skills_can_be)).append("\n")
         for (spec in specs()) {
             append("- ").append(spec.name).append("：").append(spec.description).append("\n")
         }
-        append(t(R.string.edgeskill_if_the_current_model_does_not_support_to))
+        append(t(R.string.edgeskill_if_the_current_model_does_not_support))
     }
 
     fun find(name: String): EdgeSkillSpec? = specs().firstOrNull { it.name == name }
@@ -140,7 +140,7 @@ object SkillExecutor {
             }
             if (allowed) break
         }
-        if (!allowed) return fail(call, spec, t(R.string.edgeskill_only_images_already_in_local_notes_can_b))
+        if (!allowed) return fail(call, spec, t(R.string.edgeskill_only_images_already_in_local_notes))
         val result = AICapabilityService.recognizeImage(uri)
         if (!result.success) return fail(call, spec, result.message)
         return SkillResult(
@@ -167,7 +167,7 @@ object SkillExecutor {
     private suspend fun runTts(call: SkillCall, spec: EdgeSkillSpec, args: JsonObject): SkillResult {
         val text = stringArg(args, "text")
         if (text.isEmpty()) return fail(call, spec, t(R.string.edgeskill_missing_text_parameter))
-        if (text.length > 2000) return fail(call, spec, t(R.string.edgeskill_text_too_long_to_read_aloud_max_2000_cha))
+        if (text.length > 2000) return fail(call, spec, t(R.string.edgeskill_text_too_long_to_read_aloud_max))
         val reader = TtsReader()
         var ok = false
         try {
@@ -178,10 +178,12 @@ object SkillExecutor {
             try {
                 reader.shutdown()
             } catch (ignored: Exception) {
+                FlowLog.w("EdgeSkill", "swallowed exception", ignored)
             }
+
         }
-        if (!ok) return fail(call, spec, t(R.string.edgeskill_on_device_read_aloud_did_not_complete_un))
-        return SkillResult(call.id, call.name, true, t(R.string.edgeskill_the_text_has_been_read_aloud_on_the_devi), spec.engine)
+        if (!ok) return fail(call, spec, t(R.string.edgeskill_on_device_read_aloud_did_not_complete))
+        return SkillResult(call.id, call.name, true, t(R.string.edgeskill_the_text_has_been_read_aloud_on_the), spec.engine)
     }
 
     private fun runNoteStats(call: SkillCall, spec: EdgeSkillSpec, ctx: SkillContext): SkillResult {
@@ -206,7 +208,7 @@ object SkillExecutor {
             val label = sourceLabel(source)
             counts[label]?.let { parts.add(label + " " + it.toString() + t(R.string.edgeskill_items)) }
         }
-        val content = t(R.string.edgeskill_session_0_course_1_2_notes_source_distri,
+        val content = t(R.string.edgeskill_session_course_notes_source_distribution,
             session.title, session.course, session.notes.size.toString(),
             if (parts.isNotEmpty()) parts.joinToString(t(R.string.edgeskill_k641e74)) else t(R.string.edgeskill_none)
         ) + t(R.string.edgeskill_to_confirm_unchecked) + doubt.toString() + t(R.string.edgeskill_item_s_term_tags) + tags.toString() + t(R.string.edgeskill_k7f570f)

@@ -58,12 +58,12 @@ private data class FeatureItem(val key: String, val titleRes: Int, val descRes: 
 
 private val FEATURE_ITEMS = listOf(
     FeatureItem("captureTranslate", R.string.llmsettings_auto_translate_after_capture, R.string.llmsettings_when_off_translation_notes_are_no_longer),
-    FeatureItem("audioTranscribe", R.string.llmsettings_cloud_audio_transcription, R.string.llmsettings_when_off_only_on_device_offline_speech_r),
-    FeatureItem("doubtDiscovery", R.string.llmsettings_doubt_discovery, R.string.llmsettings_when_off_on_device_rules_learning_statis),
-    FeatureItem("materialOrganize", R.string.llmsettings_material_organizing_summary, R.string.llmsettings_when_off_on_device_keyword_clustering_ex),
+    FeatureItem("audioTranscribe", R.string.llmsettings_cloud_audio_transcription, R.string.llmsettings_when_off_only_on_device_offline_speech),
+    FeatureItem("doubtDiscovery", R.string.llmsettings_doubt_discovery, R.string.llmsettings_when_off_on_device_rules_learning),
+    FeatureItem("materialOrganize", R.string.llmsettings_material_organizing_summary, R.string.llmsettings_when_off_on_device_keyword_clustering),
     FeatureItem("goalPlan", R.string.llmsettings_goals_study_plans, R.string.llmsettings_when_off_the_local_scheduling_algorithm),
     FeatureItem("profileQA", R.string.llmsettings_profile_q_a_skill_orchestration, R.string.llmsettings_when_off_free_form_q_a_and_cloud_device),
-    FeatureItem("noteOptimize", R.string.llmsettings_ai_note_optimization, R.string.llmsettings_when_off_cloud_ai_note_optimization_is_u)
+    FeatureItem("noteOptimize", R.string.llmsettings_ai_note_optimization, R.string.llmsettings_when_off_cloud_ai_note_optimization)
 )
 
 @Composable
@@ -128,7 +128,7 @@ fun LlmSettingsPanel() {
         if (!dirtyFields.contains("searchKey")) searchKey = key
         if (!userChangedToggles) {
             llmEnabled = config.enabled
-            features = config.features.copyFlags()
+            features = config.features
             searchEnabled = webEnabled
             searchCustomEnabled = webCustom
         }
@@ -154,7 +154,7 @@ fun LlmSettingsPanel() {
         val base = LLMConfigService.defaultConfig()
         return LLMConfig(
             enabled = llmEnabled, baseUrl = baseUrl.trim(), apiKey = apiKey.trim(), model = model.trim(),
-            temperature = base.temperature, maxTokens = base.maxTokens, features = features.copyFlags()
+            temperature = base.temperature, maxTokens = base.maxTokens, features = features
         )
     }
 
@@ -167,24 +167,15 @@ fun LlmSettingsPanel() {
         }
         val saved = LLMConfigService.save(current())
         if (!saved) {
-            toast(t(R.string.apppanels_failed_to_save_settings_please_try_again))
+            toast(t(R.string.apppanels_failed_to_save_settings_please_try))
             return false
         }
         return true
     }
 
     fun setFeature(key: String, value: Boolean) {
-        val next = features.copyFlags()
-        when (key) {
-            "captureTranslate" -> next.captureTranslate = value
-            "audioTranscribe" -> next.audioTranscribe = value
-            "doubtDiscovery" -> next.doubtDiscovery = value
-            "materialOrganize" -> next.materialOrganize = value
-            "goalPlan" -> next.goalPlan = value
-            "profileQA" -> next.profileQA = value
-            "noteOptimize" -> next.noteOptimize = value
-            else -> return
-        }
+        val next = features.withFeature(key, value)
+        if (next == features) return
         features = next
         userChangedToggles = true
         vm.viewModelScope.launch { autoSave() }
@@ -289,8 +280,8 @@ fun LlmSettingsPanel() {
         )
         if (!ok) {
             searchResultOk = false
-            searchResultText = t(R.string.llmsettings_failed_to_save_search_config_please_retr)
-            toast(t(R.string.llmsettings_failed_to_save_search_config_please_retr))
+            searchResultText = t(R.string.llmsettings_failed_to_save_search_config_please)
+            toast(t(R.string.llmsettings_failed_to_save_search_config_please))
             return false
         }
         searchEndpoint = ep
@@ -332,7 +323,7 @@ fun LlmSettingsPanel() {
             try {
                 val cleared = WebSearchService.clear()
                 if (!cleared) {
-                    toast(t(R.string.llmsettings_failed_to_clear_search_config_please_try))
+                    toast(t(R.string.llmsettings_failed_to_clear_search_config_please))
                     return@launch
                 }
                 searchCustomEnabled = false
@@ -343,7 +334,7 @@ fun LlmSettingsPanel() {
                 searchResultText = t(R.string.llmsettings_custom_search_configuration_cleared)
                 toast(t(R.string.llmsettings_custom_search_configuration_cleared))
             } catch (e: Exception) {
-                toast(t(R.string.llmsettings_failed_to_clear_search_config_please_try))
+                toast(t(R.string.llmsettings_failed_to_clear_search_config_please))
             }
         }
     }
@@ -410,7 +401,7 @@ fun LlmSettingsPanel() {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(t(R.string.llmsettings_detailed_feature_settings), style = MaterialTheme.typography.bodyMedium, color = c.text)
                     Text(
-                        t(R.string.llmsettings_fine_grained_control_for_0_features_that, FEATURE_ITEMS.size.toString()),
+                        t(R.string.llmsettings_fine_grained_control_for_features_that, FEATURE_ITEMS.size.toString()),
                         style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                     )
                 }
@@ -500,14 +491,14 @@ fun LlmSettingsPanel() {
         }
         Text(t(R.string.llmsettings_example_sk), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
         Text(
-            t(R.string.llmsettings_key_status) + (if (apiKeySaved) t(R.string.llmsettings_saved_securely_with_system_secure_storag) else t(R.string.llmsettings_not_saved_yet)),
+            t(R.string.llmsettings_key_status) + (if (apiKeySaved) t(R.string.llmsettings_saved_securely_with_system_secure) else t(R.string.llmsettings_not_saved_yet)),
             style = MaterialTheme.typography.labelSmall,
             color = if (apiKeySaved) c.success else c.textHint,
             modifier = Modifier.padding(top = 2.dp)
         )
         if (!secureAvailable) {
             Text(
-                t(R.string.llmsettings_system_secure_storage_is_unavailable_on),
+                t(R.string.llmsettings_system_secure_storage_is_unavailable),
                 style = MaterialTheme.typography.labelSmall, color = c.warning,
                 modifier = Modifier.padding(top = 2.dp)
             )
@@ -563,7 +554,7 @@ fun LlmSettingsPanel() {
             Column(modifier = Modifier.weight(1f)) {
                 Text(t(R.string.llmsettings_enable_web_search), style = MaterialTheme.typography.bodyMedium, color = c.text)
                 Text(
-                    t(R.string.llmsettings_when_off_no_web_search_requests_are_sent),
+                    t(R.string.llmsettings_when_off_no_web_search_requests_are),
                     style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                 )
             }
@@ -589,7 +580,7 @@ fun LlmSettingsPanel() {
             Column(modifier = Modifier.weight(1f)) {
                 Text(t(R.string.llmsettings_use_custom_search_endpoint), style = MaterialTheme.typography.bodyMedium, color = c.text)
                 Text(
-                    t(R.string.llmsettings_custom_endpoint_failures_do_not_fall_bac),
+                    t(R.string.llmsettings_custom_endpoint_failures_do_not_fall),
                     style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
                 )
             }
@@ -600,7 +591,7 @@ fun LlmSettingsPanel() {
             StateScoped({ searchEndpoint }) { value ->
                 FlowTextField(value, { searchEndpoint = it; markDirty("searchEndpoint") }, placeholder = t(R.string.llmsettings_please_enter_the_search_endpoint), minHeight = 40.dp, fontSize = 14)
             }
-            Text(t(R.string.llmsettings_example_https_your_search_endpoint_searc), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 12.dp))
+            Text(t(R.string.llmsettings_example_https_your_search_endpoint), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 12.dp))
 
             Text(t(R.string.llmsettings_api_key_optional), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 4.dp))
             StateScoped({ searchKey }) { value ->
@@ -608,7 +599,7 @@ fun LlmSettingsPanel() {
             }
             Text(t(R.string.llmsettings_example_bearer_key), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
             Text(
-                t(R.string.llmsettings_key_status) + (if (searchKeySaved) t(R.string.llmsettings_saved_securely_with_system_secure_storag) else t(R.string.llmsettings_not_saved_yet)),
+                t(R.string.llmsettings_key_status) + (if (searchKeySaved) t(R.string.llmsettings_saved_securely_with_system_secure) else t(R.string.llmsettings_not_saved_yet)),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (searchKeySaved) c.success else c.textHint,
                 modifier = Modifier.padding(top = 2.dp, bottom = 16.dp)
@@ -661,7 +652,7 @@ fun LlmSettingsPanel() {
     if (clearApiConfirm) {
         FlowDialog(
             title = t(R.string.llmsettings_clear_api_config),
-            message = t(R.string.llmsettings_this_will_clear_the_locally_saved_servic),
+            message = t(R.string.llmsettings_this_will_clear_the_locally_saved),
             confirmText = t(R.string.handwriting_clear),
             onConfirm = { clearApiConfirm = false; doClearConfig() },
             onDismiss = { clearApiConfirm = false },

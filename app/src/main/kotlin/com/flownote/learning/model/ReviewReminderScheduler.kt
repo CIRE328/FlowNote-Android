@@ -40,7 +40,9 @@ object ReviewReminderScheduler {
             val am = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
             am.cancel(pendingIntent(context))
         } catch (e: Exception) {
+            FlowLog.w("ReviewReminderScheduler", "swallowed exception", e)
         }
+
     }
 
     suspend fun reschedule(context: Context, now: Long = System.currentTimeMillis()) {
@@ -95,7 +97,9 @@ object ReviewReminderScheduler {
             val am = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
             am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, finalTarget, pendingIntent(appContext))
         } catch (e: Exception) {
+            FlowLog.w("ReviewReminderScheduler", "swallowed exception", e)
         }
+
     }
 
     /** 闹钟到达：检查到期卡片数并自动发送通知，随后安排下一次提醒。 */
@@ -120,7 +124,10 @@ object ReviewReminderScheduler {
                 NotificationService.cancelReviewReminder(appContext)
             }
         } catch (e: Exception) {
-        } finally {
+            FlowLog.w("ReviewReminderScheduler", "swallowed exception", e)
+        }
+
+finally {
             reschedule(appContext)
         }
     }
@@ -144,7 +151,9 @@ class ReviewReminderReceiver : BroadcastReceiver() {
                 try {
                     pendingResult.finish()
                 } catch (e: Exception) {
+                    FlowLog.w("ReviewReminderScheduler", "swallowed exception", e)
                 }
+
             }
         }
     }
@@ -162,7 +171,9 @@ class ReviewReminderBootReceiver : BroadcastReceiver() {
                 try {
                     pendingResult.finish()
                 } catch (e: Exception) {
+                    FlowLog.w("ReviewReminderScheduler", "swallowed exception", e)
                 }
+
             }
         }
     }

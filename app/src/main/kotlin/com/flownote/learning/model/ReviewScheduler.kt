@@ -10,13 +10,13 @@ import kotlin.math.ceil
 import kotlin.math.roundToLong
 
 data class ReviewSchedule(
-    var cardId: String = "",
-    var repetitions: Int = 0,
-    var intervalDays: Int = 0,
-    var ease: Double = 2.5,
-    var dueAt: Long = 0,
-    var lastReviewedAt: Long = 0,
-    var lapses: Int = 0
+    val cardId: String = "",
+    val repetitions: Int = 0,
+    val intervalDays: Int = 0,
+    val ease: Double = 2.5,
+    val dueAt: Long = 0,
+    val lastReviewedAt: Long = 0,
+    val lapses: Int = 0
 )
 
 object ReviewScheduler {
@@ -48,7 +48,7 @@ object ReviewScheduler {
             val ease = o.double("ease", 2.5).coerceIn(1.3, 2.8)
             val rawInterval = o.int("intervalDays", 0)
             val rawDueAt = o.long("dueAt", 0)
-            // 兼容旧版本遗留的超长排期：间隔限制在 365 天内，到期时间不超过 now + 365 天。
+            // 防御异常排期：间隔限制在 365 天内，到期时间不超过 now + 365 天。
             val dueAt = if (rawDueAt > maxDueAt) maxDueAt else rawDueAt
             map[key] = ReviewSchedule(
                 cardId = o.string("cardId", key),

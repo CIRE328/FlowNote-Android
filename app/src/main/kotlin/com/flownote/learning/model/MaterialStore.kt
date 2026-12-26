@@ -1,10 +1,13 @@
 package com.flownote.learning.model
 
 import com.flownote.learning.R
-import kotlinx.coroutines.Dispatchers
+import com.flownote.learning.data.MaterialCategoryEntity
+import com.flownote.learning.data.MaterialDao
+import com.flownote.learning.data.MaterialEntity
+import com.flownote.learning.data.Storage
+import com.flownote.learning.data.StorageBackend
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
@@ -40,23 +43,23 @@ object MaterialOrigin {
 }
 
 data class MaterialItem(
-    var id: String = "",
-    var title: String = "",
-    var content: String = "",
-    var course: String = "",
-    var scene: String = "",
-    var lang: String = MaterialLang.ZH,
-    var origin: String = MaterialOrigin.PASTE,
-    var category: String = "",
-    var summary: String = "",
-    var mediaUri: String = "",
-    var createdAt: Long = 0,
+    val id: String = "",
+    val title: String = "",
+    val content: String = "",
+    val course: String = "",
+    val scene: String = "",
+    val lang: String = MaterialLang.ZH,
+    val origin: String = MaterialOrigin.PASTE,
+    val category: String = "",
+    val summary: String = "",
+    val mediaUri: String = "",
+    val createdAt: Long = 0,
     /** 非空表示这条资料是已入库笔记的自动镜像，不计入“上传资料”统计。 */
-    var mirrorNoteId: String = "",
+    val mirrorNoteId: String = "",
     /** 从文件导入时保留的原始文件沙箱地址（file://...），用于正文下方展示与系统方式打开。 */
-    var fileUri: String = "",
+    val fileUri: String = "",
     /** 原始文件名，仅用于展示。 */
-    var fileName: String = ""
+    val fileName: String = ""
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         put("id", id)
@@ -95,10 +98,19 @@ data class MaterialItem(
     }
 }
 
+/**
+ * 系统内置分类名：存储层统一使用规范名（与界面语言无关），展示时经
+ * [com.flownote.learning.ui.MaterialPanel] 的 categoryDisplay 映射为本地化文案。
+ */
+object MaterialBuiltinCategory {
+    const val UNCATEGORIZED = "未分类"
+    const val OTHER = "其他资料"
+}
+
 data class MaterialCategory(
-    var name: String = "",
-    var itemIds: MutableList<String> = ArrayList(),
-    var reason: String = ""
+    val name: String = "",
+    val itemIds: List<String> = emptyList(),
+    val reason: String = ""
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         put("name", name)
@@ -109,7 +121,7 @@ data class MaterialCategory(
     companion object {
         fun fromJson(o: JsonObject): MaterialCategory = MaterialCategory(
             o.string("name"),
-            o.array("itemIds")?.strings().orEmpty().toMutableList(),
+            o.array("itemIds")?.strings().orEmpty(),
             o.string("reason")
         )
     }
@@ -118,84 +130,68 @@ data class MaterialCategory(
 data class MaterialBackup(val item: MaterialItem?, val categories: List<MaterialCategory>)
 
 data class OrganizeResult(
-    var ok: Boolean = false,
-    var categories: MutableList<MaterialCategory> = ArrayList(),
-    var webUsed: Boolean = false,
-    var webSources: MutableList<String> = ArrayList(),
-    var foreignNotes: MutableList<String> = ArrayList(),
-    var summaries: MutableList<String> = ArrayList(),
-    var duplicateHints: MutableList<String> = ArrayList(),
-    var source: String = "",
-    var degraded: Boolean = false,
-    var citation: String = "",
-    var usedDimensions: List<String> = emptyList(),
-    var error: String = "",
-    var cancelled: Boolean = false
+    val ok: Boolean = false,
+    val categories: List<MaterialCategory> = emptyList(),
+    val webUsed: Boolean = false,
+    val webSources: List<String> = emptyList(),
+    val foreignNotes: List<String> = emptyList(),
+    val summaries: List<String> = emptyList(),
+    val duplicateHints: List<String> = emptyList(),
+    val source: String = "",
+    val degraded: Boolean = false,
+    val citation: String = "",
+    val usedDimensions: List<String> = emptyList(),
+    val error: String = "",
+    val cancelled: Boolean = false
 )
 
 fun emptyOrganizeResult(): OrganizeResult = OrganizeResult()
 
 data class MaterialStats(
-    var total: Int = 0,
-    var zh: Int = 0,
-    var en: Int = 0,
-    var other: Int = 0,
-    var inClass: Int = 0,
-    var afterClass: Int = 0,
-    var categorized: Int = 0,
-    var topCategories: MutableList<String> = ArrayList()
+    val total: Int = 0,
+    val zh: Int = 0,
+    val en: Int = 0,
+    val other: Int = 0,
+    val inClass: Int = 0,
+    val afterClass: Int = 0,
+    val categorized: Int = 0,
+    val topCategories: List<String> = emptyList()
 )
 
+/**
+ * 资料库：资料条目与分类按行存入 Room。
+ * 条目写入只落变化的行；分类数量很少，整体替换。写入成功后递增版本号，版本号写入失败时回滚。
+ */
 object MaterialStore {
-    private const val KEY_ITEMS = "flownote_materials_json"
-    private const val KEY_CATEGORIES = "flownote_material_cats_json"
+    private const val TAG = "MaterialStore"
     private const val KEY_VERSION = "flownote_materials_version"
     private val mutex = Mutex()
 
     suspend fun all(): List<MaterialItem> {
-        val json = SettingsStore.getString(KEY_ITEMS, "")
-        if (json.isEmpty()) return emptyList()
-        return withContext(Dispatchers.IO) {
-            val arr = parseJsonArray(json)
-            if (arr == null) {
-                SettingsStore.putString("flownote_materials_corrupt", json)
-                emptyList()
-            } else {
-                arr.objects().map { o ->
-                    val item = MaterialItem.fromJson(o)
-                    // 旧版本镜像到资料库的标题可能带 mm:ss 计时，读取时清理掉（新格式创建时间会自动保留）
-                    item.title = sanitizeMaterialTitle(item.title)
-                    item
-                }
-            }
+        val backend = Storage.backend() ?: return emptyList()
+        return try {
+            backend.materialDao.allItems().map { it.toItem() }
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取资料库失败", e)
+            emptyList()
         }
     }
 
-    private fun itemsToJson(list: List<MaterialItem>): String = buildJsonArray {
-        for (m in list) add(m.toJson())
-    }.toString()
-
-    private suspend fun itemsJsonString(): String = SettingsStore.getString(KEY_ITEMS, "")
-
-    private suspend fun categoriesJsonString(): String = SettingsStore.getString(KEY_CATEGORIES, "")
-
-    private suspend fun addUnlocked(item: MaterialItem): Boolean {
-        val prevJson = itemsJsonString()
-        val list = all().toMutableList()
-        list.add(item)
-        val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(list))
-        if (!itemsOk) return false
-        if (!bumpVersion()) {
-            SettingsStore.putString(KEY_ITEMS, prevJson)
-            return false
+    suspend fun categories(): List<MaterialCategory> {
+        val backend = Storage.backend() ?: return emptyList()
+        return try {
+            backend.materialDao.allCategories().map { it.toCategory() }
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取资料分类失败", e)
+            emptyList()
         }
-        return true
     }
 
-    suspend fun add(item: MaterialItem): Boolean {
-        var ok = false
-        mutex.withLock { ok = addUnlocked(item) }
-        return ok
+    suspend fun add(item: MaterialItem): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prev = readItems(backend) ?: return@withLock false
+        val next = prev + item.toEntity(prev.size)
+        return@withLock commit(backend, prev, next, null, null)
     }
 
     /** 由笔记文本粗略判断语种，用于镜像资料的语种统计。 */
@@ -216,10 +212,10 @@ object MaterialStore {
         }
     }
 
-    suspend fun ensureFromNote(note: NoteItem, course: String, scene: String, sessionCreatedAt: Long = 0L): Boolean {
-        var ok = false
+    suspend fun ensureFromNote(note: NoteItem, course: String, scene: String, sessionCreatedAt: Long = 0L): Boolean =
         mutex.withLock {
-            // 旧数据 createdAt=0 且未提供会话创建时间时，不能把相对偏移 timestamp 当成 1970 年写入。
+            val backend = Storage.backend() ?: return@withLock false
+            // createdAt=0 且未提供会话创建时间时，不能用相对偏移 timestamp 冒充 1970 年。
             val createdTs = when {
                 note.createdAt > 0 -> note.createdAt
                 sessionCreatedAt > 0 -> sessionCreatedAt + note.timestamp
@@ -227,52 +223,40 @@ object MaterialStore {
             }.takeIf { it > 0 } ?: System.currentTimeMillis()
             val normScene = if (scene == StudyScene.AFTER_CLASS) StudyScene.AFTER_CLASS else StudyScene.IN_CLASS
             val lang = detectLang(note.text)
-            val list = all().toMutableList()
-            val idx = list.indexOfFirst { it.id == note.id }
-            if (idx >= 0) {
-                val m = list[idx]
-                val updated = m.copy(
+            val prev = readItems(backend) ?: return@withLock false
+            val existing = prev.firstOrNull { it.id == note.id }
+            if (existing != null) {
+                val current = existing.toItem()
+                val updated = current.copy(
                     content = note.text,
                     course = course.trim(),
                     scene = normScene,
                     lang = lang,
-                    mediaUri = if (note.mediaType == MediaType.IMAGE && note.mediaUri.isNotEmpty()) note.mediaUri else m.mediaUri,
+                    mediaUri = if (note.mediaType == MediaType.IMAGE && note.mediaUri.isNotEmpty()) note.mediaUri else current.mediaUri,
                     createdAt = createdTs,
                     mirrorNoteId = note.id
                 )
-                if (updated != m) {
-                    val prevJson = itemsJsonString()
-                    list[idx] = updated
-                    val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(list))
-                    ok = if (!itemsOk) false else if (bumpVersion()) true else {
-                        SettingsStore.putString(KEY_ITEMS, prevJson)
-                        false
-                    }
-                } else {
-                    ok = true
-                }
-                return@withLock
+                if (updated == current) return@withLock true
+                val next = prev.map { if (it.id == note.id) updated.toEntity(existing.sortOrder) else it }
+                return@withLock commit(backend, prev, next, null, null)
             }
             val hasImage = note.mediaType == MediaType.IMAGE && note.mediaUri.isNotEmpty()
-            ok = addUnlocked(
-                MaterialItem(
-                    id = note.id,
-                    title = note.sourceLabel() + " · " + formatDateTime(createdTs),
-                    content = note.text,
-                    course = course.trim(),
-                    scene = normScene,
-                    lang = lang,
-                    origin = originForNoteSource(note.source),
-                    category = "",
-                    summary = "",
-                    mediaUri = if (hasImage) note.mediaUri else "",
-                    createdAt = createdTs,
-                    mirrorNoteId = note.id
-                )
+            val created = MaterialItem(
+                id = note.id,
+                title = note.sourceLabel() + " · " + formatDateTime(createdTs),
+                content = note.text,
+                course = course.trim(),
+                scene = normScene,
+                lang = lang,
+                origin = originForNoteSource(note.source),
+                category = "",
+                summary = "",
+                mediaUri = if (hasImage) note.mediaUri else "",
+                createdAt = createdTs,
+                mirrorNoteId = note.id
             )
+            return@withLock commit(backend, prev, prev + created.toEntity(prev.size), null, null)
         }
-        return ok
-    }
 
     private fun originForNoteSource(source: NoteSource): String = when (source) {
         NoteSource.OCR -> MaterialOrigin.OCR
@@ -282,193 +266,146 @@ object MaterialStore {
         else -> MaterialOrigin.PASTE
     }
 
-    suspend fun update(item: MaterialItem): Boolean {
-        var ok = false
-        mutex.withLock {
-            val prevJson = itemsJsonString()
-            val list = all()
-            if (list.none { it.id == item.id }) return@withLock
-            val next = list.map { if (it.id == item.id) item else it }
-            val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(next))
-            ok = if (!itemsOk) false else if (bumpVersion()) true else {
-                SettingsStore.putString(KEY_ITEMS, prevJson)
-                false
-            }
-        }
-        return ok
+    suspend fun update(item: MaterialItem): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prev = readItems(backend) ?: return@withLock false
+        val existing = prev.firstOrNull { it.id == item.id } ?: return@withLock false
+        val next = prev.map { if (it.id == item.id) item.toEntity(existing.sortOrder) else it }
+        return@withLock commit(backend, prev, next, null, null)
     }
 
     suspend fun applyCategories(categories: List<MaterialCategory>): Boolean {
         if (categories.isEmpty()) return false
-        var ok = false
-        mutex.withLock {
-            val prevItems = itemsJsonString()
-            val prevCats = categoriesJsonString()
-            val list = all()
-            val next = list.map { m ->
+        return mutex.withLock {
+            val backend = Storage.backend() ?: return@withLock false
+            val prevItems = readItems(backend) ?: return@withLock false
+            val prevCats = readCategories(backend) ?: return@withLock false
+            val nextItems = prevItems.map { row ->
+                val m = row.toItem()
                 var cat = ""
                 for (c in categories) {
                     if (c.itemIds.contains(m.id)) cat = c.name
                 }
-                m.copy(category = cat)
+                m.copy(category = cat).toEntity(row.sortOrder)
             }
-            val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(next))
-            if (!itemsOk) return@withLock
-            val catsOk = SettingsStore.putString(KEY_CATEGORIES, categoriesToJson(categories))
-            if (!catsOk) {
-                SettingsStore.putString(KEY_ITEMS, prevItems)
-                return@withLock
-            }
-            if (!bumpVersion()) {
-                SettingsStore.putString(KEY_ITEMS, prevItems)
-                SettingsStore.putString(KEY_CATEGORIES, prevCats)
-                return@withLock
-            }
-            ok = true
+            val nextCats = categories.mapIndexed { index, c -> c.toEntity(index) }
+            return@withLock commit(backend, prevItems, nextItems, prevCats, nextCats)
         }
-        return ok
     }
-
-    suspend fun categories(): List<MaterialCategory> {
-        val json = SettingsStore.getString(KEY_CATEGORIES, "")
-        if (json.isEmpty()) return emptyList()
-        val arr = parseJsonArray(json) ?: return emptyList()
-        return arr.objects().map { MaterialCategory.fromJson(it) }
-    }
-
-    private fun categoriesToJson(list: List<MaterialCategory>): String = buildJsonArray {
-        for (c in list) add(c.toJson())
-    }.toString()
 
     suspend fun snapshot(id: String): MaterialBackup {
         val item = all().firstOrNull { it.id == id }
         return MaterialBackup(item, categories())
     }
 
-    suspend fun restoreSnapshot(id: String, backup: MaterialBackup): Boolean {
-        var ok = false
-        mutex.withLock {
-            val prevItems = itemsJsonString()
-            val prevCats = categoriesJsonString()
-            val list = all()
-            val next = ArrayList<MaterialItem>()
-            var existing = false
-            for (m in list) {
-                if (m.id == id) {
-                    existing = true
-                    if (backup.item != null) next.add(backup.item)
-                } else next.add(m)
+    suspend fun restoreSnapshot(id: String, backup: MaterialBackup): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prevItems = readItems(backend) ?: return@withLock false
+        val prevCats = readCategories(backend) ?: return@withLock false
+        val nextItems = ArrayList<MaterialEntity>(prevItems.size)
+        var existing = false
+        for (row in prevItems) {
+            if (row.id == id) {
+                existing = true
+                if (backup.item != null) nextItems.add(backup.item.toEntity(row.sortOrder))
+            } else {
+                nextItems.add(row)
             }
-            if (!existing && backup.item != null) next.add(backup.item)
-            val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(next))
-            if (!itemsOk) return@withLock
-            val catsOk = SettingsStore.putString(KEY_CATEGORIES, categoriesToJson(backup.categories))
-            if (!catsOk) {
-                SettingsStore.putString(KEY_ITEMS, prevItems)
-                return@withLock
-            }
-            if (!bumpVersion()) {
-                SettingsStore.putString(KEY_ITEMS, prevItems)
-                SettingsStore.putString(KEY_CATEGORIES, prevCats)
-                return@withLock
-            }
-            ok = true
         }
-        return ok
+        if (!existing && backup.item != null) nextItems.add(backup.item.toEntity(prevItems.size))
+        val nextCats = backup.categories.mapIndexed { index, c -> c.toEntity(index) }
+        return@withLock commit(backend, prevItems, nextItems, prevCats, nextCats)
     }
 
     suspend fun remove(id: String): Boolean = removeMany(listOf(id))
 
     suspend fun removeMany(ids: List<String>): Boolean {
         if (ids.isEmpty()) return true
-        var ok = false
-        mutex.withLock {
-            val prevItems = itemsJsonString()
-            val prevCats = categoriesJsonString()
-            val list = all()
-            val next = list.filter { !ids.contains(it.id) }
-            val itemsOk = SettingsStore.putString(KEY_ITEMS, itemsToJson(next))
-            if (!itemsOk) return@withLock
-            var catsOk = true
+        return mutex.withLock {
+            val backend = Storage.backend() ?: return@withLock false
+            val prevItems = readItems(backend) ?: return@withLock false
+            val prevCats = readCategories(backend) ?: return@withLock false
+            val nextItems = prevItems.filter { !ids.contains(it.id) }
+            var nextCats = prevCats
             var catsChanged = false
-            val cats = categories()
-            if (cats.isNotEmpty()) {
-                val nextCats = ArrayList<MaterialCategory>()
-                var changed = false
-                for (c in cats) {
-                    val keepIds = c.itemIds.filter { !ids.contains(it) }.toMutableList()
-                    if (keepIds.size != c.itemIds.size) changed = true
+            if (prevCats.isNotEmpty()) {
+                val kept = ArrayList<MaterialCategoryEntity>(prevCats.size)
+                for (row in prevCats) {
+                    val c = row.toCategory()
+                    val keepIds = c.itemIds.filter { !ids.contains(it) }
+                    if (keepIds.size != c.itemIds.size) catsChanged = true
                     if (keepIds.isNotEmpty()) {
-                        nextCats.add(MaterialCategory(c.name, keepIds, c.reason))
+                        kept.add(c.copy(itemIds = keepIds).toEntity(row.sortOrder))
                     } else {
-                        changed = true
+                        catsChanged = true
                     }
                 }
-                if (changed) {
-                    catsOk = SettingsStore.putString(KEY_CATEGORIES, categoriesToJson(nextCats))
-                    catsChanged = true
-                }
+                if (catsChanged) nextCats = kept
             }
-            if (!catsOk) {
-                SettingsStore.putString(KEY_ITEMS, prevItems)
-                return@withLock
-            }
-            if (!bumpVersion()) {
-                SettingsStore.putString(KEY_ITEMS, prevItems)
-                if (catsChanged) SettingsStore.putString(KEY_CATEGORIES, prevCats)
-                return@withLock
-            }
-            ok = true
+            return@withLock commit(
+                backend,
+                prevItems,
+                nextItems,
+                if (catsChanged) prevCats else null,
+                if (catsChanged) nextCats else null
+            )
         }
-        return ok
     }
 
-    suspend fun clear(): Boolean {
-        var ok = false
-        mutex.withLock {
-            val prevItems = itemsJsonString()
-            val prevCats = categoriesJsonString()
-            val itemsOk = SettingsStore.putString(KEY_ITEMS, "")
-            val catsOk = SettingsStore.putString(KEY_CATEGORIES, "")
-            if (!itemsOk || !catsOk) {
-                if (itemsOk) SettingsStore.putString(KEY_ITEMS, prevItems)
-                if (catsOk) SettingsStore.putString(KEY_CATEGORIES, prevCats)
-                return@withLock
-            }
-            if (!bumpVersion()) {
-                SettingsStore.putString(KEY_ITEMS, prevItems)
-                SettingsStore.putString(KEY_CATEGORIES, prevCats)
-                return@withLock
-            }
-            ok = true
-        }
-        return ok
+    suspend fun clear(): Boolean = mutex.withLock {
+        val backend = Storage.backend() ?: return@withLock false
+        val prevItems = readItems(backend) ?: return@withLock false
+        val prevCats = readCategories(backend) ?: return@withLock false
+        if (prevItems.isEmpty() && prevCats.isEmpty()) return@withLock true
+        return@withLock commit(backend, prevItems, emptyList(), prevCats, emptyList())
     }
+
+    /** 整体替换资料条目与分类（数据重置与回滚用）。 */
+    internal suspend fun replaceAll(items: List<MaterialItem>, categories: List<MaterialCategory>): Boolean =
+        mutex.withLock {
+            val backend = Storage.backend() ?: return@withLock false
+            val prevItems = readItems(backend) ?: return@withLock false
+            val prevCats = readCategories(backend) ?: return@withLock false
+            val nextItems = items.mapIndexed { index, item -> item.toEntity(index) }
+            val nextCats = categories.mapIndexed { index, c -> c.toEntity(index) }
+            return@withLock commit(backend, prevItems, nextItems, prevCats, nextCats)
+        }
 
     /** 用户自己添加/导入的资料（不含已确认笔记的自动镜像）。 */
     suspend fun uploaded(): List<MaterialItem> = all().filter { it.mirrorNoteId.isEmpty() }
 
     suspend fun stats(): MaterialStats {
         val list = uploaded()
-        val result = MaterialStats(total = list.size)
+        var zh = 0
+        var en = 0
+        var other = 0
+        var inClass = 0
+        var afterClass = 0
+        var categorized = 0
         val catCount = LinkedHashMap<String, Int>()
         for (m in list) {
             when (m.lang) {
-                MaterialLang.EN -> result.en++
-                MaterialLang.OTHER -> result.other++
-                else -> result.zh++
+                MaterialLang.EN -> en++
+                MaterialLang.OTHER -> other++
+                else -> zh++
             }
-            if (m.scene == StudyScene.AFTER_CLASS) result.afterClass++ else result.inClass++
+            if (m.scene == StudyScene.AFTER_CLASS) afterClass++ else inClass++
             if (m.category.isNotEmpty()) {
-                result.categorized++
+                categorized++
                 catCount[m.category] = (catCount[m.category] ?: 0) + 1
             }
         }
-        val sorted = catCount.entries.sortedByDescending { it.value }
-        for (e in sorted) {
-            if (result.topCategories.size < 6) result.topCategories.add(e.key)
-        }
-        return result
+        val topCategories = catCount.entries.sortedByDescending { it.value }.take(6).map { it.key }
+        return MaterialStats(
+            total = list.size,
+            zh = zh,
+            en = en,
+            other = other,
+            inClass = inClass,
+            afterClass = afterClass,
+            categorized = categorized,
+            topCategories = topCategories
+        )
     }
 
     suspend fun version(): Int {
@@ -480,4 +417,113 @@ object MaterialStore {
         val v = version()
         return SettingsStore.putString(KEY_VERSION, (v + 1).toString())
     }
+
+    private suspend fun readItems(backend: StorageBackend): List<MaterialEntity>? = try {
+        backend.materialDao.allItems()
+    } catch (e: Exception) {
+        FlowLog.e(TAG, "读取资料库失败", e)
+        null
+    }
+
+    private suspend fun readCategories(backend: StorageBackend): List<MaterialCategoryEntity>? = try {
+        backend.materialDao.allCategories()
+    } catch (e: Exception) {
+        FlowLog.e(TAG, "读取资料分类失败", e)
+        null
+    }
+
+    /**
+     * 在事务内写入条目差异（可选整体替换分类）并递增版本号；
+     * 版本号写入失败时回滚到写入前的内容并返回 false。
+     */
+    private suspend fun commit(
+        backend: StorageBackend,
+        prevItems: List<MaterialEntity>,
+        nextItems: List<MaterialEntity>,
+        prevCats: List<MaterialCategoryEntity>?,
+        nextCats: List<MaterialCategoryEntity>?
+    ): Boolean {
+        val dao = backend.materialDao
+        val written = try {
+            backend.transaction { applyDiff(dao, prevItems, nextItems, nextCats) }
+            true
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "写入资料库失败", e)
+            false
+        }
+        if (!written) return false
+        if (bumpVersion()) return true
+        try {
+            backend.transaction { applyDiff(dao, nextItems, prevItems, prevCats) }
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "回滚资料库失败", e)
+        }
+        return false
+    }
+
+    private suspend fun applyDiff(
+        dao: MaterialDao,
+        from: List<MaterialEntity>,
+        to: List<MaterialEntity>,
+        categories: List<MaterialCategoryEntity>?
+    ) {
+        val fromById = from.associateBy { it.id }
+        val toIds = to.map { it.id }.toSet()
+        val removed = from.filter { it.id !in toIds }.map { it.id }
+        if (removed.isNotEmpty()) dao.deleteItems(removed)
+        val changed = to.filter { fromById[it.id] != it }
+        if (changed.isNotEmpty()) dao.upsertItems(changed)
+        if (categories != null) {
+            dao.clearCategories()
+            if (categories.isNotEmpty()) dao.insertCategories(categories)
+        }
+    }
+
+    private fun MaterialItem.toEntity(sortOrder: Int): MaterialEntity = MaterialEntity(
+        id = id,
+        title = title,
+        content = content,
+        course = course,
+        scene = scene,
+        lang = lang,
+        origin = origin,
+        category = category,
+        summary = summary,
+        mediaUri = mediaUri,
+        createdAt = createdAt,
+        mirrorNoteId = mirrorNoteId,
+        fileUri = fileUri,
+        fileName = fileName,
+        sortOrder = sortOrder
+    )
+
+    private fun MaterialEntity.toItem(): MaterialItem = MaterialItem(
+        id = id,
+        title = title,
+        content = content,
+        course = course,
+        scene = scene,
+        lang = lang,
+        origin = origin,
+        category = category,
+        summary = summary,
+        mediaUri = mediaUri,
+        createdAt = createdAt,
+        mirrorNoteId = mirrorNoteId,
+        fileUri = fileUri,
+        fileName = fileName
+    )
+
+    private fun MaterialCategory.toEntity(sortOrder: Int): MaterialCategoryEntity = MaterialCategoryEntity(
+        name = name,
+        itemIds = buildJsonArray { for (id in itemIds) add(id) }.toString(),
+        reason = reason,
+        sortOrder = sortOrder
+    )
+
+    private fun MaterialCategoryEntity.toCategory(): MaterialCategory = MaterialCategory(
+        name = name,
+        itemIds = parseJsonArray(itemIds)?.strings().orEmpty(),
+        reason = reason
+    )
 }

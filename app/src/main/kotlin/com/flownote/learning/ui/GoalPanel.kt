@@ -74,7 +74,6 @@ fun GoalPanelContent() {
     val vm: FlowNoteViewModel = viewModel()
     val sessions by vm.sessions.collectAsState()
     val activeId by vm.activeId.collectAsState()
-    val rev by vm.rev.collectAsState()
     val dataRev by vm.dataRev.collectAsState()
 
     var goalItems by remember { mutableStateOf<List<StudyGoal>>(emptyList()) }
@@ -129,12 +128,12 @@ fun GoalPanelContent() {
         }
         val rawMinutes = goalMinutes.trim()
         if (!Regex("^\\d+$").matches(rawMinutes)) {
-            toast(t(R.string.goal_minutes_per_period_must_be_an_integer_be))
+            toast(t(R.string.goal_minutes_per_period_must_be_an_integer))
             return
         }
         val minutes = rawMinutes.toIntOrNull()
         if (minutes == null || minutes < 10 || minutes > 2000) {
-            toast(t(R.string.goal_minutes_per_period_must_be_an_integer_be))
+            toast(t(R.string.goal_minutes_per_period_must_be_an_integer))
             return
         }
         adding = true
@@ -241,10 +240,10 @@ fun GoalPanelContent() {
                     val dailyPlans = plan?.dailyPlans.orEmpty()
                     if (plan != null && dailyPlans.isNotEmpty()) {
                         if (calendarAllowed) {
-                            val sync = CalendarSyncService.addDailyPlans(context.applicationContext, goal.title, dailyPlans)
+                            val sync = CalendarSyncService.addDailyPlans(context.applicationContext, goal.title, dailyPlans, plan.id)
                             applyCalendarResult(plan.id, sync)
                         } else if (!calendarSkipped) {
-                            val denied = t(R.string.goal_calendar_permission_not_granted_plan_gen)
+                            val denied = t(R.string.goal_calendar_permission_not_granted_plan)
                             calendarStatusByPlan = calendarStatusByPlan + (plan.id to denied)
                             toast(denied)
                         }
@@ -252,8 +251,7 @@ fun GoalPanelContent() {
                 }
             } catch (e: Exception) {
                 if (seq != goalSeq[0]) return@launch
-                val failed = emptyPlanResult()
-                failed.error = t(R.string.goal_generation_failed_please_retry)
+                val failed = emptyPlanResult().copy(error = t(R.string.goal_generation_failed_please_retry))
                 goalResult = failed
             } finally {
                 if (seq == goalSeq[0]) goalBusyId = ""
@@ -279,7 +277,8 @@ fun GoalPanelContent() {
                 val sync = CalendarSyncService.addDailyPlans(
                     context.applicationContext,
                     goal.title.ifEmpty { plan.goalTitle },
-                    dailyPlans
+                    dailyPlans,
+                    plan.id
                 )
                 applyCalendarResult(plan.id, sync)
             } catch (e: Exception) {
@@ -335,7 +334,7 @@ fun GoalPanelContent() {
         return fmt.format(Date(plan.startMillis)) + "–" + fmt.format(Date(plan.endMillis))
     }
 
-    LaunchedEffect(rev, dataRev) { loadGoals() }
+    LaunchedEffect(sessions, dataRev) { loadGoals() }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -361,7 +360,7 @@ fun GoalPanelContent() {
                 fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
         ) {
             CardBox(modifier = Modifier.padding(bottom = 12.dp)) {
-                FlowTextField(goalTitle, { goalTitle = it }, placeholder = t(R.string.goal_goal_e_g_master_the_application_of_defin), minHeight = 40.dp, fontSize = 12)
+                FlowTextField(goalTitle, { goalTitle = it }, placeholder = t(R.string.goal_goal_e_g_master_the_application_of), minHeight = 40.dp, fontSize = 12)
                 Spacer(Modifier.height(6.dp))
                 FlowTextField(goalCourse, { goalCourse = it }, placeholder = t(R.string.goal_subject_leave_blank_for_current_session), minHeight = 40.dp, fontSize = 12)
                 Text(t(R.string.goal_cycle), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
@@ -543,7 +542,7 @@ fun GoalPanelContent() {
                             }
                         }
                         if (plans.isEmpty()) {
-                            Text(t(R.string.goal_no_plans_yet_tap_the_button_above_to_gen), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 6.dp))
+                            Text(t(R.string.goal_no_plans_yet_tap_the_button_above_to), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 6.dp))
                         }
                     }
                 }
@@ -563,7 +562,7 @@ fun GoalPanelContent() {
     calendarConfirmGoal?.let { target ->
         FlowDialog(
             title = t(R.string.goal_add_to_system_calendar),
-            message = t(R.string.goal_add_this_generated_plan_s_daily_schedule),
+            message = t(R.string.goal_add_this_generated_plan_s_daily),
             confirmText = t(R.string.goal_yes),
             onConfirm = {
                 calendarConfirmGoal = null

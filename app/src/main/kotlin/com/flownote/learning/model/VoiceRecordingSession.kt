@@ -113,7 +113,7 @@ class VoiceRecordingSession {
                 SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT
             )
             if (minBuf <= 0) {
-                lastError = t(R.string.voicerecording_recording_is_not_supported_on_this_devic)
+                lastError = t(R.string.voicerecording_recording_is_not_supported_on_this)
                 return false
             }
             val rec = AudioRecord(
@@ -158,7 +158,9 @@ class VoiceRecordingSession {
                     }
                 }
             } catch (ignored: Throwable) {
+                FlowLog.w("VoiceRecordingSession", "swallowed exception", ignored)
             }
+
         }.also { it.start() }
     }
 
@@ -168,7 +170,9 @@ class VoiceRecordingSession {
         try {
             recordThread?.join(600)
         } catch (ignored: Throwable) {
+            FlowLog.w("VoiceRecordingSession", "swallowed exception", ignored)
         }
+
         recordThread = null
         val rec = audioRecord
         audioRecord = null
@@ -176,11 +180,15 @@ class VoiceRecordingSession {
             try {
                 rec.stop()
             } catch (ignored: Throwable) {
+                FlowLog.w("VoiceRecordingSession", "swallowed exception", ignored)
             }
+
             try {
                 rec.release()
             } catch (ignored: Throwable) {
+                FlowLog.w("VoiceRecordingSession", "swallowed exception", ignored)
             }
+
         }
     }
 
@@ -216,13 +224,17 @@ class VoiceRecordingSession {
         try {
             finalizeWavHeader(bytes)
         } catch (ignored: Throwable) {
+            FlowLog.w("VoiceRecordingSession", "swallowed exception", ignored)
         }
+
         try {
             synchronized(lock) {
                 raf?.close()
             }
         } catch (ignored: Throwable) {
+            FlowLog.w("VoiceRecordingSession", "swallowed exception", ignored)
         }
+
         raf = null
         file = null
         VoiceCaptureService.stop(context)
@@ -230,7 +242,9 @@ class VoiceRecordingSession {
             try {
                 target?.delete()
             } catch (ignored: Throwable) {
+                FlowLog.w("VoiceRecordingSession", "swallowed exception", ignored)
             }
+
             return null
         }
         val duration = max(0L, bytes * 1000L / BYTES_PER_SECOND)
@@ -246,12 +260,16 @@ class VoiceRecordingSession {
                 raf?.close()
             }
         } catch (ignored: Throwable) {
+            FlowLog.w("VoiceRecordingSession", "swallowed exception", ignored)
         }
+
         raf = null
         try {
             file?.delete()
         } catch (ignored: Throwable) {
+            FlowLog.w("VoiceRecordingSession", "swallowed exception", ignored)
         }
+
         file = null
         VoiceCaptureService.stop(context)
     }
@@ -300,12 +318,16 @@ class VoiceRecordingSession {
                 raf?.close()
             }
         } catch (ignored: Throwable) {
+            FlowLog.w("VoiceRecordingSession", "swallowed exception", ignored)
         }
+
         raf = null
         try {
             file?.delete()
         } catch (ignored: Throwable) {
+            FlowLog.w("VoiceRecordingSession", "swallowed exception", ignored)
         }
+
         file = null
     }
 }

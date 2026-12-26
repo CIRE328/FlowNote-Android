@@ -28,13 +28,13 @@ object SkillOrchestrator {
         options: SkillRunOptions? = null
     ): SkillRunResult {
         if (!config.enabled) {
-            return failed(t(R.string.cloudllm_cloud_llm_is_off_enable_it_in_llm_settin), true)
+            return failed(t(R.string.cloudllm_cloud_llm_is_off_enable_it_in_llm), true)
         }
         if (!LLMConfigService.isFeatureEnabled(config, LLM_FEATURE_PROFILE_QA)) {
             val reason = if (!LLMConfigService.ready(config)) {
-                t(R.string.skill_online_llm_is_not_configured_yet_complet)
+                t(R.string.skill_online_llm_is_not_configured_yet)
             } else {
-                t(R.string.skill_profile_q_a_and_skill_orchestration_are)
+                t(R.string.skill_profile_q_a_and_skill_orchestration)
             }
             return failed(reason, true)
         }
@@ -73,7 +73,7 @@ object SkillOrchestrator {
             if (result.toolCalls.isEmpty() || isLast) {
                 var answer = result.content
                 if (answer.isEmpty() && calledSkills.isNotEmpty()) {
-                    answer = t(R.string.skill_the_cloud_returned_no_text_summary_withi,
+                    answer = t(R.string.skill_the_cloud_returned_no_text_summary,
                         calledSkills.joinToString(t(R.string.edgeskill_k641e74))
                     )
                 }
@@ -102,7 +102,7 @@ object SkillOrchestrator {
                         messages.add(
                             LLMMessage(
                                 "tool",
-                                t(R.string.skill_the_user_declined_or_did_not_confirm_exe, call.name),
+                                t(R.string.skill_the_user_declined_or_did_not_confirm, call.name),
                                 toolCallId = call.id,
                                 name = call.name
                             )
@@ -126,7 +126,7 @@ object SkillOrchestrator {
                 messages.add(LLMMessage("tool", execContent, toolCallId = call.id, name = call.name))
             }
         }
-        return failed(t(R.string.skill_tool_calling_round_limit_exceeded_stoppe), degraded)
+        return failed(t(R.string.skill_tool_calling_round_limit_exceeded), degraded)
     }
 
     private fun toCall(toolCall: LLMToolCall): SkillCall = SkillCall(

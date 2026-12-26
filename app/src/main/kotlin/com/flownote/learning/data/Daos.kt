@@ -1,0 +1,135 @@
+package com.flownote.learning.data
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+
+@Dao
+interface SessionDao {
+    @Query("SELECT * FROM sessions ORDER BY sortOrder ASC, id ASC")
+    suspend fun allSessions(): List<SessionEntity>
+
+    @Query("SELECT * FROM notes ORDER BY sessionId ASC, sortOrder ASC")
+    suspend fun allNotes(): List<NoteEntity>
+
+    @Query("SELECT * FROM notes WHERE id = :noteId LIMIT 1")
+    suspend fun noteById(noteId: String): NoteEntity?
+
+    @Query("SELECT COUNT(*) FROM sessions")
+    suspend fun sessionCount(): Int
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSessions(list: List<SessionEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertNotes(list: List<NoteEntity>)
+
+    @Query("DELETE FROM sessions WHERE id IN (:ids)")
+    suspend fun deleteSessions(ids: List<String>)
+
+    @Query("DELETE FROM notes WHERE sessionId = :sessionId AND id = :noteId")
+    suspend fun deleteNote(sessionId: String, noteId: String)
+
+    @Query("DELETE FROM sessions")
+    suspend fun clearSessions()
+
+    @Query("DELETE FROM notes")
+    suspend fun clearNotes()
+}
+
+@Dao
+interface ConfirmedDao {
+    @Query("SELECT * FROM confirmed_notes ORDER BY sortOrder ASC, noteId ASC")
+    suspend fun all(): List<ConfirmedEntity>
+
+    @Query("SELECT * FROM confirmed_notes WHERE noteId = :noteId LIMIT 1")
+    suspend fun byId(noteId: String): ConfirmedEntity?
+
+    @Query("SELECT COUNT(*) FROM confirmed_notes")
+    suspend fun count(): Int
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(list: List<ConfirmedEntity>)
+
+    @Query("DELETE FROM confirmed_notes WHERE noteId IN (:ids)")
+    suspend fun deleteByIds(ids: List<String>)
+
+    @Query("DELETE FROM confirmed_notes")
+    suspend fun clear()
+}
+
+@Dao
+interface MaterialDao {
+    @Query("SELECT * FROM materials ORDER BY sortOrder ASC, id ASC")
+    suspend fun allItems(): List<MaterialEntity>
+
+    @Query("SELECT * FROM material_categories ORDER BY sortOrder ASC, rowId ASC")
+    suspend fun allCategories(): List<MaterialCategoryEntity>
+
+    @Query("SELECT COUNT(*) FROM materials")
+    suspend fun itemCount(): Int
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertItems(list: List<MaterialEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCategories(list: List<MaterialCategoryEntity>)
+
+    @Query("DELETE FROM materials WHERE id IN (:ids)")
+    suspend fun deleteItems(ids: List<String>)
+
+    @Query("DELETE FROM materials")
+    suspend fun clearItems()
+
+    @Query("DELETE FROM material_categories")
+    suspend fun clearCategories()
+}
+
+@Dao
+interface GoalDao {
+    @Query("SELECT * FROM goals ORDER BY sortOrder ASC, id ASC")
+    suspend fun allGoals(): List<GoalEntity>
+
+    @Query("SELECT * FROM plans ORDER BY sortOrder ASC, id ASC")
+    suspend fun allPlans(): List<PlanEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertGoals(list: List<GoalEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertPlans(list: List<PlanEntity>)
+
+    @Query("DELETE FROM goals WHERE id IN (:ids)")
+    suspend fun deleteGoals(ids: List<String>)
+
+    @Query("DELETE FROM plans WHERE id IN (:ids)")
+    suspend fun deletePlans(ids: List<String>)
+
+    @Query("DELETE FROM plans")
+    suspend fun clearPlans()
+}
+
+@Dao
+interface ReviewCardDao {
+    @Query("SELECT * FROM review_cards ORDER BY sortOrder ASC, id ASC")
+    suspend fun allCards(): List<ReviewCardEntity>
+
+    @Query("SELECT * FROM deleted_cards")
+    suspend fun allDeleted(): List<DeletedCardEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCards(list: List<ReviewCardEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertDeleted(list: List<DeletedCardEntity>)
+
+    @Query("DELETE FROM review_cards WHERE id IN (:ids)")
+    suspend fun deleteCards(ids: List<String>)
+
+    @Query("DELETE FROM review_cards")
+    suspend fun clearCards()
+
+    @Query("DELETE FROM deleted_cards")
+    suspend fun clearDeleted()
+}

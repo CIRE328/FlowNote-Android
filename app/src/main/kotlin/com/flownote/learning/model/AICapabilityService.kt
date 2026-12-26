@@ -93,13 +93,13 @@ object AICapabilityService {
     private suspend fun cloudFallback(imagePath: String): OcrResult {
         val config = LLMConfigService.load()
         if (!LLMConfigService.ready(config)) {
-            return OcrResult(false, "", t(R.string.aicapability_on_device_ocr_unavailable) + t(R.string.aicapability_this_device_does_not_support_on_device_t))
+            return OcrResult(false, "", t(R.string.aicapability_on_device_ocr_unavailable) + t(R.string.aicapability_this_device_does_not_support_on_device))
         }
         val result = CloudLLMService.recognizeImageWithCloud(imagePath, config)
         if (result.ok && result.content.isNotBlank()) {
             return OcrResult(true, result.content, t(R.string.aicapability_recognition_succeeded))
         }
-        val err = if (result.error.isNotEmpty()) result.error else t(R.string.aicapability_this_device_does_not_support_on_device_t)
+        val err = if (result.error.isNotEmpty()) result.error else t(R.string.aicapability_this_device_does_not_support_on_device)
         return OcrResult(false, "", t(R.string.aicapability_on_device_ocr_unavailable) + err)
     }
 
@@ -132,7 +132,7 @@ object AICapabilityService {
             tmp.delete()
             result
         } catch (e: Throwable) {
-            OcrResult(false, "", t(R.string.aicapability_on_device_ocr_unavailable) + t(R.string.aicapability_this_device_does_not_support_on_device_t))
+            OcrResult(false, "", t(R.string.aicapability_on_device_ocr_unavailable) + t(R.string.aicapability_this_device_does_not_support_on_device))
         }
     }
 }
@@ -230,14 +230,18 @@ class TtsReader {
             try {
                 result?.shutdown()
             } catch (ignored: Exception) {
+                FlowLog.w("AICapabilityService", "swallowed exception", ignored)
             }
+
             return null
         }
         if (result == null) {
             try {
                 tts?.shutdown()
             } catch (ignored: Exception) {
+                FlowLog.w("AICapabilityService", "swallowed exception", ignored)
             }
+
             return null
         }
         engine = result
@@ -269,7 +273,9 @@ class TtsReader {
             }
             lastLocale = desired
         } catch (e: Throwable) {
+            FlowLog.w("AICapabilityService", "swallowed exception", e)
         }
+
     }
 
     private fun resolvePending(state: String, message: String) {
@@ -330,7 +336,7 @@ class TtsReader {
         val tts = ensureEngine()
         if (token != sessionToken) return false
         if (tts == null) {
-            emit(TtsState.ERROR, t(R.string.aicapability_this_device_does_not_support_on_device_t_2))
+            emit(TtsState.ERROR, t(R.string.aicapability_this_device_does_not_support_on_device_2))
             return false
         }
         val chunks = splitChunks(text)
@@ -352,7 +358,7 @@ class TtsReader {
         val tts = ensureEngine()
         if (token != sessionToken) return false
         if (tts == null) {
-            emit(TtsState.ERROR, t(R.string.aicapability_this_device_does_not_support_on_device_t_2))
+            emit(TtsState.ERROR, t(R.string.aicapability_this_device_does_not_support_on_device_2))
             return false
         }
         val chunks = splitChunks(text)
@@ -378,7 +384,9 @@ class TtsReader {
         try {
             engine?.stop()
         } catch (e: Throwable) {
+            FlowLog.w("AICapabilityService", "swallowed exception", e)
         }
+
         if (wasSpeaking) emit(TtsState.STOPPED, "")
     }
 
@@ -390,7 +398,9 @@ class TtsReader {
         try {
             engine?.shutdown()
         } catch (ignored: Throwable) {
+            FlowLog.w("AICapabilityService", "swallowed exception", ignored)
         }
+
         engine = null
         engineReady = false
         scope.cancel()
@@ -493,7 +503,9 @@ class AudioFilePlayer {
             try {
                 p.release()
             } catch (ignored: Throwable) {
+                FlowLog.w("AICapabilityService", "swallowed exception", ignored)
             }
+
         }
     }
 
@@ -582,7 +594,7 @@ class AudioFilePlayer {
                 cb?.invoke("completed", "")
             }
             mp.setOnErrorListener { _, _, _ ->
-                if (gen == generation && player === mp) fail(t(R.string.aicapability_audio_playback_failed_the_file_may_have))
+                if (gen == generation && player === mp) fail(t(R.string.aicapability_audio_playback_failed_the_file_may))
                 true
             }
             mp.prepareAsync()

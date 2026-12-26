@@ -1,5 +1,6 @@
 package com.flownote.learning.ui
 
+import com.flownote.learning.model.FlowLog
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -92,7 +93,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
     val vm: FlowNoteViewModel = viewModel()
-    val rev by vm.rev.collectAsState()
+    val sessions by vm.sessions.collectAsState()
     val dataRev by vm.dataRev.collectAsState()
 
     var cards by remember { mutableStateOf<List<ReviewCard>>(emptyList()) }
@@ -133,12 +134,16 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                 try {
                     ReviewWidgetProvider.updateAll(appContext)
                 } catch (e: Exception) {
+                    FlowLog.w("ReviewScreen", "swallowed exception", e)
                 }
+
             }
             try {
                 ReviewReminderScheduler.reschedule(appContext)
             } catch (e: Exception) {
+                FlowLog.w("ReviewScreen", "swallowed exception", e)
             }
+
         }
     }
 
@@ -266,13 +271,14 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
         }
     }
 
-    LaunchedEffect(rev, dataRev) {
+    LaunchedEffect(sessions, dataRev) {
         try {
             refreshCards()
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
             // 异常数据兜底，避免进入复习页时因解析/生卡异常闪退。
+            FlowLog.w("ReviewScreen", "review data fallback", e)
         }
     }
 
@@ -287,7 +293,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
         val now = System.currentTimeMillis()
         val prevSchedule = scheduleOf(card)
         if (ReviewScheduler.isRecentlyReviewed(prevSchedule, now)) {
-            toast(t(R.string.review_this_card_was_rated_again_within_a_short))
+            toast(t(R.string.review_this_card_was_rated_again_within_a))
             return
         }
         if (masteryBusyIds.contains(card.id)) return
@@ -351,7 +357,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                             t(R.string.review_mistake_resolved_scheduled_next_review) + ReviewScheduler.dueText(next.dueAt, now)
                         level >= 3 -> t(R.string.review_mastered_scheduled_next_review) + ReviewScheduler.dueText(next.dueAt, now)
                         card.kind == CardKind.REVIEW ->
-                            t(R.string.review_needs_review_added_to_mistake_cards_sche) + ReviewScheduler.dueText(next.dueAt, now) + t(R.string.review_review_again)
+                            t(R.string.review_needs_review_added_to_mistake_cards) + ReviewScheduler.dueText(next.dueAt, now) + t(R.string.review_review_again)
                         else -> t(R.string.review_needs_review_scheduled) + ReviewScheduler.dueText(next.dueAt, now) + t(R.string.review_review_again)
                     }
                 )
@@ -381,7 +387,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
             val saved = SettingsStore.putString("review_push_enabled", if (isOn) "true" else "false")
             if (!saved) {
                 pushEnabled = !isOn
-                toast(t(R.string.apppanels_failed_to_save_settings_please_try_again))
+                toast(t(R.string.apppanels_failed_to_save_settings_please_try))
                 return@launch
             }
             try {
@@ -389,7 +395,9 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                     ReviewReminderScheduler.reschedule(appContext)
                 }
             } catch (e: Exception) {
+                FlowLog.w("ReviewScreen", "swallowed exception", e)
             }
+
         }
     }
 
@@ -410,11 +418,13 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                             ReviewReminderScheduler.recordManualSend(context.applicationContext)
                         }
                     } catch (e: Exception) {
+                        FlowLog.w("ReviewScreen", "swallowed exception", e)
                     }
+
                 }
                 toast(if (sent) t(R.string.review_review_reminder_sent) + pending + t(R.string.review_to_consolidate) else t(R.string.review_failed_to_send_notification))
             } catch (e: Exception) {
-                toast(t(R.string.review_failed_to_send_review_reminder_please_tr))
+                toast(t(R.string.review_failed_to_send_review_reminder_please))
             } finally {
                 reminderBusy = false
             }
@@ -428,7 +438,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
     fun sendReminder() {
         if (reminderBusy) return
         if (!pushEnabled) {
-            toast(t(R.string.review_review_reminders_are_off_turn_on_the_swi))
+            toast(t(R.string.review_review_reminders_are_off_turn_on_the))
             return
         }
         if (Build.VERSION.SDK_INT >= 33 &&
@@ -529,7 +539,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                                 vm.viewModelScope.launch {
                                     try {
                                         regenerateCards()
-                                        toast(t(R.string.review_regenerated_from_the_latest_verified_res))
+                                        toast(t(R.string.review_regenerated_from_the_latest_verified))
                                     } finally {
                                         regenerating = false
                                     }
@@ -595,7 +605,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                             modifier = Modifier.width(36.dp).height(36.dp)
                         )
                         Text(t(R.string.review_no_cards_due_today), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary, modifier = Modifier.padding(top = 8.dp))
-                        Text(t(R.string.review_turn_off_due_today_only_to_see_all_cards), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
+                        Text(t(R.string.review_turn_off_due_today_only_to_see_all), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp))
                     }
                 }
             }
@@ -609,7 +619,7 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
                             modifier = Modifier.width(42.dp).height(42.dp)
                         )
                         Text(t(R.string.review_no_review_cards), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary, modifier = Modifier.padding(top = 12.dp))
-                        Text(t(R.string.review_confirm_or_correct_at_least_one_note_fir), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 16.dp))
+                        Text(t(R.string.review_confirm_or_correct_at_least_one_note), style = MaterialTheme.typography.bodySmall, color = c.textHint, modifier = Modifier.padding(top = 4.dp, bottom = 16.dp))
                         FlowButton(
                             t(R.string.review_verify_on_notes_page), onGoNotes, modifier = Modifier.width(160.dp), height = 38.dp,
                             icon = Icons.AutoMirrored.Rounded.ArrowForward, iconSize = 15.dp
@@ -682,7 +692,7 @@ private fun ReviewCardItem(
                         card.answer, style = MaterialTheme.typography.bodySmall, color = c.textSecondary,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clip(MaterialTheme.shapes.small).background(c.bg).padding(8.dp)
                     )
-                    Text(t(R.string.components_source) + com.flownote.learning.model.sanitizeSourceRef(card.sourceRef), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 6.dp))
+                    Text(t(R.string.components_source) + card.sourceRef, style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 6.dp))
                     if (isWrong && card.errorReason.isNotEmpty()) {
                         Text(
                             t(R.string.review_reason_0_1_time_s_in_total, card.errorReason, card.wrongCount.toString()),

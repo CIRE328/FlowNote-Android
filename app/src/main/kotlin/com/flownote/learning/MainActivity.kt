@@ -1,5 +1,7 @@
 package com.flownote.learning
 
+import com.flownote.learning.model.FlowLog
+import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
@@ -9,6 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.flownote.learning.model.I18nService
 import com.flownote.learning.model.KEY_THEME_MODE
 import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.ThemeModeService
@@ -21,45 +24,43 @@ import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
 
     private val vm: FlowNoteViewModel by viewModels()
+    private var lastNightMode: Int = -1
+    private var lastLocales: String = ""
 
-    /**
-     * 桌面小组件点击「继续复习」要求跳转到采集页，而不是停留在复习页或上次所在页面。
-     * 兼容三种入口：新动作、上一版本动作，以及旧版小组件发出、不带 action 的显式 Intent。
-     * 消费后在 Intent 上打标记，避免 Activity 重建时重复触发跳转。
-     */
+    /** 桌面小组件点击「继续复习」时跳转到采集页；消费后在 Intent 上打标记，避免 Activity 重建时重复触发。 */
     private fun consumeCapturePageRequest(intent: Intent?) {
         if (intent == null) return
         if (intent.getBooleanExtra(EXTRA_CAPTURE_REQUEST_CONSUMED, false)) return
-        val categories = intent.categories
-        val isLauncher = categories != null && categories.contains(Intent.CATEGORY_LAUNCHER)
-        val action = intent.action
-        // 旧版小组件 PendingIntent 是不带 action 的显式 Intent（部分系统回调里 component/categories 也可能为空），
-        // 只要不是桌面启动器的 ACTION_MAIN + CATEGORY_LAUNCHER，就按小组件/应用内重启处理并跳采集页。
-        val fromWidget = action == ReviewWidgetProvider.ACTION_OPEN_CAPTURE_PAGE ||
-            action == ReviewWidgetProvider.ACTION_OPEN_CAPTURE_PAGE_LEGACY ||
-            (action == null && !isLauncher)
-        if (fromWidget) {
+        if (intent.action == ReviewWidgetProvider.ACTION_OPEN_CAPTURE_PAGE) {
             vm.requestCapturePage()
             intent.putExtra(EXTRA_CAPTURE_REQUEST_CONSUMED, true)
         }
+    }
+
+    /** Activity 自身的资源按进程内当前语言包装，切换语言时不重建 Activity，仅重组界面文案。 */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(I18nService.localizedContext(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         vm.attachActivity(this)
-        lifecycleScope.launch {
-            applyLaunchWindowBackground()
-            vm.init()
-            consumeCapturePageRequest(intent)
-            // 用新动作刷新已存在的桌面小组件 PendingIntent，旧版组件也能走到采集页逻辑
-            vm.refreshReviewWidget()
-            setContent {
-                FlowNoteTheme {
-                    MainScreen()
-                }
+        lastNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        lastLocales = resources.configuration.locales.toLanguageTags()
+        // 界面先行：立即挂载 Compose 内容，会话数据加载与小组件/接力包处理放到后台协程，
+        // 首帧不再等待存储读取完成。
+        lifecycleScope.launch { applyLaunchWindowBackground() }
+        setContent {
+            FlowNoteTheme {
+                MainScreen()
             }
-            // 先展示界面，再在后台解析外部分享/NFC 接力包并弹出确认框，避免冷启动主线程无界面阻塞。
+        }
+        consumeCapturePageRequest(intent)
+        lifecycleScope.launch {
+            vm.init()
+            vm.refreshReviewWidget()
+            // 界面已展示，再在后台解析外部分享/NFC 接力包并弹出确认框，避免冷启动无界面阻塞。
             vm.handleRelayIntent(intent, applicationContext)
         }
     }
@@ -75,13 +76,20 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // 壁纸/系统主题可能已变化，回到前台时同步刷新小组件配色
-        vm.refreshReviewWidget()
+        // 壁纸/系统主题可能已变化，回到前台时同步刷新小组件配色；
+        // 短时间内重复回前台（切通知栏、权限弹窗等）不重复做全量同步。
+        vm.refreshReviewWidget(WIDGET_REFRESH_MIN_INTERVAL_MS)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        vm.refreshReviewWidget()
+        // 只有影响配色/文案的配置真正变化（深浅色、语言）才刷新小组件，滑动分屏等不触发。
+        val night = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        val locales = newConfig.locales.toLanguageTags()
+        if (night == lastNightMode && locales == lastLocales) return
+        lastNightMode = night
+        lastLocales = locales
+        vm.refreshReviewWidget(WIDGET_REFRESH_MIN_INTERVAL_MS)
     }
 
     /** 在首帧前按已保存的深浅色模式设置窗口背景，减少手动深浅色与系统不一致时的启动闪色。 */
@@ -97,10 +105,14 @@ class MainActivity : AppCompatActivity() {
             }
             window.setBackgroundDrawable(ColorDrawable(if (dark) 0xFF141218.toInt() else 0xFFFEF7FF.toInt()))
         } catch (e: Exception) {
+            FlowLog.w("MainActivity", "swallowed exception", e)
         }
+
     }
 
     companion object {
         private const val EXTRA_CAPTURE_REQUEST_CONSUMED = "flownote_capture_request_consumed"
+        /** onResume / 配置变化触发的小组件刷新最小间隔，避免重复全量对账。 */
+        private const val WIDGET_REFRESH_MIN_INTERVAL_MS = 5_000L
     }
 }

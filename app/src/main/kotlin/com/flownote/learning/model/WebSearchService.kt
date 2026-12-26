@@ -211,7 +211,7 @@ object WebSearchService {
             val raw = readBody(c)
             val hits = parseHits(raw)
             if (hits.isEmpty()) {
-                return WebSearchOutcome(false, emptyList(), t(R.string.websearch_search_endpoint_returned_no_parseable_re), endpoint)
+                return WebSearchOutcome(false, emptyList(), t(R.string.websearch_search_endpoint_returned_no_parseable), endpoint)
             }
             return WebSearchOutcome(true, hits, t(R.string.websearch_web_search_found) + hits.size.toString() + t(R.string.edgeskill_items), endpoint)
         } catch (e: Exception) {
@@ -220,7 +220,9 @@ object WebSearchService {
             try {
                 conn?.disconnect()
             } catch (ignored: Exception) {
+                FlowLog.w("WebSearchService", "swallowed exception", ignored)
             }
+
         }
     }
 
@@ -284,7 +286,9 @@ object WebSearchService {
                 try {
                     conn?.disconnect()
                 } catch (ignored: Exception) {
+                    FlowLog.w("WebSearchService", "swallowed exception", ignored)
                 }
+
             }
         }
         return WebSearchOutcome(false, emptyList(), lastReason, label)

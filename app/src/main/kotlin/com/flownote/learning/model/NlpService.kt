@@ -51,12 +51,12 @@ object NlpService {
             available.set(true)
             val cloud = analyzeByCloud(trimmed, config)
             if (cloud != null) return cloud
-            return empty.copy(reason = t(R.string.nlp_online_llm_tokenization_ner_failed_fell))
+            return empty.copy(reason = t(R.string.nlp_online_llm_tokenization_ner_failed))
         }
         available.set(false)
         return empty.copy(
-            reason = if (LLMConfigService.ready(config)) t(R.string.nlp_the_matching_cloud_feature_switch_is_off)
-            else t(R.string.nlp_online_llm_is_not_configured_tokenizatio)
+            reason = if (LLMConfigService.ready(config)) t(R.string.nlp_the_matching_cloud_feature_switch_is)
+            else t(R.string.nlp_online_llm_is_not_configured)
         )
     }
 
@@ -106,9 +106,9 @@ object NlpService {
             if (!tags.contains(item)) tags.add(item)
         }
         val reason = if (terms.isNotEmpty()) {
-            t(R.string.nlp_on_device_tokenization_0_words_extracted, terms.size.toString(), terms.size.toString(), entityCount.toString())
+            t(R.string.nlp_on_device_tokenization_words_extracted, terms.size.toString(), terms.size.toString(), entityCount.toString())
         } else {
-            t(R.string.nlp_on_device_tokenization_0_words_no_high_w, "0")
+            t(R.string.nlp_on_device_tokenization_words_no_high, "0")
         }
         return NlpAnalysis(true, terms, tags, entityCount, terms.size, reason)
     }
@@ -134,7 +134,7 @@ object NlpService {
         return TokenResult(
             false,
             fallbackTokens(trimmed),
-            t(R.string.nlp_on_device_tokenizer_unavailable_fell_bac)
+            t(R.string.nlp_on_device_tokenizer_unavailable_fell)
         )
     }
 

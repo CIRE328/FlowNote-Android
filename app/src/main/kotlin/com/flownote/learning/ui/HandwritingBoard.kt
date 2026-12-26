@@ -383,7 +383,7 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                     return@FlowButton
                 }
                 if (canvasSize.width <= 0 || canvasSize.height <= 0) {
-                    toast(t(R.string.handwriting_canvas_is_not_ready_yet_please_try_again))
+                    toast(t(R.string.handwriting_canvas_is_not_ready_yet_please_try))
                     return@FlowButton
                 }
                 haptics.confirm()

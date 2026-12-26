@@ -3,25 +3,30 @@ package com.flownote.learning.model
 import com.flownote.learning.R
 
 object AIService {
-    /** 静默补齐术语标签：只处理还没有标签的笔记，最多 30 条。 */
-    suspend fun enrichTags(notes: List<NoteItem>, referenceTimestamp: Long? = null): Int {
-        var filled = 0
+    /**
+     * 静默补齐术语标签：只处理还没有标签的笔记，最多分析 30 条。
+     * 返回补齐后的新列表（原列表不变），未补齐的笔记原样返回。
+     */
+    suspend fun enrichTags(notes: List<NoteItem>, referenceTimestamp: Long? = null): List<NoteItem> {
+        val result = ArrayList<NoteItem>(notes.size)
         var attempted = 0
+        var stopped = false
         for (note in notes) {
-            if (note.hasTags()) continue
-            if (attempted >= 30) break
+            if (stopped || note.hasTags() || attempted >= 30) {
+                result.add(note)
+                continue
+            }
             attempted++
             val analysis = NlpService.analyze(note.text, referenceTimestamp)
             if (!analysis.ok) {
-                if (!NlpService.isAvailable()) break
+                result.add(note)
+                if (!NlpService.isAvailable()) stopped = true
                 continue
             }
-            if (analysis.terms.isNotEmpty()) {
-                note.tags = analysis.terms.joinToString(TAG_SEP)
-                filled++
-            }
+            val terms = analysis.terms
+            result.add(if (terms.isNotEmpty()) note.copy(tags = terms.joinToString(TAG_SEP)) else note)
         }
-        return filled
+        return result
     }
 
     /** 只有已核对 / 已修正（入库）的笔记才会生成知识点卡；待确认与未核对笔记不生成卡片。 */
@@ -56,12 +61,12 @@ object AIService {
                 question = spec.first,
                 answer = if (multi) point else fullText,
                 sourceNoteId = note.id,
-                sourceRef = note.sourceRef
+                sourceRef = note.sourceRef,
+                kind = CardKind.REVIEW,
+                questionType = spec.second,
+                contentHash = RelayService.checksumOf(point + "|" + note.tags),
+                createdAt = now
             )
-            card.kind = CardKind.REVIEW
-            card.questionType = spec.second
-            card.contentHash = RelayService.checksumOf(point + "|" + note.tags)
-            card.createdAt = now
             result.add(card)
         }
         return result
@@ -110,14 +115,14 @@ object AIService {
         if (terms.size >= 2) {
             val cloze = makeCloze(point, terms)
             if (cloze.isNotEmpty()) return cloze to "cloze"
-            return t(R.string.ai_please_compare_the_meaning_role_and_conn, terms[0], terms[1]) to "compare"
+            return t(R.string.ai_please_compare_the_meaning_role_and, terms[0], terms[1]) to "compare"
         }
         if (terms.size == 1) {
             val term = terms[0]
             return when {
                 isDefinitionSentence(point) -> t(R.string.ai_please_explain_the_meaning_of_0, term) to "definition"
-                isProcessSentence(point) -> t(R.string.ai_briefly_describe_the_steps_or_process_of, term) to "process"
-                else -> t(R.string.ai_please_explain_the_role_of_0_in_this_not, term) to "function"
+                isProcessSentence(point) -> t(R.string.ai_briefly_describe_the_steps_or_process, term) to "process"
+                else -> t(R.string.ai_please_explain_the_role_of_in_this, term) to "function"
             }
         }
         return fallbackQuestion(point) to "fallback"
@@ -170,7 +175,7 @@ object AIService {
         }
         if (replaced < 2) return ""
         if (blanked.length > 120) blanked = blanked.take(120) + "…"
-        return t(R.string.ai_please_fill_in_the_missing_terms_in_the) + blanked
+        return t(R.string.ai_please_fill_in_the_missing_terms_in) + blanked
     }
 
     private fun fallbackQuestion(text: String): String {

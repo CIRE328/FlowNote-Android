@@ -48,14 +48,16 @@ class VoiceCaptureService : Service() {
                 val channel = NotificationChannel(
                     CHANNEL_ID, t(R.string.voicecapture_voice_capture), NotificationManager.IMPORTANCE_LOW
                 ).apply {
-                    description = t(R.string.voicecapture_ongoing_notification_while_live_transcri)
+                    description = t(R.string.voicecapture_ongoing_notification_while_live)
                     setShowBadge(false)
                     setSound(null, null)
                     enableVibration(false)
                 }
                 manager.createNotificationChannel(channel)
             } catch (e: Exception) {
+                FlowLog.w("VoiceCaptureService", "swallowed exception", e)
             }
+
         }
 
         private fun buildNotification(context: Context, title: String, text: String): Notification {
@@ -109,7 +111,9 @@ class VoiceCaptureService : Service() {
                 val notification = buildNotification(app, title, text)
                 NotificationManagerCompat.from(app).notify(NOTIF_ID, notification)
             } catch (e: Exception) {
+                FlowLog.w("VoiceCaptureService", "swallowed exception", e)
             }
+
         }
 
         fun stop(context: Context) {
@@ -120,11 +124,15 @@ class VoiceCaptureService : Service() {
             try {
                 app.stopService(Intent(app, VoiceCaptureService::class.java))
             } catch (e: Exception) {
+                FlowLog.w("VoiceCaptureService", "swallowed exception", e)
             }
+
             try {
                 NotificationManagerCompat.from(app).cancel(NOTIF_ID)
             } catch (e: Exception) {
+                FlowLog.w("VoiceCaptureService", "swallowed exception", e)
             }
+
         }
     }
 
@@ -147,7 +155,9 @@ class VoiceCaptureService : Service() {
                 try {
                     stopSelf()
                 } catch (ignored: Exception) {
+                    FlowLog.w("VoiceCaptureService", "swallowed exception", ignored)
                 }
+
             }
         }
         return START_NOT_STICKY
@@ -160,7 +170,9 @@ class VoiceCaptureService : Service() {
         try {
             stopForeground(STOP_FOREGROUND_REMOVE)
         } catch (e: Exception) {
+            FlowLog.w("VoiceCaptureService", "swallowed exception", e)
         }
+
         super.onDestroy()
     }
 

@@ -32,16 +32,18 @@ object ProfileEngine {
         val validCardIds = HashSet<String>()
         for (session in sessions) {
             for (note in session.notes) {
-                // 新规则：待确认笔记不再生成卡片；已入库笔记保留旧版单卡 id 兼容，再并入库中已落盘的多知识点卡/错题卡。
+                // 待确认笔记不生成卡片；已入库笔记计入单卡 id，再并入库中已落盘的多知识点卡/错题卡。
                 if (note.verify == VerifyState.CONFIRMED || note.verify == VerifyState.CORRECTED) {
                     validCardIds.add("card-" + note.id)
                 }
             }
         }
         try {
-            validCardIds.addAll(ReviewCardStore.parseAll(SettingsStore.getString(ReviewCardStore.KEY_CARDS, "")).map { it.id })
+            validCardIds.addAll(ReviewCardStore.loadAll().map { it.id })
         } catch (e: Exception) {
+            FlowLog.w("ProfileEngine", "swallowed exception", e)
         }
+
         val dimensions = listOf(
             buildVark(records, feedback, override),
             buildCourse(records, feedback),
@@ -66,8 +68,7 @@ object ProfileEngine {
             materialCount = materialStats.total,
             compact = ""
         )
-        profile.compact = compact(profile)
-        return profile
+        return profile.copy(compact = compact(profile))
     }
 
     private fun buildVark(records: List<ConfirmedRecord>, feedback: Map<String, Int>, override: String): ProfileDimension {
@@ -95,15 +96,15 @@ object ProfileEngine {
             slices = listOf(ProfileSlice(buckets[overrideIdx].label, effectiveCount, 1.0))
             val rawParts = buckets.joinToString(t(R.string.edgeskill_k641e74)) { it.label + " " + it.count.toString() + t(R.string.edgeskill_items) }
             evidence = t(R.string.profile_inference_basis_voice_recording_auditory) +
-                t(R.string.profile_handwriting_read_write_r_counts_only_con) +
-                t(R.string.profile_does_not_represent_real_cognitive_prefer) +
-                t(R.string.profile_user_calibration_applied_0_this_preferen, varkLabel(override)) +
+                t(R.string.profile_handwriting_read_write_r_counts_only) +
+                t(R.string.profile_does_not_represent_real_cognitive) +
+                t(R.string.profile_user_calibration_applied_this_preference, varkLabel(override)) +
                 t(R.string.profile_raw_statistics_0, rawParts)
         } else {
             slices = toSlices(buckets, countSum)
             evidence = t(R.string.profile_inference_basis_voice_recording_auditory) +
-                t(R.string.profile_handwriting_read_write_r_counts_only_con) +
-                t(R.string.profile_not_true_cognitive_preference_correct_it)
+                t(R.string.profile_handwriting_read_write_r_counts_only) +
+                t(R.string.profile_not_true_cognitive_preference_correct)
         }
         return ProfileDimension(
             key = ProfileDim.VARK,
@@ -144,7 +145,7 @@ object ProfileEngine {
             label = ProfileDim.label(ProfileDim.COURSE),
             slices = toSlices(buckets, total),
             inferred = false,
-            evidence = t(R.string.profile_counts_the_course_field_of_confirmed_rec),
+            evidence = t(R.string.profile_counts_the_course_field_of_confirmed),
             weight = LearnerProfileStore.weightOf(feedback, ProfileDim.COURSE)
         )
     }
@@ -167,8 +168,8 @@ object ProfileEngine {
             label = ProfileDim.label(ProfileDim.TERM),
             slices = toSlices(buckets, total),
             inferred = false,
-            evidence = t(R.string.profile_from_term_tags_produced_by_on_device_nat) +
-                t(R.string.profile_shows_up_to_the_top_0_items_the_rest_und, MAX_SLICES.toString()),
+            evidence = t(R.string.profile_from_term_tags_produced_by_on_device) +
+                t(R.string.profile_shows_up_to_the_top_items_the_rest, MAX_SLICES.toString()),
             weight = LearnerProfileStore.weightOf(feedback, ProfileDim.TERM)
         )
     }
@@ -191,9 +192,9 @@ object ProfileEngine {
             label = ProfileDim.label(ProfileDim.WEAK),
             slices = toSlices(buckets, records.size),
             inferred = false,
-            evidence = t(R.string.profile_directly_counts_confirmed_records_confid) +
-                t(R.string.profile_a_record_may_hit_multiple_items_so_the_s) +
-                t(R.string.profile_ai_discovered_doubts_are_reflected_here),
+            evidence = t(R.string.profile_directly_counts_confirmed_records) +
+                t(R.string.profile_a_record_may_hit_multiple_items_so) +
+                t(R.string.profile_ai_discovered_doubts_are_reflected),
             weight = LearnerProfileStore.weightOf(feedback, ProfileDim.WEAK)
         )
     }
@@ -219,8 +220,8 @@ object ProfileEngine {
             label = ProfileDim.label(ProfileDim.MASTERY),
             slices = toSlices(buckets, total),
             inferred = false,
-            evidence = t(R.string.profile_from_local_review_mastery_records_writte) +
-                t(R.string.profile_notes_without_review_feedback_are_exclud),
+            evidence = t(R.string.profile_from_local_review_mastery_records) +
+                t(R.string.profile_notes_without_review_feedback_are),
             weight = LearnerProfileStore.weightOf(feedback, ProfileDim.MASTERY)
         )
     }
@@ -251,7 +252,7 @@ object ProfileEngine {
             label = ProfileDim.label(ProfileDim.TIME),
             slices = toSlices(buckets, records.size),
             inferred = false,
-            evidence = t(R.string.profile_counted_by_the_hour_range_of_confirmed_r),
+            evidence = t(R.string.profile_counted_by_the_hour_range_of_confirmed),
             weight = LearnerProfileStore.weightOf(feedback, ProfileDim.TIME)
         )
     }
@@ -271,7 +272,7 @@ object ProfileEngine {
             label = ProfileDim.label(ProfileDim.SCENE),
             slices = toSlices(buckets, inClass + afterClass),
             inferred = false,
-            evidence = t(R.string.profile_directly_counts_the_scene_in_class_after) +
+            evidence = t(R.string.profile_directly_counts_the_scene_in_class) +
                 t(R.string.profile_the_scene_can_be_switched_on_the_capture),
             weight = LearnerProfileStore.weightOf(feedback, ProfileDim.SCENE)
         )
@@ -283,7 +284,7 @@ object ProfileEngine {
             Bucket(t(R.string.profile_foreign_materials), mats.en),
             Bucket(t(R.string.material_other_languages), mats.other)
         )
-        val evidence = t(R.string.profile_counts_uploaded_materials_by_language_ta) +
+        val evidence = t(R.string.profile_counts_uploaded_materials_by_language) +
             mats.categorized.toString() + " / " + mats.total.toString() + t(R.string.profile_files) +
             t(R.string.profile_common_categories) + (if (mats.topCategories.isNotEmpty()) mats.topCategories.joinToString("、") else t(R.string.profile_none)) + "。" +
             t(R.string.profile_chinese_summaries_and_terminology_notes)
@@ -319,7 +320,7 @@ object ProfileEngine {
         dims: List<ProfileDimension>, override: String
     ): String {
         if (confirmed == 0 && mats.total == 0) {
-            return t(R.string.profile_profile_is_empty_confirm_records_on_the)
+            return t(R.string.profile_profile_is_empty_confirm_records_on)
         }
         var vark = t(R.string.profile_insufficient_samples)
         var course = t(R.string.profile_unknown_course)
@@ -352,7 +353,7 @@ object ProfileEngine {
                 .append("\n")
             val weighted = profile.dimensions.filter { abs(it.weight - 1.0) > 0.001 || it.key == ProfileDim.VARK }
             if (weighted.isNotEmpty()) {
-                append(t(R.string.profile_dimension_weights_adjusted_by_user_feedb))
+                append(t(R.string.profile_dimension_weights_adjusted_by_user))
                 append(weighted.joinToString(t(R.string.edgeskill_k641e74)) { d ->
                     d.label + " " + "%.1f".format(java.util.Locale.US, d.weight)
                 })
@@ -389,7 +390,7 @@ object ProfileEngine {
             if (dominantCourse.isNotEmpty()) append(t(R.string.profile_main_courses)).append(dominantCourse).append("\n")
             if (dominantScene.isNotEmpty()) {
                 append(t(R.string.profile_learning_scene)).append(dominantScene)
-                    .append(t(R.string.profile_plans_must_separate_in_class_after_class))
+                    .append(t(R.string.profile_u0020_plans_must_separate_in_class))
             }
             if (topTerms.isNotEmpty()) append(t(R.string.profile_top_topics)).append(topTerms).append("\n")
             if (topWeak.isNotEmpty()) append(t(R.string.profile_weak_areas)).append(topWeak).append("\n")

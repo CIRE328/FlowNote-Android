@@ -21,15 +21,33 @@ object ProfileSnapshotStore {
         return hex
     }
 
+    /** 增量计算会话指纹：逐字段滚动哈希，避免每次刷新都拼接一份完整的大字符串。 */
+    private fun hashSessions(list: List<StudySession>): String {
+        var hash = 0x811c9dc5.toInt()
+        fun fold(text: String) {
+            for (c in text) {
+                hash = (hash xor c.code) * 0x01000193
+            }
+            // 字段分隔符，避免 "ab"+"c" 与 "a"+"bc" 碰撞
+            hash = (hash xor 0x1f) * 0x01000193
+        }
+        for (s in list) {
+            fold(s.id)
+            fold(s.title)
+            fold(s.notes.size.toString())
+        }
+        var hex = Integer.toHexString(hash)
+        while (hex.length < 8) hex = "0$hex"
+        return hex + "-" + list.size
+    }
+
     suspend fun currentSignature(sessions: List<StudySession>? = null): String {
         val c = ConfirmedNoteStore.version()
         val m = MaterialStore.version()
         val k = LearnerProfileStore.calVersion()
         val r = SettingsStore.getString("review_mastery", "")
         val langMarker = currentLanguage()
-        val sessionMarker = sessions?.let { list ->
-            hashText(list.joinToString("|") { it.id + ":" + it.title + ":" + it.notes.size }) + "-" + list.size
-        } ?: "none"
+        val sessionMarker = sessions?.let { hashSessions(it) } ?: "none"
         return c.toString() + "-" + m.toString() + "-" + k.toString() + "-" +
             hashText(r) + "-" + r.length.toString() + "-" + langMarker + "-" + sessionMarker
     }
@@ -61,6 +79,11 @@ object ProfileSnapshotStore {
 
     private suspend fun refreshLocked(sessions: List<StudySession>): LearnerProfile = withContext(Dispatchers.Default) {
         val before = currentSignature(sessions)
+        // 版本号与所有输入都没变时直接复用已有快照，避免每次提交都重新跑一遍画像引擎。
+        if (SettingsStore.getString(KEY_SIGNATURE, "") == before) {
+            val cached = load()
+            if (cached != null) return@withContext cached
+        }
         val profile = ProfileEngine.build(sessions)
         val snapshotOk = SettingsStore.putString(KEY_SNAPSHOT, profile.toJson().toString())
         if (!snapshotOk) {

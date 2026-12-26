@@ -21,7 +21,7 @@ object GoalPlanService {
         val goalText = describeGoal(goal)
         val canCloud = LLMConfigService.isFeatureEnabled(config, LLM_FEATURE_GOAL_PLAN)
         if (!canCloud) {
-            var reason = t(R.string.goalplan_cloud_call_for_goal_plans_is_turned_off)
+            var reason = t(R.string.goalplan_cloud_call_for_goal_plans_is_turned)
             if (!config.enabled) reason = t(R.string.doubtdiscovery_cloud_llm_is_off)
             else if (!LLMConfigService.ready(config)) reason = t(R.string.doubtdiscovery_online_llm_is_not_configured_yet)
             val fallback = localSchedule(goal, sessions, profile, reason)
@@ -55,7 +55,7 @@ object GoalPlanService {
             return persist(fallback)
         }
         if (!hasRequiredSections(result.content)) {
-            val fallback = localSchedule(goal, sessions, profile, t(R.string.goalplan_the_cloud_plan_did_not_separate_the_in_c))
+            val fallback = localSchedule(goal, sessions, profile, t(R.string.goalplan_the_cloud_plan_did_not_separate_the))
             if (cancelKey.isNotEmpty() && CloudLLMService.isCancelled(cancelKey)) {
                 return PlanResult(ok = false, error = t(R.string.cloudllm_request_cancelled), cancelled = true)
             }
@@ -240,8 +240,8 @@ object GoalPlanService {
 
         val inAlloc = allocate(listOf(3, 2), inMinutes)
         val inTasks = listOf(
-            PlanTask(t(R.string.goalplan_light_capture), inAlloc[0], t(R.string.goalplan_only_low_effort_capture_in_class_photogr)),
-            PlanTask(t(R.string.goalplan_mark_doubt), inAlloc[1], t(R.string.goalplan_jot_down_or_mark_anything_unclear_for_af))
+            PlanTask(t(R.string.goalplan_light_capture), inAlloc[0], t(R.string.goalplan_only_low_effort_capture_in_class)),
+            PlanTask(t(R.string.goalplan_mark_doubt), inAlloc[1], t(R.string.goalplan_jot_down_or_mark_anything_unclear_for))
         )
 
         val hasDue = dueCount > 0
@@ -251,8 +251,8 @@ object GoalPlanService {
         val afterTasks = ArrayList<PlanTask>()
         if (!hasDue && !hasLapse && !hasUnconfirmed && !hasReading) {
             val baseAlloc = allocate(listOf(1, 1), afterMinutes)
-            afterTasks.add(PlanTask(t(R.string.goalplan_review_confirmed_records), baseAlloc[0], t(R.string.goalplan_no_due_cards_lapses_or_unconfirmed_notes)))
-            afterTasks.add(PlanTask(t(R.string.goalplan_preview_or_add_materials), baseAlloc[1], t(R.string.goalplan_no_new_materials_in_the_library_read_the)))
+            afterTasks.add(PlanTask(t(R.string.goalplan_review_confirmed_records), baseAlloc[0], t(R.string.goalplan_no_due_cards_lapses_or_unconfirmed)))
+            afterTasks.add(PlanTask(t(R.string.goalplan_preview_or_add_materials), baseAlloc[1], t(R.string.goalplan_no_new_materials_in_the_library_read)))
         } else {
             val weights = listOf(
                 if (hasDue) dueCount else 0,
@@ -265,7 +265,7 @@ object GoalPlanService {
                 afterTasks.add(
                     PlanTask(
                         t(R.string.goalplan_due_review), alloc[0],
-                        t(R.string.goalplan_complete_the_0_review_cards_due_today_by, dueCount.toString())
+                        t(R.string.goalplan_complete_the_review_cards_due_today, dueCount.toString())
                     )
                 )
             }
@@ -276,14 +276,14 @@ object GoalPlanService {
                     detail += (if (lapseCardCount > 0) t(R.string.documentparse_kd01594) else "") +
                         t(R.string.goalplan_s_0_cards_with_ease_factor_below_2_2, lowEaseCount.toString())
                 }
-                detail += t(R.string.goalplan_review_the_original_for_each_card_and_an)
+                detail += t(R.string.goalplan_review_the_original_for_each_card_and)
                 afterTasks.add(PlanTask(t(R.string.goalplan_lapsed_doubts), alloc[1], detail))
             }
             if (hasUnconfirmed) {
                 afterTasks.add(
                     PlanTask(
                         t(R.string.goalplan_unconfirmed_items), alloc[2],
-                        t(R.string.goalplan_check_the_0_unconfirmed_to_confirm_recor, unconfirmedCount.toString())
+                        t(R.string.goalplan_check_the_unconfirmed_to_confirm_records, unconfirmedCount.toString())
                     )
                 )
             }
@@ -304,7 +304,7 @@ object GoalPlanService {
         val masteryText = masteryPending(profile)
         val lines = ArrayList<String>()
         lines.add(t(R.string.goalplan_local_scheduling_algorithm_deterministic))
-        lines.add(t(R.string.goalplan_reason_0_the_schedule_below_is_based_on, reason))
+        lines.add(t(R.string.goalplan_reason_the_schedule_below_is_based, reason))
         lines.add("")
         lines.add(
             t(R.string.goalplan_goal) + goal.title + "（" + course + " · " + period + t(R.string.goalplan_scene) + sceneText +
@@ -337,7 +337,7 @@ object GoalPlanService {
             }
         }
         lines.add("")
-        lines.add(t(R.string.goalplan_note_the_above_is_an_explainable_determi))
+        lines.add(t(R.string.goalplan_note_the_above_is_an_explainable))
         val source = t(R.string.goalplan_local_scheduling_algorithm)
         val localDims = listOf(ProfileDim.COURSE, ProfileDim.SCENE, ProfileDim.WEAK, ProfileDim.MASTERY)
         val plan = StudyPlan(
@@ -417,7 +417,7 @@ object GoalPlanService {
         if (out.isEmpty()) {
             out.add(t(R.string.goalplan_review_key_points_related_to_0, goal.title))
             if (goal.course.isNotBlank()) out.add(t(R.string.goalplan_organize_0_course_notes_and_practice, goal.course))
-            else out.add(t(R.string.goalplan_organize_today_s_notes_and_complete_prac))
+            else out.add(t(R.string.goalplan_organize_today_s_notes_and_complete))
             out.add(t(R.string.goalplan_review_mistakes_and_weak_areas))
         }
         return out

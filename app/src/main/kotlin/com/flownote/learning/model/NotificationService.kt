@@ -50,7 +50,7 @@ object NotificationService {
             if (!hasPermission(context)) return false
             if (!ensureChannel(context)) return false
             val intent = Intent(context, MainActivity::class.java).apply {
-                // 显式动作，避免被 MainActivity 当作无 action 的旧版桌面小组件点击而重置到采集页
+                // 显式动作，避免被 MainActivity 误判为桌面小组件入口而重置到采集页
                 action = ACTION_OPEN_FROM_NOTIFICATION
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             }
@@ -78,6 +78,8 @@ object NotificationService {
         try {
             NotificationManagerCompat.from(context).cancel(REVIEW_NOTIFICATION_ID)
         } catch (e: Exception) {
+            FlowLog.w("NotificationService", "swallowed exception", e)
         }
+
     }
 }
