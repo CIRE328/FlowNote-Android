@@ -66,8 +66,8 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_25
+        targetCompatibility = JavaVersion.VERSION_25
     }
 
     buildFeatures {
@@ -114,23 +114,24 @@ android {
     }
 
     sourceSets {
+        // srcDirs(...) 在 AGP 9.5 已弃用，改用 directories 可变集合（元素为路径字符串）。
         getByName("main") {
-            kotlin.srcDirs("src/main/kotlin")
+            kotlin.directories += "src/main/kotlin"
         }
         getByName("test") {
-            kotlin.srcDirs("src/test/kotlin")
+            kotlin.directories += "src/test/kotlin"
         }
         getByName("androidTest") {
-            kotlin.srcDirs("src/androidTest/kotlin")
+            kotlin.directories += "src/androidTest/kotlin"
             // MigrationTestHelper 从 assets 读取导出的 Room schema（<数据库全限定名>/<version>.json）
-            assets.srcDir("$projectDir/schemas")
+            assets.directories += "$projectDir/schemas"
         }
     }
 }
 
 kotlin {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
+        jvmTarget.set(JvmTarget.JVM_25)
     }
 }
 

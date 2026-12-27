@@ -2,7 +2,6 @@ package com.flownote.learning
 
 import com.flownote.learning.model.FlowLog
 import android.app.Application
-import android.content.ComponentCallbacks2
 import android.content.Context
 import com.flownote.learning.data.Storage
 import com.flownote.learning.model.I18nService
@@ -38,12 +37,19 @@ class FlowNoteApp : Application() {
     companion object {
         lateinit var appContext: Context
             private set
+
+        /**
+         * 原 `ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW`（值 10）。
+         * 该常量自 API 35 起标记弃用（运行态内存分级不再可靠），但本项目需要保留
+         * 「内存吃紧即释放缩略图缓存」的既有行为，故以私有常量保留原阈值，行为不变。
+         */
+        private const val TRIM_LEVEL_RUNNING_LOW = 10
     }
 
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         // 内存吃紧时释放缩略图位图缓存（32MB），避免后台被系统回收。
-        if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+        if (level >= TRIM_LEVEL_RUNNING_LOW) {
             trimLocalBitmapCache()
         }
     }
