@@ -21,7 +21,7 @@
 
 ## 一、快速开始
 
-环境要求：Android Studio（支持 AGP 9.5.3）或 JDK 17+、Android SDK Platform 37（Android 17）、Build-Tools 36+。
+环境要求：Android Studio（支持 AGP 9.5.3）或 JDK 25、Android SDK Platform 37（Android 17）、Build-Tools 36+。Gradle 守护进程与编译目标统一为 JDK 25（`gradle/gradle-daemon-jvm.properties` 的 `toolchainVersion=25`，`compileOptions` 与 Kotlin `jvmTarget` 同为 25），JDK 17 无法完成构建。
 
 ```bash
 # Windows
@@ -33,12 +33,12 @@ gradlew.bat :app:testDebugUnitTest
 ./gradlew :app:testDebugUnitTest
 ```
 
-- Debug APK 输出：`app/build/outputs/apk/debug/app-debug.apk`；也可直接用 Android Studio 打开本目录并运行 `app`。
+- Debug APK 输出：`app/build/outputs/apk/debug/` 下按 ABI 拆分的两个包（`arm64-v8a` 与 `x86_64`，文件名形如 `app-<abi>-debug.apk`，以实际构建产物为准）；真机安装 arm64-v8a、模拟器安装 x86_64，不再产出单一的 `app-debug.apk`；也可直接用 Android Studio 打开本目录并运行 `app`。
 - `gradle/wrapper/gradle-wrapper.properties` 使用腾讯云镜像下载 Gradle 9.9.0，可自行改回 `https://services.gradle.org/distributions/gradle-9.9.0-bin.zip`。
 - `settings.gradle.kts` 中依赖仓库优先使用阿里云镜像（google / public / gradle-plugin），并保留官方仓库兜底。
 - 首次启动为空白数据：请先在「采集」页新建会话；没有任何会话时，点击任意采集入口都会提示「请先新建一个会话」。
 - 不配置云端也可使用全部端侧能力；如需云端能力：右上角菜单「设置 → 在线大模型」，填写服务地址、API Key 与模型名并开启（服务地址必须以 `https://` 开头）。
-- 联网搜索默认启用（内置必应 RSS，无需 Key），可在「设置 → 在线大模型 → 联网检索」中关闭或改用自定义检索端点。
+- 联网搜索默认关闭（内置必应 RSS，无需 Key）；需在「设置 → 在线大模型 → 联网检索」中显式开启，开启后可改用自定义检索端点。未开启时不发起任何检索请求，也不会外发笔记内容。
 - 界面语言支持简体中文 / English，在设置中切换后原地立即生效（进程内语言快照原地重组，不重建 Activity、不闪烁）；外观支持跟随系统 / 浅色 / 深色，以及莫奈取色 / 自定义颜色。
 
 ---
@@ -342,14 +342,14 @@ gradlew.bat :app:testDebugUnitTest
 
 | 分类 | 选型 |
 |---|---|
-| 构建 | Android Gradle Plugin 9.5.3、Gradle 9.9.0、Kotlin 2.2.10（含 Serialization 插件）、KSP `2.2.10-2.0.2`、JVM 17、`compileSdk` / `targetSdk` 37、`minSdk` 31；release 包开启 R8 代码压缩与资源压缩（规则见 `app/proguard-rules.pro`）；debug 包不混淆且写 logcat、release 包不写 logcat（`FlowLog` 依 `BuildConfig.DEBUG`）；按 ABI 拆分（`arm64-v8a` / `x86_64`，不产出 universal APK），并排除 PDFBox 传递引入的 `org/bouncycastle/pqc/**` 资源 |
+| 构建 | Android Gradle Plugin 9.5.3、Gradle 9.9.0、Kotlin 2.5.0（含 Serialization 插件）、KSP `2.3.16`、JVM 25（`sourceCompatibility` / `targetCompatibility` / `jvmTarget` 三项统一为 25，Gradle 守护进程 toolchain 亦为 25）、`compileSdk` / `targetSdk` 37、`minSdk` 31；release 包开启 R8 代码压缩与资源压缩（规则见 `app/proguard-rules.pro`）；debug 包不混淆且写 logcat、release 包不写 logcat（`FlowLog` 依 `BuildConfig.DEBUG`）；按 ABI 拆分（`arm64-v8a` / `x86_64`，不产出 universal APK），并排除 PDFBox 传递引入的 `org/bouncycastle/pqc/**` 资源 |
 | UI | Jetpack Compose BOM `2026.08.00`、Material 3 `1.5.0`（Expressive API）、`com.google.android.material:material:1.14.0`（含 Material Color Utilities）、`material-icons-extended`、`activity-compose:1.11.0`、`core-ktx:1.17.0`、`lifecycle-runtime-*` / `lifecycle-viewmodel-compose:2.9.4`、`appcompat:1.8.0`、`kotlinx-coroutines-android:1.10.2` |
 | 端侧 AI / 解析 | ML Kit `text-recognition-chinese:16.0.1`、PDFBox-Android `2.0.27.0` |
 | 数据与安全 | Room `2.8.5`（业务数据按行持久化）、Preferences DataStore `1.3.0`（设置与轻量状态）、kotlinx.serialization-json `1.9.0`（JSON 树 API）、Tink `1.24.0` + Android Keystore（AEAD 凭据加密）、进程内语言快照 + 配置上下文资源（应用内原地切换语言，不重建 Activity） |
 | Android 系统 API | Camera Intent + `FileProvider`、Photo Picker、SAF、`SpeechRecognizer`、`TextToSpeech`、`MediaPlayer`、`AudioRecord`、`MediaMetadataRetriever` / `MediaExtractor`、`PdfRenderer`、`NotificationManager`、`AlarmManager`、`AppWidgetManager`、`CalendarContract`、`WifiP2pManager`、`NsdManager`、`ServerSocket` / `Socket`、`BluetoothAdapter` / RFCOMM、`NfcAdapter` + `HostApduService`、Android Keystore |
 | 云端与检索 | `HttpURLConnection` + `kotlinx.serialization` JSON；OpenAI 兼容 `/chat/completions`（含 `tools` / `response_format`）与 `/audio/transcriptions`；必应 RSS + 自定义 GET 端点 |
 | 可视化 | Canvas 自绘饼图与手写画板（无第三方图表库） |
-| 测试与 CI | JUnit `4.13.2`（单元测试，内存存储后端注入）+ androidTest 仪器测试（真实 Room DAO 契约、事务回滚、接力验签契约；`androidx.test` 1.7.0 / `ext:junit` 1.3.0）、GitHub Actions（JDK 25、lint + 单测、release APK 与 `mapping.txt` 归档，见 `.github/workflows/android.yml`） |
+| 测试与 CI | JUnit `4.13.2`（单元测试，内存存储后端注入）+ androidTest 仪器测试（真实 Room DAO 契约、事务回滚、接力验签契约；`androidx.test` 1.7.0 / `ext:junit` 1.3.0）、GitHub Actions（JDK 25、lint + 单测 + debug / release 构建、归档 release APK 与 `mapping.txt` 及单测 / lint 报告，见 `.github/workflows/android.yml`） |
 
 ---
 
@@ -436,11 +436,19 @@ FlowNote-Android/
 │       │   │   │   └── AppPanels.kt / LlmSettingsPanel.kt  设置/快速上手/功能说明/关于、大模型与联网检索设置
 │       │   │   └── widget/ReviewWidgetProvider.kt     2×2 复习提醒桌面小组件
 │       │   └── res/                      drawable / layout / values / values-en / values-night / xml（启动图标、小组件、中英字符串资源、NFC AID、FileProvider 路径、备份排除规则）
-│       └── test/kotlin/com/flownote/learning/
-│           ├── TestData.kt              4 会话 / 14 条记录夹具 + 超限会话夹具（仅测试使用）
-│           ├── TestSettingsBackends.kt  内存 / 不可用 Settings 后端（仅测试使用）
-│           ├── TestStorageBackends.kt   内存 Room DAO 后端：排序、级联删除、事务回滚（仅测试使用）
-│           └── TestSuiteTest.kt         29 个 JUnit 单元测试
+│       ├── test/kotlin/com/flownote/learning/
+│       │   ├── TestData.kt              4 会话 / 14 条记录夹具 + 超限会话夹具（仅测试使用）
+│       │   ├── TestSettingsBackends.kt  内存 / 不可用 Settings 后端（仅测试使用）
+│       │   ├── TestStorageBackends.kt   内存 Room DAO 后端：排序、级联删除、事务回滚（仅测试使用）
+│       │   └── TestSuiteTest.kt         31 个 JUnit 单元测试
+│       └── androidTest/kotlin/com/flownote/learning/
+│           ├── data/RoomTestSupport.kt                 真实 Room 内存库 + 实体构造工厂（androidTest 共用）
+│           ├── data/Migration1To2Test.kt               Room 1 → 2 迁移契约（读取 app/schemas 导出的 1.json / 2.json）
+│           ├── data/SessionDaoContractTest.kt          sessions + notes DAO 契约（排序、外键级联、@Upsert 冲突语义）
+│           ├── data/StorageDaosContractTest.kt         confirmed / material / goal / review card DAO 契约
+│           ├── data/RoomTransactionContractTest.kt     withTransaction 提交与回滚契约
+│           ├── model/RelayPairingContractTest.kt       配对码格式、PBKDF2+HMAC 签名 / 验签、有效期契约
+│           └── model/RelayServiceAuthContractTest.kt  接力包签名校验、篡改失效与线格式往返契约
 ├── build.gradle.kts / settings.gradle.kts / gradle.properties
 └── gradle/wrapper/                      Gradle Wrapper
 ```
@@ -457,7 +465,7 @@ gradlew.bat :app:testDebugUnitTest
 ./gradlew :app:testDebugUnitTest
 ```
 
-当前共 **29 个本地单元测试**，实测全部通过（`tests="29" skipped="0" failures="0" errors="0"`）。测试全部基于内存后端与纯函数，不写入用户数据、不访问网络；CI（`.github/workflows/android.yml`）在每次 push / PR 上执行单测、lint 与 debug 构建：
+当前共 **31 个本地单元测试**，实测全部通过（`tests="31" skipped="0" failures="0" errors="0"`）。测试全部基于内存后端与纯函数，不写入用户数据、不访问网络；CI（`.github/workflows/android.yml`）在每次 push / PR 上执行 lint、单测、debug 构建与 release 构建（R8），并归档 release APK、`mapping.txt`、单测报告与 lint 报告：
 
 | 覆盖范围 | 用例内容 |
 |---|---|
@@ -468,6 +476,27 @@ gradlew.bat :app:testDebugUnitTest
 | 云端与规则 | 端侧技能参数校验与统计、中英文 Prompt 与画像紧凑上下文、英文笔记规则（出题/分词/疑点降级）、规则切词对 emoji/韩文/全角字符不会死循环 |
 | 存储与国际化 | 存储失败如实返回与回滚路径（内存 / 不可用 Settings 后端注入）、SessionStore 编解码与脏数据兜底、中英 `strings.xml` 键集合一致 / 代码引用键齐全 / 占位符一致与动态取词、触感反馈开关默认开启/持久化/失败回滚、每日计划生成 7 天与序列化往返 |
 | 用例层 | 笔记用例（确认入库 / 已入库改正文 / 撤销入库 / 删除 / 录音无转写拒绝 / 重复确认幂等）、会话用例（新建 / 改名 / 删除级联清理确认库与资料库） |
+
+**仪器测试（`app/src/androidTest`）**：共 7 个文件、66 个 `@Test`（按源码统计），针对真实 Room 生成的 SQL 与接力签名逻辑，需要连接设备或模拟器运行：
+
+```bash
+# Windows
+gradlew.bat :app:connectedDebugAndroidTest
+
+# macOS / Linux
+./gradlew :app:connectedDebugAndroidTest
+```
+
+| 覆盖范围 | 用例内容 |
+|---|---|
+| Room 迁移 | 1 → 2 迁移（读取 `app/schemas` 导出的 `1.json` / `2.json`）：既有会话与笔记不丢行、`index_notes_sessionId_sortOrder` 建成、通过 Room schema 校验 |
+| 会话与笔记 DAO | `(sortOrder, 主键)` 排序语义、外键 `ON DELETE CASCADE`、`@Upsert` 与 `INSERT OR REPLACE` 冲突语义（含「更新会话不得级联删除未变化笔记」）、外键拒绝孤儿行、复合主键按行删除 |
+| 其余 DAO | confirmed / material / goal / review card 的排序口径、REPLACE 覆盖语义、自增主键、`plans` 表无外键（删除目标不级联删除计划） |
+| 事务 | `withTransaction` 成功提交、块内异常整体回滚、外键失败连带回滚、返回值透传 |
+| 接力配对码 | 格式校验、PBKDF2 + HMAC 签名 / 验签、有效期语义 |
+| 接力包验签 | 未签名包拒绝、正确配对码通过 / 错误配对码失败、`authPayload` 覆盖字段被篡改后签名失效、签名随 JSON 线格式往返 |
+
+CI 不执行仪器测试（未引入模拟器 Action），仅在本地或真机验证。
 
 ---
 
