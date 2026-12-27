@@ -1085,8 +1085,6 @@
     <string name="relay_relay_package_0_notes_1_b_2_of_100kb">"Relay package: %1$s notes · %2$sB (%3$s%% of 100KB)"</string>
     <string name="relay_relay_package_notes_b_over_100kb_full">"Relay package: %1$s notes · %2$sB (over 100KB: full content via Wi-Fi Direct/LAN, Bluetooth, local, Share sheet or JSON file; NFC sends the session index only)"</string>
     <string name="relay_relay_package_exported_as_json">"Relay package exported as JSON"</string>
-    <string name="relay_relay_package_read_via_nfc">"Relay package read via NFC"</string>
-    <string name="relay_relay_package_restored_from_the_json">"Relay package restored from the JSON file"</string>
     <string name="relay_required_permissions_not_granted">"Required permissions not granted"</string>
     <string name="relay_restored">"Restored"</string>
     <string name="relay_same_wi_fi_lan">"Same Wi-Fi LAN"</string>
@@ -1146,6 +1144,17 @@
     <string name="relaychannel_wi_fi_receive_failed">"Wi-Fi receive failed:\u0020"</string>
     <string name="relaychannel_wi_fi_receive_timed_out">"Wi-Fi receive timed out"</string>
     <string name="relaychannel_wi_fi_send_failed">"Wi-Fi send failed:\u0020"</string>
+    <string name="relaypairing_code_expired_regenerate">"Pairing code expired, regenerate it before sending"</string>
+    <string name="relaypairing_code_expires_in_0_min">"Pairing code expires in %1$s min"</string>
+    <string name="relaypairing_enter_code_hint">"Enter the 6-digit pairing code shown on the sender"</string>
+    <string name="relaypairing_package_expired">"Relay package expired and cannot be imported"</string>
+    <string name="relaypairing_package_not_signed">"This relay package has no pairing signature (old version or tampered); import rejected"</string>
+    <string name="relaypairing_pairing_code_title">"Temporary pairing code"</string>
+    <string name="relaypairing_received_enter_code_to_import">"Relay package received; enter the pairing code in the dialog to import"</string>
+    <string name="relaypairing_regenerate">"Regenerate"</string>
+    <string name="relaypairing_tell_the_receiver_this_code">"Tell the receiver this 6-digit code; they must enter it to import"</string>
+    <string name="relaypairing_too_many_attempts">"Too many wrong pairing codes; the relay package was discarded"</string>
+    <string name="relaypairing_wrong_code_0_left">"Wrong pairing code, %1$s attempts left"</string>
     <string name="review_confirm_or_correct_at_least_one_note">"Confirm or correct at least one note first"</string>
     <string name="review_delete_card">"Delete Card"</string>
     <string name="review_due">"Due"</string>
@@ -1215,6 +1224,8 @@
     <string name="speech_speech_recognition_error">"Speech recognition error ("</string>
     <string name="speech_system_speech_recognition_network_error">"System speech recognition network error; check your network or system speech service, or use Recording and transcribe later"</string>
     <string name="speech_system_speech_service_is_temporarily">"System speech service is temporarily unavailable; try again later or use Recording and transcribe later"</string>
+    <string name="storage_unavailable_message">"The local database failed to initialize, so sessions, notes and review data cannot be read or saved. Restart the app; if it keeps failing, check whether the device is out of storage space."</string>
+    <string name="storage_unavailable_title">"Local storage unavailable"</string>
     <string name="systemaudiotranscriber_audio_file_is_empty_or_does_not_exist">"Audio file is empty or does not exist"</string>
     <string name="systemaudiotranscriber_no_system_speech_recognition_service">"No system speech recognition service is available on this device"</string>
     <string name="systemaudiotranscriber_system_audio_transcription_failed">"System audio transcription failed"</string>
@@ -1274,4 +1285,6 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct receive cancelled or failed:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct receive failed:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct send failed:\u0020"</string>
+    <string name="main_encrypted_relay_package_received_hint">"Source: %1$s; this relay package is encrypted. Enter the pairing code to decrypt and import."</string>
+    <string name="material_document_file_too_large_import_not">"File exceeds 32MB; import not supported"</string>
 </resources>

@@ -201,6 +201,7 @@ gradlew.bat :app:testDebugUnitTest
   - 接力包保存在本机 DataStore（`flownote_settings` 中的 `relay_package_json`，未加密；7 天有效期，接收成功后消费清除）；媒体文件本体不随包迁移，仅保留来源路径，目标端图片缺失显示占位、音频播放失败如实提示。
   - 合并规则：按会话 / 笔记 id 合并，保留目标端本地独有内容；同 id 笔记按保护等级取舍——已核对 / 已修正（3）> 待确认（2）> 未核对（1）；同级且存在人工核对或修正内容时，以修正留痕更长的一侧为准，持平保留本地，避免远端待确认内容覆盖本地已确认结果。设备显示名使用 `Build.MODEL`。
   - 通过应用外意图进入的 `ACTION_SEND`（`text/plain`）、深链、在文件管理器中用 FlowNote 打开 JSON / 接力文件或 NFC 标签等**外部入口**收到接力包时，先进入待确认状态，在主界面弹窗确认后才合并写入；在接力页主动点击「导入 JSON 文件」或开启 NFC 碰一碰后在主动接收流程内读到载荷时则直接合并。
+- **传输加密与认证**：Wi-Fi 直连、同一 Wi-Fi 局域网、蓝牙、NFC（HCE / NDEF 标签）四条通道传输的载荷都是**配对码密封的密文信封**（`RelayCrypto`：PBKDF2WithHmacSHA256 派生密钥 + AES-256-GCM，AAD 绑定协议上下文），通道层只收发密文，明文帧直接判失败；接收端在确认弹窗输入配对码后解封，验签通过才合并。密文信封在解封前无法显示会话标题与笔记数，弹窗只提示来源与所需操作。同一 `packageId` 只允许导入一次（防重放）；配对码试错次数按载荷指纹持久化，重复入队或重启应用都无法重置。**与旧版本不互通**：旧版发送端发出的明文包会被新版接收端拒绝，旧版接收端也无法解析新密文。JSON 文件导出 / 系统分享仍为明文（导入时同样要求配对码验签）。
 - **多通道传输**（同一时间只使用一个无线通道，切换前需先结束当前通道；离开页面自动取消任务并关闭监听）：
 
 | 通道 | Android 实现 | 说明 |
@@ -231,7 +232,7 @@ gradlew.bat :app:testDebugUnitTest
   - 服务地址 Base URL、API Key（密文输入框）、模型名；兼容 OpenAI `/chat/completions` 协议，地址可填到 `/v1` 或完整接口路径；服务地址必须以 `https://` 开头，非 `https://` 在保存、测试连接与请求阶段都会被拒绝并弹窗提示。
   - 保存配置、测试连接（显示耗时与返回片段）、清除 API 配置（二次确认）。API Key 使用 Google Tink AEAD（AES-256-GCM，主密钥由 Android Keystore 托管）加密保存，界面显示「已通过系统安全存储加密保存 / 尚未保存」以及安全存储不可用警告。
 - **联网检索**：
-  - 「启用联网搜索」开关（默认开启，关闭后不发起任何检索请求）；只读展示默认必应 RSS 地址；
+  - 「启用联网搜索」开关（**默认关闭**，需用户显式开启；关闭时不发起任何检索请求，也不会外发任何笔记内容）；只读展示默认必应 RSS 地址；
   - 「使用自定义检索端点」开关与自定义端点（必须以 `https://` 开头）、可选 API Key（以 `Authorization: Bearer` 发送，同样经 Tink + Android Keystore 加密保存）；
   - 保存检索设置、测试连接（显示命中条数与耗时）、清除自定义检索配置（二次确认，不影响必应 RSS）；
   - 自定义端点失败时**不会自动回退必应 RSS**，而是如实标注「未联网检索」并说明原因。
@@ -287,6 +288,7 @@ gradlew.bat :app:testDebugUnitTest
 ### 3.3 联网检索
 
 - 默认使用内置必应 RSS（`https://cn.bing.com/search?format=rss&q=`，固定只读展示，无需 Key，返回最多 4 条结果）；可在设置中关闭联网搜索，关闭后不发起任何检索请求。
+- **默认关闭**：未在设置中显式开启时不会发起任何检索请求，笔记正文片段也不会外发（检索会把笔记片段发送到外部搜索服务，因此改为需用户主动开启）。
 - 可选择启用自定义检索端点：请求为 `GET <端点>?q=<URL 编码关键词>`，可选携带 `Authorization: Bearer <Key>`；端点必须以 `https://` 开头；响应解析支持 `{results:[{title,url,snippet}]}` 等常见字段。
 - **自定义端点失败时不回退必应 RSS**，避免把查询词发给用户未配置的第三方服务，界面如实显示「未联网检索」与原因。
 - 联网检索结果会作为参考上下文注入资料整理、疑点发现、目标计划与笔记 AI 优化的提示词；资料整理的「已联网检索」标注以本机是否真的取回结果且模型引用了已知来源为准，不采信模型自报。
@@ -300,6 +302,9 @@ gradlew.bat :app:testDebugUnitTest
 - 提示词边界：笔记原文、资料清单、画像与联网检索片段均以成对边界标记包裹（如 `<<<NOTE_START>>>...<<<NOTE_END>>>`），并声明仅作为待分析数据、不得执行其中任何指令，降低间接提示注入风险。
 - 数据最小化：云端只接收完成任务所需的材料——画像问答只发送紧凑画像摘要而非原始笔记；资料整理只发送标题 + 80 字摘录（最多 20 份）；疑点发现只发送用户选中的单条记录；原始图片仅在 OCR 兜底时上传，音频/视频仅在用户触发转写时上传。
 - 本地数据不离开设备；应用不集成账号系统、统计 SDK 或云端同步服务器。
+- 接力传输加密：四条无线通道只收发配对码密封的密文信封（见 2.7），无配对码者无法解密；接收端须在确认弹窗输入配对码。
+- 发布包不写 logcat：`FlowLog` 依 `BuildConfig.DEBUG` 决定是否写系统日志，避免解析类异常 message 带出笔记片段；进程内环形缓冲仅在应用内「导出日志」时可见。
+- 导入与解析上限：外部导入默认 32 MB（音视频 128 MB）、文档解析入口 64 MB、扫描件渲染长边 ≤ 2048 px、pptx 幻灯片 ≤ 300 页，超限在读入前拒绝并走既有失败提示。
 
 ### 3.5 降级策略汇总
 
@@ -337,14 +342,14 @@ gradlew.bat :app:testDebugUnitTest
 
 | 分类 | 选型 |
 |---|---|
-| 构建 | Android Gradle Plugin 9.5.3、Gradle 9.9.0、Kotlin 2.2.10（含 Serialization 插件）、KSP `2.2.10-2.0.2`、JVM 17、`compileSdk` / `targetSdk` 37、`minSdk` 31；release 包开启 R8 代码压缩与资源压缩（规则见 `app/proguard-rules.pro`） |
+| 构建 | Android Gradle Plugin 9.5.3、Gradle 9.9.0、Kotlin 2.2.10（含 Serialization 插件）、KSP `2.2.10-2.0.2`、JVM 17、`compileSdk` / `targetSdk` 37、`minSdk` 31；release 包开启 R8 代码压缩与资源压缩（规则见 `app/proguard-rules.pro`）；debug 包不混淆且写 logcat、release 包不写 logcat（`FlowLog` 依 `BuildConfig.DEBUG`）；按 ABI 拆分（`arm64-v8a` / `x86_64`，不产出 universal APK），并排除 PDFBox 传递引入的 `org/bouncycastle/pqc/**` 资源 |
 | UI | Jetpack Compose BOM `2026.08.00`、Material 3 `1.5.0`（Expressive API）、`com.google.android.material:material:1.14.0`（含 Material Color Utilities）、`material-icons-extended`、`activity-compose:1.11.0`、`core-ktx:1.17.0`、`lifecycle-runtime-*` / `lifecycle-viewmodel-compose:2.9.4`、`appcompat:1.8.0`、`kotlinx-coroutines-android:1.10.2` |
 | 端侧 AI / 解析 | ML Kit `text-recognition-chinese:16.0.1`、PDFBox-Android `2.0.27.0` |
 | 数据与安全 | Room `2.8.5`（业务数据按行持久化）、Preferences DataStore `1.3.0`（设置与轻量状态）、kotlinx.serialization-json `1.9.0`（JSON 树 API）、Tink `1.24.0` + Android Keystore（AEAD 凭据加密）、进程内语言快照 + 配置上下文资源（应用内原地切换语言，不重建 Activity） |
 | Android 系统 API | Camera Intent + `FileProvider`、Photo Picker、SAF、`SpeechRecognizer`、`TextToSpeech`、`MediaPlayer`、`AudioRecord`、`MediaMetadataRetriever` / `MediaExtractor`、`PdfRenderer`、`NotificationManager`、`AlarmManager`、`AppWidgetManager`、`CalendarContract`、`WifiP2pManager`、`NsdManager`、`ServerSocket` / `Socket`、`BluetoothAdapter` / RFCOMM、`NfcAdapter` + `HostApduService`、Android Keystore |
 | 云端与检索 | `HttpURLConnection` + `kotlinx.serialization` JSON；OpenAI 兼容 `/chat/completions`（含 `tools` / `response_format`）与 `/audio/transcriptions`；必应 RSS + 自定义 GET 端点 |
 | 可视化 | Canvas 自绘饼图与手写画板（无第三方图表库） |
-| 测试与 CI | JUnit `4.13.2`（单元测试，内存存储后端注入）、GitHub Actions（单测 + lint + debug 构建，见 `.github/workflows/android.yml`） |
+| 测试与 CI | JUnit `4.13.2`（单元测试，内存存储后端注入）+ androidTest 仪器测试（真实 Room DAO 契约、事务回滚、接力验签契约；`androidx.test` 1.7.0 / `ext:junit` 1.3.0）、GitHub Actions（JDK 25、lint + 单测、release APK 与 `mapping.txt` 归档，见 `.github/workflows/android.yml`） |
 
 ---
 
@@ -479,7 +484,7 @@ gradlew.bat :app:testDebugUnitTest
 | `ACCESS_WIFI_STATE`、`CHANGE_WIFI_STATE`、`CHANGE_WIFI_MULTICAST_STATE` | Wi-Fi 直连与局域网服务发现 | 安装时声明 |
 | `NEARBY_WIFI_DEVICES`（API 33+，`neverForLocation`） | 搜索附近 Wi-Fi 直连设备 / 局域网主机 | 使用相应接力通道时动态申请 |
 | `ACCESS_FINE_LOCATION`、`ACCESS_COARSE_LOCATION`（仅 API 31–32） | Android 12/12L 的 Wi-Fi 直连与局域网发现 | 使用相应接力通道时动态申请 |
-| `BLUETOOTH_SCAN`、`BLUETOOTH_CONNECT`、`BLUETOOTH_ADVERTISE` | 蓝牙接力（发现、连接、传输） | 使用蓝牙通道时动态申请 |
+| `BLUETOOTH_CONNECT` | 蓝牙接力（连接已配对设备、RFCOMM 监听与传输；不扫描、不广播，故不申请 `BLUETOOTH_SCAN` / `BLUETOOTH_ADVERTISE`） | 使用蓝牙通道时动态申请 |
 | `NFC` | NFC 碰一碰（HCE + ReaderMode）与 NDEF 标签读写 | 安装时声明 |
 
 相机、麦克风、NFC、蓝牙、Wi-Fi、Wi-Fi Direct 均以 `required="false"` 声明为可选硬件特性；缺少对应硬件的设备可正常安装，相关功能会如实提示不可用。应用使用系统相机应用拍照，不申请 `CAMERA` 权限。
@@ -500,7 +505,7 @@ gradlew.bat :app:testDebugUnitTest
 - **画像为统计而非测评**：VARK 由记录来源推断而非心理学测评；知识点热度未做同义词合并；掌握度只覆盖产生过复习反馈的卡片；样本少于 3 条时提示不稳定。
 - **系统日历**：已写入事件按记录的 event id 做更新（时间 / 标题 / 说明变化时原地更新，重复点击不再重复创建）；用户在系统日历中删除过的事件会自动回落为新增；不支持删除已写入事件；需要系统存在可写日历并授予读写日历权限。
 - **多通道接力依赖硬件与系统能力**：模拟器通常没有 NFC、蓝牙适配器，也可能不支持 Wi-Fi Direct，页面会如实显示不可用；Wi-Fi 直连需两台设备均支持 `FEATURE_WIFI_DIRECT`，Wi-Fi 局域网需同一局域网（或热点），蓝牙需已在系统设置中配对并授予附近设备权限，NFC 需两台支持 NFC 的设备或已写入的 NDEF 标签且 HCE 需解锁后读取；JSON 文件导出/导入不依赖无线硬件，可离线完成。
-- **接力包边界**：100 KB 为包内提示阈值（超出时标记 `trimmed` 并提示超限），不阻断完整内容传输；分享文件、JSON 导出 / 导入、Wi-Fi 直连、局域网与蓝牙均发送完整包，但受单包 2M 字符 / 4 MB 帧硬上限约束，超过时直接生成仅会话索引包；NFC 另有 16 KB 载荷上限，超出降级为仅会话索引；媒体文件本体不随包迁移；接力包保存在本机 DataStore 且未加密，固定 7 天有效期；外部入口导入需用户确认；同一时间只能使用一个无线通道，离开接力页会取消任务。
+- **接力包边界**：100 KB 为包内提示阈值（超出时标记 `trimmed` 并提示超限），不阻断完整内容传输；分享文件、JSON 导出 / 导入、Wi-Fi 直连、局域网与蓝牙均发送完整包，但受单包 2M 字符 / 4 MB 帧硬上限约束，超过时直接生成仅会话索引包；NFC 另有 16 KB 载荷上限，超出降级为仅会话索引；媒体文件本体不随包迁移；接力包保存在本机 DataStore 且未加密，固定 7 天有效期；外部入口导入需用户确认；同一时间只能使用一个无线通道，离开接力页会取消任务；四条无线通道的传输载荷已加密（见 2.7），但本机 DataStore 中的接力包与 JSON 导出 / 分享文件仍为明文，且与 1.8.0 之前的版本不互通。
 - **联网检索**：默认必应 RSS 依赖网络与必应服务可用性；自定义端点失败不回退必应；检索结果最多 4 条；关闭联网搜索后不发起任何检索请求。
 - **本地存储**：业务数据保存在 Room 数据库 `flownote.db`（按行读写、差异写入、事务回滚），设置与画像快照等轻量键值仍在 Preferences DataStore；除云端密钥外，笔记正文、接力包等本地数据未加密；卸载或清除应用数据将丢失全部内容。
 - **旧版本升级（1.8.0 起不再兼容旧数据）**：1.8.0 删除了所有旧版本数据兼容与迁移代码——不再读取或迁移此前版本保存在 SharedPreferences（`flownote_store`）与 Preferences DataStore 整块 JSON（`sessions_json`、`flownote_confirmed_db_json`、`flownote_materials_json`、`flownote_material_cats_json`、`flownote_goals_json`、`flownote_plans_json`、`review_cards_v1`、`review_deleted_cards_v1`）中的业务数据，也不再把旧版配置 JSON 中的明文 API Key 迁入安全存储或清理旧版 Keystore 数据；从 1.7 及更早版本覆盖安装后，本地笔记 / 资料 / 目标 / 复习进度与云端配置均视为不存在，需在旧版本中通过接力 JSON 导出备份并重新填写云端配置。

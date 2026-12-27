@@ -4,6 +4,8 @@ import com.flownote.learning.data.DeletedCardEntity
 import com.flownote.learning.data.ReviewCardEntity
 import com.flownote.learning.data.Storage
 import com.flownote.learning.data.StorageBackend
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * 复习卡片仓库（Room）：
@@ -14,6 +16,13 @@ import com.flownote.learning.data.StorageBackend
  */
 object ReviewCardStore {
     private const val TAG = "ReviewCardStore"
+
+    /**
+     * 串行化所有「读全表 → 改 → 写」路径。
+     * 调用方来自界面、widget 刷新、闹钟/开机广播等多个协程，不加锁会互相覆盖
+     * （对账可能丢掉刚记录的错题，或把已删除的卡片重新生成）。
+     */
+    private val mutex = Mutex()
 
     suspend fun loadAll(): List<ReviewCard> {
         val backend = Storage.backend() ?: return emptyList()
@@ -34,18 +43,20 @@ object ReviewCardStore {
      */
     suspend fun sync(sessions: List<StudySession>, now: Long = System.currentTimeMillis()): List<ReviewCard> {
         val backend = Storage.backend() ?: return emptyList()
-        return try {
-            val prevRows = backend.reviewCardDao.allCards()
-            val deleted = backend.reviewCardDao.allDeleted().associate { it.id to it.contentHash }
-            val reconciled = reconcile(sessions, prevRows.map { it.toCard() }, deleted, now)
-            val nextRows = reconciled.mapIndexed { index, card -> card.toEntity(index) }
-            if (nextRows != prevRows) {
-                backend.transaction { writeCards(backend, prevRows, nextRows) }
+        return mutex.withLock {
+            try {
+                val prevRows = backend.reviewCardDao.allCards()
+                val deleted = backend.reviewCardDao.allDeleted().associate { it.id to it.contentHash }
+                val reconciled = reconcile(sessions, prevRows.map { it.toCard() }, deleted, now)
+                val nextRows = reconciled.mapIndexed { index, card -> card.toEntity(index) }
+                if (nextRows != prevRows) {
+                    backend.transaction { writeCards(backend, prevRows, nextRows) }
+                }
+                reconciled
+            } catch (e: Exception) {
+                FlowLog.e(TAG, "对账复习卡片失败", e)
+                emptyList()
             }
-            reconciled
-        } catch (e: Exception) {
-            FlowLog.e(TAG, "对账复习卡片失败", e)
-            emptyList()
         }
     }
 
@@ -100,28 +111,31 @@ object ReviewCardStore {
     /** 单独删除某张卡片：知识点卡记录「id + 内容哈希」避免内容未变时被重新对账生成；错题卡直接移除。 */
     suspend fun removeCard(card: ReviewCard): Boolean {
         val backend = Storage.backend() ?: return false
-        return try {
-            backend.transaction {
-                val stored = backend.reviewCardDao.allCards()
-                val hash = card.contentHash
-                    .ifEmpty { stored.firstOrNull { it.id == card.id }?.contentHash.orEmpty() }
-                    .ifEmpty { "*" }
-                backend.reviewCardDao.deleteCards(listOf(card.id))
-                if (card.kind == CardKind.REVIEW) {
-                    backend.reviewCardDao.upsertDeleted(listOf(DeletedCardEntity(card.id, hash)))
+        return mutex.withLock {
+            try {
+                backend.transaction {
+                    val stored = backend.reviewCardDao.allCards()
+                    val hash = card.contentHash
+                        .ifEmpty { stored.firstOrNull { it.id == card.id }?.contentHash.orEmpty() }
+                        .ifEmpty { "*" }
+                    backend.reviewCardDao.deleteCards(listOf(card.id))
+                    if (card.kind == CardKind.REVIEW) {
+                        backend.reviewCardDao.upsertDeleted(listOf(DeletedCardEntity(card.id, hash)))
+                    }
                 }
+                true
+            } catch (e: Exception) {
+                FlowLog.e(TAG, "删除复习卡片失败", e)
+                false
             }
-            true
-        } catch (e: Exception) {
-            FlowLog.e(TAG, "删除复习卡片失败", e)
-            false
         }
     }
 
     /** 记录一次真实错误：知识点卡首次出错时创建错题卡，同一知识点再次出错时累计次数并恢复激活。 */
     suspend fun recordMistake(card: ReviewCard, reason: String, now: Long = System.currentTimeMillis()): ReviewCard? {
         val backend = Storage.backend() ?: return null
-        return try {
+        return mutex.withLock {
+            try {
             val prevRows = backend.reviewCardDao.allCards()
             val stored = prevRows.map { it.toCard() }
             val baseId = if (card.kind == CardKind.WRONG) baseIdOfWrong(card.id) else card.id
@@ -165,47 +179,53 @@ object ReviewCardStore {
             val nextRows = next.mapIndexed { index, c -> c.toEntity(index) }
             backend.transaction { writeCards(backend, prevRows, nextRows) }
             wrong
-        } catch (e: Exception) {
-            FlowLog.e(TAG, "记录错题失败", e)
-            null
+            } catch (e: Exception) {
+                FlowLog.e(TAG, "记录错题失败", e)
+                null
+            }
         }
     }
 
     /** 攻克错题：归档错题卡（不再出现在错题列表和待复习统计中）。 */
     suspend fun resolveMistake(cardId: String, now: Long = System.currentTimeMillis()): ReviewCard? {
         val backend = Storage.backend() ?: return null
-        return try {
-            val prevRows = backend.reviewCardDao.allCards()
-            val target = prevRows.firstOrNull { it.id == cardId && it.kind == CardKind.WRONG.value }?.toCard() ?: return null
-            val resolved = target.copy(
-                resolved = true,
-                lastWrongAt = if (target.lastWrongAt > 0) target.lastWrongAt else now
-            )
-            val nextRows = prevRows.map { if (it.id == cardId) resolved.toEntity(it.sortOrder) else it }
-            backend.transaction { writeCards(backend, prevRows, nextRows) }
-            resolved
-        } catch (e: Exception) {
-            FlowLog.e(TAG, "归档错题失败", e)
-            null
+        return mutex.withLock {
+            try {
+                val prevRows = backend.reviewCardDao.allCards()
+                val target = prevRows.firstOrNull { it.id == cardId && it.kind == CardKind.WRONG.value }?.toCard()
+                    ?: return@withLock null
+                val resolved = target.copy(
+                    resolved = true,
+                    lastWrongAt = if (target.lastWrongAt > 0) target.lastWrongAt else now
+                )
+                val nextRows = prevRows.map { if (it.id == cardId) resolved.toEntity(it.sortOrder) else it }
+                backend.transaction { writeCards(backend, prevRows, nextRows) }
+                resolved
+            } catch (e: Exception) {
+                FlowLog.e(TAG, "归档错题失败", e)
+                null
+            }
         }
     }
 
     /** 整体替换卡片与已删除记录（数据重置与回滚用）。 */
     internal suspend fun replaceAll(cards: List<ReviewCard>, deleted: Map<String, String>): Boolean {
         val backend = Storage.backend() ?: return false
-        return try {
-            val prevRows = backend.reviewCardDao.allCards()
-            val nextRows = cards.mapIndexed { index, card -> card.toEntity(index) }
-            backend.transaction {
-                writeCards(backend, prevRows, nextRows)
-                backend.reviewCardDao.clearDeleted()
-                val deletedRows = deleted.map { (id, hash) -> DeletedCardEntity(id, hash) }
-                if (deletedRows.isNotEmpty()) backend.reviewCardDao.upsertDeleted(deletedRows)
+        return mutex.withLock {
+            try {
+                val prevRows = backend.reviewCardDao.allCards()
+                val nextRows = cards.mapIndexed { index, card -> card.toEntity(index) }
+                backend.transaction {
+                    writeCards(backend, prevRows, nextRows)
+                    backend.reviewCardDao.clearDeleted()
+                    val deletedRows = deleted.map { (id, hash) -> DeletedCardEntity(id, hash) }
+                    if (deletedRows.isNotEmpty()) backend.reviewCardDao.upsertDeleted(deletedRows)
+                }
+                true
+            } catch (e: Exception) {
+                FlowLog.e(TAG, "替换复习卡片失败", e)
+                false
             }
-            true
-        } catch (e: Exception) {
-            FlowLog.e(TAG, "替换复习卡片失败", e)
-            false
         }
     }
 

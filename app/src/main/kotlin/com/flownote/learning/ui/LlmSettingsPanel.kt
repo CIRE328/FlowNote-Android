@@ -27,7 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -71,7 +71,7 @@ fun LlmSettingsPanel() {
     val c = flowColors()
     val toast = rememberToast()
     val vm: FlowNoteViewModel = viewModel()
-    val dataRev by vm.dataRev.collectAsState()
+    val dataRev by vm.dataRev.collectAsStateWithLifecycle()
 
     var llmEnabled by remember { mutableStateOf(false) }
     var baseUrl by remember { mutableStateOf("") }

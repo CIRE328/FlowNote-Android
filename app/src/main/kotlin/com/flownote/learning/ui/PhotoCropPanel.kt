@@ -34,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -195,6 +196,59 @@ private fun parseTiffOrientation(d: ByteArray, base: Int): Int {
     return 1
 }
 
+/**
+ * 主图位图的持有者：负责在位图被替换或面板离开组合时 recycle()，
+ * 并保证仍有导出任务（保存整张 / 裁剪保存）在读取时不会回收，避免 “trying to use a recycled bitmap”。
+ * 所有方法都只在主线程调用（LaunchedEffect / 组合回调 / rememberCoroutineScope 续体），不需要额外加锁。
+ */
+private class CropBitmapHolder {
+    private var current: Bitmap? = null
+    private var readers = 0
+    private var disposed = false
+    private val pending = mutableListOf<Bitmap>()
+
+    /** 安装新位图；旧实例在没有读取者时立即回收，否则等读取结束后回收。 */
+    fun install(next: Bitmap?) {
+        val old = current
+        if (old === next) return
+        current = next
+        if (old != null && old !== next && !old.isRecycled) {
+            if (readers == 0) old.recycle() else pending.add(old)
+        }
+    }
+
+    /** 导出任务开始读取前调用；返回非空时必须配对调用 [release]。 */
+    fun acquire(): Bitmap? {
+        val b = current
+        if (b == null || b.isRecycled) return null
+        readers++
+        return b
+    }
+
+    fun release() {
+        if (readers > 0) readers--
+        if (readers == 0) drain()
+    }
+
+    /** 面板离开组合或图片路径变化时调用：立即回收主图，仍被读取的位图等读取结束后回收。 */
+    fun dispose() {
+        disposed = true
+        if (readers == 0) drain()
+    }
+
+    private fun drain() {
+        if (disposed) {
+            val b = current
+            current = null
+            if (b != null && !b.isRecycled) b.recycle()
+        }
+        for (p in pending) {
+            if (!p.isRecycled) p.recycle()
+        }
+        pending.clear()
+    }
+}
+
 private fun saveBitmapJpeg(context: android.content.Context, bitmap: Bitmap, quality: Int = 92): String? {
     return try {
         val file = File(context.filesDir, "photo_" + System.currentTimeMillis() + ".jpg")
@@ -250,6 +304,7 @@ fun PhotoCropPanel(
     val motion = MaterialTheme.motionScheme
     val scope = rememberCoroutineScope()
     var bitmap by remember(imagePath) { mutableStateOf<Bitmap?>(null) }
+    val holder = remember(imagePath) { CropBitmapHolder() }
     var loadFailed by remember(imagePath) { mutableStateOf(false) }
     var selection by remember(imagePath) { mutableStateOf(Rect(0.05f, 0.05f, 0.95f, 0.95f)) }
     var boxSize by remember { mutableStateOf(IntSize.Zero) }
@@ -264,8 +319,17 @@ fun PhotoCropPanel(
                 null
             }
         }
+        holder.install(loaded)
         bitmap = loaded
         loadFailed = loaded == null
+    }
+
+    // 离开组合或 imagePath 变化时回收主图（导出任务进行中则延后），避免最大边 4096 的位图泄漏。
+    DisposableEffect(imagePath, holder) {
+        onDispose {
+            holder.dispose()
+            bitmap = null
+        }
     }
 
     val handleHitPx = with(density) { 28.dp.toPx() }
@@ -303,6 +367,8 @@ fun PhotoCropPanel(
         ) {
             val bmp = bitmap
             if (bmp != null) {
+                // ImageBitmap 包装只创建一次，避免每次重组都新建包装对象。
+                val imageBitmap = remember(bmp) { bmp.asImageBitmap() }
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -405,7 +471,7 @@ fun PhotoCropPanel(
                         }
                 ) {
                     Image(
-                        bitmap = bmp.asImageBitmap(),
+                        bitmap = imageBitmap,
                         contentDescription = t(R.string.photocrop_captured_photo_preview),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Fit
@@ -491,15 +557,21 @@ fun PhotoCropPanel(
                 Spacer(Modifier.width(8.dp))
                 OutlinedButton(
                     onClick = {
-                        val bmp = bitmap
-                        if (bmp != null && !busy) {
-                            haptics.tick()
-                            busy = true
-                            errorText = ""
-                            scope.launch {
-                                val uri = withContext(Dispatchers.IO) { saveBitmapJpeg(context, bmp) }
-                                busy = false
-                                if (uri != null) onConfirm(uri) else errorText = t(R.string.photocrop_failed_to_save_photo_please_try_again)
+                        if (!busy) {
+                            val bmp = holder.acquire()
+                            if (bmp != null) {
+                                haptics.tick()
+                                busy = true
+                                errorText = ""
+                                scope.launch {
+                                    val uri = try {
+                                        withContext(Dispatchers.IO) { saveBitmapJpeg(context, bmp) }
+                                    } finally {
+                                        holder.release()
+                                    }
+                                    busy = false
+                                    if (uri != null) onConfirm(uri) else errorText = t(R.string.photocrop_failed_to_save_photo_please_try_again)
+                                }
                             }
                         }
                     },
@@ -513,15 +585,21 @@ fun PhotoCropPanel(
             Spacer(Modifier.height(8.dp))
             Button(
                 onClick = {
-                    val bmp = bitmap
-                    if (bmp != null && !busy) {
-                        haptics.confirm()
-                        busy = true
-                        errorText = ""
-                        scope.launch {
-                            val uri = withContext(Dispatchers.IO) { cropAndSave(context, bmp, selection) }
-                            busy = false
-                            if (uri != null) onConfirm(uri) else errorText = t(R.string.photocrop_crop_failed_please_try_again)
+                    if (!busy) {
+                        val bmp = holder.acquire()
+                        if (bmp != null) {
+                            haptics.confirm()
+                            busy = true
+                            errorText = ""
+                            scope.launch {
+                                val uri = try {
+                                    withContext(Dispatchers.IO) { cropAndSave(context, bmp, selection) }
+                                } finally {
+                                    holder.release()
+                                }
+                                busy = false
+                                if (uri != null) onConfirm(uri) else errorText = t(R.string.photocrop_crop_failed_please_try_again)
+                            }
                         }
                     }
                 },

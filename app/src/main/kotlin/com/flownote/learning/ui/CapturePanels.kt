@@ -46,7 +46,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -154,10 +154,10 @@ internal fun VoiceCapturePanel(onTogglePause: () -> Unit) {
     val c = flowColors()
     val motion = MaterialTheme.motionScheme
     val vm: FlowNoteViewModel = viewModel()
-    val vmVoiceActive by vm.voiceActive.collectAsState()
-    val vmVoiceMode by vm.voiceMode.collectAsState()
-    val voicePaused by vm.voicePaused.collectAsState()
-    val vmVoiceText by vm.voiceText.collectAsState()
+    val vmVoiceActive by vm.voiceActive.collectAsStateWithLifecycle()
+    val vmVoiceMode by vm.voiceMode.collectAsStateWithLifecycle()
+    val voicePaused by vm.voicePaused.collectAsStateWithLifecycle()
+    val vmVoiceText by vm.voiceText.collectAsStateWithLifecycle()
     val voiceScroll = rememberScrollState()
     val voiceActive = vmVoiceActive && vmVoiceMode == "realtime"
     LaunchedEffect(vmVoiceText, voiceActive) {
@@ -244,10 +244,10 @@ internal fun RecordingCapturePanel(onTogglePause: () -> Unit) {
     val c = flowColors()
     val motion = MaterialTheme.motionScheme
     val vm: FlowNoteViewModel = viewModel()
-    val vmVoiceActive by vm.voiceActive.collectAsState()
-    val vmVoiceMode by vm.voiceMode.collectAsState()
-    val voicePaused by vm.voicePaused.collectAsState()
-    val recordElapsedMs by vm.recordElapsedMs.collectAsState()
+    val vmVoiceActive by vm.voiceActive.collectAsStateWithLifecycle()
+    val vmVoiceMode by vm.voiceMode.collectAsStateWithLifecycle()
+    val voicePaused by vm.voicePaused.collectAsStateWithLifecycle()
+    val recordElapsedMs by vm.recordElapsedMs.collectAsStateWithLifecycle()
     val recording = vmVoiceActive && vmVoiceMode == "record"
     AnimatedVisibility(
         visible = recording,

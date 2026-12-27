@@ -4,8 +4,10 @@ import com.flownote.learning.R
 import com.flownote.learning.data.ConfirmedDao
 import com.flownote.learning.data.ConfirmedEntity
 import com.flownote.learning.data.Storage
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -70,7 +72,8 @@ object ConfirmedNoteStore {
     suspend fun all(): List<ConfirmedRecord> {
         val backend = Storage.backend() ?: return emptyList()
         return try {
-            backend.confirmedDao.all().map { it.toRecord() }
+            // 行读取后的对象映射放到 IO 线程，避免调用方在主线程上做全量转换。
+            withContext(Dispatchers.IO) { backend.confirmedDao.all().map { it.toRecord() } }
         } catch (e: Exception) {
             FlowLog.e(TAG, "读取确认库失败", e)
             emptyList()
@@ -82,7 +85,7 @@ object ConfirmedNoteStore {
     suspend fun get(noteId: String): ConfirmedRecord? {
         val backend = Storage.backend() ?: return null
         return try {
-            backend.confirmedDao.byId(noteId)?.toRecord()
+            withContext(Dispatchers.IO) { backend.confirmedDao.byId(noteId)?.toRecord() }
         } catch (e: Exception) {
             FlowLog.e(TAG, "读取确认记录失败", e)
             null
@@ -94,8 +97,8 @@ object ConfirmedNoteStore {
         return restore(record)
     }
 
-    /** 写入（或覆盖）一条确认记录，保持原有顺序；不存在时追加到末尾。 */
-    suspend fun restore(record: ConfirmedRecord): Boolean = mutex.withLock {
+    /** 写入（或覆盖）一条确认记录，保持原有顺序；不存在时追加到末尾。读全表与差异比对都在 IO 线程。 */
+    suspend fun restore(record: ConfirmedRecord): Boolean = withContext(Dispatchers.IO) { mutex.withLock {
         val backend = Storage.backend() ?: return@withLock false
         val prev = try {
             backend.confirmedDao.all()
@@ -110,9 +113,9 @@ object ConfirmedNoteStore {
             prev + record.toEntity(prev.size)
         }
         return@withLock commit(backend.confirmedDao, prev, next)
-    }
+    } }
 
-    suspend fun remove(noteId: String): Boolean = mutex.withLock {
+    suspend fun remove(noteId: String): Boolean = withContext(Dispatchers.IO) { mutex.withLock {
         val backend = Storage.backend() ?: return@withLock false
         val prev = try {
             backend.confirmedDao.all()
@@ -123,9 +126,9 @@ object ConfirmedNoteStore {
         val next = prev.filter { it.noteId != noteId }
         if (next.size == prev.size) return@withLock true
         return@withLock commit(backend.confirmedDao, prev, next)
-    }
+    } }
 
-    suspend fun clear(): Boolean = mutex.withLock {
+    suspend fun clear(): Boolean = withContext(Dispatchers.IO) { mutex.withLock {
         val backend = Storage.backend() ?: return@withLock false
         val prev = try {
             backend.confirmedDao.all()
@@ -135,10 +138,10 @@ object ConfirmedNoteStore {
         }
         if (prev.isEmpty()) return@withLock true
         return@withLock commit(backend.confirmedDao, prev, emptyList())
-    }
+    } }
 
     /** 整体替换确认库内容（数据重置与回滚用）。 */
-    internal suspend fun replaceAll(records: List<ConfirmedRecord>): Boolean = mutex.withLock {
+    internal suspend fun replaceAll(records: List<ConfirmedRecord>): Boolean = withContext(Dispatchers.IO) { mutex.withLock {
         val backend = Storage.backend() ?: return@withLock false
         val prev = try {
             backend.confirmedDao.all()
@@ -154,13 +157,13 @@ object ConfirmedNoteStore {
             FlowLog.e(TAG, "迁移确认库失败", e)
             false
         }
-    }
+    } }
 
     /**
      * 以会话中的确认状态为准对账确认库：补齐缺失记录、更新内容变化记录、移除不再处于已确认/已修正状态的记录。
      * 记录顺序按会话与笔记顺序；随后对所有已确认记录对账/补齐资料库镜像。
      */
-    suspend fun syncFromSessions(sessions: List<StudySession>): Boolean {
+    suspend fun syncFromSessions(sessions: List<StudySession>): Boolean = withContext(Dispatchers.IO) {
         var allOk = true
         mutex.withLock {
             val backend = Storage.backend() ?: return@withLock
@@ -207,7 +210,7 @@ object ConfirmedNoteStore {
                 if (!MaterialStore.ensureFromNote(note, session.course, session.scene, session.createdAt)) allOk = false
             }
         }
-        return allOk
+        allOk
     }
 
     suspend fun version(): Int {

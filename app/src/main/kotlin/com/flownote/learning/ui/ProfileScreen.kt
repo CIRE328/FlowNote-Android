@@ -32,7 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -76,9 +76,9 @@ fun ProfileScreen() {
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
     val vm: FlowNoteViewModel = viewModel()
-    val sessions by vm.sessions.collectAsState()
-    val dataRev by vm.dataRev.collectAsState()
-    val profileEnterRev by vm.profileEnterRev.collectAsState()
+    val sessions by vm.sessions.collectAsStateWithLifecycle()
+    val dataRev by vm.dataRev.collectAsStateWithLifecycle()
+    val profileEnterRev by vm.profileEnterRev.collectAsStateWithLifecycle()
 
     var profile by remember { mutableStateOf(emptyProfile()) }
     var dimIndex by remember { mutableStateOf(0) }

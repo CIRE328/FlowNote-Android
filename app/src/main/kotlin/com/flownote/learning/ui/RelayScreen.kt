@@ -50,7 +50,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -76,6 +76,7 @@ import com.flownote.learning.model.RelayLogItem
 import com.flownote.learning.model.RelayLogMode
 import com.flownote.learning.model.RelayLogResult
 import com.flownote.learning.model.RelayPackage
+import com.flownote.learning.model.RelayPairing
 import com.flownote.learning.model.RelayService
 import com.flownote.learning.model.RELAY_LIMIT_BYTES
 import com.flownote.learning.model.SessionStore
@@ -121,9 +122,7 @@ private fun areLocationServicesEnabled(context: Context): Boolean {
 
 /** 蓝牙通道运行时权限（按通道独立申请，互不阻塞）。 */
 private fun bluetoothRelayPermissions(): Array<String> = arrayOf(
-    Manifest.permission.BLUETOOTH_CONNECT,
-    Manifest.permission.BLUETOOTH_SCAN,
-    Manifest.permission.BLUETOOTH_ADVERTISE
+    Manifest.permission.BLUETOOTH_CONNECT
 )
 
 private fun displayDevice(value: String): String = when (value) {
@@ -137,11 +136,11 @@ fun RelayScreen(onGoReview: () -> Unit) {
     val context = LocalContext.current
     val toast = rememberToast()
     val vm: FlowNoteViewModel = viewModel()
-    val sessions by vm.sessions.collectAsState()
-    val activeId by vm.activeId.collectAsState()
-    val dataRev by vm.dataRev.collectAsState()
-    val continueDevice by vm.continueDevice.collectAsState()
-    val relayStatus by vm.relayStatus.collectAsState()
+    val sessions by vm.sessions.collectAsStateWithLifecycle()
+    val activeId by vm.activeId.collectAsStateWithLifecycle()
+    val dataRev by vm.dataRev.collectAsStateWithLifecycle()
+    val continueDevice by vm.continueDevice.collectAsStateWithLifecycle()
+    val relayStatus by vm.relayStatus.collectAsStateWithLifecycle()
     val localName = remember { vm.localDeviceName() }
 
     val currentSession: StudySession = sessions.firstOrNull { it.id == activeId }
@@ -152,6 +151,25 @@ fun RelayScreen(onGoReview: () -> Unit) {
     var packageInfo by remember { mutableStateOf("") }
     var showAllLogs by remember { mutableStateOf(false) }
     var logDeleteTarget by remember { mutableStateOf<RelayLogItem?>(null) }
+
+    // 发送端临时配对码：接收方必须输入同一码才能验签导入。
+    var pairingCode by remember { mutableStateOf("") }
+    var pairingRemainingMin by remember { mutableStateOf(0L) }
+    var pairingRev by remember { mutableStateOf(0) }
+
+    fun refreshPairing() {
+        val code = RelayPairing.current()
+        pairingCode = code ?: ""
+        pairingRemainingMin = if (code == null) 0L else RelayPairing.remainingMs() / 60000L + 1
+    }
+
+    LaunchedEffect(pairingRev) {
+        if (RelayPairing.current() == null) RelayPairing.rotate()
+        while (true) {
+            refreshPairing()
+            kotlinx.coroutines.delay(15_000)
+        }
+    }
 
     // ===== 多通道状态 =====
     var channelStatus by remember { mutableStateOf("") }
@@ -306,12 +324,13 @@ fun RelayScreen(onGoReview: () -> Unit) {
 
     fun handleNfcIncoming(incoming: String) {
         vm.viewModelScope.launch {
-            val ok = vm.applyIncomingRelayJson(incoming, RelayChannel.NFC)
+            val ok = vm.queueIncomingRelay(incoming, RelayChannel.NFC)
             if (ok) {
-                nfcStatus = vm.relayStatus.value.ifEmpty { t(R.string.relay_relay_package_read_via_nfc) }
+                nfcStatus = t(R.string.relaypairing_received_enter_code_to_import)
                 toast(nfcStatus)
-                refreshLogs()
-                refreshPackageInfo()
+            } else {
+                nfcStatus = vm.relayStatus.value.ifEmpty { t(R.string.app_relay_package_data_is_corrupted_and) }
+                toast(nfcStatus)
             }
         }
     }
@@ -346,6 +365,11 @@ fun RelayScreen(onGoReview: () -> Unit) {
             toast(t(R.string.relay_no_sessions_on_this_device_cannot_send))
             return null
         }
+        val code = RelayPairing.current()
+        if (code == null) {
+            toast(t(R.string.relaypairing_code_expired_regenerate))
+            return null
+        }
         val active = vm.sessions.value.firstOrNull { it.id == vm.activeId.value } ?: vm.sessions.value.firstOrNull()
         val baseSessions = vm.sessions.value
         val activeIdSnapshot = vm.activeId.value
@@ -354,11 +378,17 @@ fun RelayScreen(onGoReview: () -> Unit) {
             json to RelayService.checksumOf(json)
         }
         val existing = RelayService.loadPackage()
-        if (existing != null && existing.sessionId == (active?.id ?: "") && existing.checksum == currentChecksum) {
+        if (existing != null &&
+            existing.sessionId == (active?.id ?: "") &&
+            existing.checksum == currentChecksum &&
+            withContext(Dispatchers.Default) { RelayService.verifyAuth(existing, code) }
+        ) {
             return existing
         }
-        // 当前会话内容已变化或旧包过期：在后台重新打包，避免主线程编码大 JSON。
-        val pkg = withContext(Dispatchers.Default) { RelayService.build(baseSessions, activeIdSnapshot, vm.notesOffset.toLong()) }
+        // 当前会话内容已变化、配对码已轮换或旧包过期：在后台重新打包并用当前配对码签名。
+        val pkg = withContext(Dispatchers.Default) {
+            RelayService.sign(RelayService.build(baseSessions, activeIdSnapshot, vm.notesOffset.toLong()), code)
+        }
         if (!RelayService.savePackage(pkg)) {
             toast(t(R.string.relay_failed_to_start_relay_please_try_again))
             return null
@@ -372,7 +402,7 @@ fun RelayScreen(onGoReview: () -> Unit) {
         if (uri != null) {
             vm.viewModelScope.launch {
                 try {
-                    val pkg = RelayService.loadPackage() ?: ensureRelayPackage() ?: return@launch
+                    val pkg = ensureRelayPackage() ?: return@launch
                     val text = RelayService.toJson(pkg)
                     withContext(Dispatchers.IO) {
                         val out = context.contentResolver.openOutputStream(uri)
@@ -407,12 +437,12 @@ fun RelayScreen(onGoReview: () -> Unit) {
                         toast(t(R.string.aicapability_failed_to_read_file))
                         return@launch
                     }
-                    val ok = vm.applyIncomingRelayJson(text, RelayChannel.FILE)
+                    val ok = vm.queueIncomingRelay(text, RelayChannel.FILE)
                     refreshLogs()
                     refreshPackageInfo()
                     toast(
-                        if (ok) vm.relayStatus.value.ifEmpty { t(R.string.relay_relay_package_restored_from_the_json) }
-                        else t(R.string.relay_import_failed) + t(R.string.app_relay_package_data_is_corrupted_and)
+                        if (ok) t(R.string.relaypairing_received_enter_code_to_import)
+                        else vm.relayStatus.value.ifEmpty { t(R.string.relay_import_failed) + t(R.string.app_relay_package_data_is_corrupted_and) }
                     )
                 } catch (e: Exception) {
                     toast(t(R.string.relay_import_failed) + (e.message ?: ""))
@@ -549,10 +579,10 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     p2pHosting = false
                     channelStatus = res.message
                     if (res.ok) {
-                        val ok = vm.applyIncomingRelayJson(res.payload, RelayChannel.WIFI, res.peer)
+                        val ok = vm.queueIncomingRelay(res.payload, RelayChannel.WIFI, res.peer)
                         refreshLogs()
                         refreshPackageInfo()
-                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and))
+                        toast(if (ok) t(R.string.relaypairing_received_enter_code_to_import) else vm.relayStatus.value.ifEmpty { t(R.string.app_relay_package_data_is_corrupted_and) })
                     } else if (res.message.isNotBlank() && !res.message.contains(t(R.string.relay_cancelled))) {
                         toast(res.message)
                     }
@@ -603,7 +633,13 @@ fun RelayScreen(onGoReview: () -> Unit) {
                 channelStatus = t(R.string.relay_sending)
                 try {
                     val pkg = ensureRelayPackage() ?: return@launch
-                    val res = WifiDirectRelayChannel.connectAndSend(context, peer.address, peer.name, RelayService.toJson(pkg))
+                    // 传输层需要配对码做密封；拿不到当前配对码就不发送
+                    val code = RelayPairing.current()
+                    if (code == null) {
+                        toast(t(R.string.relaypairing_code_expired_regenerate))
+                        return@launch
+                    }
+                    val res = WifiDirectRelayChannel.connectAndSend(context, peer.address, peer.name, RelayService.toJson(pkg), code)
                     channelStatus = res.message
                     toast(res.message)
                     if (res.ok) {
@@ -639,10 +675,10 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     wifiHosting = false
                     channelStatus = res.message
                     if (res.ok) {
-                        val ok = vm.applyIncomingRelayJson(res.payload, RelayChannel.WIFI, res.peer)
+                        val ok = vm.queueIncomingRelay(res.payload, RelayChannel.WIFI, res.peer)
                         refreshLogs()
                         refreshPackageInfo()
-                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and))
+                        toast(if (ok) t(R.string.relaypairing_received_enter_code_to_import) else vm.relayStatus.value.ifEmpty { t(R.string.app_relay_package_data_is_corrupted_and) })
                     } else if (res.message.isNotBlank() && !res.message.contains(t(R.string.relay_cancelled))) {
                         toast(res.message)
                     }
@@ -680,7 +716,13 @@ fun RelayScreen(onGoReview: () -> Unit) {
                 channelStatus = t(R.string.relay_sending_via_wi_fi)
                 try {
                     val pkg = ensureRelayPackage() ?: return@launch
-                    val res = WifiRelayChannel.sendTo(context, peer, RelayService.toJson(pkg))
+                    // 传输层需要配对码做密封；拿不到当前配对码就不发送
+                    val code = RelayPairing.current()
+                    if (code == null) {
+                        toast(t(R.string.relaypairing_code_expired_regenerate))
+                        return@launch
+                    }
+                    val res = WifiRelayChannel.sendTo(context, peer, RelayService.toJson(pkg), code)
                     channelStatus = res.message
                     toast(res.message)
                     if (res.ok) {
@@ -715,10 +757,10 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     btReceiving = false
                     channelStatus = res.message
                     if (res.ok) {
-                        val ok = vm.applyIncomingRelayJson(res.payload, RelayChannel.BLUETOOTH, res.peer)
+                        val ok = vm.queueIncomingRelay(res.payload, RelayChannel.BLUETOOTH, res.peer)
                         refreshLogs()
                         refreshPackageInfo()
-                        toast(if (ok) vm.relayStatus.value.ifEmpty { res.message } else t(R.string.app_relay_package_data_is_corrupted_and))
+                        toast(if (ok) t(R.string.relaypairing_received_enter_code_to_import) else vm.relayStatus.value.ifEmpty { t(R.string.app_relay_package_data_is_corrupted_and) })
                     } else if (res.message.isNotBlank() && !res.message.contains(t(R.string.relay_cancelled))) {
                         toast(res.message)
                     }
@@ -738,7 +780,13 @@ fun RelayScreen(onGoReview: () -> Unit) {
                 channelStatus = t(R.string.relay_sending_via_bluetooth)
                 try {
                     val pkg = ensureRelayPackage() ?: return@launch
-                    val res = BluetoothRelayChannel.connectAndSend(context, peer.address, RelayService.toJson(pkg))
+                    // 传输层需要配对码做密封；拿不到当前配对码就不发送
+                    val code = RelayPairing.current()
+                    if (code == null) {
+                        toast(t(R.string.relaypairing_code_expired_regenerate))
+                        return@launch
+                    }
+                    val res = BluetoothRelayChannel.connectAndSend(context, peer.address, RelayService.toJson(pkg), code)
                     channelStatus = res.message
                     toast(res.message)
                     if (res.ok) {
@@ -793,10 +841,20 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     toast(t(R.string.relay_start_a_relay_first_then_enable_nfc))
                     return@launch
                 }
+                val code = RelayPairing.current()
+                if (code == null) {
+                    toast(t(R.string.relaypairing_code_expired_regenerate))
+                    return@launch
+                }
                 val full = RelayService.toJson(pkg)
                 val payload = NfcRelayChannel.payloadForPackage(pkg)
                 val truncated = RelayService.byteSize(payload) < RelayService.byteSize(full)
-                NfcRelayChannel.enableHce(payload)
+                // HCE 只暴露密文：密封失败就不启用，避免明文载荷被读卡器读走
+                if (!NfcRelayChannel.enableHce(payload, code)) {
+                    NfcRelayChannel.disableHce()
+                    toast(t(R.string.relay_failed_to_start_relay_please_try_again))
+                    return@launch
+                }
                 val readerOk = NfcRelayChannel.enableReader(activity) { incoming -> handleNfcIncoming(incoming) }
                 if (readerOk) {
                     nfcOn = true
@@ -832,8 +890,14 @@ fun RelayScreen(onGoReview: () -> Unit) {
         }
         vm.viewModelScope.launch {
             val pkg = ensureRelayPackage() ?: return@launch
-            val payload = NfcRelayChannel.payloadForPackage(pkg)
-            val message = NfcRelayChannel.buildNdefMessage(payload)
+            val code = RelayPairing.current()
+            if (code == null) {
+                toast(t(R.string.relaypairing_code_expired_regenerate))
+                return@launch
+            }
+            // 标签上只写密文信封：没有配对码的人拿到标签也读不到笔记内容
+            val payload = NfcRelayChannel.sealedPayloadForPackage(pkg, code)
+            val message = if (payload == null) null else NfcRelayChannel.buildNdefMessage(payload)
             if (message == null) {
                 toast(t(R.string.relay_nfc_carries_session_index_only_use))
                 return@launch
@@ -901,6 +965,47 @@ fun RelayScreen(onGoReview: () -> Unit) {
                     color = c.textHint,
                     modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
                 )
+            }
+            Spacer(Modifier.height(12.dp))
+
+            // 临时配对码：所有发送通道共用，接收方必须输入同一码才能导入。
+            CardBox {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Text(t(R.string.relaypairing_pairing_code_title), style = MaterialTheme.typography.titleMedium, color = c.text)
+                    Spacer(Modifier.weight(1f))
+                    FlowButton(
+                        t(R.string.relaypairing_regenerate),
+                        {
+                            RelayPairing.rotate()
+                            pairingRev += 1
+                        },
+                        height = 34.dp,
+                        fontSize = 11,
+                        bg = c.primaryLight,
+                        fg = c.onPrimaryLight
+                    )
+                }
+                Text(
+                    if (pairingCode.isEmpty()) t(R.string.relaypairing_code_expired_regenerate)
+                    else pairingCode.chunked(3).joinToString(" "),
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = if (pairingCode.isEmpty()) c.warning else c.primary,
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
+                )
+                Text(
+                    t(R.string.relaypairing_tell_the_receiver_this_code),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = c.textSecondary,
+                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
+                )
+                if (pairingCode.isNotEmpty()) {
+                    Text(
+                        t(R.string.relaypairing_code_expires_in_0_min, pairingRemainingMin.toString()),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = c.textHint,
+                        modifier = Modifier.fillMaxWidth().padding(top = 2.dp)
+                    )
+                }
             }
             Spacer(Modifier.height(12.dp))
 

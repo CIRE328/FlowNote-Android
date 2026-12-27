@@ -45,7 +45,7 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -93,8 +93,8 @@ fun ReviewScreen(onGoNotes: () -> Unit) {
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
     val vm: FlowNoteViewModel = viewModel()
-    val sessions by vm.sessions.collectAsState()
-    val dataRev by vm.dataRev.collectAsState()
+    val sessions by vm.sessions.collectAsStateWithLifecycle()
+    val dataRev by vm.dataRev.collectAsStateWithLifecycle()
 
     var cards by remember { mutableStateOf<List<ReviewCard>>(emptyList()) }
     var schedules by remember { mutableStateOf<Map<String, ReviewSchedule>>(emptyMap()) }

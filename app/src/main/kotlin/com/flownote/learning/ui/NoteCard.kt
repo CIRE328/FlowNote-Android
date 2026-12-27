@@ -44,7 +44,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -110,8 +110,11 @@ fun NoteCard(
     }
     var textExpanded by remember(note.id, note.text, note.originalText) { mutableStateOf(false) }
     val isInDb = inDb || note.verify == VerifyState.CONFIRMED || note.verify == VerifyState.CORRECTED
+    // 标签/修改历史每次调用都会 split 出新集合；只在源字符串变化时重算，避免每次重组重复分配。
+    val tagList = remember(note.id, note.tags) { note.tagList() }
+    val historyLines = remember(note.id, note.editHistory) { note.historyLines() }
     // 用 derivedStateOf 收敛失效范围：只有被预览的那张卡片会随 previewImageUri 变化重组。
-    val previewUri by vm.previewImageUri.collectAsState()
+    val previewUri by vm.previewImageUri.collectAsStateWithLifecycle()
     val previewOpen by remember(note.mediaUri, vm) {
         derivedStateOf { note.mediaUri.isNotEmpty() && previewUri == note.mediaUri }
     }
@@ -387,7 +390,7 @@ fun NoteCard(
 
             if (note.hasTags()) {
                 FlowRow(modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
-                    for (tag in note.tagList()) {
+                    for (tag in tagList) {
                         TagChip(tag, c.onAccentLight, c.accentLight, Modifier.padding(end = 6.dp, bottom = 6.dp))
                     }
                 }
@@ -411,7 +414,7 @@ fun NoteCard(
             if (note.hasHistory()) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     Text(
-                        t(R.string.data_corrected) + " " + note.historyLines().size.toString() + " " + t(R.string.components_times),
+                        t(R.string.data_corrected) + " " + historyLines.size.toString() + " " + t(R.string.components_times),
                         style = MaterialTheme.typography.labelSmall,
                         color = c.success, modifier = Modifier.weight(1f)
                     )
@@ -431,7 +434,7 @@ fun NoteCard(
                         modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
                             .clip(MaterialTheme.shapes.medium).background(c.inputBg).padding(10.dp)
                     ) {
-                        for (line in note.historyLines()) {
+                        for (line in historyLines) {
                             Text(
                                 line,
                                 style = MaterialTheme.typography.labelSmall,

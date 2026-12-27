@@ -27,7 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -87,11 +87,11 @@ fun NotesScreen(onGoLibrary: () -> Unit) {
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
     val vm: FlowNoteViewModel = viewModel()
-    val sessions by vm.sessions.collectAsState()
-    val activeId by vm.activeId.collectAsState()
-    val dataRev by vm.dataRev.collectAsState()
-    val pendingScroll by vm.pendingScroll.collectAsState()
-    val pendingNoteId by vm.pendingNoteId.collectAsState()
+    val sessions by vm.sessions.collectAsStateWithLifecycle()
+    val activeId by vm.activeId.collectAsStateWithLifecycle()
+    val dataRev by vm.dataRev.collectAsStateWithLifecycle()
+    val pendingScroll by vm.pendingScroll.collectAsStateWithLifecycle()
+    val pendingNoteId by vm.pendingNoteId.collectAsStateWithLifecycle()
 
     val currentSession: StudySession = sessions.firstOrNull { it.id == activeId }
         ?: sessions.firstOrNull()

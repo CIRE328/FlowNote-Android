@@ -208,7 +208,7 @@ object WifiDirectRelayChannel {
                         mgr.createGroup(ch, object : WifiP2pManager.ActionListener {
                             override fun onSuccess() { cb(true) }
                             override fun onFailure(reason: Int) {
-                                android.util.Log.w("FlowNote", "WifiP2p createGroup failed: reason=$reason attempt=$attempt")
+                                FlowLog.w("WifiDirectRelayChannel", "WifiP2p createGroup failed: reason=$reason attempt=$attempt")
                                 cb(false)
                             }
                         })
@@ -237,7 +237,10 @@ object WifiDirectRelayChannel {
             }
             socket.use { s ->
                 s.soTimeout = 15000
-                val payload = readFramedText(s.getInputStream())
+                val framed = readFramedText(s.getInputStream())
+                // 传输层只接受密文信封：明文帧一律拒绝，杜绝「解不开就按明文处理」的回退路径。
+                // 接收端此刻没有配对码，解封在导入确认（用户输入配对码）时完成。
+                val payload = if (framed != null && RelayCrypto.isEnvelope(framed)) framed else null
                 if (payload == null) {
                     try {
                         s.getOutputStream().write("ERR\n".toByteArray(Charsets.UTF_8))
@@ -344,6 +347,7 @@ object WifiDirectRelayChannel {
         peerAddress: String,
         peerName: String,
         payload: String,
+        code: String,
         timeoutMs: Long = 30000
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
@@ -410,11 +414,18 @@ object WifiDirectRelayChannel {
             }
             val host = info.groupOwnerAddress?.hostAddress
                 ?: return@withContext RelayChannelResult(false, t(R.string.wifidirectrelay_unable_to_get_wi_fi_direct_host_address))
+            // 写出前必须先密封：配对码不可用或加密失败都直接失败，绝不写出明文载荷。
+            val sealed = RelayCrypto.sealOrNull(code, payload)
+                ?: return@withContext RelayChannelResult(
+                    false,
+                    t(R.string.wifidirectrelay_wi_fi_direct_send_failed) + t(R.string.app_relay_package_data_is_corrupted_and),
+                    peer = peerName.ifEmpty { peerAddress }
+                )
             Socket().use { socket ->
                 socket.connect(InetSocketAddress(host, PORT), 15000)
                 socket.soTimeout = 15000
                 val ack = withSocketDeadline(socket, 15000L) {
-                    writeFramedText(socket.getOutputStream(), payload)
+                    writeFramedText(socket.getOutputStream(), sealed)
                     readAckLine(socket.getInputStream()) ?: ""
                 } ?: ""
                 val name = peerName.ifEmpty { peerAddress }

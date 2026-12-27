@@ -6,8 +6,10 @@ import com.flownote.learning.data.MaterialDao
 import com.flownote.learning.data.MaterialEntity
 import com.flownote.learning.data.Storage
 import com.flownote.learning.data.StorageBackend
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
@@ -170,7 +172,7 @@ object MaterialStore {
     suspend fun all(): List<MaterialItem> {
         val backend = Storage.backend() ?: return emptyList()
         return try {
-            backend.materialDao.allItems().map { it.toItem() }
+            withContext(Dispatchers.IO) { backend.materialDao.allItems().map { it.toItem() } }
         } catch (e: Exception) {
             FlowLog.e(TAG, "读取资料库失败", e)
             emptyList()
@@ -180,19 +182,19 @@ object MaterialStore {
     suspend fun categories(): List<MaterialCategory> {
         val backend = Storage.backend() ?: return emptyList()
         return try {
-            backend.materialDao.allCategories().map { it.toCategory() }
+            withContext(Dispatchers.IO) { backend.materialDao.allCategories().map { it.toCategory() } }
         } catch (e: Exception) {
             FlowLog.e(TAG, "读取资料分类失败", e)
             emptyList()
         }
     }
 
-    suspend fun add(item: MaterialItem): Boolean = mutex.withLock {
+    suspend fun add(item: MaterialItem): Boolean = withContext(Dispatchers.IO) { mutex.withLock {
         val backend = Storage.backend() ?: return@withLock false
         val prev = readItems(backend) ?: return@withLock false
         val next = prev + item.toEntity(prev.size)
         return@withLock commit(backend, prev, next, null, null)
-    }
+    } }
 
     /** 由笔记文本粗略判断语种，用于镜像资料的语种统计。 */
     internal fun detectLang(text: String): String {
@@ -213,7 +215,7 @@ object MaterialStore {
     }
 
     suspend fun ensureFromNote(note: NoteItem, course: String, scene: String, sessionCreatedAt: Long = 0L): Boolean =
-        mutex.withLock {
+        withContext(Dispatchers.IO) { mutex.withLock {
             val backend = Storage.backend() ?: return@withLock false
             // createdAt=0 且未提供会话创建时间时，不能用相对偏移 timestamp 冒充 1970 年。
             val createdTs = when {
@@ -256,7 +258,7 @@ object MaterialStore {
                 mirrorNoteId = note.id
             )
             return@withLock commit(backend, prev, prev + created.toEntity(prev.size), null, null)
-        }
+        } }
 
     private fun originForNoteSource(source: NoteSource): String = when (source) {
         NoteSource.OCR -> MaterialOrigin.OCR
@@ -266,17 +268,17 @@ object MaterialStore {
         else -> MaterialOrigin.PASTE
     }
 
-    suspend fun update(item: MaterialItem): Boolean = mutex.withLock {
+    suspend fun update(item: MaterialItem): Boolean = withContext(Dispatchers.IO) { mutex.withLock {
         val backend = Storage.backend() ?: return@withLock false
         val prev = readItems(backend) ?: return@withLock false
         val existing = prev.firstOrNull { it.id == item.id } ?: return@withLock false
         val next = prev.map { if (it.id == item.id) item.toEntity(existing.sortOrder) else it }
         return@withLock commit(backend, prev, next, null, null)
-    }
+    } }
 
     suspend fun applyCategories(categories: List<MaterialCategory>): Boolean {
         if (categories.isEmpty()) return false
-        return mutex.withLock {
+        return withContext(Dispatchers.IO) { mutex.withLock {
             val backend = Storage.backend() ?: return@withLock false
             val prevItems = readItems(backend) ?: return@withLock false
             val prevCats = readCategories(backend) ?: return@withLock false
@@ -290,7 +292,7 @@ object MaterialStore {
             }
             val nextCats = categories.mapIndexed { index, c -> c.toEntity(index) }
             return@withLock commit(backend, prevItems, nextItems, prevCats, nextCats)
-        }
+        } }
     }
 
     suspend fun snapshot(id: String): MaterialBackup {
@@ -298,7 +300,7 @@ object MaterialStore {
         return MaterialBackup(item, categories())
     }
 
-    suspend fun restoreSnapshot(id: String, backup: MaterialBackup): Boolean = mutex.withLock {
+    suspend fun restoreSnapshot(id: String, backup: MaterialBackup): Boolean = withContext(Dispatchers.IO) { mutex.withLock {
         val backend = Storage.backend() ?: return@withLock false
         val prevItems = readItems(backend) ?: return@withLock false
         val prevCats = readCategories(backend) ?: return@withLock false
@@ -315,13 +317,13 @@ object MaterialStore {
         if (!existing && backup.item != null) nextItems.add(backup.item.toEntity(prevItems.size))
         val nextCats = backup.categories.mapIndexed { index, c -> c.toEntity(index) }
         return@withLock commit(backend, prevItems, nextItems, prevCats, nextCats)
-    }
+    } }
 
     suspend fun remove(id: String): Boolean = removeMany(listOf(id))
 
     suspend fun removeMany(ids: List<String>): Boolean {
         if (ids.isEmpty()) return true
-        return mutex.withLock {
+        return withContext(Dispatchers.IO) { mutex.withLock {
             val backend = Storage.backend() ?: return@withLock false
             val prevItems = readItems(backend) ?: return@withLock false
             val prevCats = readCategories(backend) ?: return@withLock false
@@ -349,27 +351,27 @@ object MaterialStore {
                 if (catsChanged) prevCats else null,
                 if (catsChanged) nextCats else null
             )
-        }
+        } }
     }
 
-    suspend fun clear(): Boolean = mutex.withLock {
+    suspend fun clear(): Boolean = withContext(Dispatchers.IO) { mutex.withLock {
         val backend = Storage.backend() ?: return@withLock false
         val prevItems = readItems(backend) ?: return@withLock false
         val prevCats = readCategories(backend) ?: return@withLock false
         if (prevItems.isEmpty() && prevCats.isEmpty()) return@withLock true
         return@withLock commit(backend, prevItems, emptyList(), prevCats, emptyList())
-    }
+    } }
 
     /** 整体替换资料条目与分类（数据重置与回滚用）。 */
     internal suspend fun replaceAll(items: List<MaterialItem>, categories: List<MaterialCategory>): Boolean =
-        mutex.withLock {
+        withContext(Dispatchers.IO) { mutex.withLock {
             val backend = Storage.backend() ?: return@withLock false
             val prevItems = readItems(backend) ?: return@withLock false
             val prevCats = readCategories(backend) ?: return@withLock false
             val nextItems = items.mapIndexed { index, item -> item.toEntity(index) }
             val nextCats = categories.mapIndexed { index, c -> c.toEntity(index) }
             return@withLock commit(backend, prevItems, nextItems, prevCats, nextCats)
-        }
+        } }
 
     /** 用户自己添加/导入的资料（不含已确认笔记的自动镜像）。 */
     suspend fun uploaded(): List<MaterialItem> = all().filter { it.mirrorNoteId.isEmpty() }

@@ -28,7 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -72,9 +72,9 @@ fun GoalPanelContent() {
     val toast = rememberToast()
     val haptics = rememberFlowHaptics()
     val vm: FlowNoteViewModel = viewModel()
-    val sessions by vm.sessions.collectAsState()
-    val activeId by vm.activeId.collectAsState()
-    val dataRev by vm.dataRev.collectAsState()
+    val sessions by vm.sessions.collectAsStateWithLifecycle()
+    val activeId by vm.activeId.collectAsStateWithLifecycle()
+    val dataRev by vm.dataRev.collectAsStateWithLifecycle()
 
     var goalItems by remember { mutableStateOf<List<StudyGoal>>(emptyList()) }
     var goalPlans by remember { mutableStateOf<List<StudyPlan>>(emptyList()) }

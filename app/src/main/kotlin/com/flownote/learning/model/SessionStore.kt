@@ -4,6 +4,8 @@ import com.flownote.learning.data.NoteEntity
 import com.flownote.learning.data.SessionEntity
 import com.flownote.learning.data.Storage
 import com.flownote.learning.data.StorageBackend
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonArrayBuilder
@@ -23,7 +25,8 @@ object SessionStore {
     suspend fun load(): List<StudySession> {
         val backend = Storage.backend() ?: return emptyList()
         return try {
-            readAll(backend)
+            // 行读取后的分组与对象映射是 O(n) 的 CPU 工作，放到 IO 线程，避免调用方在主线程上做全量组装。
+            withContext(Dispatchers.IO) { readAll(backend) }
         } catch (e: Exception) {
             FlowLog.e(TAG, "读取会话失败", e)
             emptyList()
@@ -33,7 +36,8 @@ object SessionStore {
     suspend fun save(sessions: List<StudySession>): Boolean {
         val backend = Storage.backend() ?: return false
         return try {
-            backend.transaction { writeAll(backend, sessions) }
+            // 全表读取 + 差异比对 + 写入都在 IO 线程，调用方（界面/用例层）无需自己切线程。
+            withContext(Dispatchers.IO) { backend.transaction { writeAll(backend, sessions) } }
             true
         } catch (e: Exception) {
             FlowLog.e(TAG, "保存会话失败", e)

@@ -2,6 +2,8 @@ package com.flownote.learning.model
 
 import com.flownote.learning.R
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -33,7 +35,16 @@ object ReviewScheduler {
         dueAt = 0, lastReviewedAt = 0, lapses = 0
     )
 
-    suspend fun loadAll(): Map<String, ReviewSchedule> {
+    /**
+     * 进程内读写互斥锁：把「读出 JSON → 修改 → 写回」收敛成原子操作，
+     * 避免多协程（复习页评分 / 定时提醒 / 画像统计 / 清理任务）并发读改写丢失更新。
+     * 注意：Mutex 不可重入，公开方法之间不互相调用，内部一律走 *Locked 版本。
+     */
+    private val storeLock = Mutex()
+
+    suspend fun loadAll(): Map<String, ReviewSchedule> = storeLock.withLock { loadAllLocked() }
+
+    private suspend fun loadAllLocked(): Map<String, ReviewSchedule> {
         val json = SettingsStore.getString(KEY_SCHEDULE, "")
         return withContext(Dispatchers.Default) { parseAll(json) }
     }
@@ -77,12 +88,25 @@ object ReviewScheduler {
         }
     }.toString()
 
-    suspend fun saveAll(map: Map<String, ReviewSchedule>): Boolean {
+    suspend fun saveAll(map: Map<String, ReviewSchedule>): Boolean = storeLock.withLock { saveAllLocked(map) }
+
+    private suspend fun saveAllLocked(map: Map<String, ReviewSchedule>): Boolean {
         val json = withContext(Dispatchers.Default) { toJsonString(map) }
         return SettingsStore.putString(KEY_SCHEDULE, json)
     }
 
-    suspend fun clear(): Boolean = SettingsStore.putString(KEY_SCHEDULE, "")
+    suspend fun clear(): Boolean = storeLock.withLock { SettingsStore.putString(KEY_SCHEDULE, "") }
+
+    /**
+     * 原子读改写：在同一把锁内完成「读出排期 → 变换 → 单次写回」，
+     * 供需要“基于最新值再改”的调用方使用，避免自行 loadAll + saveAll 之间的竞态。
+     */
+    suspend fun update(
+        transform: (Map<String, ReviewSchedule>) -> Map<String, ReviewSchedule>
+    ): Boolean = storeLock.withLock {
+        val previous = loadAllLocked()
+        saveAllLocked(transform(previous))
+    }
 
     /** 笔记/会话被删除或撤销入库后清理对应复习进度（含多知识点卡 card-<id>-N 与错题卡 wrong-<id>*），避免残留污染画像。 */
     suspend fun purgeNoteStates(noteIds: List<String>): Boolean {
@@ -92,52 +116,58 @@ object ReviewScheduler {
             id == "card-$nid" || id.startsWith("card-$nid-") ||
                 id == "wrong-$nid" || id.startsWith("wrong-$nid-")
         }
-        var ok = true
-        for (key in listOf("review_mastery", "review_counts_v1")) {
-            val raw = SettingsStore.getString(key, "")
-            if (raw.isBlank()) continue
-            val o = parseJsonObject(raw)
-            if (o == null) {
-                ok = false
-                continue
+        // 整个「读 → 过滤 → 写回」过程在同一把锁内完成，避免与其他读改写交叉。
+        return storeLock.withLock {
+            var ok = true
+            for (key in listOf("review_mastery", "review_counts_v1")) {
+                val raw = SettingsStore.getString(key, "")
+                if (raw.isBlank()) continue
+                val o = parseJsonObject(raw)
+                if (o == null) {
+                    ok = false
+                    continue
+                }
+                val next = JsonObject(o.filterKeys { !matches(it) })
+                if (next.size != o.size) {
+                    if (!SettingsStore.putString(key, if (next.isEmpty()) "" else next.toString())) ok = false
+                }
             }
-            val next = JsonObject(o.filterKeys { !matches(it) })
-            if (next.size != o.size) {
-                if (!SettingsStore.putString(key, if (next.isEmpty()) "" else next.toString())) ok = false
+            val prevSchedules = loadAllLocked()
+            val nextSchedules = prevSchedules.filterKeys { !matches(it) }
+            if (nextSchedules.size != prevSchedules.size) {
+                if (!saveAllLocked(nextSchedules)) ok = false
             }
+            ok
         }
-        val prevSchedules = loadAll()
-        val nextSchedules = prevSchedules.filterKeys { !matches(it) }
-        if (nextSchedules.size != prevSchedules.size) {
-            if (!saveAll(nextSchedules)) ok = false
-        }
-        return ok
     }
 
     /** 删除单张卡片后清理它对应的掌握度、复习次数与排期，避免残留状态继续影响统计。 */
     suspend fun purgeCardIds(cardIds: List<String>): Boolean {
         val valid = cardIds.filter { it.isNotBlank() }.toSet()
         if (valid.isEmpty()) return true
-        var ok = true
-        for (key in listOf("review_mastery", "review_counts_v1")) {
-            val raw = SettingsStore.getString(key, "")
-            if (raw.isBlank()) continue
-            val o = parseJsonObject(raw)
-            if (o == null) {
-                ok = false
-                continue
+        // 整个「读 → 过滤 → 写回」过程在同一把锁内完成，避免与其他读改写交叉。
+        return storeLock.withLock {
+            var ok = true
+            for (key in listOf("review_mastery", "review_counts_v1")) {
+                val raw = SettingsStore.getString(key, "")
+                if (raw.isBlank()) continue
+                val o = parseJsonObject(raw)
+                if (o == null) {
+                    ok = false
+                    continue
+                }
+                val next = JsonObject(o.filterKeys { !valid.contains(it) })
+                if (next.size != o.size) {
+                    if (!SettingsStore.putString(key, if (next.isEmpty()) "" else next.toString())) ok = false
+                }
             }
-            val next = JsonObject(o.filterKeys { !valid.contains(it) })
-            if (next.size != o.size) {
-                if (!SettingsStore.putString(key, if (next.isEmpty()) "" else next.toString())) ok = false
+            val prevSchedules = loadAllLocked()
+            val nextSchedules = prevSchedules.filterKeys { !valid.contains(it) }
+            if (nextSchedules.size != prevSchedules.size) {
+                if (!saveAllLocked(nextSchedules)) ok = false
             }
+            ok
         }
-        val prevSchedules = loadAll()
-        val nextSchedules = prevSchedules.filterKeys { !valid.contains(it) }
-        if (nextSchedules.size != prevSchedules.size) {
-            if (!saveAll(nextSchedules)) ok = false
-        }
-        return ok
     }
 
     fun grade(cardId: String, prev: ReviewSchedule?, quality: Int, now: Long): ReviewSchedule {

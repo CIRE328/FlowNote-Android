@@ -141,35 +141,47 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
     fun exportBitmap(): Bitmap? {
         if (canvasSize.width <= 0 || canvasSize.height <= 0) return null
         val transparent = Bitmap.createBitmap(canvasSize.width, canvasSize.height, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(transparent)
-        for (s in strokes) {
-            if (s.points.isEmpty()) continue
-            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE
-                strokeCap = Paint.Cap.ROUND
-                strokeJoin = Paint.Join.ROUND
-                strokeWidth = s.width
-                if (s.eraser) {
-                    xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
-                    color = android.graphics.Color.BLACK
+        var finalBmp: Bitmap? = null
+        var succeeded = false
+        try {
+            val canvas = Canvas(transparent)
+            for (s in strokes) {
+                if (s.points.isEmpty()) continue
+                val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE
+                    strokeCap = Paint.Cap.ROUND
+                    strokeJoin = Paint.Join.ROUND
+                    strokeWidth = s.width
+                    if (s.eraser) {
+                        xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
+                        color = android.graphics.Color.BLACK
+                    } else {
+                        color = s.color.toArgb()
+                    }
+                }
+                if (s.points.size == 1) {
+                    val p = s.points[0]
+                    canvas.drawPoint(p.x, p.y, paint.apply { style = Paint.Style.FILL })
                 } else {
-                    color = s.color.toArgb()
+                    val path = smoothAndroidPath(s.points)
+                    canvas.drawPath(path, paint)
                 }
             }
-            if (s.points.size == 1) {
-                val p = s.points[0]
-                canvas.drawPoint(p.x, p.y, paint.apply { style = Paint.Style.FILL })
-            } else {
-                val path = smoothAndroidPath(s.points)
-                canvas.drawPath(path, paint)
+            val composed = Bitmap.createBitmap(canvasSize.width, canvasSize.height, Bitmap.Config.ARGB_8888)
+            finalBmp = composed
+            val fc = Canvas(composed)
+            fc.drawColor(paperArgb)
+            fc.drawBitmap(transparent, 0f, 0f, null)
+            succeeded = true
+            return composed
+        } finally {
+            // 无论成功还是中途抛异常（OOM / 绘制失败），临时透明层与未交付的合成层都要释放。
+            transparent.recycle()
+            if (!succeeded) {
+                val leaked = finalBmp
+                if (leaked != null && !leaked.isRecycled) leaked.recycle()
             }
         }
-        val finalBmp = Bitmap.createBitmap(canvasSize.width, canvasSize.height, Bitmap.Config.ARGB_8888)
-        val fc = Canvas(finalBmp)
-        fc.drawColor(paperArgb)
-        fc.drawBitmap(transparent, 0f, 0f, null)
-        transparent.recycle()
-        return finalBmp
     }
 
     Column(
@@ -389,13 +401,23 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                 haptics.confirm()
                 saving = true
                 scope.launch {
-                    val bmp = withContext(Dispatchers.Default) { exportBitmap() }
-                    val uri = if (bmp != null) {
-                        val saved = withContext(Dispatchers.IO) { DeviceService.saveHandwritingPng(context, bmp) }
-                        bmp.recycle()
-                        saved
-                    } else null
-                    saving = false
+                    val uri = try {
+                        val bmp = withContext(Dispatchers.Default) { exportBitmap() }
+                        if (bmp != null) {
+                            try {
+                                withContext(Dispatchers.IO) { DeviceService.saveHandwritingPng(context, bmp) }
+                            } finally {
+                                // 保存成功、失败或协程被取消都要回收导出位图，避免异常路径泄漏。
+                                bmp.recycle()
+                            }
+                        } else null
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        null
+                    } finally {
+                        saving = false
+                    }
                     if (uri != null) onSave(uri) else toast(t(R.string.handwriting_save_failed) + t(R.string.aicapability_failed_to_read_file))
                 }
             },

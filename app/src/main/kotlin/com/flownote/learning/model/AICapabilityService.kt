@@ -36,7 +36,14 @@ private suspend fun <T> Task<T>.awaitTask(): T = suspendCancellableCoroutine { c
 }
 
 object AICapabilityService {
+    /** OCR 输入的长边上限（像素）：超过 2048 后端侧识别率不再提升，内存占用却线性增长。 */
     private const val MAX_OCR_DIMENSION = 2048
+
+    /**
+     * OCR 输入的像素总量上限：2048×2048 ≈ 419 万像素（ARGB_8888 约 16 MB）。
+     * inSampleSize 只是采样提示（部分格式/解码器会忽略），因此解码后还要按本上限复核一次。
+     */
+    private const val MAX_OCR_PIXELS = 2048L * 2048L
 
     @Volatile
     private var ocrReady = false
@@ -66,11 +73,19 @@ object AICapabilityService {
         return try {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             BitmapFactory.decodeFile(path, bounds)
+            // 解码失败时 outWidth/outHeight 为 -1：直接放弃，避免按无效尺寸计算采样率
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
             var sample = 1
             val maxSide = maxOf(bounds.outWidth, bounds.outHeight)
             while (maxSide / sample > MAX_OCR_DIMENSION) sample *= 2
             val opts = BitmapFactory.Options().apply { inSampleSize = sample }
-            BitmapFactory.decodeFile(path, opts)
+            val decoded = BitmapFactory.decodeFile(path, opts) ?: return null
+            // 采样被忽略时仍可能得到超大 Bitmap：超限立即释放，交由调用方走已有的失败/兜底路径
+            if (decoded.width.toLong() * decoded.height.toLong() > MAX_OCR_PIXELS) {
+                decoded.recycle()
+                return null
+            }
+            decoded
         } catch (e: Throwable) {
             null
         }
@@ -121,6 +136,11 @@ object AICapabilityService {
 
     /** 识别内存 Bitmap（供扫描件 PDF 逐页 OCR 使用）。 */
     suspend fun recognizeBitmap(bitmap: Bitmap, directionDetection: Boolean = false): OcrResult {
+        // 防御：调用方（扫描件渲染）已按 MAX_RENDER_DIMENSION 限制长边，这里再挡一次异常超大输入，
+        // 避免端侧 OCR / 临时 JPEG 编码申请巨量内存。Bitmap 归调用方所有，此处不 recycle。
+        if (bitmap.isRecycled || bitmap.width.toLong() * bitmap.height.toLong() > MAX_OCR_PIXELS) {
+            return OcrResult(false, "", t(R.string.aicapability_on_device_ocr_unavailable) + t(R.string.aicapability_failed_to_read_file))
+        }
         val local = recognizeBitmapLocal(bitmap)
         if (local != null) return local
         // 端侧不可用：保存临时 JPEG 走在线视觉大模型

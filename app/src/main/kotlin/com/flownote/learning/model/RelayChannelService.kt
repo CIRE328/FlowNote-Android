@@ -296,7 +296,10 @@ object WifiRelayChannel {
             }
             socket.use { s ->
                 s.soTimeout = 15000
-                val payload = readFramedText(s.getInputStream())
+                val framed = readFramedText(s.getInputStream())
+                // 传输层只接受密文信封：明文帧一律拒绝，杜绝「解不开就按明文处理」的回退路径。
+                // 接收端此刻没有配对码，解封在导入确认（用户输入配对码）时完成。
+                val payload = if (framed != null && RelayCrypto.isEnvelope(framed)) framed else null
                 if (payload == null) {
                     try {
                         s.getOutputStream().write("ERR\n".toByteArray(Charsets.UTF_8))
@@ -451,14 +454,27 @@ finally {
         found.values.toList()
     }
 
-    suspend fun sendTo(context: Context, peer: WifiPeer, payload: String, timeoutMs: Int = 15000): RelayChannelResult =
+    suspend fun sendTo(
+        context: Context,
+        peer: WifiPeer,
+        payload: String,
+        code: String,
+        timeoutMs: Int = 15000
+    ): RelayChannelResult =
         withContext(Dispatchers.IO) {
+            // 写出前必须先密封：配对码不可用或加密失败都直接失败，绝不写出明文载荷。
+            val sealed = RelayCrypto.sealOrNull(code, payload)
+                ?: return@withContext RelayChannelResult(
+                    false,
+                    t(R.string.relaychannel_wi_fi_send_failed) + t(R.string.app_relay_package_data_is_corrupted_and),
+                    peer = peer.name
+                )
             try {
                 Socket().use { socket ->
                     socket.connect(InetSocketAddress(peer.host, peer.port), timeoutMs)
                     socket.soTimeout = timeoutMs
                     val ack = withSocketDeadline(socket, timeoutMs.toLong()) {
-                        writeFramedText(socket.getOutputStream(), payload)
+                        writeFramedText(socket.getOutputStream(), sealed)
                         readAckLine(socket.getInputStream()) ?: ""
                     } ?: ""
                     if (ack == "OK") {
@@ -605,7 +621,9 @@ object BluetoothRelayChannel {
                 )
             }
             socket.use { s ->
-                val payload = withTimeoutAndClose(s, 15000) { readFramedText(s.inputStream) }
+                val framed = withTimeoutAndClose(s, 15000) { readFramedText(s.inputStream) }
+                // 传输层只接受密文信封：明文帧一律拒绝。
+                val payload = if (framed != null && RelayCrypto.isEnvelope(framed)) framed else null
                 if (payload == null) {
                     return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_receive_failed) + t(R.string.relaychannel_relay_data_was_incomplete_or_malformed))
                 }
@@ -642,12 +660,20 @@ object BluetoothRelayChannel {
         context: Context,
         address: String,
         payload: String,
+        code: String,
         timeoutMs: Long = 20000
     ): RelayChannelResult = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
         val bt = adapter(appContext)
             ?: return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_not_supported_on_this))
         if (!isEnabled(appContext)) return@withContext RelayChannelResult(false, t(R.string.relaychannel_bluetooth_is_off_enable_bluetooth_first))
+        // 写出前必须先密封：配对码不可用或加密失败都直接失败，绝不写出明文载荷。
+        val sealed = RelayCrypto.sealOrNull(code, payload)
+            ?: return@withContext RelayChannelResult(
+                false,
+                t(R.string.relaychannel_bluetooth_send_failed) + t(R.string.app_relay_package_data_is_corrupted_and),
+                peer = address
+            )
         try {
             val device = bt.getRemoteDevice(address)
             try {
@@ -691,7 +717,7 @@ object BluetoothRelayChannel {
                 }
                 socket.use { s ->
                     val ack = withTimeoutAndClose(s, timeoutMs) {
-                        writeFramedText(s.outputStream, payload)
+                        writeFramedText(s.outputStream, sealed)
                         readAckLine(s.inputStream) ?: ""
                     }
                     val peerName = try {
@@ -755,6 +781,8 @@ object NfcRelayChannel {
     }
 
     fun buildNdefMessage(json: String): NdefMessage? {
+        // 标签上只允许写密文信封，避免明文笔记落到实体标签上。
+        if (!RelayCrypto.isEnvelope(json)) return null
         val bytes = json.toByteArray(Charsets.UTF_8)
         if (bytes.isEmpty() || bytes.size > MAX_PAYLOAD_BYTES) return null
         val record = NdefRecord(
@@ -772,6 +800,18 @@ object NfcRelayChannel {
         return if (RelayService.byteSize(full) <= MAX_PAYLOAD_BYTES) full else RelayService.toIndexJson(pkg)
     }
 
+    /** 发送端统一封装：按 16KB 上限选择完整包/索引包，再用配对码密封成密文；超限或加密失败返回 null。 */
+    fun sealedPayloadForPackage(pkg: RelayPackage, code: String): String? {
+        val full = RelayService.toJson(pkg)
+        val index = RelayService.toIndexJson(pkg)
+        val candidates = if (RelayService.byteSize(full) <= MAX_PAYLOAD_BYTES) listOf(full, index) else listOf(index)
+        for (json in candidates) {
+            val sealed = RelayCrypto.sealOrNull(code, json) ?: return null
+            if (RelayService.byteSize(sealed) <= MAX_PAYLOAD_BYTES) return sealed
+        }
+        return null
+    }
+
     fun parseNdefMessage(message: NdefMessage?): String? {
         if (message == null) return null
         // 只接受 FlowNote 自己写入的 MIME 记录，避免任意 NDEF 文本载荷被当作接力包自动解析。
@@ -784,10 +824,11 @@ object NfcRelayChannel {
         return null
     }
 
-    /** 发送端：通过 HCE（HostApduService）把接力包暴露给另一台设备的 NFC 读卡器模式读取。 */
-    fun enableHce(payload: String): Boolean {
+    /** 发送端：通过 HCE（HostApduService）把接力包暴露给另一台设备的 NFC 读卡器模式读取；只暴露密文。 */
+    fun enableHce(payload: String, code: String): Boolean {
         return try {
-            FlowNoteHceService.activePayload = payload
+            val sealed = RelayCrypto.sealOrNull(code, payload) ?: return false
+            FlowNoteHceService.activePayload = sealed
             true
         } catch (e: Exception) {
             false
@@ -876,7 +917,9 @@ finally {
                     out.write(resp, 0, resp.size - 2)
                     offset += resp.size - 2
                 }
-                if (out.size() == total) String(out.toByteArray(), Charsets.UTF_8) else null
+                // HCE 侧只提供密文信封；读到的不是密文一律视为读取失败。
+                val text = if (out.size() == total) String(out.toByteArray(), Charsets.UTF_8) else ""
+                if (RelayCrypto.isEnvelope(text)) text else null
             } finally {
                 try {
                     iso.close()

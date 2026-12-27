@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 
 @Dao
 interface SessionDao {
@@ -19,7 +20,12 @@ interface SessionDao {
     @Query("SELECT COUNT(*) FROM sessions")
     suspend fun sessionCount(): Int
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    /**
+     * 必须用 @Upsert（主键冲突时走 UPDATE）而不是 INSERT OR REPLACE：
+     * REPLACE 会先删除同主键旧行，从而触发 notes 的 ON DELETE CASCADE，
+     * 导致「只改会话标题 / 顺序」连带删掉该会话下未变化的笔记。
+     */
+    @Upsert
     suspend fun upsertSessions(list: List<SessionEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

@@ -14,6 +14,11 @@ const val RELAY_PACKAGE_MAX_AGE_MS: Long = 7L * 24 * 3600 * 1000
 private const val RELAY_MAX_JSON_CHARS = 2 * 1024 * 1024
 private const val RELAY_MAX_FRAME_BYTES = 4 * 1024 * 1024
 private const val RELAY_WANT_MARGIN = 512
+/** 已导入接力包 id 列表（防重放）与配对码试错计数（防重复入队重置）的持久化键。 */
+private const val KEY_RELAY_IMPORTED_IDS = "relay_imported_package_ids"
+private const val KEY_RELAY_CODE_ATTEMPTS = "relay_code_attempts"
+private const val RELAY_MAX_TRACKED_ENTRIES = 200
+private const val RELAY_ATTEMPT_FIELD_SEP = "|"
 
 data class RelayPackage(
     val version: Int = RELAY_PACKAGE_VERSION,
@@ -30,7 +35,11 @@ data class RelayPackage(
     val scrollOffset: Long = 0,
     val distributedSessionId: String = "",
     val checksum: String = "",
-    val note: String = ""
+    val note: String = "",
+    /** 配对码签名的随机盐（十六进制）；为空表示包未签名，接收端必须拒绝。 */
+    val authSalt: String = "",
+    /** 配对码签名（十六进制）：HMAC-SHA256(派生密钥, authPayload)。 */
+    val auth: String = ""
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         put("version", version)
@@ -48,6 +57,8 @@ data class RelayPackage(
         put("distributedSessionId", distributedSessionId)
         put("checksum", checksum)
         put("note", note)
+        put("authSalt", authSalt)
+        put("auth", auth)
     }
 }
 
@@ -111,6 +122,12 @@ object RelayLogResult {
 
 object RelayService {
     private val logMutex = Mutex()
+
+    /** 防重放 / 试错计数的串行锁：避免并发导入与并发计数互相覆盖。 */
+    private val stateMutex = Mutex()
+
+    /** 配对码试错记录：按载荷指纹绑定，重复入队或重启应用都不会清零。 */
+    private data class AttemptEntry(val fingerprint: String, val count: Int, val updatedAt: Long)
 
     fun logModeLabel(mode: String): String = when (mode) {
         RelayLogMode.RECEIVE -> t(R.string.relay_receive_relay)
@@ -194,9 +211,9 @@ object RelayService {
         )
         if (fullJson.length > RELAY_MAX_JSON_CHARS || fullBytes + RELAY_WANT_MARGIN > RELAY_MAX_FRAME_BYTES) {
             // 超出协议/分帧上限：直接降级为索引包，避免发送端生成接收端必然拒绝的数据。
+            // 保留 checksum（内容指纹）以便接收端仍能校验配对码签名。
             return base.copy(
                 sessionsJson = "",
-                checksum = "",
                 trimmed = true,
                 note = t(R.string.relay_notes_exceed_the_single_package_limit) +
                     t(R.string.relay_media_assets_keep_source_paths_only)
@@ -221,12 +238,47 @@ object RelayService {
 
     fun toJson(pkg: RelayPackage): String = pkg.toJson().toString()
 
-    /** 仅会话索引包：不带完整笔记内容与校验和，用于超限分享 / NFC 16KB 降级。 */
-    fun toIndexJson(pkg: RelayPackage): String = toJson(pkg.copy(sessionsJson = "", checksum = "", trimmed = true))
+    /** 仅会话索引包：不带完整笔记内容，用于超限分享 / NFC 16KB 降级；保留内容指纹与配对码签名。 */
+    fun toIndexJson(pkg: RelayPackage): String = toJson(pkg.copy(sessionsJson = "", trimmed = true))
 
     fun toWantJson(pkg: RelayPackage): String {
         if (!pkg.trimmed) return toJson(pkg)
         return toIndexJson(pkg)
+    }
+
+    /**
+     * 配对码签名的原文：包元数据 + 内容指纹（checksum）。
+     * 不含 note / trimmed / sessionsJson，三者在完整包与索引包之间会变化，
+     * 而 checksum 覆盖完整 sessionsJson，因此内容被替换后签名必然失效。
+     */
+    fun authPayload(pkg: RelayPackage): String = listOf(
+        pkg.version.toString(),
+        pkg.packageId,
+        pkg.createdAt.toString(),
+        pkg.sessionId,
+        pkg.sessionTitle,
+        pkg.course,
+        pkg.noteCount.toString(),
+        pkg.doubtCount.toString(),
+        pkg.byteSize.toString(),
+        pkg.scrollOffset.toString(),
+        pkg.distributedSessionId,
+        pkg.checksum
+    ).joinToString("\u0000")
+
+    /** 用配对码为包签名，返回带 authSalt / auth 的新包。 */
+    fun sign(pkg: RelayPackage, code: String): RelayPackage {
+        val salt = RelayPairing.newSalt()
+        return pkg.copy(authSalt = salt, auth = RelayPairing.sign(code, salt, authPayload(pkg)))
+    }
+
+    /** 包是否带有配对码签名（老版本或被剥离签名的包为 false）。 */
+    fun hasAuth(pkg: RelayPackage): Boolean = pkg.auth.isNotEmpty() && pkg.authSalt.isNotEmpty()
+
+    /** 校验配对码签名；配对码错误或内容被篡改返回 false。 */
+    fun verifyAuth(pkg: RelayPackage, code: String): Boolean {
+        if (!hasAuth(pkg)) return false
+        return RelayPairing.verify(code, pkg.authSalt, authPayload(pkg), pkg.auth)
     }
 
     fun fromJson(json: String): RelayPackage? {
@@ -270,7 +322,9 @@ object RelayService {
             scrollOffset = scrollOffset.toLong(),
             distributedSessionId = raw.string("distributedSessionId"),
             checksum = checksum,
-            note = raw.string("note")
+            note = raw.string("note"),
+            authSalt = raw.string("authSalt"),
+            auth = raw.string("auth")
         )
     }
 
@@ -365,6 +419,95 @@ object RelayService {
     }
 
     fun formatTime(ts: Long): String = formatDateTime(ts)
+
+    // ===== 防重放：记录已导入过的 packageId =====
+
+    /** 该 packageId 是否已经导入过（重复包必须拒绝）。 */
+    suspend fun isImported(packageId: String): Boolean {
+        if (packageId.isEmpty()) return false
+        return stateMutex.withLock {
+            val raw = SettingsStore.getString(KEY_RELAY_IMPORTED_IDS, "")
+            raw.split("\n").any { it == packageId }
+        }
+    }
+
+    /** 记录 packageId 已导入；列表保留最近 [RELAY_MAX_TRACKED_ENTRIES] 条。 */
+    suspend fun markImported(packageId: String): Boolean {
+        if (packageId.isEmpty()) return false
+        return stateMutex.withLock {
+            try {
+                val raw = SettingsStore.getString(KEY_RELAY_IMPORTED_IDS, "")
+                val ids = raw.split("\n").filter { it.isNotEmpty() }.toMutableList()
+                if (ids.contains(packageId)) return@withLock true
+                ids.add(0, packageId)
+                while (ids.size > RELAY_MAX_TRACKED_ENTRIES) ids.removeAt(ids.size - 1)
+                SettingsStore.putString(KEY_RELAY_IMPORTED_IDS, ids.joinToString("\n"))
+            } catch (e: Exception) {
+                false
+            }
+        }
+    }
+
+    // ===== 配对码试错计数：按载荷指纹绑定并持久化 =====
+
+    /** 该载荷已用掉的配对码试错次数；过期记录（超过接力包有效期）视为 0。 */
+    suspend fun failedAttempts(fingerprint: String): Int {
+        if (fingerprint.isEmpty()) return 0
+        return stateMutex.withLock { readAttempts(fingerprint) }
+    }
+
+    /** 记录一次配对码错误，返回累计次数。 */
+    suspend fun recordFailedAttempt(fingerprint: String): Int {
+        if (fingerprint.isEmpty()) return 0
+        return stateMutex.withLock {
+            try {
+                val now = System.currentTimeMillis()
+                val entries = readAttemptEntries()
+                    .filter { now - it.updatedAt <= RELAY_PACKAGE_MAX_AGE_MS }
+                    .toMutableList()
+                val index = entries.indexOfFirst { it.fingerprint == fingerprint }
+                val next = if (index >= 0) {
+                    AttemptEntry(fingerprint, entries[index].count + 1, now)
+                } else {
+                    AttemptEntry(fingerprint, 1, now)
+                }
+                if (index >= 0) entries[index] = next else entries.add(0, next)
+                while (entries.size > RELAY_MAX_TRACKED_ENTRIES) entries.removeAt(entries.size - 1)
+                SettingsStore.putString(
+                    KEY_RELAY_CODE_ATTEMPTS,
+                    entries.joinToString("\n") {
+                        it.fingerprint + RELAY_ATTEMPT_FIELD_SEP + it.count + RELAY_ATTEMPT_FIELD_SEP + it.updatedAt
+                    }
+                )
+                next.count
+            } catch (e: Exception) {
+                0
+            }
+        }
+    }
+
+    private suspend fun readAttempts(fingerprint: String): Int {
+        val now = System.currentTimeMillis()
+        return readAttemptEntries()
+            .firstOrNull { it.fingerprint == fingerprint && now - it.updatedAt <= RELAY_PACKAGE_MAX_AGE_MS }
+            ?.count ?: 0
+    }
+
+    private suspend fun readAttemptEntries(): List<AttemptEntry> {
+        val raw = SettingsStore.getString(KEY_RELAY_CODE_ATTEMPTS, "")
+        if (raw.isEmpty()) return emptyList()
+        val out = ArrayList<AttemptEntry>()
+        for (line in raw.split("\n")) {
+            if (line.isEmpty()) continue
+            val parts = line.split(RELAY_ATTEMPT_FIELD_SEP)
+            if (parts.size != 3) continue
+            val count = parts[1].toIntOrNull() ?: continue
+            val updatedAt = parts[2].toLongOrNull() ?: continue
+            if (parts[0].isEmpty() || count <= 0) continue
+            out.add(AttemptEntry(parts[0], count, updatedAt))
+        }
+        return out
+    }
 
     private fun toLogItems(json: String): List<RelayLogItem> {
         val result = ArrayList<RelayLogItem>()

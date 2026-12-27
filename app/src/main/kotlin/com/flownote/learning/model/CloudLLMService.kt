@@ -247,7 +247,7 @@ object CloudLLMService {
 
     private fun readBody(conn: HttpURLConnection): String {
         val stream = if (conn.responseCode in 200..299) conn.inputStream else conn.errorStream
-        return stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
+        return readBodyLimited(stream)
     }
 
     suspend fun chat(
@@ -298,6 +298,8 @@ object CloudLLMService {
                     conn = opened
                     entry.conn = opened
                     opened.requestMethod = "POST"
+                    // 禁止自动跟随重定向：避免把 Authorization 中的 API Key 带给重定向目标（尤其跨主机）
+                    opened.instanceFollowRedirects = false
                     opened.connectTimeout = 15000
                     opened.readTimeout = 60000
                     opened.doOutput = true
@@ -445,14 +447,18 @@ object CloudLLMService {
             }
             if (cancelKey.isNotEmpty() && isCancelled(cancelKey)) return@withContext failCancelled(started)
             val boundary = "----FlowNoteAudio" + System.currentTimeMillis()
-            val body: ByteArray
+            // 分片流式上传：不在内存里拼接整个 multipart body（最大 25MB 的音频会占用双份内存）。
+            val audioFile: File
+            val headBytes: ByteArray
+            val midBytes: ByteArray
+            val tailBytes: ByteArray
             try {
                 val file = File(filePath.removePrefix("file://"))
                 if (!file.exists()) return@withContext fail(t(R.string.cloudllm_failed_to_read_audio_file) + t(R.string.cloudllm_file_is_empty_or_could_not_be_read), 0, started)
                 val size = file.length()
                 if (size <= 0) return@withContext fail(t(R.string.cloudllm_audio_file_is_empty_and_cannot_be), 0, started)
                 if (size > 25L * 1024 * 1024) return@withContext fail(t(R.string.cloudllm_audio_file_exceeds_25mb_transcription), 0, started)
-                val fileBytes = file.readBytes()
+                audioFile = file
                 val fileName = sanitizeHeaderValue(file.name)
                 val head = "--$boundary\r\n" +
                     "Content-Disposition: form-data; name=\"file\"; filename=\"$fileName\"\r\n" +
@@ -461,15 +467,9 @@ object CloudLLMService {
                     "Content-Disposition: form-data; name=\"model\"\r\n\r\n" +
                     sanitizeHeaderValue(config.model)
                 val tail = "\r\n--$boundary--\r\n"
-                val headBytes = head.toByteArray(Charsets.UTF_8)
-                val midBytes = mid.toByteArray(Charsets.UTF_8)
-                val tailBytes = tail.toByteArray(Charsets.UTF_8)
-                val out = ByteArray(headBytes.size + fileBytes.size + midBytes.size + tailBytes.size)
-                headBytes.copyInto(out, 0, 0, headBytes.size)
-                fileBytes.copyInto(out, headBytes.size, 0, fileBytes.size)
-                midBytes.copyInto(out, headBytes.size + fileBytes.size, 0, midBytes.size)
-                tailBytes.copyInto(out, headBytes.size + fileBytes.size + midBytes.size, 0, tailBytes.size)
-                body = out
+                headBytes = head.toByteArray(Charsets.UTF_8)
+                midBytes = mid.toByteArray(Charsets.UTF_8)
+                tailBytes = tail.toByteArray(Charsets.UTF_8)
             } catch (e: Exception) {
                 return@withContext fail(t(R.string.cloudllm_failed_to_read_audio_file) + (e.message ?: ""), 0, started)
             }
@@ -488,13 +488,20 @@ object CloudLLMService {
                         conn = opened
                         entry.conn = opened
                         opened.requestMethod = "POST"
+                        // 禁止自动跟随重定向：避免把 Authorization 中的 API Key 带给重定向目标（尤其跨主机）
+                        opened.instanceFollowRedirects = false
                         opened.connectTimeout = 15000
                         opened.readTimeout = 120000
                         opened.doOutput = true
                         opened.setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
                         opened.setRequestProperty("Authorization", "Bearer " + config.apiKey)
-                        opened.setFixedLengthStreamingMode(body.size)
-                        opened.outputStream.use { it.write(body) }
+                        opened.setChunkedStreamingMode(64 * 1024)
+                        opened.outputStream.use { out ->
+                            out.write(headBytes)
+                            audioFile.inputStream().use { input -> input.copyTo(out, 64 * 1024) }
+                            out.write(midBytes)
+                            out.write(tailBytes)
+                        }
                         val code = opened.responseCode
                         if (entry.cancelled || isCancelled(cancelKey)) return@withContext failCancelled(started)
                         val raw = readBody(opened)
@@ -592,6 +599,8 @@ object CloudLLMService {
             conn = opened
             entry.conn = opened
             opened.requestMethod = "POST"
+            // 禁止自动跟随重定向：避免把 Authorization 中的 API Key 带给重定向目标（尤其跨主机）
+            opened.instanceFollowRedirects = false
             opened.connectTimeout = 8000
             opened.readTimeout = 15000
             opened.doOutput = true
@@ -711,6 +720,8 @@ object CloudLLMService {
                 conn = opened
                 entry.conn = opened
                 opened.requestMethod = "POST"
+                // 禁止自动跟随重定向：避免把 Authorization 中的 API Key 带给重定向目标（尤其跨主机）
+                opened.instanceFollowRedirects = false
                 opened.connectTimeout = 15000
                 opened.readTimeout = 90000
                 opened.doOutput = true

@@ -13,6 +13,8 @@ import androidx.lifecycle.viewModelScope
 import com.flownote.learning.MainActivity
 import com.flownote.learning.R
 import com.flownote.learning.di.AppContainer
+import com.flownote.learning.data.Storage
+import com.flownote.learning.data.StorageState
 import com.flownote.learning.domain.NoteUseCases
 import com.flownote.learning.domain.SessionEditor
 import com.flownote.learning.domain.SessionUseCases
@@ -25,10 +27,12 @@ import com.flownote.learning.model.LANG_ZH
 import com.flownote.learning.model.MaterialStore
 import com.flownote.learning.model.NfcRelayChannel
 import com.flownote.learning.model.RelayChannel
+import com.flownote.learning.model.RelayCrypto
 import com.flownote.learning.model.RelayLogItem
 import com.flownote.learning.model.RelayLogMode
 import com.flownote.learning.model.RelayLogResult
 import com.flownote.learning.model.RelayPackage
+import com.flownote.learning.model.RelayPairing
 import com.flownote.learning.model.RelayService
 import com.flownote.learning.model.RELAY_PACKAGE_MAX_AGE_MS
 import com.flownote.learning.model.ReviewCardStore
@@ -60,9 +64,20 @@ private const val NFC_ACTION_TAG_DISCOVERED = "android.nfc.action.TAG_DISCOVERED
 data class PendingRelayImport(
     val raw: String,
     val channel: String,
+    val peer: String,
     val sessionTitle: String,
-    val noteCount: Int
+    val noteCount: Int,
+    /** [raw] 是否为配对码密封的密文信封（传输通道投递的都是密文，需在确认时解封）。 */
+    val encrypted: Boolean = false
 )
+
+/** 接收端确认接力包的结果：配对码错误时弹窗保持打开并提示剩余次数。 */
+sealed interface RelayConfirmResult {
+    data object Imported : RelayConfirmResult
+    data class WrongCode(val remainingAttempts: Int) : RelayConfirmResult
+    /** 包未签名、已过期、试错次数用尽或保存失败：弹窗关闭。 */
+    data object Rejected : RelayConfirmResult
+}
 
 /**
  * 应用级状态：界面通过 StateFlow 订阅，协程统一走 viewModelScope。
@@ -126,9 +141,20 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
     private val _pendingRelayImport = MutableStateFlow<PendingRelayImport?>(null)
     val pendingRelayImport: StateFlow<PendingRelayImport?> = _pendingRelayImport.asStateFlow()
 
+
     /** 图片全屏预览：由主界面统一承载，配合 SharedTransitionLayout 做缩略图到全屏的共享元素转场。 */
     private val _previewImageUri = MutableStateFlow("")
     val previewImageUri: StateFlow<String> = _previewImageUri.asStateFlow()
+
+    /** 本地存储状态：不可用时界面必须明确提示，而不是让读取失败表现为「数据被清空」。 */
+    val storageState: StateFlow<StorageState> = Storage.state
+
+    private val _storageWarningDismissed = MutableStateFlow(false)
+    val storageWarningDismissed: StateFlow<Boolean> = _storageWarningDismissed.asStateFlow()
+
+    fun dismissStorageWarning() {
+        _storageWarningDismissed.value = true
+    }
 
     // 采集页语音会话：提升到应用级，切换 Tab 不打断正在进行的语音采集
     private val _voiceActive = MutableStateFlow(false)
@@ -151,11 +177,35 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
     private val _recordElapsedMs = MutableStateFlow(0L)
     val recordElapsedMs: StateFlow<Long> = _recordElapsedMs.asStateFlow()
 
+    /**
+     * 语音/录音会话句柄：跨线程可见（识别回调来自独立线程）。
+     * 启停的互斥由 [tryBeginVoiceTransition] / [endVoiceTransition] 保证，
+     * 这两个布尔值只作为界面忙碌态的提示，不能当作并发守卫。
+     */
+    @Volatile
     var voiceSession: SpeechSession? = null
+
+    @Volatile
     var recordSession: VoiceRecordingSession? = null
+
+    @Volatile
     var voiceTargetSessionId: String = ""
+
+    @Volatile
     var voiceStarting: Boolean = false
+
+    @Volatile
     var voiceStopping: Boolean = false
+
+    /** 语音启动/停止的互斥锁：任一过渡进行中时不再接受新的启动或停止请求。 */
+    private val voiceTransitionMutex = Mutex()
+
+    /** 原子抢占语音启停权；已有过渡在进行时返回 false。 */
+    fun tryBeginVoiceTransition(): Boolean = voiceTransitionMutex.tryLock()
+
+    fun endVoiceTransition() {
+        voiceTransitionMutex.unlock()
+    }
 
     var notesOffset: Int = 0
         private set
@@ -377,13 +427,13 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                 }
                 try {
                     withContext(Dispatchers.Main) {
-                        ReviewWidgetProvider.updateAll(app)
+                        ReviewWidgetProvider.updateAll(app, sessionsSnapshot)
                     }
                 } catch (e: Exception) {
                     FlowLog.w("FlowNoteViewModel", "刷新桌面小组件失败", e)
                 }
                 try {
-                    ReviewReminderScheduler.reschedule(app)
+                    ReviewReminderScheduler.reschedule(app, sessionsSnapshot = sessionsSnapshot)
                 } catch (e: Exception) {
                     FlowLog.w("FlowNoteViewModel", "重排复习提醒失败", e)
                 }
@@ -525,41 +575,156 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
             else -> intent.getStringExtra("relayPackage")
         }
         if (raw.isNullOrBlank()) return false
-        val pkg = withContext(Dispatchers.Default) { RelayService.fromJson(raw.trim()) } ?: return false
-        if (System.currentTimeMillis() - pkg.createdAt > RELAY_PACKAGE_MAX_AGE_MS) return false
-        _pendingRelayImport.value = PendingRelayImport(
-            raw = raw,
-            channel = channel,
-            sessionTitle = pkg.sessionTitle,
-            noteCount = pkg.noteCount
-        )
-        return true
+        return queueIncomingRelay(raw.trim(), channel)
     }
 
     fun dismissPendingRelayImport() {
         _pendingRelayImport.value = null
     }
 
-    suspend fun confirmPendingRelayImport(): Boolean {
-        val pending = _pendingRelayImport.value ?: return false
-        _pendingRelayImport.value = null
-        val ok = applyIncomingRelayJson(pending.raw, pending.channel)
-        if (!ok) updateRelayStatus(t(R.string.app_relay_package_data_is_corrupted_and))
-        return ok
+    /**
+     * 任一通道收到接力包的统一入口：只做解析与结构校验并进入待确认状态，
+     * 不写入任何数据；必须由用户输入正确配对码确认后才合并。
+     *
+     * 传输通道（Wi-Fi / 蓝牙 / NFC）只投递配对码密封的密文信封：此处不解封（接收端此刻
+     * 没有配对码），只把信封原样挂起，解封在 [confirmPendingRelayImport] 输入配对码后完成。
+     * 传输通道出现非密文载荷一律拒绝，不存在明文回退路径。
+     */
+    suspend fun queueIncomingRelay(raw: String?, channel: String = RelayChannel.LOCAL, peerName: String = ""): Boolean {
+        if (raw.isNullOrBlank()) return false
+        val text = raw.trim()
+        if (RelayCrypto.isEnvelope(text)) {
+            // 试错次数已用尽的密文载荷不再进入弹窗（重复入队无法重置计数）
+            val sealedFingerprint = withContext(Dispatchers.Default) { RelayCrypto.fingerprint(text) }
+            if (RelayService.failedAttempts(sealedFingerprint) >= RelayPairing.MAX_ATTEMPTS) {
+                updateRelayStatus(t(R.string.relaypairing_too_many_attempts))
+                return false
+            }
+            _pendingRelayImport.value = PendingRelayImport(
+                raw = text,
+                channel = channel,
+                peer = peerName,
+                sessionTitle = "",
+                noteCount = 0,
+                encrypted = true
+            )
+            return true
+        }
+        if (channel == RelayChannel.WIFI || channel == RelayChannel.BLUETOOTH || channel == RelayChannel.NFC) {
+            updateRelayStatus(t(R.string.relaychannel_relay_data_was_incomplete_or_malformed))
+            return false
+        }
+        val pkg = withContext(Dispatchers.Default) { RelayService.fromJson(text) } ?: run {
+            updateRelayStatus(t(R.string.app_relay_package_data_is_corrupted_and))
+            return false
+        }
+        if (System.currentTimeMillis() - pkg.createdAt > RELAY_PACKAGE_MAX_AGE_MS) {
+            updateRelayStatus(t(R.string.relaypairing_package_expired))
+            return false
+        }
+        if (!RelayService.hasAuth(pkg)) {
+            updateRelayStatus(t(R.string.relaypairing_package_not_signed))
+            return false
+        }
+        // 防重放：同一个 packageId 只允许导入一次
+        if (RelayService.isImported(pkg.packageId)) {
+            updateRelayStatus(t(R.string.main_failed_to_import_relay_package))
+            return false
+        }
+        // 试错次数已用尽的载荷不再进入弹窗（重复入队无法重置计数）
+        val fingerprint = withContext(Dispatchers.Default) { RelayCrypto.fingerprint(text) }
+        if (RelayService.failedAttempts(fingerprint) >= RelayPairing.MAX_ATTEMPTS) {
+            updateRelayStatus(t(R.string.relaypairing_too_many_attempts))
+            return false
+        }
+        _pendingRelayImport.value = PendingRelayImport(
+            raw = text,
+            channel = channel,
+            peer = peerName,
+            sessionTitle = pkg.sessionTitle,
+            noteCount = pkg.noteCount
+        )
+        return true
     }
 
     /**
-     * 多通道统一入口：把任一通道（分享 / Wi-Fi / 蓝牙 / NFC / 深度链接）收到的接力包 JSON
-     * 解析、校验、合并恢复并记录日志。返回是否已处理。
+     * 输入配对码确认导入：解封 + 验签通过才合并；配对码错误返回剩余次数，弹窗保持打开。
+     * 试错次数按载荷指纹绑定并持久化，重复入队或重启应用都无法重置。
      */
-    suspend fun applyIncomingRelayJson(raw: String?, channel: String = RelayChannel.LOCAL, peerName: String = ""): Boolean {
-        if (raw.isNullOrBlank()) return false
-        return relayMutex.withLock {
-            val pkg: RelayPackage = withContext(Dispatchers.Default) { RelayService.fromJson(raw.trim()) } ?: run {
-                FlowLog.w("FlowNoteViewModel", "relay parse failed: " + raw.take(200))
-                return@withLock false
+    suspend fun confirmPendingRelayImport(code: String): RelayConfirmResult {
+        val pending = _pendingRelayImport.value ?: return RelayConfirmResult.Rejected
+        val fingerprint = withContext(Dispatchers.Default) { RelayCrypto.fingerprint(pending.raw) }
+        if (RelayService.failedAttempts(fingerprint) >= RelayPairing.MAX_ATTEMPTS) {
+            _pendingRelayImport.value = null
+            updateRelayStatus(t(R.string.relaypairing_too_many_attempts))
+            return RelayConfirmResult.Rejected
+        }
+        // 密文信封必须先用配对码解封；解不开就是配对码错误，绝不按明文处理
+        val plaintext = if (pending.encrypted) {
+            withContext(Dispatchers.Default) { RelayCrypto.open(code, pending.raw) }
+        } else {
+            pending.raw
+        }
+        if (plaintext == null) return recordWrongCode(fingerprint)
+        val pkg = withContext(Dispatchers.Default) { RelayService.fromJson(plaintext) }
+        if (pkg == null) {
+            _pendingRelayImport.value = null
+            updateRelayStatus(t(R.string.app_relay_package_data_is_corrupted_and))
+            return RelayConfirmResult.Rejected
+        }
+        if (System.currentTimeMillis() - pkg.createdAt > RELAY_PACKAGE_MAX_AGE_MS) {
+            _pendingRelayImport.value = null
+            updateRelayStatus(t(R.string.relaypairing_package_expired))
+            return RelayConfirmResult.Rejected
+        }
+        if (!RelayService.hasAuth(pkg)) {
+            _pendingRelayImport.value = null
+            updateRelayStatus(t(R.string.relaypairing_package_not_signed))
+            return RelayConfirmResult.Rejected
+        }
+        val verified = withContext(Dispatchers.Default) { RelayService.verifyAuth(pkg, code) }
+        if (!verified) {
+            if (pending.encrypted) {
+                // 能解封说明配对码正确，签名仍不匹配说明包被篡改：直接拒绝，不计入试错次数
+                _pendingRelayImport.value = null
+                updateRelayStatus(t(R.string.relaypairing_package_not_signed))
+                return RelayConfirmResult.Rejected
             }
-            if (System.currentTimeMillis() - pkg.createdAt > RELAY_PACKAGE_MAX_AGE_MS) return@withLock false
+            return recordWrongCode(fingerprint)
+        }
+        // 防重放：同一个 packageId 只允许导入一次
+        if (RelayService.isImported(pkg.packageId)) {
+            _pendingRelayImport.value = null
+            updateRelayStatus(t(R.string.main_failed_to_import_relay_package))
+            return RelayConfirmResult.Rejected
+        }
+        _pendingRelayImport.value = null
+        val ok = applyRelayPackage(pkg, pending.channel, pending.peer)
+        if (ok) {
+            RelayService.markImported(pkg.packageId)
+        } else if (relayStatus.value.isEmpty()) {
+            // applyRelayPackage 失败时已写入更具体的原因，这里只兜底，避免覆盖
+            updateRelayStatus(t(R.string.app_relay_package_data_is_corrupted_and))
+        }
+        return if (ok) RelayConfirmResult.Imported else RelayConfirmResult.Rejected
+    }
+
+    /** 记录一次配对码错误（按载荷指纹持久化），返回剩余次数或作废该包。 */
+    private suspend fun recordWrongCode(fingerprint: String): RelayConfirmResult {
+        val used = RelayService.recordFailedAttempt(fingerprint)
+        if (used >= RelayPairing.MAX_ATTEMPTS) {
+            _pendingRelayImport.value = null
+            updateRelayStatus(t(R.string.relaypairing_too_many_attempts))
+            return RelayConfirmResult.Rejected
+        }
+        return RelayConfirmResult.WrongCode(RelayPairing.MAX_ATTEMPTS - used)
+    }
+
+    /**
+     * 合并已通过配对码验签的接力包（解析与验签由 [queueIncomingRelay] / [confirmPendingRelayImport] 完成）。
+     */
+    private suspend fun applyRelayPackage(pkg: RelayPackage, channel: String, peerName: String): Boolean {
+        return relayMutex.withLock {
             val localName = localDeviceName()
             val restored = withContext(Dispatchers.Default) { RelayService.restoreSessions(pkg) }
             if (restored != null && restored.isNotEmpty()) {
@@ -568,8 +733,9 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                     RelayService.mergeSessions(baseSessions, restored, localName)
                 }
                 if (!SessionStore.save(merged)) {
+                    // 落盘失败必须返回 false：返回 true 会被记为「已导入」，同一包再也无法重试。
                     updateRelayStatus(t(R.string.app_receive_failed_failed_to_save_locally))
-                    return@withLock true
+                    return@withLock false
                 }
                 updateSessions(merged)
                 val synced = ConfirmedNoteStore.syncFromSessions(merged)

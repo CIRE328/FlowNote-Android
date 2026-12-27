@@ -1,5 +1,7 @@
 package com.flownote.learning.ui
 
+import android.app.WallpaperManager
+import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
@@ -10,11 +12,16 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
@@ -74,6 +81,41 @@ private fun ColorScheme.invertLightSurfaces(): ColorScheme = copy(
 /** 回退色板：直接由 Material 3 基线明暗配色映射；实际配色始终由 FlowNoteTheme 注入（默认莫奈动态取色）。 */
 val LightFlowColors: FlowColors = FlowColors.fromScheme(lightColorScheme().invertLightSurfaces(), false)
 
+/**
+ * 莫奈动态配色的“输入指纹”：壁纸主色 + 系统强调色。
+ * 回到前台时只有指纹真的变化（换了壁纸 / 系统调色板变化）才让配色缓存失效，
+ * 避免每次 ON_RESUME 都重算整张 ColorScheme。
+ * 读不到（接口返回 null 或抛异常）时返回 null，调用方按“无法确认”处理，保持原有失效行为。
+ */
+private fun dynamicColorFingerprint(context: Context): IntArray? {
+    return try {
+        val colors = WallpaperManager.getInstance(context)
+            .getWallpaperColors(WallpaperManager.FLAG_SYSTEM) ?: return null
+        val res = context.resources
+        fun systemColor(name: String): Int {
+            val id = res.getIdentifier(name, "color", "android")
+            return if (id != 0) {
+                try {
+                    context.getColor(id)
+                } catch (e: Throwable) {
+                    0
+                }
+            } else 0
+        }
+        intArrayOf(
+            colors.primaryColor.toArgb(),
+            // secondaryColor / tertiaryColor 在 Android 27+ 是可空字段，取不到时按 0 参与指纹
+            colors.secondaryColor?.toArgb() ?: 0,
+            colors.tertiaryColor?.toArgb() ?: 0,
+            systemColor("system_accent1_500"),
+            systemColor("system_accent2_500"),
+            systemColor("system_accent3_500")
+        )
+    } catch (e: Throwable) {
+        null
+    }
+}
+
 val LocalFlowColors = staticCompositionLocalOf { LightFlowColors }
 
 @Composable
@@ -82,7 +124,7 @@ fun flowColors(): FlowColors = LocalFlowColors.current
 @Composable
 fun isDarkFlow(): Boolean {
     val vm: FlowNoteViewModel = viewModel()
-    val mode by vm.themeMode.collectAsState()
+    val mode by vm.themeMode.collectAsStateWithLifecycle()
     return when (mode) {
         "dark" -> true
         "light" -> false
@@ -100,17 +142,30 @@ fun FlowNoteTheme(content: @Composable () -> Unit) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val vm: FlowNoteViewModel = viewModel()
-    val colorMode by vm.colorMode.collectAsState()
-    val seedColor by vm.seedColor.collectAsState()
+    val colorMode by vm.colorMode.collectAsStateWithLifecycle()
+    val seedColor by vm.seedColor.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
     val latestColorMode by rememberUpdatedState(colorMode)
     var dynamicColorRevision by remember { mutableIntStateOf(0) }
-    DisposableEffect(lifecycleOwner) {
+    // 只在生命周期回调里读写，不在组合中读取，因此不会触发重组。
+    val lastFingerprint = remember { mutableStateOf<IntArray?>(null) }
+    val scope = rememberCoroutineScope()
+    DisposableEffect(lifecycleOwner, context) {
         val lifecycle = lifecycleOwner.lifecycle
         val observer = LifecycleEventObserver { _, event ->
-            // 壁纸变化后系统动态色资源会更新；回到前台时让莫奈配色缓存失效并重新读取。
+            // 壁纸变化后系统动态色资源会更新；回到前台时先比对动态配色输入指纹，
+            // 只有指纹真的变化（或读不到指纹）才让配色缓存失效并重新读取。
             if (event == Lifecycle.Event.ON_RESUME && latestColorMode != ColorSchemeService.MODE_CUSTOM) {
-                dynamicColorRevision++
+                // getWallpaperColors 是同步 binder 调用，放到 IO 线程，避免每次回到前台阻塞主线程；
+                // 指纹比较与状态写入仍在主线程，行为与原来一致。
+                scope.launch {
+                    val next = withContext(Dispatchers.IO) { dynamicColorFingerprint(context) }
+                    val previous = lastFingerprint.value
+                    if (next == null || previous == null || !next.contentEquals(previous)) {
+                        lastFingerprint.value = next ?: previous
+                        dynamicColorRevision++
+                    }
+                }
             }
         }
         lifecycle.addObserver(observer)

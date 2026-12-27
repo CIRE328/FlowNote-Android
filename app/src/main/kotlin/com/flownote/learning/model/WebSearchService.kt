@@ -23,6 +23,9 @@ data class WebSearchTestResult(val ok: Boolean, val latencyMs: Long, val message
 /**
  * 联网检索：默认使用必应 RSS（无需 Key，可修改 RSS 地址），可在设置中开关联网搜索，
  * 也可选择启用自定义 GET 端点与 API Key。关闭联网搜索时不会发起任何网络请求。
+ *
+ * 隐私默认值：联网搜索默认关闭（需用户在设置中显式开启），因为检索会把笔记正文片段
+ * 发送到外部搜索服务；未显式开启时不会外发任何内容。
  */
 object WebSearchService {
     const val DEFAULT_RSS_URL: String = "https://cn.bing.com/search?format=rss&q="
@@ -32,7 +35,7 @@ object WebSearchService {
     private const val MAX_HITS = 4
     private val writeMutex = Mutex()
 
-    suspend fun enabled(): Boolean = SettingsStore.getString(KEY_ENABLED, "true").trim() != "false"
+    suspend fun enabled(): Boolean = SettingsStore.getString(KEY_ENABLED, "false").trim() == "true"
 
     suspend fun customEnabled(): Boolean = SettingsStore.getString(KEY_CUSTOM_ENABLED, "false").trim() == "true"
 
@@ -62,7 +65,7 @@ object WebSearchService {
         writeMutex.withLock {
             val ep = endpoint.trim()
             if (customEnabled && ep.isNotEmpty() && !isHttpsEndpoint(ep)) return@withLock
-            val prevEnabled = SettingsStore.getString(KEY_ENABLED, "true")
+            val prevEnabled = SettingsStore.getString(KEY_ENABLED, "false")
             val prevCustom = SettingsStore.getString(KEY_CUSTOM_ENABLED, "false")
             val prevEndpoint = SettingsStore.getString(KEY_ENDPOINT, "")
             if (!SettingsStore.putString(KEY_ENABLED, if (enabled) "true" else "false")) return@withLock
@@ -178,7 +181,7 @@ object WebSearchService {
 
     private fun readBody(conn: HttpURLConnection): String {
         val stream = if (conn.responseCode == 200) conn.inputStream else conn.errorStream
-        return stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
+        return readBodyLimited(stream, 2 * 1024 * 1024)
     }
 
     private fun customSearch(

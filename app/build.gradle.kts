@@ -1,11 +1,26 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.plugin.compose")
-    id("org.jetbrains.kotlin.plugin.serialization")
-    id("com.google.devtools.ksp")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
 }
+
+/**
+ * 发布签名：全部来自本地 gradle.properties（~/.gradle/gradle.properties 或项目 local.properties）或环境变量，
+ * 仓库内不保存任何密钥。未配置时 release 仍可构建（未签名），但不会影响调试构建。
+ */
+val releaseStoreFile: String? = (findProperty("flownote.storeFile") as String?)?.takeIf { it.isNotBlank() }
+    ?: System.getenv("FLONOTE_STORE_FILE")
+val releaseStorePassword: String? = (findProperty("flownote.storePassword") as String?)?.takeIf { it.isNotBlank() }
+    ?: System.getenv("FLONOTE_STORE_PASSWORD")
+val releaseKeyAlias: String? = (findProperty("flownote.keyAlias") as String?)?.takeIf { it.isNotBlank() }
+    ?: System.getenv("FLONOTE_KEY_ALIAS")
+val releaseKeyPassword: String? = (findProperty("flownote.keyPassword") as String?)?.takeIf { it.isNotBlank() }
+    ?: System.getenv("FLONOTE_KEY_PASSWORD")
+val hasReleaseSigning = listOf(releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword)
+    .all { !it.isNullOrBlank() }
 
 android {
     namespace = "com.flownote.learning"
@@ -18,14 +33,35 @@ android {
         versionCode = 1008000
         versionName = "1.8.0"
         vectorDrawables { useSupportLibrary = true }
+        // androidTest（Room / 接力契约测试）需要显式指定 runner。
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStoreFile!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
+        debug {
+            // 调试包不做混淆与资源压缩；FlowLog 依据 BuildConfig.DEBUG 决定是否写 logcat。
+            isMinifyEnabled = false
+            isShrinkResources = false
+        }
         release {
             // 发布包开启 R8 代码压缩与资源压缩，规则见 app/proguard-rules.pro
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
@@ -51,9 +87,25 @@ android {
         }
     }
 
+    splits {
+        abi {
+            // minSdk 31 的真机几乎都是 arm64，x86_64 仅保留给模拟器调试；
+            // 按 ABI 拆分可去掉 armeabi-v7a / x86 两份冗余 .so（ML Kit OCR 库体积最大）。
+            isEnable = true
+            reset()
+            include("arm64-v8a", "x86_64")
+            isUniversalApk = false
+        }
+    }
+
     packaging {
         resources {
-            excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "META-INF/DEPENDENCIES")
+            excludes += setOf(
+                "/META-INF/{AL2.0,LGPL2.1}",
+                "META-INF/DEPENDENCIES",
+                // PDFBox 传递引入的 BouncyCastle 后量子密码参数表（约 8 MB），PDF 文字层解析用不到。
+                "org/bouncycastle/pqc/**"
+            )
         }
     }
 
@@ -68,6 +120,11 @@ android {
         getByName("test") {
             kotlin.srcDirs("src/test/kotlin")
         }
+        getByName("androidTest") {
+            kotlin.srcDirs("src/androidTest/kotlin")
+            // MigrationTestHelper 从 assets 读取导出的 Room schema（<数据库全限定名>/<version>.json）
+            assets.srcDir("$projectDir/schemas")
+        }
     }
 }
 
@@ -77,46 +134,60 @@ kotlin {
     }
 }
 
+ksp {
+    // 导出 Room schema：每次版本升级都会生成一份 JSON，需随代码提交，
+    // 用于校验迁移（MigrationTestHelper）与将来使用 @AutoMigration。
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2026.08.00"))
-    implementation("androidx.compose.ui:ui")
-    implementation("androidx.compose.ui:ui-graphics")
-    implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.material3:material3:1.5.0")
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.graphics)
+    implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.compose.material3)
     // Material Color Utilities（HCT 色调板 / 动态配色算法，用于自定义种子色生成 M3 ColorScheme）
-    implementation("com.google.android.material:material:1.14.0")
-    implementation("androidx.compose.material:material-icons-extended")
-    implementation("androidx.activity:activity-compose:1.11.0")
-    implementation("androidx.core:core-ktx:1.17.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
-    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
+    implementation(libs.google.material)
+    implementation(libs.compose.material.icons.extended)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
     // 应用内语言切换：AppCompatDelegate.setApplicationLocales
-    implementation("androidx.appcompat:appcompat:1.8.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation(libs.androidx.appcompat)
+    implementation(libs.kotlinx.coroutines.android)
 
     // 键值设置：Preferences DataStore（替代 SharedPreferences）
-    implementation("androidx.datastore:datastore-preferences:1.3.0")
+    implementation(libs.androidx.datastore.preferences)
 
     // JSON：kotlinx.serialization（替代 org.json 手写序列化）
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+    implementation(libs.kotlinx.serialization.json)
 
     // 结构化本地存储：Room（会话/笔记、确认库、资料库、目标计划、复习卡片按行读写，避免全量 JSON 重写）
-    implementation("androidx.room:room-runtime:2.8.5")
-    implementation("androidx.room:room-ktx:2.8.5")
-    ksp("androidx.room:room-compiler:2.8.5")
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 
     // 敏感凭据：Tink + Android Keystore（security-crypto 已弃用）
-    implementation("com.google.crypto.tink:tink-android:1.24.0")
+    implementation(libs.tink.android)
 
     // 端侧 OCR（Google ML Kit 离线文字识别，中文 + 拉丁）
-    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+    implementation(libs.mlkit.text.recognition.chinese)
 
     // 拍照通过系统相机 ACTION_IMAGE_CAPTURE + FileProvider 完成，无需 CameraX 依赖
 
     // PDF 文字层解析（Apache PDFBox Android 移植版）
-    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+    implementation(libs.pdfbox.android)
 
-    testImplementation("junit:junit:4.13.2")
-    debugImplementation("androidx.compose.ui:ui-tooling")
+    testImplementation(libs.junit)
+    debugImplementation(libs.compose.ui.tooling)
+
+    // 仪器测试：真实 Room DAO 契约、事务回滚、接力验签契约（app/src/androidTest）。
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.runner)
+    // Room 迁移测试（MigrationTestHelper，1 → 2）
+    androidTestImplementation(libs.androidx.room.testing)
 }

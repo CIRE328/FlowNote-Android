@@ -1085,8 +1085,6 @@
     <string name="relay_relay_package_0_notes_1_b_2_of_100kb">"接力包 %1$s 条 · %2$sB（占 100KB 的 %3$s%%）"</string>
     <string name="relay_relay_package_notes_b_over_100kb_full">"接力包 %1$s 条 · %2$sB（超出 100KB：Wi-Fi 直连/局域网、蓝牙、本机、系统分享与 JSON 文件可传完整内容；NFC 仅传会话索引）"</string>
     <string name="relay_relay_package_exported_as_json">"已导出接力包 JSON 文件"</string>
-    <string name="relay_relay_package_read_via_nfc">"NFC 已读取接力包"</string>
-    <string name="relay_relay_package_restored_from_the_json">"已从 JSON 文件恢复接力包"</string>
     <string name="relay_required_permissions_not_granted">"未获得所需权限"</string>
     <string name="relay_restored">"恢复成功"</string>
     <string name="relay_same_wi_fi_lan">"同一 Wi-Fi 局域网"</string>
@@ -1146,6 +1144,17 @@
     <string name="relaychannel_wi_fi_receive_failed">"Wi-Fi 接收失败："</string>
     <string name="relaychannel_wi_fi_receive_timed_out">"等待 Wi-Fi 连接超时"</string>
     <string name="relaychannel_wi_fi_send_failed">"Wi-Fi 发送失败："</string>
+    <string name="relaypairing_code_expired_regenerate">"配对码已过期，请重新生成后再发送"</string>
+    <string name="relaypairing_code_expires_in_0_min">"配对码有效期剩余 %1$s 分钟"</string>
+    <string name="relaypairing_enter_code_hint">"输入发送方显示的 6 位配对码"</string>
+    <string name="relaypairing_package_expired">"接力包已过期，无法导入"</string>
+    <string name="relaypairing_package_not_signed">"该接力包缺少配对码签名（来自旧版本或已被篡改），已拒绝导入"</string>
+    <string name="relaypairing_pairing_code_title">"临时配对码"</string>
+    <string name="relaypairing_received_enter_code_to_import">"已收到接力包，请在弹窗中输入配对码确认导入"</string>
+    <string name="relaypairing_regenerate">"重新生成"</string>
+    <string name="relaypairing_tell_the_receiver_this_code">"请把这 6 位配对码告诉接收方，接收方输入后才能导入"</string>
+    <string name="relaypairing_too_many_attempts">"配对码错误次数过多，已丢弃该接力包"</string>
+    <string name="relaypairing_wrong_code_0_left">"配对码不正确，还可尝试 %1$s 次"</string>
     <string name="review_confirm_or_correct_at_least_one_note">"先确认或修正至少一条笔记"</string>
     <string name="review_delete_card">"删除卡片"</string>
     <string name="review_due">"已到期"</string>
@@ -1215,6 +1224,8 @@
     <string name="speech_speech_recognition_error">"语音识别出错（"</string>
     <string name="speech_system_speech_recognition_network_error">"系统语音识别网络异常，请检查网络或系统语音服务，或改用「录音」后再转写"</string>
     <string name="speech_system_speech_service_is_temporarily">"系统语音服务暂时不可用，请稍后重试或改用「录音」后再转写"</string>
+    <string name="storage_unavailable_message">"本地数据库初始化失败，当前无法读取或保存会话、笔记与复习数据。请重启应用；若仍失败，请检查设备存储空间是否已满。"</string>
+    <string name="storage_unavailable_title">"本地存储不可用"</string>
     <string name="systemaudiotranscriber_audio_file_is_empty_or_does_not_exist">"音频文件为空或不存在"</string>
     <string name="systemaudiotranscriber_no_system_speech_recognition_service">"当前设备没有可用的系统语音识别服务"</string>
     <string name="systemaudiotranscriber_system_audio_transcription_failed">"系统音频转写失败"</string>
@@ -1274,4 +1285,6 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi 直连接收已取消或失败："</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi 直连接收失败："</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi 直连发送失败："</string>
+    <string name="main_encrypted_relay_package_received_hint">"来源：%1$s；该接力包已加密，输入配对码后解密并导入。"</string>
+    <string name="material_document_file_too_large_import_not">"文件超过 32MB，暂不支持导入"</string>
 </resources>

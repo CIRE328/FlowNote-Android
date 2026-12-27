@@ -21,6 +21,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -86,6 +87,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -105,6 +107,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LookaheadScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -116,6 +119,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -123,11 +127,10 @@ import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.Morph
 import com.flownote.learning.R
 import com.flownote.learning.model.t
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.withContext
 
 /**
@@ -139,26 +142,16 @@ import kotlinx.coroutines.withContext
  */
 object SnackbarManager {
     val hostState = SnackbarHostState()
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val pending = Channel<String>(Channel.CONFLATED)
 
-    init {
-        scope.launch {
-            for (message in pending) {
-                hostState.currentSnackbarData?.dismiss()
-                hostState.showSnackbar(message = message, duration = SnackbarDuration.Short)
-            }
-        }
-    }
+    /**
+     * 最新消息队列（CONFLATED：新消息覆盖尚未消费的旧消息）。
+     * 只投递不消费：展示由宿主界面在组合期内收集，避免常驻一个永不取消的全局协程作用域。
+     */
+    private val pending = Channel<String>(Channel.CONFLATED)
+    val messages: Flow<String> = pending.receiveAsFlow()
 
     fun show(message: String) {
-        scope.launch {
-            // 同一条消息正在显示时不重复触发
-            if (hostState.currentSnackbarData?.visuals?.message == message) return@launch
-            // 立即结束当前提示，并把最新消息投递给消费者（旧消息被 CONFLATED 丢弃）
-            hostState.currentSnackbarData?.dismiss()
-            pending.trySend(message)
-        }
+        pending.trySend(message)
     }
 }
 
@@ -238,7 +231,16 @@ fun Modifier.pressScale(
     }
 }
 
-/** 列表项布局变化动画：不依赖 LazyColumn，也能让 Column 内增删/重排后的剩余项平滑移动。 */
+/**
+ * 列表项布局变化动画：不依赖 LazyColumn，也能让 Column 内增删/重排后的剩余项平滑移动。
+ *
+ * 为什么保持非惰性实现（不要改成 LazyColumn）：
+ *  - 现有 7 处调用点里有 6 处位于 `Column(Modifier.verticalScroll(...))` 内部（DoubtPanel / MaterialPanel /
+ *    NotesScreen / RelayScreen 的 3 处），外层竖向可滚动会给子节点 Infinity 的最大高度约束，
+ *    在其中嵌套 LazyColumn 会直接抛 IllegalStateException（"Vertically scrollable component was measured
+ *    with an infinity maximum height constraints"），除非额外给固定高度，那会改变现有版面。
+ *  - 稳定 key 已经由 `key(keyOf(item))` 提供；`contentType` 是 LazyList 专属概念，非惰性 Column 用不上。
+ */
 @Composable
 fun <T> AnimatedPlacementColumn(
     items: List<T>,
@@ -462,13 +464,15 @@ fun FlowButton(
         fontSize <= 12 -> MaterialTheme.typography.labelMedium
         else -> MaterialTheme.typography.labelLarge
     }
-    val minButtonHeight = height.coerceAtLeast(40.dp)
+    // 视觉高度按调用方传入的 height 生效（不再统一 coerceAtLeast(40.dp)）；
+    // 触控区域由 TouchTargetBox 在按钮上下补透明条撑到至少 48dp，不改变按钮自身的布局高度。
+    val visualHeight = height
     val padding = PaddingValues(
         horizontal = if (text.isEmpty()) 10.dp else horizontalPadding.coerceAtLeast(8.dp),
         vertical = 4.dp
     )
     // M3E 按压形状形变：保留调用方传入的圆角形状，同时使用对应高度的按下形状。
-    val buttonShapes = ButtonDefaults.shapesFor(minButtonHeight).copy(shape = shape)
+    val buttonShapes = ButtonDefaults.shapesFor(visualHeight).copy(shape = shape)
     val motion = MaterialTheme.motionScheme
     val content: @Composable () -> Unit = {
         Row(
@@ -516,32 +520,87 @@ fun FlowButton(
             }
         }
     }
-    if (borderColor != null) {
-        val transparentBg = bg == scheme.surface || bg == c.bg || bg == c.card
-        OutlinedButton(
-            onClick = onClick,
-            shapes = buttonShapes,
-            enabled = enabled,
-            modifier = modifier.heightIn(min = minButtonHeight),
-            colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = if (transparentBg) Color.Transparent else bg,
-                contentColor = fg
-            ),
-            border = BorderStroke(1.dp, borderColor),
-            contentPadding = padding
-        ) { content() }
-    } else {
-        Button(
-            onClick = onClick,
-            shapes = buttonShapes,
-            enabled = enabled,
-            modifier = modifier.heightIn(min = minButtonHeight),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = bg,
-                contentColor = fg
-            ),
-            contentPadding = padding
-        ) { content() }
+    TouchTargetBox(
+        minTouch = FlowButtonMinTouchTarget,
+        enabled = enabled,
+        onClick = onClick,
+        modifier = modifier
+    ) {
+        if (borderColor != null) {
+            val transparentBg = bg == scheme.surface || bg == c.bg || bg == c.card
+            OutlinedButton(
+                onClick = onClick,
+                shapes = buttonShapes,
+                enabled = enabled,
+                modifier = Modifier.heightIn(min = visualHeight),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = if (transparentBg) Color.Transparent else bg,
+                    contentColor = fg
+                ),
+                border = BorderStroke(1.dp, borderColor),
+                contentPadding = padding
+            ) { content() }
+        } else {
+            Button(
+                onClick = onClick,
+                shapes = buttonShapes,
+                enabled = enabled,
+                modifier = Modifier.heightIn(min = visualHeight),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = bg,
+                    contentColor = fg
+                ),
+                contentPadding = padding
+            ) { content() }
+        }
+    }
+}
+
+/** 触控目标下限：按钮视觉高度按调用方参数，触控/点击区域不小于 48dp。 */
+private val FlowButtonMinTouchTarget = 48.dp
+
+/**
+ * 把内容的触控区域撑到至少 [minTouch] 高，但不改变内容自身的布局尺寸：
+ * 上下两条透明条被放置在内容之外（可超出本节点报告的高度），只接收按钮上下留白处的点击；
+ * 透明条不与按钮本体重叠，因此不会与按钮自身的点击/按压反馈重复触发。
+ */
+@Composable
+private fun TouchTargetBox(
+    minTouch: Dp,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    val density = LocalDensity.current
+    val minTouchPx = with(density) { minTouch.roundToPx() }
+    val currentOnClick by rememberUpdatedState(onClick)
+    Layout(
+        modifier = modifier,
+        content = {
+            Spacer(
+                modifier = Modifier.pointerInput(enabled) {
+                    detectTapGestures(onTap = { if (enabled) currentOnClick() })
+                }
+            )
+            Spacer(
+                modifier = Modifier.pointerInput(enabled) {
+                    detectTapGestures(onTap = { if (enabled) currentOnClick() })
+                }
+            )
+            content()
+        }
+    ) { measurables, constraints ->
+        val button = measurables[2].measure(constraints)
+        val extra = (maxOf(button.height, minTouchPx) - button.height).coerceAtLeast(0)
+        val stripHeight = (extra + 1) / 2
+        val top = measurables[0].measure(Constraints.fixed(button.width, stripHeight))
+        val bottom = measurables[1].measure(Constraints.fixed(button.width, stripHeight))
+        layout(button.width, button.height) {
+            top.place(0, -stripHeight)
+            bottom.place(0, button.height)
+            button.place(0, 0)
+        }
     }
 }
 
@@ -756,6 +815,11 @@ fun BottomSheetBox(onDismiss: () -> Unit, content: @Composable ColumnScope.() ->
 /** 本地图片缩略图内存缓存：切回页面或重组时直接复用已解码位图，避免重复解码与 GC 抖动。 */
 private object LocalBitmapCache : LruCache<String, Bitmap>(32 * 1024 * 1024) {
     override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount.coerceAtLeast(1)
+}
+
+/** 系统内存吃紧时清空缩略图缓存（由 Application.onTrimMemory 触发），位图会在下次显示时按需重新解码。 */
+fun trimLocalBitmapCache() {
+    LocalBitmapCache.evictAll()
 }
 
 @Composable

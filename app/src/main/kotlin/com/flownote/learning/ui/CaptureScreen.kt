@@ -63,7 +63,7 @@ import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -215,10 +215,10 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     val scope = rememberCoroutineScope()
 
     val vm: FlowNoteViewModel = viewModel()
-    val sessions by vm.sessions.collectAsState()
-    val activeId by vm.activeId.collectAsState()
-    val voiceLanguage by vm.voiceLanguage.collectAsState()
-    val captureHiddenIds by vm.captureHiddenIds.collectAsState()
+    val sessions by vm.sessions.collectAsStateWithLifecycle()
+    val activeId by vm.activeId.collectAsStateWithLifecycle()
+    val voiceLanguage by vm.voiceLanguage.collectAsStateWithLifecycle()
+    val captureHiddenIds by vm.captureHiddenIds.collectAsStateWithLifecycle()
 
     val session = sessions.firstOrNull { it.id == activeId } ?: sessions.firstOrNull()
 
@@ -255,9 +255,9 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     var needSessionDialog by remember { mutableStateOf(false) }
 
     // 采集方式状态：两个语音入口互斥；拍照、相册选图、手写批注三者互斥；语音与另外三者互不阻塞（语音由前台服务保活）。
-    val voiceActive by vm.voiceActive.collectAsState()
-    val voiceMode by vm.voiceMode.collectAsState()
-    val voicePaused by vm.voicePaused.collectAsState()
+    val voiceActive by vm.voiceActive.collectAsStateWithLifecycle()
+    val voiceMode by vm.voiceMode.collectAsStateWithLifecycle()
+    val voicePaused by vm.voicePaused.collectAsStateWithLifecycle()
     val realtimeActive = voiceActive && voiceMode == "realtime"
     val recordingActive = voiceActive && voiceMode == "record"
     val imageFlowActive = busy || imagePicking || pendingCapturePath.isNotEmpty() || showCropPanel
@@ -426,7 +426,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     }
 
     suspend fun startRealtime() {
-        if (vm.voiceStarting || vm.voiceStopping) return
+        if (!vm.tryBeginVoiceTransition()) return
         vm.voiceStarting = true
         try {
             val targetSessionId = currentCaptureSession(vm)?.id
@@ -465,11 +465,12 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             toast(t(R.string.capture_failed_to_start_live_transcription))
         } finally {
             vm.voiceStarting = false
+            vm.endVoiceTransition()
         }
     }
 
     suspend fun startRecording() {
-        if (vm.voiceStarting || vm.voiceStopping) return
+        if (!vm.tryBeginVoiceTransition()) return
         vm.voiceStarting = true
         try {
             val targetSessionId = currentCaptureSession(vm)?.id
@@ -494,11 +495,12 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             toast(t(R.string.capture_failed_to_start_recording_please_try))
         } finally {
             vm.voiceStarting = false
+            vm.endVoiceTransition()
         }
     }
 
     suspend fun stopVoice() {
-        if (vm.voiceStopping) return
+        if (!vm.tryBeginVoiceTransition()) return
         val mode = vm.voiceMode.value
         vm.voiceStopping = true
         try {
@@ -588,6 +590,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             toast(t(R.string.capture_failed_to_stop_voice_capture_please))
         } finally {
             vm.voiceStopping = false
+            vm.endVoiceTransition()
         }
     }
 
@@ -719,7 +722,8 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                 val name = DeviceService.fileNameFromUri(context, uri.toString())
                 val rawSuffix = DeviceService.fileSuffix(name)
                 val suffix = if (rawSuffix.isNotEmpty()) ".$rawSuffix" else ".jpg"
-                sandboxPath = withContext(Dispatchers.IO) { DeviceService.copyUriToSandbox(context, uri.toString(), suffix) }
+                // 显式传入默认上限（32 MB）：超限在读入前即抛 file_too_large，由下方已有的 catch 走 toast 提示
+                sandboxPath = withContext(Dispatchers.IO) { DeviceService.copyUriToSandbox(context, uri.toString(), suffix, DeviceService.DEFAULT_IMPORT_MAX_BYTES) }
                 val fileUri = "file://" + sandboxPath
                 imagePicking = false
                 busy = false
@@ -778,7 +782,8 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                     return@launch
                 }
                 sandboxPath = try {
-                    withContext(Dispatchers.IO) { DeviceService.copyUriToSandbox(context, uri.toString(), ".$suffix") }
+                    // 文档导入上限 32 MB（DEFAULT_IMPORT_MAX_BYTES）；超限在读入前失败，走下方已有的 toast 提示
+                    withContext(Dispatchers.IO) { DeviceService.copyUriToSandbox(context, uri.toString(), ".$suffix", DeviceService.DEFAULT_IMPORT_MAX_BYTES) }
                 } catch (e: Exception) {
                     toast(t(R.string.aicapability_failed_to_read_file))
                     return@launch
@@ -845,7 +850,8 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                     return@launch
                 }
                 val sandboxPath = try {
-                    withContext(Dispatchers.IO) { DeviceService.copyUriToSandbox(context, uri.toString(), ".$suffix") }
+                    // 音视频体积天然更大，显式使用 128 MB 上限（MAX_MEDIA_IMPORT_BYTES）；超限走下方已有的 toast 提示
+                    withContext(Dispatchers.IO) { DeviceService.copyUriToSandbox(context, uri.toString(), ".$suffix", DeviceService.MAX_MEDIA_IMPORT_BYTES) }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {

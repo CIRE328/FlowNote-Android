@@ -15,6 +15,7 @@ import com.flownote.learning.model.GoalPeriod
 import com.flownote.learning.model.GoalStore
 import com.flownote.learning.model.I18nService
 import com.flownote.learning.model.currentLanguage
+import com.flownote.learning.model.readBodyLimited
 import com.flownote.learning.model.LANG_EN
 import com.flownote.learning.model.LANG_ZH
 import java.io.File
@@ -37,6 +38,7 @@ import com.flownote.learning.model.ProfileEngine
 import com.flownote.learning.model.RelayLogMode
 import com.flownote.learning.model.RelayLogResult
 import com.flownote.learning.model.RelayPackage
+import com.flownote.learning.model.RelayPairing
 import com.flownote.learning.model.RelayService
 import com.flownote.learning.model.ReviewCardStore
 import com.flownote.learning.model.ReviewSchedule
@@ -304,7 +306,8 @@ class TestSuiteTest {
         val wantPkg = RelayService.fromJson(wantJson)
         assertNotNull(wantPkg)
         assertEquals(0, wantPkg?.sessionsJson?.length)
-        assertEquals(0, wantPkg?.checksum?.length)
+        // 索引包保留内容指纹（checksum），供配对码签名覆盖；完整包与索引包的签名因此一致。
+        assertEquals(bigPkg.checksum, wantPkg?.checksum)
         assertNull(RelayService.restoreSessions(wantPkg!!))
         val bigFull = RelayService.fromJson(RelayService.toJson(bigPkg))
         assertNotNull(bigFull)
@@ -315,6 +318,70 @@ class TestSuiteTest {
         assertNull(RelayService.fromJson("{}"))
         assertNull(RelayService.decodeSessions("not-json"))
         assertNull(RelayService.decodeSessions(""))
+    }
+
+    @Test
+    fun test5c_relayPairingCode() {
+        val sessions = TestData.createDemoSessions()
+        val unsigned = RelayService.build(sessions, "test-session-A")
+        // 未签名的包（老版本 / 被剥离签名）不能通过校验。
+        assertFalse(RelayService.hasAuth(unsigned))
+        assertFalse(RelayService.verifyAuth(unsigned, "123456"))
+
+        val code = "123456"
+        val signed = RelayService.sign(unsigned, code)
+        assertTrue(RelayService.hasAuth(signed))
+        assertTrue(RelayService.verifyAuth(signed, code))
+        // 配对码错误、格式非法都必须失败。
+        assertFalse(RelayService.verifyAuth(signed, "654321"))
+        assertFalse(RelayService.verifyAuth(signed, "12345"))
+        assertFalse(RelayService.verifyAuth(signed, "12345a"))
+        assertFalse(RelayService.verifyAuth(signed, ""))
+
+        // 签名随包序列化往返后仍然有效。
+        val roundTrip = RelayService.fromJson(RelayService.toJson(signed))
+        assertNotNull(roundTrip)
+        assertTrue(RelayService.verifyAuth(roundTrip!!, code))
+
+        // 正文被替换且攻击者重算了 checksum（指纹本身可伪造）→ 配对码签名失效。
+        val swappedJson = signed.sessionsJson.replace("二叉树", "被篡改")
+        assertFalse(swappedJson == signed.sessionsJson)
+        val tampered = signed.copy(sessionsJson = swappedJson, checksum = RelayService.checksumOf(swappedJson))
+        assertFalse(RelayService.verifyAuth(tampered, code))
+        // 正文被替换但未重算 checksum：签名仍覆盖原指纹，接收端在解析/恢复阶段拒绝。
+        assertNull(RelayService.restoreSessions(signed.copy(sessionsJson = swappedJson)))
+        // 元数据被改动 → 签名失效。
+        assertFalse(RelayService.verifyAuth(signed.copy(noteCount = signed.noteCount + 1), code))
+
+        // 索引包（去掉正文）仍可用同一配对码验签。
+        val indexPkg = RelayService.fromJson(RelayService.toIndexJson(signed))
+        assertNotNull(indexPkg)
+        assertEquals(0, indexPkg!!.sessionsJson.length)
+        assertTrue(RelayService.verifyAuth(indexPkg, code))
+
+        // 配对码有效期与格式。
+        assertTrue(RelayPairing.isValidFormat(code))
+        assertFalse(RelayPairing.isValidFormat("12345"))
+        assertFalse(RelayPairing.isValidFormat("1234567"))
+        assertEquals(6, RelayPairing.newCode().length)
+        assertTrue(RelayPairing.isValidFormat(RelayPairing.newCode()))
+        val issuedAt = 1_000_000L
+        val rotated = RelayPairing.rotate(issuedAt)
+        assertEquals(rotated, RelayPairing.current(issuedAt + 1_000))
+        assertNull(RelayPairing.current(issuedAt + RelayPairing.CODE_TTL_MS + 1))
+        assertEquals(0L, RelayPairing.remainingMs(issuedAt + RelayPairing.CODE_TTL_MS + 1))
+        assertTrue(RelayPairing.remainingMs(issuedAt + 1_000) > 0)
+        RelayPairing.clear()
+        assertNull(RelayPairing.current(issuedAt + 1_000))
+    }
+
+    @Test
+    fun test5d_httpBodyIsSizeLimited() {
+        val body = "0123456789".repeat(1000)
+        assertEquals(body, readBodyLimited(body.byteInputStream(), 20_000))
+        // 超过上限时截断，不会把整个响应读进内存。
+        assertEquals(100, readBodyLimited(body.byteInputStream(), 100).length)
+        assertEquals("", readBodyLimited(null))
     }
 
     @Test

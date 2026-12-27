@@ -36,7 +36,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -96,11 +96,11 @@ fun MaterialPanelContent() {
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
     val vm: FlowNoteViewModel = viewModel()
-    val sessions by vm.sessions.collectAsState()
-    val activeId by vm.activeId.collectAsState()
-    val dataRev by vm.dataRev.collectAsState()
-    val libraryEnterRev by vm.libraryEnterRev.collectAsState()
-    val lang by vm.language.collectAsState()
+    val sessions by vm.sessions.collectAsStateWithLifecycle()
+    val activeId by vm.activeId.collectAsStateWithLifecycle()
+    val dataRev by vm.dataRev.collectAsStateWithLifecycle()
+    val libraryEnterRev by vm.libraryEnterRev.collectAsStateWithLifecycle()
+    val lang by vm.language.collectAsStateWithLifecycle()
 
     var libItems by remember { mutableStateOf<List<MaterialItem>>(emptyList()) }
     var libResult by remember { mutableStateOf(emptyOrganizeResult()) }
@@ -534,7 +534,12 @@ fun MaterialPanelContent() {
                     }
                 } catch (e: Exception) {
                     if (e.message == "file_too_large") {
-                        toast(t(R.string.material_text_file_exceeds_2mb_import_not))
+                        // 文本类上限 2MB；PDF/Word/PPT 走 DeviceService 默认上限（32MB），提示不能混用
+                        if (suffix == "txt" || suffix == "md") {
+                            toast(t(R.string.material_text_file_exceeds_2mb_import_not))
+                        } else {
+                            toast(t(R.string.material_document_file_too_large_import_not))
+                        }
                     } else {
                         toast(t(R.string.aicapability_failed_to_read_file))
                     }
@@ -797,7 +802,7 @@ fun MaterialPanelContent() {
                             )
                         }
                     } else if (failed) {
-                        failedImageIds = failedImageIds + m.id
+                        LaunchedEffect(m.id) { failedImageIds = failedImageIds + m.id }
                     }
                 } else if (m.mediaUri.isNotEmpty()) {
                     Text(

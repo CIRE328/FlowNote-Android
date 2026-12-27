@@ -34,7 +34,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -115,12 +115,12 @@ fun SettingsPanel() {
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
     val vm: FlowNoteViewModel = viewModel()
-    val lang by vm.language.collectAsState()
-    val sessions by vm.sessions.collectAsState()
-    val themeMode by vm.themeMode.collectAsState()
-    val colorMode by vm.colorMode.collectAsState()
-    val seedColor by vm.seedColor.collectAsState()
-    val hapticEnabled by vm.hapticEnabled.collectAsState()
+    val lang by vm.language.collectAsStateWithLifecycle()
+    val sessions by vm.sessions.collectAsStateWithLifecycle()
+    val themeMode by vm.themeMode.collectAsStateWithLifecycle()
+    val colorMode by vm.colorMode.collectAsStateWithLifecycle()
+    val seedColor by vm.seedColor.collectAsStateWithLifecycle()
+    val hapticEnabled by vm.hapticEnabled.collectAsStateWithLifecycle()
 
     var confirmClearAll by remember { mutableStateOf(false) }
     var confirmClearLearning by remember { mutableStateOf(false) }

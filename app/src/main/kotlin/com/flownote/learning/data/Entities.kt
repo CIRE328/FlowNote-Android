@@ -32,7 +32,7 @@ data class SessionEntity(
             onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index("sessionId"), Index("id")]
+    indices = [Index("sessionId"), Index("id"), Index(value = ["sessionId", "sortOrder"])]
 )
 data class NoteEntity(
     val sessionId: String,

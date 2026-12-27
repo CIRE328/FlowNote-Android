@@ -23,6 +23,7 @@ import com.flownote.learning.model.KEY_THEME_MODE
 import com.flownote.learning.model.ReviewCardStore
 import com.flownote.learning.model.ReviewScheduler
 import com.flownote.learning.model.SessionStore
+import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.ThemeModeService
 import com.flownote.learning.ui.generateMaterialScheme
@@ -84,9 +85,10 @@ finally {
             R.id.widget_due_label, R.id.widget_hint
         )
 
-        suspend fun computeDueCount(): Int {
+        suspend fun computeDueCount(sessionsSnapshot: List<StudySession>? = null): Int {
             return try {
-                val sessions = SessionStore.load()
+                // 调用方已持有会话快照时直接复用，避免重复全库读取
+                val sessions = sessionsSnapshot ?: SessionStore.load()
                 if (sessions.isNotEmpty()) {
                     val stored = ReviewCardStore.loadAll()
                     val cards = if (stored.isNotEmpty()) {
@@ -135,30 +137,50 @@ finally {
             return scheme.secondaryContainer.toArgb() to scheme.onSecondaryContainer.toArgb()
         }
 
-        suspend fun updateAll(context: Context) {
+        suspend fun updateAll(context: Context, sessionsSnapshot: List<StudySession>? = null) {
             val manager = AppWidgetManager.getInstance(context) ?: return
             val ids = manager.getAppWidgetIds(ComponentName(context, ReviewWidgetProvider::class.java))
-            updateWidgets(context, manager, ids.toList())
+            updateWidgets(context, manager, ids.toList(), sessionsSnapshot)
         }
 
-        private suspend fun updateWidgets(context: Context, manager: AppWidgetManager, widgetIds: List<Int>) {
+        /**
+         * 批量刷新：到期数量与配色对所有小组件相同，只计算一次
+         * （原先每个 widget id 各做一次全库读取 + 卡片生成）。
+         */
+        private suspend fun updateWidgets(
+            context: Context,
+            manager: AppWidgetManager,
+            widgetIds: List<Int>,
+            sessionsSnapshot: List<StudySession>? = null
+        ) {
+            if (widgetIds.isEmpty()) return
+            val count = computeDueCount(sessionsSnapshot)
+            val palette = try {
+                resolvePalette(context)
+            } catch (e: Exception) {
+                FlowLog.w("ReviewWidgetProvider", "swallowed exception", e)
+                null
+            }
             for (id in widgetIds) {
-                updateWidget(context, manager, id)
+                updateWidget(context, manager, id, count, palette)
             }
         }
 
-        private suspend fun updateWidget(context: Context, manager: AppWidgetManager, widgetId: Int) {
+        private suspend fun updateWidget(
+            context: Context,
+            manager: AppWidgetManager,
+            widgetId: Int,
+            count: Int,
+            palette: Pair<Int, Int>?
+        ) {
             val views = RemoteViews(context.packageName, R.layout.widget_review)
-            val count = computeDueCount()
             val res = I18nService.resources(context)
-            try {
-                val (container, onContainer) = resolvePalette(context)
+            if (palette != null) {
+                val (container, onContainer) = palette
                 views.setInt(R.id.widget_bg_tint, "setBackgroundColor", container)
                 for (id in textIds) {
                     views.setTextColor(id, onContainer)
                 }
-            } catch (e: Exception) {
-                FlowLog.w("ReviewWidgetProvider", "swallowed exception", e)
             }
 
             views.setTextViewText(R.id.widget_title, res.getString(R.string.widget_title))

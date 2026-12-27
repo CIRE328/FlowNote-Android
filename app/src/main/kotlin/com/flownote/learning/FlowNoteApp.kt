@@ -2,12 +2,14 @@ package com.flownote.learning
 
 import com.flownote.learning.model.FlowLog
 import android.app.Application
+import android.content.ComponentCallbacks2
 import android.content.Context
 import com.flownote.learning.data.Storage
 import com.flownote.learning.model.I18nService
 import com.flownote.learning.model.SecretStore
 import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.WifiRelayChannel
+import com.flownote.learning.ui.trimLocalBitmapCache
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 
 class FlowNoteApp : Application() {
@@ -36,5 +38,13 @@ class FlowNoteApp : Application() {
     companion object {
         lateinit var appContext: Context
             private set
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // 内存吃紧时释放缩略图位图缓存（32MB），避免后台被系统回收。
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+            trimLocalBitmapCache()
+        }
     }
 }

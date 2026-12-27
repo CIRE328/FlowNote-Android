@@ -9,6 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
 
 /**
  * 复习提醒自动调度：
@@ -24,6 +25,12 @@ object ReviewReminderScheduler {
     private const val REQUEST_CODE = 4301
     private const val REPEAT_INTERVAL_MS = 12L * 60L * 60L * 1000L
     private const val MIN_TRIGGER_DELAY_MS = 1000L
+    private const val MAX_COALESCED_ROUNDS = 3
+
+    private val rescheduleMutex = Mutex()
+
+    @Volatile
+    private var rescheduleCoalesced = false
 
     private fun pendingIntent(context: Context): PendingIntent {
         val intent = Intent(context, ReviewReminderReceiver::class.java).apply {
@@ -45,8 +52,37 @@ object ReviewReminderScheduler {
 
     }
 
-    suspend fun reschedule(context: Context, now: Long = System.currentTimeMillis()) {
+    suspend fun reschedule(
+        context: Context,
+        now: Long = System.currentTimeMillis(),
+        sessionsSnapshot: List<com.flownote.learning.model.StudySession>? = null
+    ) {
         val appContext = context.applicationContext
+        // 每次数据变化都会触发重排（读取全部会话 + 对账全部卡片），高频调用时合并成一次，
+        // 避免连续写入时反复做全库读取。
+        if (!rescheduleMutex.tryLock()) {
+            rescheduleCoalesced = true
+            return
+        }
+        try {
+            var target = now
+            var rounds = 0
+            do {
+                rescheduleCoalesced = false
+                rescheduleOnce(appContext, target, sessionsSnapshot)
+                target = System.currentTimeMillis()
+                rounds++
+            } while (rescheduleCoalesced && rounds < MAX_COALESCED_ROUNDS)
+        } finally {
+            rescheduleMutex.unlock()
+        }
+    }
+
+    private suspend fun rescheduleOnce(
+        appContext: Context,
+        now: Long,
+        sessionsSnapshot: List<com.flownote.learning.model.StudySession>? = null
+    ) {
         try {
             if (SettingsStore.getString(KEY_PUSH, "true") == "false") {
                 cancel(appContext)
@@ -57,7 +93,7 @@ object ReviewReminderScheduler {
                 cancel(appContext)
                 return
             }
-            val sessions = SessionStore.load()
+            val sessions = sessionsSnapshot ?: SessionStore.load()
             val cards = ReviewCardStore.sync(sessions, now).filter { !it.resolved }
             if (cards.isEmpty()) {
                 cancel(appContext)

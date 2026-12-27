@@ -17,11 +17,14 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -44,6 +47,8 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
@@ -54,12 +59,14 @@ import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -76,6 +83,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
@@ -84,6 +92,7 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.flownote.learning.R
+import com.flownote.learning.data.StorageState
 import com.flownote.learning.model.RelayService
 import com.flownote.learning.model.t
 import kotlinx.coroutines.CancellationException
@@ -120,7 +129,7 @@ fun MainScreen() {
     val fabBridge = remember { CaptureFabBridge() }
     var relayBackProgress by remember { mutableFloatStateOf(0f) }
     var lastPreviewUri by remember { mutableStateOf("") }
-    val previewUri by vm.previewImageUri.collectAsState()
+    val previewUri by vm.previewImageUri.collectAsStateWithLifecycle()
     LaunchedEffect(previewUri) {
         if (previewUri.isNotEmpty()) lastPreviewUri = previewUri
     }
@@ -178,7 +187,7 @@ fun MainScreen() {
         showRelay = true
     }
 
-    val capturePageRequest by vm.capturePageRequest.collectAsState()
+    val capturePageRequest by vm.capturePageRequest.collectAsStateWithLifecycle()
     LaunchedEffect(capturePageRequest) {
         if (capturePageRequest > 0) {
             // 桌面小组件点击：显式跳转到采集页（Tab 0），并关闭接力浮层、菜单与面板
@@ -187,6 +196,15 @@ fun MainScreen() {
             panelType = null
             menuOpen = false
             vm.consumeCapturePageRequest()
+        }
+    }
+
+    // Snackbar 展示与界面生命周期绑定：组合期内收集最新消息，避免全局常驻协程。
+    LaunchedEffect(Unit) {
+        SnackbarManager.messages.collect { message ->
+            if (SnackbarManager.hostState.currentSnackbarData?.visuals?.message == message) return@collect
+            SnackbarManager.hostState.currentSnackbarData?.dismiss()
+            SnackbarManager.hostState.showSnackbar(message = message, duration = SnackbarDuration.Short)
         }
     }
 
@@ -354,11 +372,9 @@ fun MainScreen() {
                     val imeVisible by remember(imeInsets, density) {
                         derivedStateOf { imeInsets.getBottom(density) > 0 }
                     }
-                    // innerPadding 的顶部会随顶栏折叠每帧变化：底部值通过 derivedStateOf 只在真正变化时通知；
+                    // innerPadding 的顶部会随顶栏折叠每帧变化：底部值只在真正变化时才需要通知重组；
                     // 顶部偏移交给布局阶段的 topAppBarContentInset，避免整页组合与滚动内容重排。
-                    val bottomInset = remember(innerPadding) {
-                        derivedStateOf { innerPadding.calculateBottomPadding() }
-                    }.value
+                    val bottomInset = innerPadding.calculateBottomPadding()
                     CompositionLocalProvider(
                         LocalScreenTopPadding provides 12.dp,
                         // 键盘弹出时只避让页面内容，底部导航栏留在键盘下方，不随 IME 抬起。
@@ -452,25 +468,85 @@ fun MainScreen() {
         }
     }
 
-    val pendingRelayImport by vm.pendingRelayImport.collectAsState()
+    val pendingRelayImport by vm.pendingRelayImport.collectAsStateWithLifecycle()
+    val storageState by vm.storageState.collectAsStateWithLifecycle()
+    val storageWarningDismissed by vm.storageWarningDismissed.collectAsStateWithLifecycle()
+    if (storageState == StorageState.UNAVAILABLE && !storageWarningDismissed) {
+        InfoDialog(
+            title = t(R.string.storage_unavailable_title),
+            message = t(R.string.storage_unavailable_message),
+            buttonText = t(R.string.components_got_it),
+            onDismiss = { vm.dismissStorageWarning() }
+        )
+    }
     pendingRelayImport?.let { pending ->
+        var code by remember(pending) { mutableStateOf("") }
+        var codeError by remember(pending) { mutableStateOf("") }
         val sourceLabel = RelayService.logChannelLabel(pending.channel).ifEmpty { t(R.string.main_external_source) }
-        FlowDialog(
-            title = t(R.string.main_relay_package_received),
-            message = t(R.string.main_source_session_notes_import_and_merge,
-                sourceLabel,
-                pending.sessionTitle.ifEmpty { t(R.string.main_untitled_session) },
-                pending.noteCount.toString()
-            ),
-            confirmText = t(R.string.main_import),
-            onConfirm = {
-                vm.viewModelScope.launch {
-                    val ok = vm.confirmPendingRelayImport()
-                    SnackbarManager.show(if (ok) vm.relayStatus.value.ifEmpty { t(R.string.main_relay_package_imported) } else t(R.string.main_failed_to_import_relay_package))
+        AlertDialog(
+            onDismissRequest = { vm.dismissPendingRelayImport() },
+            title = { Text(t(R.string.main_relay_package_received), style = MaterialTheme.typography.headlineSmall) },
+            text = {
+                Column {
+                    Text(
+                        if (pending.encrypted) {
+                            // 传输通道投递的是密文信封，解封前拿不到会话标题与笔记数，只提示来源与所需操作
+                            t(R.string.main_encrypted_relay_package_received_hint, sourceLabel)
+                        } else {
+                            t(
+                                R.string.main_source_session_notes_import_and_merge,
+                                sourceLabel,
+                                pending.sessionTitle.ifEmpty { t(R.string.main_untitled_session) },
+                                pending.noteCount.toString()
+                            )
+                        },
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    FlowTextField(
+                        value = code,
+                        onValueChange = { next ->
+                            code = next.filter { it.isDigit() }.take(6)
+                            codeError = ""
+                        },
+                        placeholder = t(R.string.relaypairing_enter_code_hint),
+                        keyboardType = KeyboardType.Number
+                    )
+                    if (codeError.isNotEmpty()) {
+                        Text(
+                            codeError,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.padding(top = 4.dp)
+                        )
+                    }
                 }
             },
-            onDismiss = { vm.dismissPendingRelayImport() },
-            dismissText = t(R.string.apppanels_cancel)
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        vm.viewModelScope.launch {
+                            when (val result = vm.confirmPendingRelayImport(code)) {
+                                is RelayConfirmResult.Imported ->
+                                    SnackbarManager.show(vm.relayStatus.value.ifEmpty { t(R.string.main_relay_package_imported) })
+                                is RelayConfirmResult.WrongCode ->
+                                    codeError = t(R.string.relaypairing_wrong_code_0_left, result.remainingAttempts.toString())
+                                RelayConfirmResult.Rejected ->
+                                    SnackbarManager.show(vm.relayStatus.value.ifEmpty { t(R.string.main_failed_to_import_relay_package) })
+                            }
+                        }
+                    },
+                    enabled = code.length == 6,
+                    shapes = ButtonDefaults.shapes()
+                ) {
+                    Text(t(R.string.main_import))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { vm.dismissPendingRelayImport() }, shapes = ButtonDefaults.shapes()) {
+                    Text(t(R.string.apppanels_cancel))
+                }
+            }
         )
     }
 }

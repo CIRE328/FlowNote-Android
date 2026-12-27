@@ -1,6 +1,7 @@
 package com.flownote.learning.model
 
 import android.content.Context
+import com.flownote.learning.data.Storage
 
 object DataResetService {
     private const val TAG = "DataResetService"
@@ -17,7 +18,10 @@ object DataResetService {
     private val learningKeys = listOf(
         KEY_RELAY_PACKAGE, KEY_RELAY_LOG, KEY_REVIEW_MASTERY, KEY_REVIEW_SCHEDULE,
         KEY_REVIEW_COUNTS, KEY_REMINDER_LAST_FIRED,
-        KEY_WIDGET_PENDING, "flownote_profile_snapshot_json", "flownote_profile_signature"
+        KEY_WIDGET_PENDING, "flownote_profile_snapshot_json", "flownote_profile_signature",
+        // RelayService 的防重放包 id 列表与配对码试错计数（同属接力数据，需一并清空；
+        // 两个键在 RelayService 中以空串表示「无记录」，清空写入空串即可）。
+        "relay_imported_package_ids", "relay_code_attempts"
     )
 
     /** 清空失败时用于整体回滚的快照：设置键 + Room 中的学习数据。 */
@@ -92,7 +96,23 @@ object DataResetService {
         }
     }
 
+    /**
+     * 清空前置检查：确认 Room 可用且设置存储可写。
+     * 清空是不可逆的（设置键无法整体快照回滚），因此先做一次可回滚的写入探测，
+     * 避免「Room 已清空但设置写入失败」导致返回失败却留下半清空状态。
+     */
+    private suspend fun preflight(): Boolean {
+        if (Storage.backend() == null) return false
+        val probe = "__flownote_reset_probe__"
+        if (!SettingsStore.putString(probe, "1")) return false
+        return SettingsStore.putString(probe, "")
+    }
+
     suspend fun clearAllInformation(context: Context? = null): Boolean {
+        if (!preflight()) {
+            FlowLog.e(TAG, "清空前置检查失败（存储不可用或不可写），未执行任何清除", null)
+            return false
+        }
         val mediaUris = ArrayList<String>()
         if (context != null) {
             try {
