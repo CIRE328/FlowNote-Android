@@ -676,11 +676,6 @@ object BluetoothRelayChannel {
             )
         try {
             val device = bt.getRemoteDevice(address)
-            try {
-                if (bt.isDiscovering) bt.cancelDiscovery()
-            } catch (e: Exception) {
-                FlowLog.w("RelayChannelService", "swallowed exception", e)
-            }
 
             val socket = device.createRfcommSocketToServiceRecord(SERVICE_UUID)
             try {
