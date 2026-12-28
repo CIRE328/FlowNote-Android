@@ -35,6 +35,9 @@ android {
         vectorDrawables { useSupportLibrary = true }
         // androidTest（Room / 接力契约测试）需要显式指定 runner。
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // 注意：不要在这里再配 ndk.abiFilters —— AGP 不允许它与下方 splits.abi.include 同时出现
+        // （Conflicting configuration ... cannot be present when splits abi filters are set）。
+        // 32 位 .so 的排除见 packaging.jniLibs.excludes。
     }
 
     signingConfigs {
@@ -99,6 +102,11 @@ android {
     }
 
     packaging {
+        // 全面 64 位：在合并 / 打包阶段就剔除 32 位原生库（依赖如 ML Kit bundled OCR 默认带四个 ABI），
+        // 只保留 arm64-v8a（真机）与 x86_64（模拟器调试），与下方 splits.abi.include 保持一致。
+        jniLibs {
+            excludes += setOf("lib/armeabi-v7a/**", "lib/x86/**")
+        }
         resources {
             excludes += setOf(
                 "/META-INF/{AL2.0,LGPL2.1}",

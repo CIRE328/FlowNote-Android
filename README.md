@@ -342,14 +342,14 @@ gradlew.bat :app:testDebugUnitTest
 
 | 分类 | 选型 |
 |---|---|
-| 构建 | Android Gradle Plugin 9.5.3、Gradle 9.9.4、Kotlin 2.5.0（含 Serialization 插件）、KSP `2.3.16`、JVM 25（`sourceCompatibility` / `targetCompatibility` / `jvmTarget` 三项统一为 25，Gradle 守护进程 toolchain 亦为 25）、`compileSdk` / `targetSdk` 37、`minSdk` 31；release 包开启 R8 代码压缩与资源压缩（规则见 `app/proguard-rules.pro`）；debug 包不混淆且写 logcat、release 包不写 logcat（`FlowLog` 依 `BuildConfig.DEBUG`）；按 ABI 拆分（`arm64-v8a` / `x86_64`，不产出 universal APK），并排除 PDFBox 传递引入的 `org/bouncycastle/pqc/**` 资源 |
+| 构建 | Android Gradle Plugin 9.5.3、Gradle 9.9.4、Kotlin 2.5.0（含 Serialization 插件）、KSP `2.3.16`、JVM 25（`sourceCompatibility` / `targetCompatibility` / `jvmTarget` 三项统一为 25，Gradle 守护进程 toolchain 亦为 25）、`compileSdk` / `targetSdk` 37、`minSdk` 31；release 包开启 R8 代码压缩与资源压缩（规则见 `app/proguard-rules.pro`）；debug 包不混淆且写 logcat、release 包不写 logcat（`FlowLog` 依 `BuildConfig.DEBUG`）；按 ABI 拆分（`arm64-v8a` / `x86_64`，不产出 universal APK），并排除 PDFBox 传递引入的 `org/bouncycastle/pqc/**` 资源；全面 64 位：`packaging.jniLibs.excludes` 在合并阶段剔除 `lib/armeabi-v7a/**` 与 `lib/x86/**`，`splits.abi` 只产出 `arm64-v8a` / `x86_64` 两个包（`ndk.abiFilters` 与 `splits.abi.include` 互斥，不可同时配置） |
 | UI | Jetpack Compose BOM `2026.08.00`、Material 3 `1.5.0`（Expressive API）、`com.google.android.material:material:1.14.0`（含 Material Color Utilities）、`material-icons-extended`、`activity-compose:1.11.0`、`core-ktx:1.17.0`、`lifecycle-runtime-*` / `lifecycle-viewmodel-compose:2.9.4`、`appcompat:1.8.0`、`kotlinx-coroutines-android:1.10.2` |
 | 端侧 AI / 解析 | ML Kit `text-recognition-chinese:16.0.1`、PDFBox-Android `2.0.27.0` |
 | 数据与安全 | Room `2.8.5`（业务数据按行持久化）、Preferences DataStore `1.3.0`（设置与轻量状态）、kotlinx.serialization-json `1.9.0`（JSON 树 API）、Tink `1.24.0` + Android Keystore（AEAD 凭据加密）、进程内语言快照 + 配置上下文资源（应用内原地切换语言，不重建 Activity） |
 | Android 系统 API | Camera Intent + `FileProvider`、Photo Picker、SAF、`SpeechRecognizer`、`TextToSpeech`、`MediaPlayer`、`AudioRecord`、`MediaMetadataRetriever` / `MediaExtractor`、`PdfRenderer`、`NotificationManager`、`AlarmManager`、`AppWidgetManager`、`CalendarContract`、`WifiP2pManager`、`NsdManager`、`ServerSocket` / `Socket`、`BluetoothAdapter` / RFCOMM、`NfcAdapter` + `HostApduService`、Android Keystore |
 | 云端与检索 | `HttpURLConnection` + `kotlinx.serialization` JSON；OpenAI 兼容 `/chat/completions`（含 `tools` / `response_format`）与 `/audio/transcriptions`；必应 RSS + 自定义 GET 端点 |
 | 可视化 | Canvas 自绘饼图与手写画板（无第三方图表库） |
-| 测试与 CI | JUnit `4.13.2`（73 个本地单元测试，内存存储后端注入）+ androidTest 仪器测试（真实 Room DAO 契约、1→2→3→4 迁移、事务回滚、端侧 OCR / PDFBox 冒烟、接力验签契约、10 屏 Compose UI 测试；`androidx.test` 1.7.0 / `ext:junit` 1.3.0 / Espresso 3.7.0 / `compose ui-test-junit4`）、GitHub Actions（JDK 25、迁移校验 + UI 分层守卫 + lint + 单测 + debug / androidTest 编译 / release 构建、归档 release APK 与 `mapping.txt` 及单测 / lint 报告，见 `.github/workflows/android.yml`） |
+| 测试与 CI | JUnit `4.13.2`（73 个本地单元测试，内存存储后端注入）+ androidTest 仪器测试（真实 Room DAO 契约、1→2→3→4 迁移、事务回滚、端侧 OCR / PDFBox 冒烟、接力验签契约、10 屏 Compose UI 测试；`androidx.test` 1.7.0 / `ext:junit` 1.3.0 / Espresso 3.7.0 / `compose ui-test-junit4`）、GitHub Actions（JDK 25、迁移校验 + UI 分层守卫 + 64 位 ABI 守卫 + lint + 单测 + debug / androidTest 编译 / release 构建、归档 release APK 与 `mapping.txt` 及单测 / lint 报告，见 `.github/workflows/android.yml`） |
 
 ---
 
@@ -471,7 +471,7 @@ FlowNote-Android/
 │           └── ui/{capture,goal,llmsettings,main,material,notes,profile,relay,review,settings}/
 │               └── XxxContentTest.kt                  10 屏 Compose UI 测试（createComposeRule，假 UiState 喂 Content）
 ├── docs/ui-conventions.md / ui-refactor-plan.md   分层约定与重构规划 / 进度
-└── tools/verify_migration.py / check_ui_layer.py  迁移 SQL 校验、UI 分层守卫（CI 执行）
+└── tools/verify_migration.py / check_ui_layer.py / check_abi_64bit.py  迁移 SQL 校验、UI 分层守卫、64 位 ABI 守卫（CI 执行）
 
 ---
 
@@ -485,7 +485,7 @@ gradlew.bat :app:testDebugUnitTest
 ./gradlew :app:testDebugUnitTest
 ```
 
-当前共 **73 个本地单元测试**，实测全部通过（`tests="73" skipped="0" failures="0" errors="0"`），分布在 `TestSuiteTest`（31）、`DomainSessionRepositoryTest`（8）、`DomainUseCasesMemoryTest`（11）、`DomainSettingsRelayMediaTest`（21）、`ui/notes/NotesPureFunctionsTest`（2）。测试基于内存后端与纯函数，不写入用户数据、不访问网络；CI（`.github/workflows/android.yml`）在每次 push / PR 上执行迁移 SQL 校验、UI 分层守卫、lint、单测、debug 构建、androidTest 编译与 release 构建（R8），并归档 release APK、`mapping.txt`、单测报告与 lint 报告：
+当前共 **73 个本地单元测试**，实测全部通过（`tests="73" skipped="0" failures="0" errors="0"`），分布在 `TestSuiteTest`（31）、`DomainSessionRepositoryTest`（8）、`DomainUseCasesMemoryTest`（11）、`DomainSettingsRelayMediaTest`（21）、`ui/notes/NotesPureFunctionsTest`（2）。测试基于内存后端与纯函数，不写入用户数据、不访问网络；CI（`.github/workflows/android.yml`）在每次 push / PR 上执行迁移 SQL 校验、UI 分层守卫、lint、单测、debug 构建、androidTest 编译、release 构建（R8）与 64 位 ABI 守卫（`tools/check_abi_64bit.py` 检查 debug / release 产物的 `lib/` 只含 `arm64-v8a`、`x86_64`），并归档 release APK、`mapping.txt`、单测报告与 lint 报告：
 
 | 覆盖范围 | 用例内容 |
 |---|---|
