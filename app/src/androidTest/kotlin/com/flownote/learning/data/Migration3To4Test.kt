@@ -138,6 +138,16 @@ class Migration3To4Test {
         assertEquals("孤儿卡片应过滤", 0, count("SELECT COUNT(*) FROM review_cards WHERE id = 'card-orphan'"))
         assertEquals("卡片 sessionId 应回填", "s1", text("SELECT sessionId FROM review_cards WHERE id = 'card-n1'"))
         assertNull("空来源卡片 sessionId 应为 NULL", text("SELECT sessionId FROM review_cards WHERE id = 'card-empty'"))
+        assertEquals(
+            "孤儿资料计数应持久化到 meta（发布包无 logcat 时唯一可查证据）",
+            "1",
+            text("SELECT value FROM meta WHERE key = 'migration_3_4_orphan_materials'")
+        )
+        assertEquals(
+            "孤儿卡片计数应持久化到 meta",
+            "1",
+            text("SELECT value FROM meta WHERE key = 'migration_3_4_orphan_cards'")
+        )
 
         db.execSQL("PRAGMA foreign_keys = ON")
         val foreignKeysOn = db.query("PRAGMA foreign_keys").use { c ->

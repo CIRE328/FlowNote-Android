@@ -162,6 +162,11 @@ abstract class FlowNoteDatabase : RoomDatabase() {
                 if (orphanMaterialCount > 0) {
                     FlowLog.w("FlowNoteDatabase", "3→4 迁移：过滤孤儿镜像资料 $orphanMaterialCount 条", null)
                 }
+                // 发布包不写 logcat、进程内缓冲重启即丢：计数必须落在 meta 表，升级后才能复查
+                db.execSQL(
+                    "INSERT OR REPLACE INTO `meta` (`key`, `value`) VALUES ('migration_3_4_orphan_materials', '" +
+                        orphanMaterialCount + "')"
+                )
                 db.execSQL("DROP TABLE `materials`")
                 db.execSQL("ALTER TABLE `materials_new` RENAME TO `materials`")
                 db.execSQL(
@@ -199,6 +204,10 @@ abstract class FlowNoteDatabase : RoomDatabase() {
                 if (orphanCardCount > 0) {
                     FlowLog.w("FlowNoteDatabase", "3→4 迁移：过滤孤儿复习卡片 $orphanCardCount 条", null)
                 }
+                db.execSQL(
+                    "INSERT OR REPLACE INTO `meta` (`key`, `value`) VALUES ('migration_3_4_orphan_cards', '" +
+                        orphanCardCount + "')"
+                )
                 db.execSQL("DROP TABLE `review_cards`")
                 db.execSQL("ALTER TABLE `review_cards_new` RENAME TO `review_cards`")
                 db.execSQL(
