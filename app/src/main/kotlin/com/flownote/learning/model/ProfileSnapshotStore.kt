@@ -84,7 +84,8 @@ object ProfileSnapshotStore {
             val cached = load()
             if (cached != null) return@withContext cached
         }
-        val profile = ProfileEngine.build(sessions)
+        // 存储读不到时 build 返回 null：不写快照、不更新签名，保留上一份可用画像，下次再试
+        val profile = ProfileEngine.build(sessions) ?: return@withContext (load() ?: LearnerProfile())
         val snapshotOk = SettingsStore.putString(KEY_SNAPSHOT, profile.toJson().toString())
         if (!snapshotOk) {
             // 快照写入失败时清空签名，避免之后误用旧快照

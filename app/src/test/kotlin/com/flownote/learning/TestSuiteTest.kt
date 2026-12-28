@@ -764,7 +764,7 @@ class TestSuiteTest {
                 )
             )
         )
-        val profile = ProfileEngine.build(sessions)
+        val profile = ProfileEngine.build(sessions)!!
         assertEquals(3, profile.confirmedNoteCount)
         // 三条已确认笔记的镜像是内部镜像，不应算作“上传资料”。
         assertEquals(1, profile.materialCount)
@@ -796,7 +796,7 @@ class TestSuiteTest {
         val session = StudySession("s1", "会话", "课程", 1_700_000_000_000L, "test", notes = listOf(
             NoteItem("keep", "保留笔记", NoteSource.OCR, "板书", 0, 0.9, verify = VerifyState.CONFIRMED)
         ))
-        val profile = ProfileEngine.build(listOf(session))
+        val profile = ProfileEngine.build(listOf(session))!!
         val mastery = profile.dimensions.first { it.key == ProfileDim.MASTERY }
         // 已不存在的 card-gone 不应再计入画像掌握度。
         assertEquals(1, mastery.slices.sumOf { it.count })
@@ -820,14 +820,14 @@ class TestSuiteTest {
         })
         assertTrue(ConfirmedNoteStore.syncFromSessions(listOf(session)))
 
-        val defaultProfile = ProfileEngine.build(listOf(session))
+        val defaultProfile = ProfileEngine.build(listOf(session))!!
         val defaultVark = defaultProfile.dimensions.first { it.key == ProfileDim.VARK }
         assertEquals(t(R.string.profile_auditory_a), defaultVark.slices[0].label)
         assertEquals(1.0, defaultVark.slices[0].ratio, 0.0001)
 
         // 校准为视觉型 V：必须真正改写主导偏向与切片占比，而不仅是调换顺序。
         assertTrue(LearnerProfileStore.saveOverrideWithVersion("V"))
-        val calibrated = ProfileEngine.build(listOf(session))
+        val calibrated = ProfileEngine.build(listOf(session))!!
         assertEquals("V", calibrated.varkOverride)
         val calibratedVark = calibrated.dimensions.first { it.key == ProfileDim.VARK }
         assertEquals(1, calibratedVark.slices.size)
@@ -843,7 +843,7 @@ class TestSuiteTest {
         // 恢复到默认推断来源：清除校准但保留反馈权重，恢复原始统计结果。
         assertTrue(LearnerProfileStore.applyFeedback(listOf(ProfileDim.VARK), true))
         assertTrue(LearnerProfileStore.clearOverrideWithVersion())
-        val restored = ProfileEngine.build(listOf(session))
+        val restored = ProfileEngine.build(listOf(session))!!
         assertEquals("", restored.varkOverride)
         val restoredVark = restored.dimensions.first { it.key == ProfileDim.VARK }
         assertEquals(t(R.string.profile_auditory_a), restoredVark.slices[0].label)

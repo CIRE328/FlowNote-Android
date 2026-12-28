@@ -277,7 +277,9 @@ data class ReviewCard(
     /** 来源知识点内容哈希，用于笔记正文变化时识别卡片内容更新。 */
     val contentHash: String = "",
     val createdAt: Long = 0L,
-    val lastWrongAt: Long = 0L
+    val lastWrongAt: Long = 0L,
+    /** 来源笔记所属会话，仅用于落库时挂 (sessionId, sourceNoteId) 外键；UI 不读取。 */
+    val sessionId: String = ""
 ) {
     fun masteryLabel(level: Int = mastery): String = when {
         level >= 3 -> t(R.string.data_mastered)

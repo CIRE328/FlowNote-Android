@@ -53,14 +53,18 @@
 -keep class com.google.crypto.tink.** { *; }
 -dontwarn com.google.crypto.tink.**
 
-# ---- PDFBox Android（文档解析，内部使用反射与资源加载）----
--keep class com.tom_roush.** { *; }
+# ---- PDFBox Android（文档解析）----
+# 不再整包保留：AAR 自带 consumer 规则，已覆盖唯一需要反射的安全处理器：
+#   -keep,allowobfuscation class * extends ...SecurityHandler { public <init>(...); }
+#   -keep,allowobfuscation class ...documentinterchange.** { *; }
+# 其余类由 R8 按可达性裁剪；若构建报缺失类再按需补点规则。
 -dontwarn com.tom_roush.**
 -dontwarn javax.annotation.**
 -dontwarn org.bouncycastle.**
 
 # ---- ML Kit 端侧 OCR ----
--keep class com.google.mlkit.** { *; }
+# 不再整包保留：AAR 自带 consumer 规则（保留 native 方法名），其余类由 R8 按可达性裁剪。
+# 运行期由 MlKitOcrSmokeTest 在设备上验证；若构建报缺失类，再按需补点规则。
 -dontwarn com.google.mlkit.**
 
 # ---- 协程 / DataStore / Compose ----

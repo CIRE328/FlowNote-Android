@@ -22,6 +22,12 @@ jobs:
         # actions/checkout v7.0.1（固定到 commit SHA，避免可变 tag 被移动）
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
+      # 迁移 SQL 不依赖 Android 设备：从 FlowNoteDatabase.kt 提取 MIGRATION_2_3 与 MIGRATION_3_4，
+      # 在 sqlite 上从 schema 2 链式跑到 4，并与 4.json 比对结构/回填/孤儿过滤/级联。
+      # 仪器测试在无模拟器环境不会执行，这一步是数据库迁移的最低成本执行保护。
+      - name: Verify DB migration SQL (sqlite)
+        run: python3 tools/verify_migration.py
+
       # gradle/gradle-daemon-jvm.properties 要求 toolchainVersion=25。
       # 这里直接装 JDK 25，避免 Gradle 在 runner 上走 foojay 自动下载。
       - name: Set up JDK 25
@@ -103,7 +109,7 @@ jobs:
       # app/build.gradle.kts 已配好 testInstrumentationRunner、androidTest 源集（含 app/schemas 作为
       # androidTest assets）与 androidTestImplementation 依赖（含 room-testing），app/src/androidTest 下的
       # Room / 接力契约测试可以直接编译与运行。
-      # 取消下面两行注释，即可在没有模拟器的 runner 上至少保证 androidTest 能编译：
-      #   - name: Compile instrumentation tests
-      #     run: ./gradlew --no-daemon :app:assembleDebugAndroidTest --console=plain
+      # 无模拟器时至少保证 androidTest 能编译，避免 66 个仪器测试用例长期无人编译、静默失效。
+      - name: Compile instrumentation tests
+        run: ./gradlew --no-daemon :app:assembleDebugAndroidTest --console=plain
       # 真正在设备上执行需要引入模拟器 Action（耗时长、占用大量 runner 时间），本 workflow 不包含。

@@ -116,6 +116,25 @@ interface GoalDao {
     suspend fun clearPlans()
 }
 
+/**
+ * 元数据表：版本号与接力防重放列表。
+ * 与业务表在同一数据库内，可在调用方的同一个事务里读写，避免跨库双写不一致。
+ */
+@Dao
+interface MetaDao {
+    @Query("SELECT `value` FROM meta WHERE `key` = :key LIMIT 1")
+    suspend fun get(key: String): String?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun put(row: MetaEntity)
+
+    @Query("DELETE FROM meta WHERE `key` = :key")
+    suspend fun remove(key: String)
+
+    @Query("DELETE FROM meta")
+    suspend fun clear()
+}
+
 @Dao
 interface ReviewCardDao {
     @Query("SELECT * FROM review_cards ORDER BY sortOrder ASC, id ASC")

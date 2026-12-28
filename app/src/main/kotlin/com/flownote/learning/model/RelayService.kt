@@ -1,6 +1,7 @@
 package com.flownote.learning.model
 
 import com.flownote.learning.R
+import com.flownote.learning.data.Storage
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.JsonObject
@@ -14,8 +15,7 @@ const val RELAY_PACKAGE_MAX_AGE_MS: Long = 7L * 24 * 3600 * 1000
 private const val RELAY_MAX_JSON_CHARS = 2 * 1024 * 1024
 private const val RELAY_MAX_FRAME_BYTES = 4 * 1024 * 1024
 private const val RELAY_WANT_MARGIN = 512
-/** 已导入接力包 id 列表（防重放）与配对码试错计数（防重复入队重置）的持久化键。 */
-private const val KEY_RELAY_IMPORTED_IDS = "relay_imported_package_ids"
+/** 已导入接力包 id 列表（防重放，存 Room meta）与配对码试错计数（防重复入队重置，存 DataStore）。 */
 private const val KEY_RELAY_CODE_ATTEMPTS = "relay_code_attempts"
 private const val RELAY_MAX_TRACKED_ENTRIES = 200
 private const val RELAY_ATTEMPT_FIELD_SEP = "|"
@@ -422,27 +422,33 @@ object RelayService {
 
     // ===== 防重放：记录已导入过的 packageId =====
 
-    /** 该 packageId 是否已经导入过（重复包必须拒绝）。 */
+    /** 该 packageId 是否已经导入过（重复包必须拒绝）。标记存在 Room meta，与落库同事务维护。 */
     suspend fun isImported(packageId: String): Boolean {
         if (packageId.isEmpty()) return false
         return stateMutex.withLock {
-            val raw = SettingsStore.getString(KEY_RELAY_IMPORTED_IDS, "")
-            raw.split("\n").any { it == packageId }
+            val backend = Storage.backend() ?: return@withLock false
+            try {
+                StoreMeta.importedIds(backend).any { it == packageId }
+            } catch (e: Exception) {
+                FlowLog.e("RelayService", "读取已导入包列表失败", e)
+                false
+            }
         }
     }
 
-    /** 记录 packageId 已导入；列表保留最近 [RELAY_MAX_TRACKED_ENTRIES] 条。 */
+    /**
+     * 单独记录 packageId 已导入（仅「只恢复会话索引」这类不落库的导入使用）。
+     * 需要落库的导入请走 SessionStore.save(sessions, markImportedPackageId)，两边同事务。
+     */
     suspend fun markImported(packageId: String): Boolean {
         if (packageId.isEmpty()) return false
         return stateMutex.withLock {
+            val backend = Storage.backend() ?: return@withLock false
             try {
-                val raw = SettingsStore.getString(KEY_RELAY_IMPORTED_IDS, "")
-                val ids = raw.split("\n").filter { it.isNotEmpty() }.toMutableList()
-                if (ids.contains(packageId)) return@withLock true
-                ids.add(0, packageId)
-                while (ids.size > RELAY_MAX_TRACKED_ENTRIES) ids.removeAt(ids.size - 1)
-                SettingsStore.putString(KEY_RELAY_IMPORTED_IDS, ids.joinToString("\n"))
+                backend.transaction { StoreMeta.markImportedInTransaction(backend, packageId) }
+                true
             } catch (e: Exception) {
+                FlowLog.e("RelayService", "记录已导入包失败", e)
                 false
             }
         }

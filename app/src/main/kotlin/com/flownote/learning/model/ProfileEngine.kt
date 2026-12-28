@@ -13,11 +13,12 @@ object ProfileEngine {
     private const val MAX_SLICES = 6
     private const val MIN_SAMPLE = 3
 
-    suspend fun build(sessions: List<StudySession>): LearnerProfile {
-        val records = ConfirmedNoteStore.all()
+    /** 读取失败时返回 null：调用方不能把「读不到」当成「没有数据」写进画像快照。 */
+    suspend fun build(sessions: List<StudySession>): LearnerProfile? {
+        val records = ConfirmedNoteStore.allOrNull() ?: return null
         val feedback = LearnerProfileStore.loadFeedback()
         val override = LearnerProfileStore.loadOverride()
-        val materialStats = MaterialStore.stats()
+        val materialStats = MaterialStore.statsOrNull() ?: return null
         val masteryJson = SettingsStore.getString("review_mastery", "{}")
         val mastery = HashMap<String, Int>()
         val o = parseJsonObject(masteryJson)
@@ -38,11 +39,8 @@ object ProfileEngine {
                 }
             }
         }
-        try {
-            validCardIds.addAll(ReviewCardStore.loadAll().map { it.id })
-        } catch (e: Exception) {
-            FlowLog.w("ProfileEngine", "swallowed exception", e)
-        }
+        val storedCardIds = ReviewCardStore.loadAllOrNull()
+        if (storedCardIds != null) validCardIds.addAll(storedCardIds.map { it.id })
 
         val dimensions = listOf(
             buildVark(records, feedback, override),

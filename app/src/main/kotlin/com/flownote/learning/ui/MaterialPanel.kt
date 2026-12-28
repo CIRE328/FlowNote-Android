@@ -134,13 +134,16 @@ fun MaterialPanelContent() {
 
     suspend fun loadItems() {
         val sessionsNow = vm.sessions.value
-        libItems = withContext(Dispatchers.Default) {
-            val all = MaterialStore.all()
+        val loaded = withContext(Dispatchers.Default) {
+            // 任一读取失败都保留上一次列表：把「读不到」当成空会把镜像资料误标为未入库
+            val all = MaterialStore.allOrNull() ?: return@withContext null
             val noteIds = sessionsNow.flatMap { it.notes }.map { it.id }.toSet()
-            val confirmedIds = ConfirmedNoteStore.all().map { it.noteId }.toSet()
+            val confirmedIds = ConfirmedNoteStore.allOrNull()?.map { it.noteId }?.toSet()
+                ?: return@withContext null
             // 资料库只展示手动添加/导入的资料，以及已经确认入库的笔记镜像；未入库笔记不出现在资料库
             all.filter { m -> if (noteIds.contains(m.id)) confirmedIds.contains(m.id) else true }
         }
+        if (loaded != null) libItems = loaded
     }
 
     fun findNoteById(id: String): Pair<StudySession, NoteItem>? {
@@ -469,18 +472,26 @@ fun MaterialPanelContent() {
                 return@launch
             }
             if (libResult.source.isNotEmpty()) dropIdFromResult(item.id)
+            // 读失败时无法确认引用关系，保守跳过删除，避免误删仍被引用的文件
+            val materialsNow = MaterialStore.allOrNull()
             if (item.mediaUri.isNotEmpty()) {
                 var stillUsed = false
                 for (s in vm.sessions.value) for (n in s.notes) if (n.mediaUri == item.mediaUri) stillUsed = true
-                if (!stillUsed) {
-                    for (m in MaterialStore.all()) if (m.mediaUri == item.mediaUri) stillUsed = true
+                if (!stillUsed && materialsNow != null) {
+                    for (m in materialsNow) if (m.mediaUri == item.mediaUri) stillUsed = true
                 }
-                if (!stillUsed) DeviceService.removeSandboxMedia(item.mediaUri, context.filesDir.absolutePath)
+                if (!stillUsed && materialsNow != null) {
+                    DeviceService.removeSandboxMedia(item.mediaUri, context.filesDir.absolutePath)
+                }
             }
             if (item.fileUri.isNotEmpty()) {
                 var stillUsed = false
-                for (m in MaterialStore.all()) if (m.fileUri == item.fileUri) stillUsed = true
-                if (!stillUsed) DeviceService.removeSandboxMedia(item.fileUri, context.filesDir.absolutePath)
+                if (materialsNow != null) {
+                    for (m in materialsNow) if (m.fileUri == item.fileUri) stillUsed = true
+                }
+                if (!stillUsed && materialsNow != null) {
+                    DeviceService.removeSandboxMedia(item.fileUri, context.filesDir.absolutePath)
+                }
             }
             ProfileSnapshotStore.refresh(vm.sessions.value)
             loadItems()

@@ -22,22 +22,36 @@ import kotlinx.serialization.json.put
 object SessionStore {
     private const val TAG = "SessionStore"
 
-    suspend fun load(): List<StudySession> {
-        val backend = Storage.backend() ?: return emptyList()
+    /** 读取全部会话；存储不可用或读取失败时返回 null（写库、回滚、删文件等路径必须用它）。 */
+    suspend fun loadOrNull(): List<StudySession>? {
+        val backend = Storage.backend() ?: return null
         return try {
             // 行读取后的分组与对象映射是 O(n) 的 CPU 工作，放到 IO 线程，避免调用方在主线程上做全量组装。
             withContext(Dispatchers.IO) { readAll(backend) }
         } catch (e: Exception) {
             FlowLog.e(TAG, "读取会话失败", e)
-            emptyList()
+            null
         }
     }
 
-    suspend fun save(sessions: List<StudySession>): Boolean {
+    suspend fun load(): List<StudySession> = loadOrNull() ?: emptyList()
+
+    /**
+     * 保存会话；[markImportedPackageId] 非空时，把「该接力包已导入」的标记与本次落库放进同一个事务，
+     * 避免「笔记已存、防重放标记没写」导致同一个包被重复导入。
+     */
+    suspend fun save(sessions: List<StudySession>, markImportedPackageId: String? = null): Boolean {
         val backend = Storage.backend() ?: return false
         return try {
             // 全表读取 + 差异比对 + 写入都在 IO 线程，调用方（界面/用例层）无需自己切线程。
-            withContext(Dispatchers.IO) { backend.transaction { writeAll(backend, sessions) } }
+            withContext(Dispatchers.IO) {
+                backend.transaction {
+                    writeAll(backend, sessions)
+                    if (markImportedPackageId != null) {
+                        StoreMeta.markImportedInTransaction(backend, markImportedPackageId)
+                    }
+                }
+            }
             true
         } catch (e: Exception) {
             FlowLog.e(TAG, "保存会话失败", e)

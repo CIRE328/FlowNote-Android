@@ -54,7 +54,18 @@ data class NoteEntity(
     val placeholder: Boolean = false
 )
 
-@Entity(tableName = "confirmed_notes")
+@Entity(
+    tableName = "confirmed_notes",
+    foreignKeys = [
+        ForeignKey(
+            entity = NoteEntity::class,
+            parentColumns = ["sessionId", "id"],
+            childColumns = ["sessionId", "noteId"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ],
+    indices = [Index(value = ["sessionId", "noteId"])]
+)
 data class ConfirmedEntity(
     @PrimaryKey val noteId: String,
     val sessionId: String,
@@ -71,7 +82,18 @@ data class ConfirmedEntity(
     val sortOrder: Int
 )
 
-@Entity(tableName = "materials")
+@Entity(
+    tableName = "materials",
+    foreignKeys = [
+        ForeignKey(
+            entity = NoteEntity::class,
+            parentColumns = ["sessionId", "id"],
+            childColumns = ["sessionId", "id"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ],
+    indices = [Index(value = ["sessionId", "id"])]
+)
 data class MaterialEntity(
     @PrimaryKey val id: String,
     val title: String,
@@ -87,7 +109,12 @@ data class MaterialEntity(
     val mirrorNoteId: String,
     val fileUri: String,
     val fileName: String,
-    val sortOrder: Int
+    val sortOrder: Int,
+    /**
+     * 所属会话；手工添加的资料为 null（外键不校验），已入库笔记的镜像为 note 的 sessionId。
+     * 与 id 组成 (sessionId, id) → notes(sessionId, id) 的级联外键。
+     */
+    val sessionId: String? = null
 )
 
 @Entity(tableName = "material_categories")
@@ -114,7 +141,18 @@ data class GoalEntity(
     val sortOrder: Int
 )
 
-@Entity(tableName = "plans", indices = [Index("goalId")])
+@Entity(
+    tableName = "plans",
+    foreignKeys = [
+        ForeignKey(
+            entity = GoalEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["goalId"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ],
+    indices = [Index("goalId")]
+)
 data class PlanEntity(
     @PrimaryKey val id: String,
     val goalId: String,
@@ -132,7 +170,18 @@ data class PlanEntity(
     val sortOrder: Int
 )
 
-@Entity(tableName = "review_cards", indices = [Index("sourceNoteId")])
+@Entity(
+    tableName = "review_cards",
+    foreignKeys = [
+        ForeignKey(
+            entity = NoteEntity::class,
+            parentColumns = ["sessionId", "id"],
+            childColumns = ["sessionId", "sourceNoteId"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ],
+    indices = [Index(value = ["sessionId", "sourceNoteId"])]
+)
 data class ReviewCardEntity(
     @PrimaryKey val id: String,
     val question: String,
@@ -147,11 +196,23 @@ data class ReviewCardEntity(
     val contentHash: String,
     val createdAt: Long,
     val lastWrongAt: Long,
-    val sortOrder: Int
+    val sortOrder: Int,
+    /** 来源笔记所属会话；(sessionId, sourceNoteId) → notes(sessionId, id) 级联外键。 */
+    val sessionId: String? = null
 )
 
 @Entity(tableName = "deleted_cards")
 data class DeletedCardEntity(
     @PrimaryKey val id: String,
     val contentHash: String
+)
+
+/**
+ * 库内元数据：版本号、接力防重放列表等需要与业务行同事务写入的小键值。
+ * 放在 Room 而不是 DataStore，才能与数据变更一起提交或一起回滚。
+ */
+@Entity(tableName = "meta")
+data class MetaEntity(
+    @PrimaryKey val key: String,
+    val value: String
 )

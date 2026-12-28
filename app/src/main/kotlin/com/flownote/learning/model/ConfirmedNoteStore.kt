@@ -61,24 +61,29 @@ data class ConfirmedRecord(
 
 /**
  * 确认库（已入库笔记登记）：按行存入 Room，写入只落变化的行。
- * 每次写入成功后递增版本号，供画像快照判断是否需要重建；版本号写入失败时回滚行数据。
+ * 版本号与行数据在同一事务内写入 meta 表，供画像快照判断是否重建；任一步失败整体回滚。
  */
 object ConfirmedNoteStore {
     private const val TAG = "ConfirmedNoteStore"
-    private const val KEY_VERSION = "flownote_confirmed_db_version"
     private const val EXCERPT_MAX = 60
     private val mutex = Mutex()
 
-    suspend fun all(): List<ConfirmedRecord> {
-        val backend = Storage.backend() ?: return emptyList()
+    /**
+     * 读取全部确认记录；存储不可用或读取失败时返回 null。
+     * 删除、入库、对账等写路径必须用这个接口，不能把读取失败当成「确认库为空」。
+     */
+    suspend fun allOrNull(): List<ConfirmedRecord>? {
+        val backend = Storage.backend() ?: return null
         return try {
             // 行读取后的对象映射放到 IO 线程，避免调用方在主线程上做全量转换。
             withContext(Dispatchers.IO) { backend.confirmedDao.all().map { it.toRecord() } }
         } catch (e: Exception) {
             FlowLog.e(TAG, "读取确认库失败", e)
-            emptyList()
+            null
         }
     }
+
+    suspend fun all(): List<ConfirmedRecord> = allOrNull() ?: emptyList()
 
     suspend fun has(noteId: String): Boolean = get(noteId) != null
 
@@ -151,7 +156,10 @@ object ConfirmedNoteStore {
         }
         val next = records.mapIndexed { index, record -> record.toEntity(index) }
         return@withLock try {
-            backend.transaction { applyDiff(backend.confirmedDao, prev, next) }
+            backend.transaction {
+                applyDiff(backend.confirmedDao, prev, next)
+                StoreMeta.bumpVersionInTransaction(backend, StoreMeta.KEY_CONFIRMED_VERSION)
+            }
             true
         } catch (e: Exception) {
             FlowLog.e(TAG, "迁移确认库失败", e)
@@ -207,40 +215,35 @@ object ConfirmedNoteStore {
             }
             // 对所有已确认记录对账/补齐镜像：不仅处理新增记录，也同步接力修正后的旧记录与缺字段镜像。
             for ((note, session) in confirmedPairs) {
-                if (!MaterialStore.ensureFromNote(note, session.course, session.scene, session.createdAt)) allOk = false
+                if (!MaterialStore.ensureFromNote(note, session.course, session.scene, session.createdAt, session.id)) allOk = false
             }
         }
         allOk
     }
 
     suspend fun version(): Int {
-        val raw = SettingsStore.getString(KEY_VERSION, "0")
-        return raw.trim().toIntOrNull() ?: 0
+        val backend = Storage.backend() ?: return 0
+        return try {
+            withContext(Dispatchers.IO) { StoreMeta.version(backend, StoreMeta.KEY_CONFIRMED_VERSION) }
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取确认库版本号失败", e)
+            0
+        }
     }
 
-    private suspend fun bumpVersion(): Boolean {
-        val v = version()
-        return SettingsStore.putString(KEY_VERSION, (v + 1).toString())
-    }
-
-    /** 在事务内写入差异并递增版本号；版本号写入失败时回滚行数据并返回 false。 */
+    /** 在同一个事务内写入差异并递增版本号；任一步失败整体回滚并返回 false。 */
     private suspend fun commit(dao: ConfirmedDao, prev: List<ConfirmedEntity>, next: List<ConfirmedEntity>): Boolean {
         val backend = Storage.backend() ?: return false
-        val written = try {
-            backend.transaction { applyDiff(dao, prev, next) }
+        return try {
+            backend.transaction {
+                applyDiff(dao, prev, next)
+                StoreMeta.bumpVersionInTransaction(backend, StoreMeta.KEY_CONFIRMED_VERSION)
+            }
             true
         } catch (e: Exception) {
             FlowLog.e(TAG, "写入确认库失败", e)
             false
         }
-        if (!written) return false
-        if (bumpVersion()) return true
-        try {
-            backend.transaction { applyDiff(dao, next, prev) }
-        } catch (e: Exception) {
-            FlowLog.e(TAG, "回滚确认库失败", e)
-        }
-        return false
     }
 
     private suspend fun applyDiff(dao: ConfirmedDao, from: List<ConfirmedEntity>, to: List<ConfirmedEntity>) {

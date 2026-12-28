@@ -60,6 +60,9 @@ import kotlin.math.PI
 import kotlin.math.roundToLong
 import kotlin.math.sqrt
 
+/** 扇区上限：与 [sliceColors] 的 7 个颜色、ProfileEngine.MAX_SLICES 对齐，动画池按这个长度固定分配。 */
+private const val PIE_MAX_SLICES = 7
+
 @Composable
 fun PieChart(slices: List<ProfileSlice>, centerLabel: String, onSliceTap: (Int) -> Unit) {
     val c = flowColors()
@@ -83,13 +86,13 @@ fun PieChart(slices: List<ProfileSlice>, centerLabel: String, onSliceTap: (Int) 
         sweepProgress.animateTo(1f, animationSpec = sweepSpec)
     }
     // 选中扇区：沿扇区角平分线外移并轻微放大，用 Expressive 弹簧平滑过渡。
-    // 动画状态只在 Canvas 绘制阶段读取，避免选中动画每帧触发整棵组合树重组。
-    val selectionStates = slices.indices.map { i ->
-        animateFloatAsState(
-            targetValue = if (selectedIndex == i) 1f else 0f,
-            animationSpec = motion.defaultSpatialSpec(),
-            label = "pieSelection$i"
-        )
+    // 用固定长度的 Animatable 池：在随数据变长的循环里调 animateFloatAsState 会因状态槽按位置
+    // 复用而错位；而用「单个索引动画 + 距离换算」会让动画途经的扇区短暂拿到满强度（依次闪一下）。
+    val selectionStates = remember { List(PIE_MAX_SLICES) { Animatable(0f) } }
+    LaunchedEffect(selectedIndex) {
+        selectionStates.forEachIndexed { i, anim ->
+            anim.animateTo(if (i == selectedIndex) 1f else 0f, motion.defaultSpatialSpec())
+        }
     }
     fun select(index: Int) {
         haptics.tick()

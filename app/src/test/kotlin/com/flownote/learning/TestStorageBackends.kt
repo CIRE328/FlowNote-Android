@@ -8,6 +8,8 @@ import com.flownote.learning.data.GoalEntity
 import com.flownote.learning.data.MaterialCategoryEntity
 import com.flownote.learning.data.MaterialDao
 import com.flownote.learning.data.MaterialEntity
+import com.flownote.learning.data.MetaDao
+import com.flownote.learning.data.MetaEntity
 import com.flownote.learning.data.NoteEntity
 import com.flownote.learning.data.PlanEntity
 import com.flownote.learning.data.ReviewCardDao
@@ -32,6 +34,7 @@ class InMemoryStorageBackend : StorageBackend {
     private var planRows = LinkedHashMap<String, PlanEntity>()
     private var cardRows = LinkedHashMap<String, ReviewCardEntity>()
     private var deletedRows = LinkedHashMap<String, DeletedCardEntity>()
+    private var metaRows = LinkedHashMap<String, MetaEntity>()
 
     override val sessionDao: SessionDao = object : SessionDao {
         override suspend fun allSessions(): List<SessionEntity> =
@@ -181,6 +184,22 @@ class InMemoryStorageBackend : StorageBackend {
         }
     }
 
+    override val metaDao: MetaDao = object : MetaDao {
+        override suspend fun get(key: String): String? = metaRows[key]?.value
+
+        override suspend fun put(row: MetaEntity) {
+            metaRows[row.key] = row
+        }
+
+        override suspend fun remove(key: String) {
+            metaRows.remove(key)
+        }
+
+        override suspend fun clear() {
+            metaRows.clear()
+        }
+    }
+
     private class Snapshot(
         val sessions: LinkedHashMap<String, SessionEntity>,
         val notes: LinkedHashMap<String, NoteEntity>,
@@ -191,13 +210,15 @@ class InMemoryStorageBackend : StorageBackend {
         val goals: LinkedHashMap<String, GoalEntity>,
         val plans: LinkedHashMap<String, PlanEntity>,
         val cards: LinkedHashMap<String, ReviewCardEntity>,
-        val deleted: LinkedHashMap<String, DeletedCardEntity>
+        val deleted: LinkedHashMap<String, DeletedCardEntity>,
+        val meta: LinkedHashMap<String, MetaEntity>
     )
 
     private fun snapshot(): Snapshot = Snapshot(
         LinkedHashMap(sessionRows), LinkedHashMap(noteRows), LinkedHashMap(confirmedRows),
         LinkedHashMap(materialRows), LinkedHashMap(categoryRows), categorySeq,
-        LinkedHashMap(goalRows), LinkedHashMap(planRows), LinkedHashMap(cardRows), LinkedHashMap(deletedRows)
+        LinkedHashMap(goalRows), LinkedHashMap(planRows), LinkedHashMap(cardRows), LinkedHashMap(deletedRows),
+        LinkedHashMap(metaRows)
     )
 
     private fun restore(s: Snapshot) {
@@ -211,6 +232,7 @@ class InMemoryStorageBackend : StorageBackend {
         planRows = s.plans
         cardRows = s.cards
         deletedRows = s.deleted
+        metaRows = s.meta
     }
 
     override suspend fun <T> transaction(block: suspend () -> T): T {

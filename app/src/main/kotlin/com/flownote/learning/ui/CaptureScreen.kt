@@ -1068,10 +1068,14 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
                     }
 
                 }
+                // 资料库读取失败返回 null：此时无法确认媒体是否仍被引用，宁可留下文件也不能误删
+                val materials = MaterialStore.allOrNull()
                 for (uri in result.mediaUris) {
                     var stillUsed = vm.sessions.value.any { s -> s.notes.any { it.mediaUri == uri } }
-                    if (!stillUsed) stillUsed = MaterialStore.all().any { it.mediaUri == uri }
-                    if (!stillUsed) DeviceService.removeSandboxMedia(uri, context.filesDir.absolutePath)
+                    if (!stillUsed && materials != null) stillUsed = materials.any { it.mediaUri == uri }
+                    if (!stillUsed && materials != null) {
+                        DeviceService.removeSandboxMedia(uri, context.filesDir.absolutePath)
+                    }
                 }
                 vm.refreshReviewWidget()
                 showSessionSheet = false

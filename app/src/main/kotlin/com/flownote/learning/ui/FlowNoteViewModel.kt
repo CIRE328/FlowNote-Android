@@ -271,7 +271,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                 for (s in sessions) {
                     val found = s.notes.firstOrNull { it.id == r.noteId }
                     if (found != null) {
-                        MaterialStore.ensureFromNote(found, r.course, r.scene, s.createdAt)
+                        MaterialStore.ensureFromNote(found, r.course, r.scene, s.createdAt, s.id)
                         break
                     }
                 }
@@ -700,9 +700,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         }
         _pendingRelayImport.value = null
         val ok = applyRelayPackage(pkg, pending.channel, pending.peer)
-        if (ok) {
-            RelayService.markImported(pkg.packageId)
-        } else if (relayStatus.value.isEmpty()) {
+        if (!ok && relayStatus.value.isEmpty()) {
             // applyRelayPackage 失败时已写入更具体的原因，这里只兜底，避免覆盖
             updateRelayStatus(t(R.string.app_relay_package_data_is_corrupted_and))
         }
@@ -732,7 +730,8 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                 val merged = withContext(Dispatchers.Default) {
                     RelayService.mergeSessions(baseSessions, restored, localName)
                 }
-                if (!SessionStore.save(merged)) {
+                // 「已导入」标记与笔记落库在同一个事务里提交：崩溃也不会留下「笔记已存、标记没写」的窗口。
+                if (!SessionStore.save(merged, pkg.packageId)) {
                     // 落盘失败必须返回 false：返回 true 会被记为「已导入」，同一包再也无法重试。
                     updateRelayStatus(t(R.string.app_receive_failed_failed_to_save_locally))
                     return@withLock false
@@ -764,6 +763,8 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
             if (RelayService.hasSession(_sessions.value, pkg.sessionId)) updateActiveId(pkg.sessionId)
             updateContinueDevice(t(R.string.app_continued_on_0, localName))
             updateRelayStatus(t(R.string.app_only_session_index_restored_the_package))
+            // 这条路径不写会话数据，没有可绑定的事务，单独记录已导入即可
+            RelayService.markImported(pkg.packageId)
             true
         }
     }

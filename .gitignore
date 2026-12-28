@@ -15,6 +15,7 @@ captures/
 *.p12
 *.hprof
 screenshot/
+output/
 
 # Gradle 生成的发布产物元数据（如 app/release/output-metadata.json）
 **/release/

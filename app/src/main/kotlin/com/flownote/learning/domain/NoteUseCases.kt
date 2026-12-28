@@ -60,7 +60,7 @@ class NoteUseCases(private val editor: SessionEditor) {
             val confirmed = tagged.copy(
                 verify = if (tagged.hasHistory()) VerifyState.CORRECTED else VerifyState.CONFIRMED
             )
-            val matOk = MaterialStore.ensureFromNote(confirmed, session.course, session.scene, session.createdAt)
+            val matOk = MaterialStore.ensureFromNote(confirmed, session.course, session.scene, session.createdAt, session.id)
             if (!matOk) throw IllegalStateException("material ensure failed")
             val saved = editor.commitSessions { list -> list.replaceNote(confirmed, session.id) }
             if (!saved) throw IllegalStateException("save sessions failed")
@@ -123,7 +123,7 @@ class NoteUseCases(private val editor: SessionEditor) {
             val finalNote = updated.copy(
                 verify = if (trimmed != note.text) VerifyState.CORRECTED else VerifyState.CONFIRMED
             )
-            val matOk = MaterialStore.ensureFromNote(finalNote, session.course, session.scene, session.createdAt)
+            val matOk = MaterialStore.ensureFromNote(finalNote, session.course, session.scene, session.createdAt, session.id)
             if (!matOk) throw IllegalStateException("material ensure failed")
             val saved = editor.commitSessions { list -> list.replaceNote(finalNote, session.id) }
             if (!saved) throw IllegalStateException("save sessions failed")

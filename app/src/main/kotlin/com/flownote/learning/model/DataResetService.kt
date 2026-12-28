@@ -19,36 +19,51 @@ object DataResetService {
         KEY_RELAY_PACKAGE, KEY_RELAY_LOG, KEY_REVIEW_MASTERY, KEY_REVIEW_SCHEDULE,
         KEY_REVIEW_COUNTS, KEY_REMINDER_LAST_FIRED,
         KEY_WIDGET_PENDING, "flownote_profile_snapshot_json", "flownote_profile_signature",
-        // RelayService 的防重放包 id 列表与配对码试错计数（同属接力数据，需一并清空；
-        // 两个键在 RelayService 中以空串表示「无记录」，清空写入空串即可）。
-        "relay_imported_package_ids", "relay_code_attempts"
+        // 配对码试错计数同属接力数据；防重放包 id 列表已迁到 Room meta，见 metaKeys。
+        "relay_code_attempts"
     )
 
-    /** 清空失败时用于整体回滚的快照：设置键 + Room 中的学习数据。 */
+    /** 与学习数据一起回滚的 Room meta 键。 */
+    private val metaKeys = listOf(StoreMeta.KEY_RELAY_IMPORTED)
+
+    /** 清空失败时用于整体回滚的快照：设置键 + Room meta + Room 中的学习数据。 */
     private class LearningSnapshot(
         val settings: Map<String, String>,
+        val meta: Map<String, String?>,
         val sessions: List<StudySession>,
         val confirmed: List<ConfirmedRecord>,
         val cards: List<ReviewCard>,
         val deletedCards: Map<String, String>
     )
 
-    private suspend fun snapshotLearningState(): LearningSnapshot {
+    /** 快照任一读取失败就返回 null：否则回滚时会把「读不到」当成空数据，直接抹掉用户数据。 */
+    private suspend fun snapshotLearningState(): LearningSnapshot? {
+        val backend = Storage.backend() ?: return null
         val settings = LinkedHashMap<String, String>()
         for (key in learningKeys) settings[key] = SettingsStore.getString(key, "")
-        settings["flownote_confirmed_db_version"] = SettingsStore.getString("flownote_confirmed_db_version", "")
-        settings["flownote_materials_version"] = SettingsStore.getString("flownote_materials_version", "")
+        val meta = LinkedHashMap<String, String?>()
+        for (key in metaKeys) meta[key] = StoreMeta.read(backend, key)
+        val sessions = SessionStore.loadOrNull() ?: return null
+        val confirmed = ConfirmedNoteStore.allOrNull() ?: return null
+        val cards = ReviewCardStore.loadAllOrNull() ?: return null
         return LearningSnapshot(
             settings = settings,
-            sessions = SessionStore.load(),
-            confirmed = ConfirmedNoteStore.all(),
-            cards = ReviewCardStore.loadAll(),
+            meta = meta,
+            sessions = sessions,
+            confirmed = confirmed,
+            cards = cards,
             deletedCards = ReviewCardStore.deletedAll()
         )
     }
 
     private suspend fun restoreLearningState(snapshot: LearningSnapshot) {
         for ((key, value) in snapshot.settings) SettingsStore.putString(key, value)
+        val backend = Storage.backend()
+        if (backend != null) {
+            for ((key, value) in snapshot.meta) {
+                if (value == null) StoreMeta.remove(backend, key) else StoreMeta.write(backend, key, value)
+            }
+        }
         SessionStore.save(snapshot.sessions)
         ConfirmedNoteStore.replaceAll(snapshot.confirmed)
         ReviewCardStore.replaceAll(snapshot.cards, snapshot.deletedCards)
@@ -57,17 +72,21 @@ object DataResetService {
     suspend fun clearLearningData(context: Context? = null): Boolean {
         return try {
             val snapshot = snapshotLearningState()
+            if (snapshot == null) {
+                FlowLog.e(TAG, "快照读取失败（存储不可用），未执行任何清除", null)
+                return false
+            }
             val mediaUris = ArrayList<String>()
             for (session in snapshot.sessions) {
                 for (note in session.notes) {
                     if (note.mediaUri.isNotEmpty()) mediaUris.add(note.mediaUri)
                 }
             }
-            val materialMediaUris = try {
-                MaterialStore.all().map { it.mediaUri }.filter { it.isNotEmpty() }.toSet()
-            } catch (e: Exception) {
-                emptySet()
-            }
+            // 读不到资料库时不能当成「没有资料引用媒体」，否则可能删掉仍被引用的文件
+            val materialMediaUris = MaterialStore.allOrNull()
+                ?.map { it.mediaUri }
+                ?.filter { it.isNotEmpty() }
+                ?.toSet()
             var allOk = true
             if (!SessionStore.save(emptyList())) allOk = false
             if (!ConfirmedNoteStore.clear()) allOk = false
@@ -76,17 +95,30 @@ object DataResetService {
                 val target = if (key == KEY_WIDGET_PENDING) "0" else ""
                 if (!SettingsStore.putString(key, target)) allOk = false
             }
+            val backend = Storage.backend()
+            if (backend != null) {
+                try {
+                    StoreMeta.write(backend, StoreMeta.KEY_RELAY_IMPORTED, "")
+                } catch (e: Exception) {
+                    FlowLog.w(TAG, "清空已导入包列表失败", e)
+                    allOk = false
+                }
+            }
             if (!allOk) {
                 // 任一步失败都回滚已写入的数据，避免返回 false 却留下半清空状态。
                 restoreLearningState(snapshot)
                 return false
             }
             if (context != null && mediaUris.isNotEmpty()) {
-                val removable = mediaUris.filter { !materialMediaUris.contains(it) }
-                try {
-                    DeviceService.removeSandboxMediaList(removable, context.filesDir.absolutePath)
-                } catch (e: Exception) {
-                    FlowLog.w(TAG, "删除学习媒体失败", e)
+                if (materialMediaUris == null) {
+                    FlowLog.w(TAG, "资料库读取失败，跳过学习媒体清理以免误删仍被引用的文件", null)
+                } else {
+                    val removable = mediaUris.filter { !materialMediaUris.contains(it) }
+                    try {
+                        DeviceService.removeSandboxMediaList(removable, context.filesDir.absolutePath)
+                    } catch (e: Exception) {
+                        FlowLog.w(TAG, "删除学习媒体失败", e)
+                    }
                 }
             }
             true
@@ -120,9 +152,15 @@ object DataResetService {
                 for (session in sessions) {
                     for (note in session.notes) if (note.mediaUri.isNotEmpty()) mediaUris.add(note.mediaUri)
                 }
-                for (m in MaterialStore.all()) {
-                    if (m.mediaUri.isNotEmpty()) mediaUris.add(m.mediaUri)
-                    if (m.fileUri.isNotEmpty()) mediaUris.add(m.fileUri)
+                // 读不到资料库时不能当空处理：宁可少删文件，也不能删掉别处仍在引用的媒体
+                val materials = MaterialStore.allOrNull()
+                if (materials != null) {
+                    for (m in materials) {
+                        if (m.mediaUri.isNotEmpty()) mediaUris.add(m.mediaUri)
+                        if (m.fileUri.isNotEmpty()) mediaUris.add(m.fileUri)
+                    }
+                } else {
+                    FlowLog.w(TAG, "资料库读取失败，跳过多媒体收集", null)
                 }
             } catch (e: Exception) {
                 FlowLog.w(TAG, "收集待删除媒体失败", e)
@@ -135,6 +173,19 @@ object DataResetService {
         if (!MaterialStore.clear()) storageOk = false
         if (!GoalStore.replaceAll(emptyList(), emptyList())) storageOk = false
         if (!ReviewCardStore.clearAll()) storageOk = false
+        // meta 与业务表同库，必须一起清：否则版本号与「已导入 packageId」会残留，
+        // 表现为清除所有信息后，之前导入过的接力包仍被判定为已导入而拒绝。
+        val backend = Storage.backend()
+        if (backend != null) {
+            try {
+                backend.transaction { backend.metaDao.clear() }
+            } catch (e: Exception) {
+                FlowLog.e(TAG, "清空元数据失败", e)
+                storageOk = false
+            }
+        } else {
+            storageOk = false
+        }
         if (!storageOk) {
             FlowLog.e(TAG, "清空 Room 数据失败，已中止全部清除", null)
             return false

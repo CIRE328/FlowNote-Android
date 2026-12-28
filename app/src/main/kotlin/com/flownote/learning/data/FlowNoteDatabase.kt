@@ -27,9 +27,10 @@ import kotlinx.coroutines.launch
         GoalEntity::class,
         PlanEntity::class,
         ReviewCardEntity::class,
-        DeletedCardEntity::class
+        DeletedCardEntity::class,
+        MetaEntity::class
     ],
-    version = 2,
+    version = 4,
     exportSchema = true
 )
 abstract class FlowNoteDatabase : RoomDatabase() {
@@ -38,6 +39,7 @@ abstract class FlowNoteDatabase : RoomDatabase() {
     abstract fun materialDao(): MaterialDao
     abstract fun goalDao(): GoalDao
     abstract fun reviewCardDao(): ReviewCardDao
+    abstract fun metaDao(): MetaDao
 
     companion object {
         const val DB_NAME = "flownote.db"
@@ -59,7 +61,154 @@ abstract class FlowNoteDatabase : RoomDatabase() {
             }
         }
 
-        val MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_1_2)
+        /**
+         * 版本 2 → 3：
+         * 1) 新增 meta 表，版本号与接力防重放列表改存 Room，与业务行同事务提交；
+         * 2) confirmed_notes 增加指向 notes(sessionId, id) 的级联外键；
+         * 3) plans 增加指向 goals(id) 的级联外键。
+         *
+         * 加外键需要重建表（SQLite 不支持 ALTER TABLE ADD CONSTRAINT）。重建时用 EXISTS 过滤掉
+         * 历史遗留的孤儿行，否则外键校验会让迁移整体失败。
+         */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `meta` (`key` TEXT NOT NULL, `value` TEXT NOT NULL, PRIMARY KEY(`key`))"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `confirmed_notes_new` (" +
+                        "`noteId` TEXT NOT NULL, `sessionId` TEXT NOT NULL, `course` TEXT NOT NULL, " +
+                        "`scene` TEXT NOT NULL, `source` TEXT NOT NULL, `tags` TEXT NOT NULL, " +
+                        "`confidence` REAL NOT NULL, `corrected` INTEGER NOT NULL, `hadDoubt` INTEGER NOT NULL, " +
+                        "`createdAt` INTEGER NOT NULL, `confirmedAt` INTEGER NOT NULL, `textExcerpt` TEXT NOT NULL, " +
+                        "`sortOrder` INTEGER NOT NULL, PRIMARY KEY(`noteId`), " +
+                        "FOREIGN KEY(`sessionId`, `noteId`) REFERENCES `notes`(`sessionId`, `id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE )"
+                )
+                db.execSQL(
+                    "INSERT INTO `confirmed_notes_new` (`noteId`, `sessionId`, `course`, `scene`, `source`, `tags`, " +
+                        "`confidence`, `corrected`, `hadDoubt`, `createdAt`, `confirmedAt`, `textExcerpt`, `sortOrder`) " +
+                        "SELECT c.`noteId`, c.`sessionId`, c.`course`, c.`scene`, c.`source`, c.`tags`, " +
+                        "c.`confidence`, c.`corrected`, c.`hadDoubt`, c.`createdAt`, c.`confirmedAt`, c.`textExcerpt`, c.`sortOrder` " +
+                        "FROM `confirmed_notes` AS c WHERE EXISTS (" +
+                        "SELECT 1 FROM `notes` AS n WHERE n.`sessionId` = c.`sessionId` AND n.`id` = c.`noteId`)"
+                )
+                db.execSQL("DROP TABLE `confirmed_notes`")
+                db.execSQL("ALTER TABLE `confirmed_notes_new` RENAME TO `confirmed_notes`")
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_confirmed_notes_sessionId_noteId` " +
+                        "ON `confirmed_notes` (`sessionId`, `noteId`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `plans_new` (" +
+                        "`id` TEXT NOT NULL, `goalId` TEXT NOT NULL, `goalTitle` TEXT NOT NULL, " +
+                        "`content` TEXT NOT NULL, `generatedAt` INTEGER NOT NULL, `source` TEXT NOT NULL, " +
+                        "`degraded` INTEGER NOT NULL, `citation` TEXT NOT NULL, `usedDimensions` TEXT NOT NULL, " +
+                        "`webUsed` INTEGER NOT NULL, `dailyPlans` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`id`), FOREIGN KEY(`goalId`) REFERENCES `goals`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE )"
+                )
+                db.execSQL(
+                    "INSERT INTO `plans_new` (`id`, `goalId`, `goalTitle`, `content`, `generatedAt`, `source`, " +
+                        "`degraded`, `citation`, `usedDimensions`, `webUsed`, `dailyPlans`, `sortOrder`) " +
+                        "SELECT p.`id`, p.`goalId`, p.`goalTitle`, p.`content`, p.`generatedAt`, p.`source`, " +
+                        "p.`degraded`, p.`citation`, p.`usedDimensions`, p.`webUsed`, p.`dailyPlans`, p.`sortOrder` " +
+                        "FROM `plans` AS p WHERE EXISTS (SELECT 1 FROM `goals` AS g WHERE g.`id` = p.`goalId`)"
+                )
+                db.execSQL("DROP TABLE `plans`")
+                db.execSQL("ALTER TABLE `plans_new` RENAME TO `plans`")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_plans_goalId` ON `plans` (`goalId`)")
+            }
+        }
+
+        /**
+         * 版本 3 → 4：materials / review_cards 增加可空 sessionId，并挂指向 notes(sessionId, id)
+         * 的级联外键。镜像资料与卡片按 note 派生：sessionId 从 notes 回填，找不到父行的孤儿行过滤掉；
+         * 手工资料 sourceNoteId/mirrorNoteId 为空，sessionId 保持 NULL，外键不校验。
+         */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `materials_new` (" +
+                        "`id` TEXT NOT NULL, `title` TEXT NOT NULL, `content` TEXT NOT NULL, " +
+                        "`course` TEXT NOT NULL, `scene` TEXT NOT NULL, `lang` TEXT NOT NULL, " +
+                        "`origin` TEXT NOT NULL, `category` TEXT NOT NULL, `summary` TEXT NOT NULL, " +
+                        "`mediaUri` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `mirrorNoteId` TEXT NOT NULL, " +
+                        "`fileUri` TEXT NOT NULL, `fileName` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL, " +
+                        "`sessionId` TEXT, PRIMARY KEY(`id`), " +
+                        "FOREIGN KEY(`sessionId`, `id`) REFERENCES `notes`(`sessionId`, `id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE )"
+                )
+                db.execSQL(
+                    "INSERT INTO `materials_new` (`id`, `title`, `content`, `course`, `scene`, `lang`, " +
+                        "`origin`, `category`, `summary`, `mediaUri`, `createdAt`, `mirrorNoteId`, `fileUri`, " +
+                        "`fileName`, `sortOrder`, `sessionId`) " +
+                        "SELECT m.`id`, m.`title`, m.`content`, m.`course`, m.`scene`, m.`lang`, m.`origin`, " +
+                        "m.`category`, m.`summary`, m.`mediaUri`, m.`createdAt`, m.`mirrorNoteId`, m.`fileUri`, " +
+                        "m.`fileName`, m.`sortOrder`, " +
+                        "CASE WHEN m.`mirrorNoteId` <> '' AND " +
+                        "(SELECT COUNT(*) FROM `notes` AS n WHERE n.`id` = m.`id`) = 1 " +
+                        "THEN (SELECT n.`sessionId` FROM `notes` AS n WHERE n.`id` = m.`id`) ELSE NULL END " +
+                        "FROM `materials` AS m WHERE m.`mirrorNoteId` = '' " +
+                        "OR EXISTS (SELECT 1 FROM `notes` AS n WHERE n.`id` = m.`id`)"
+                )
+                // 孤儿镜像资料会被丢弃，记录数量方便升级后排查“资料少了几条”
+                val orphanMaterialCount = db.query(
+                    "SELECT COUNT(*) FROM `materials` WHERE `mirrorNoteId` <> '' AND " +
+                        "NOT EXISTS (SELECT 1 FROM `notes` AS n WHERE n.`id` = `materials`.`id`)"
+                ).use { c -> if (c.moveToFirst()) c.getInt(0) else 0 }
+                if (orphanMaterialCount > 0) {
+                    FlowLog.w("FlowNoteDatabase", "3→4 迁移：过滤孤儿镜像资料 $orphanMaterialCount 条", null)
+                }
+                db.execSQL("DROP TABLE `materials`")
+                db.execSQL("ALTER TABLE `materials_new` RENAME TO `materials`")
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_materials_sessionId_id` ON `materials` (`sessionId`, `id`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `review_cards_new` (" +
+                        "`id` TEXT NOT NULL, `question` TEXT NOT NULL, `answer` TEXT NOT NULL, " +
+                        "`sourceNoteId` TEXT NOT NULL, `sourceRef` TEXT NOT NULL, `kind` TEXT NOT NULL, " +
+                        "`questionType` TEXT NOT NULL, `errorReason` TEXT NOT NULL, `wrongCount` INTEGER NOT NULL, " +
+                        "`resolved` INTEGER NOT NULL, `contentHash` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, " +
+                        "`lastWrongAt` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL, `sessionId` TEXT, " +
+                        "PRIMARY KEY(`id`), FOREIGN KEY(`sessionId`, `sourceNoteId`) " +
+                        "REFERENCES `notes`(`sessionId`, `id`) ON UPDATE NO ACTION ON DELETE CASCADE )"
+                )
+                db.execSQL(
+                    "INSERT INTO `review_cards_new` (`id`, `question`, `answer`, `sourceNoteId`, `sourceRef`, " +
+                        "`kind`, `questionType`, `errorReason`, `wrongCount`, `resolved`, `contentHash`, " +
+                        "`createdAt`, `lastWrongAt`, `sortOrder`, `sessionId`) " +
+                        "SELECT c.`id`, c.`question`, c.`answer`, c.`sourceNoteId`, c.`sourceRef`, c.`kind`, " +
+                        "c.`questionType`, c.`errorReason`, c.`wrongCount`, c.`resolved`, c.`contentHash`, " +
+                        "c.`createdAt`, c.`lastWrongAt`, c.`sortOrder`, " +
+                        "CASE WHEN c.`sourceNoteId` <> '' AND " +
+                        "(SELECT COUNT(*) FROM `notes` AS n WHERE n.`id` = c.`sourceNoteId`) = 1 " +
+                        "THEN (SELECT n.`sessionId` FROM `notes` AS n WHERE n.`id` = c.`sourceNoteId`) ELSE NULL END " +
+                        "FROM `review_cards` AS c WHERE c.`sourceNoteId` = '' " +
+                        "OR EXISTS (SELECT 1 FROM `notes` AS n WHERE n.`id` = c.`sourceNoteId`)"
+                )
+                // 孤儿卡片同样会被丢弃，记录数量便于排查“错题卡/掌握度丢失”
+                val orphanCardCount = db.query(
+                    "SELECT COUNT(*) FROM `review_cards` WHERE `sourceNoteId` <> '' AND " +
+                        "NOT EXISTS (SELECT 1 FROM `notes` AS n WHERE n.`id` = `review_cards`.`sourceNoteId`)"
+                ).use { c -> if (c.moveToFirst()) c.getInt(0) else 0 }
+                if (orphanCardCount > 0) {
+                    FlowLog.w("FlowNoteDatabase", "3→4 迁移：过滤孤儿复习卡片 $orphanCardCount 条", null)
+                }
+                db.execSQL("DROP TABLE `review_cards`")
+                db.execSQL("ALTER TABLE `review_cards_new` RENAME TO `review_cards`")
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_review_cards_sessionId_sourceNoteId` " +
+                        "ON `review_cards` (`sessionId`, `sourceNoteId`)"
+                )
+            }
+        }
+
+        val MIGRATIONS: Array<Migration> = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
 
         @Volatile
         private var instance: FlowNoteDatabase? = null
@@ -85,6 +234,7 @@ internal interface StorageBackend {
     val materialDao: MaterialDao
     val goalDao: GoalDao
     val reviewCardDao: ReviewCardDao
+    val metaDao: MetaDao
 
     /** 在一个数据库事务内执行；失败时整体回滚。 */
     suspend fun <T> transaction(block: suspend () -> T): T
@@ -96,6 +246,7 @@ internal class RoomStorageBackend(private val db: FlowNoteDatabase) : StorageBac
     override val materialDao: MaterialDao get() = db.materialDao()
     override val goalDao: GoalDao get() = db.goalDao()
     override val reviewCardDao: ReviewCardDao get() = db.reviewCardDao()
+    override val metaDao: MetaDao get() = db.metaDao()
 
     override suspend fun <T> transaction(block: suspend () -> T): T = db.withTransaction { block() }
 }

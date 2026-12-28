@@ -61,7 +61,9 @@ data class MaterialItem(
     /** 从文件导入时保留的原始文件沙箱地址（file://...），用于正文下方展示与系统方式打开。 */
     val fileUri: String = "",
     /** 原始文件名，仅用于展示。 */
-    val fileName: String = ""
+    val fileName: String = "",
+    /** 所属会话；镜像资料写入 note 的 sessionId，手工资料为空串（落库为 null，不校验外键）。 */
+    val sessionId: String = ""
 ) {
     fun toJson(): JsonObject = buildJsonObject {
         put("id", id)
@@ -162,38 +164,47 @@ data class MaterialStats(
 
 /**
  * 资料库：资料条目与分类按行存入 Room。
- * 条目写入只落变化的行；分类数量很少，整体替换。写入成功后递增版本号，版本号写入失败时回滚。
+ * 条目写入只落变化的行；分类数量很少，整体替换。
+ * 版本号与业务行在同一事务内写入 meta 表，不再依赖跨库补偿。
  */
 object MaterialStore {
     private const val TAG = "MaterialStore"
-    private const val KEY_VERSION = "flownote_materials_version"
     private val mutex = Mutex()
 
-    suspend fun all(): List<MaterialItem> {
-        val backend = Storage.backend() ?: return emptyList()
+    /**
+     * 读取全部资料；存储不可用或读取失败时返回 null。
+     * 需要区分「确实为空」与「读不到」的调用方（删媒体、写库、对账）必须用这个接口；
+     * [all] 只服务展示场景，失败时退化为空列表并由界面提示存储不可用。
+     */
+    suspend fun allOrNull(): List<MaterialItem>? {
+        val backend = Storage.backend() ?: return null
         return try {
             withContext(Dispatchers.IO) { backend.materialDao.allItems().map { it.toItem() } }
         } catch (e: Exception) {
             FlowLog.e(TAG, "读取资料库失败", e)
-            emptyList()
+            null
         }
     }
 
-    suspend fun categories(): List<MaterialCategory> {
-        val backend = Storage.backend() ?: return emptyList()
+    suspend fun all(): List<MaterialItem> = allOrNull() ?: emptyList()
+
+    suspend fun categoriesOrNull(): List<MaterialCategory>? {
+        val backend = Storage.backend() ?: return null
         return try {
             withContext(Dispatchers.IO) { backend.materialDao.allCategories().map { it.toCategory() } }
         } catch (e: Exception) {
             FlowLog.e(TAG, "读取资料分类失败", e)
-            emptyList()
+            null
         }
     }
+
+    suspend fun categories(): List<MaterialCategory> = categoriesOrNull() ?: emptyList()
 
     suspend fun add(item: MaterialItem): Boolean = withContext(Dispatchers.IO) { mutex.withLock {
         val backend = Storage.backend() ?: return@withLock false
         val prev = readItems(backend) ?: return@withLock false
         val next = prev + item.toEntity(prev.size)
-        return@withLock commit(backend, prev, next, null, null)
+        return@withLock commit(backend, prev, next, null)
     } }
 
     /** 由笔记文本粗略判断语种，用于镜像资料的语种统计。 */
@@ -214,9 +225,21 @@ object MaterialStore {
         }
     }
 
-    suspend fun ensureFromNote(note: NoteItem, course: String, scene: String, sessionCreatedAt: Long = 0L): Boolean =
+    suspend fun ensureFromNote(
+        note: NoteItem,
+        course: String,
+        scene: String,
+        sessionCreatedAt: Long = 0L,
+        sessionId: String
+    ): Boolean =
         withContext(Dispatchers.IO) { mutex.withLock {
             val backend = Storage.backend() ?: return@withLock false
+            // 镜像资料必须归属到具体会话，否则 (sessionId, id) 外键失效、级联清理会静默失灵。
+            // 不给默认值就是为了让漏传在调用点变成编译错误，而不是运行期悄悄写出 null。
+            if (sessionId.isEmpty()) {
+                FlowLog.e(TAG, "ensureFromNote 缺少 sessionId，拒绝写入无归属的镜像资料", null)
+                return@withLock false
+            }
             // createdAt=0 且未提供会话创建时间时，不能用相对偏移 timestamp 冒充 1970 年。
             val createdTs = when {
                 note.createdAt > 0 -> note.createdAt
@@ -236,11 +259,12 @@ object MaterialStore {
                     lang = lang,
                     mediaUri = if (note.mediaType == MediaType.IMAGE && note.mediaUri.isNotEmpty()) note.mediaUri else current.mediaUri,
                     createdAt = createdTs,
-                    mirrorNoteId = note.id
+                    mirrorNoteId = note.id,
+                    sessionId = sessionId
                 )
                 if (updated == current) return@withLock true
                 val next = prev.map { if (it.id == note.id) updated.toEntity(existing.sortOrder) else it }
-                return@withLock commit(backend, prev, next, null, null)
+                return@withLock commit(backend, prev, next, null)
             }
             val hasImage = note.mediaType == MediaType.IMAGE && note.mediaUri.isNotEmpty()
             val created = MaterialItem(
@@ -255,9 +279,10 @@ object MaterialStore {
                 summary = "",
                 mediaUri = if (hasImage) note.mediaUri else "",
                 createdAt = createdTs,
-                mirrorNoteId = note.id
+                mirrorNoteId = note.id,
+                sessionId = sessionId
             )
-            return@withLock commit(backend, prev, prev + created.toEntity(prev.size), null, null)
+            return@withLock commit(backend, prev, prev + created.toEntity(prev.size), null)
         } }
 
     private fun originForNoteSource(source: NoteSource): String = when (source) {
@@ -273,7 +298,7 @@ object MaterialStore {
         val prev = readItems(backend) ?: return@withLock false
         val existing = prev.firstOrNull { it.id == item.id } ?: return@withLock false
         val next = prev.map { if (it.id == item.id) item.toEntity(existing.sortOrder) else it }
-        return@withLock commit(backend, prev, next, null, null)
+        return@withLock commit(backend, prev, next, null)
     } }
 
     suspend fun applyCategories(categories: List<MaterialCategory>): Boolean {
@@ -291,7 +316,7 @@ object MaterialStore {
                 m.copy(category = cat).toEntity(row.sortOrder)
             }
             val nextCats = categories.mapIndexed { index, c -> c.toEntity(index) }
-            return@withLock commit(backend, prevItems, nextItems, prevCats, nextCats)
+            return@withLock commit(backend, prevItems, nextItems, nextCats)
         } }
     }
 
@@ -303,7 +328,8 @@ object MaterialStore {
     suspend fun restoreSnapshot(id: String, backup: MaterialBackup): Boolean = withContext(Dispatchers.IO) { mutex.withLock {
         val backend = Storage.backend() ?: return@withLock false
         val prevItems = readItems(backend) ?: return@withLock false
-        val prevCats = readCategories(backend) ?: return@withLock false
+        // 只用于确认分类可读（失败就不动数据），返回值不再参与 commit 参数
+        readCategories(backend) ?: return@withLock false
         val nextItems = ArrayList<MaterialEntity>(prevItems.size)
         var existing = false
         for (row in prevItems) {
@@ -316,7 +342,7 @@ object MaterialStore {
         }
         if (!existing && backup.item != null) nextItems.add(backup.item.toEntity(prevItems.size))
         val nextCats = backup.categories.mapIndexed { index, c -> c.toEntity(index) }
-        return@withLock commit(backend, prevItems, nextItems, prevCats, nextCats)
+        return@withLock commit(backend, prevItems, nextItems, nextCats)
     } }
 
     suspend fun remove(id: String): Boolean = removeMany(listOf(id))
@@ -348,7 +374,6 @@ object MaterialStore {
                 backend,
                 prevItems,
                 nextItems,
-                if (catsChanged) prevCats else null,
                 if (catsChanged) nextCats else null
             )
         } }
@@ -359,7 +384,7 @@ object MaterialStore {
         val prevItems = readItems(backend) ?: return@withLock false
         val prevCats = readCategories(backend) ?: return@withLock false
         if (prevItems.isEmpty() && prevCats.isEmpty()) return@withLock true
-        return@withLock commit(backend, prevItems, emptyList(), prevCats, emptyList())
+        return@withLock commit(backend, prevItems, emptyList(), emptyList())
     } }
 
     /** 整体替换资料条目与分类（数据重置与回滚用）。 */
@@ -367,17 +392,21 @@ object MaterialStore {
         withContext(Dispatchers.IO) { mutex.withLock {
             val backend = Storage.backend() ?: return@withLock false
             val prevItems = readItems(backend) ?: return@withLock false
-            val prevCats = readCategories(backend) ?: return@withLock false
+            // 只用于确认分类可读（失败就不动数据），返回值不再参与 commit 参数
+            readCategories(backend) ?: return@withLock false
             val nextItems = items.mapIndexed { index, item -> item.toEntity(index) }
             val nextCats = categories.mapIndexed { index, c -> c.toEntity(index) }
-            return@withLock commit(backend, prevItems, nextItems, prevCats, nextCats)
+            return@withLock commit(backend, prevItems, nextItems, nextCats)
         } }
 
-    /** 用户自己添加/导入的资料（不含已确认笔记的自动镜像）。 */
-    suspend fun uploaded(): List<MaterialItem> = all().filter { it.mirrorNoteId.isEmpty() }
+    /** 用户自己添加/导入的资料（不含已确认笔记的自动镜像）；读取失败返回 null。 */
+    suspend fun uploadedOrNull(): List<MaterialItem>? = allOrNull()?.filter { it.mirrorNoteId.isEmpty() }
 
-    suspend fun stats(): MaterialStats {
-        val list = uploaded()
+    suspend fun uploaded(): List<MaterialItem> = uploadedOrNull() ?: emptyList()
+
+    /** 统计数据；读取失败返回 null，调用方不能把失败当成「没有资料」。 */
+    suspend fun statsOrNull(): MaterialStats? {
+        val list = uploadedOrNull() ?: return null
         var zh = 0
         var en = 0
         var other = 0
@@ -410,14 +439,17 @@ object MaterialStore {
         )
     }
 
-    suspend fun version(): Int {
-        val raw = SettingsStore.getString(KEY_VERSION, "0")
-        return raw.trim().toIntOrNull() ?: 0
-    }
+    /** 展示层兜底：读取失败时给空统计，具体页面用 [statsOrNull] 区分失败。 */
+    suspend fun stats(): MaterialStats = statsOrNull() ?: MaterialStats()
 
-    private suspend fun bumpVersion(): Boolean {
-        val v = version()
-        return SettingsStore.putString(KEY_VERSION, (v + 1).toString())
+    suspend fun version(): Int {
+        val backend = Storage.backend() ?: return 0
+        return try {
+            withContext(Dispatchers.IO) { StoreMeta.version(backend, StoreMeta.KEY_MATERIAL_VERSION) }
+        } catch (e: Exception) {
+            FlowLog.e(TAG, "读取资料库版本号失败", e)
+            0
+        }
     }
 
     private suspend fun readItems(backend: StorageBackend): List<MaterialEntity>? = try {
@@ -435,32 +467,26 @@ object MaterialStore {
     }
 
     /**
-     * 在事务内写入条目差异（可选整体替换分类）并递增版本号；
-     * 版本号写入失败时回滚到写入前的内容并返回 false。
+     * 在同一个事务里写入条目差异（可选整体替换分类）并递增版本号；
+     * 任一步失败整体回滚并返回 false，不再需要跨库反向补偿。
      */
     private suspend fun commit(
         backend: StorageBackend,
         prevItems: List<MaterialEntity>,
         nextItems: List<MaterialEntity>,
-        prevCats: List<MaterialCategoryEntity>?,
         nextCats: List<MaterialCategoryEntity>?
     ): Boolean {
         val dao = backend.materialDao
-        val written = try {
-            backend.transaction { applyDiff(dao, prevItems, nextItems, nextCats) }
+        return try {
+            backend.transaction {
+                applyDiff(dao, prevItems, nextItems, nextCats)
+                StoreMeta.bumpVersionInTransaction(backend, StoreMeta.KEY_MATERIAL_VERSION)
+            }
             true
         } catch (e: Exception) {
             FlowLog.e(TAG, "写入资料库失败", e)
             false
         }
-        if (!written) return false
-        if (bumpVersion()) return true
-        try {
-            backend.transaction { applyDiff(dao, nextItems, prevItems, prevCats) }
-        } catch (e: Exception) {
-            FlowLog.e(TAG, "回滚资料库失败", e)
-        }
-        return false
     }
 
     private suspend fun applyDiff(
@@ -483,6 +509,7 @@ object MaterialStore {
 
     private fun MaterialItem.toEntity(sortOrder: Int): MaterialEntity = MaterialEntity(
         id = id,
+        sessionId = sessionId.ifEmpty { null },
         title = title,
         content = content,
         course = course,
@@ -501,6 +528,7 @@ object MaterialStore {
 
     private fun MaterialEntity.toItem(): MaterialItem = MaterialItem(
         id = id,
+        sessionId = sessionId.orEmpty(),
         title = title,
         content = content,
         course = course,

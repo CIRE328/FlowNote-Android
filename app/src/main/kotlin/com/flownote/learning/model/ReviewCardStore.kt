@@ -24,15 +24,18 @@ object ReviewCardStore {
      */
     private val mutex = Mutex()
 
-    suspend fun loadAll(): List<ReviewCard> {
-        val backend = Storage.backend() ?: return emptyList()
+    /** 读取全部卡片；存储不可用或读取失败时返回 null，供需要区分「空」与「读不到」的调用方使用。 */
+    suspend fun loadAllOrNull(): List<ReviewCard>? {
+        val backend = Storage.backend() ?: return null
         return try {
             backend.reviewCardDao.allCards().map { it.toCard() }
         } catch (e: Exception) {
             FlowLog.e(TAG, "读取复习卡片失败", e)
-            emptyList()
+            null
         }
     }
+
+    suspend fun loadAll(): List<ReviewCard> = loadAllOrNull() ?: emptyList()
 
     /**
      * 根据当前会话对账卡片仓库：
@@ -77,9 +80,9 @@ object ReviewCardStore {
                 for (generated in AIService.generateKnowledgeCards(note, now)) {
                     val old = existingById[generated.id]
                     val card = if (old != null && old.kind == CardKind.REVIEW && old.createdAt > 0) {
-                        generated.copy(createdAt = old.createdAt)
+                        generated.copy(createdAt = old.createdAt, sessionId = session.id)
                     } else {
-                        generated
+                        generated.copy(sessionId = session.id)
                     }
                     baseById[card.id] = card
                     val deletedHash = deleted[card.id]
@@ -101,6 +104,7 @@ object ReviewCardStore {
                     sourceRef = base.sourceRef,
                     questionType = base.questionType,
                     contentHash = base.contentHash,
+                    sessionId = base.sessionId,
                     wrongCount = if (old.wrongCount <= 0) 1 else old.wrongCount
                 )
             )
@@ -155,7 +159,8 @@ object ReviewCardStore {
                     sourceNoteId = base.sourceNoteId,
                     sourceRef = base.sourceRef,
                     questionType = base.questionType,
-                    contentHash = base.contentHash
+                    contentHash = base.contentHash,
+                    sessionId = base.sessionId
                 )
                 next = stored.map { if (it.id == wrong.id) wrong else it }
             } else {
@@ -165,6 +170,7 @@ object ReviewCardStore {
                     answer = base.answer,
                     sourceNoteId = base.sourceNoteId,
                     sourceRef = base.sourceRef,
+                    sessionId = base.sessionId,
                     kind = CardKind.WRONG,
                     questionType = base.questionType,
                     contentHash = base.contentHash,
@@ -264,6 +270,7 @@ object ReviewCardStore {
 
     private fun ReviewCard.toEntity(sortOrder: Int): ReviewCardEntity = ReviewCardEntity(
         id = id,
+        sessionId = sessionId.ifEmpty { null },
         question = question,
         answer = answer,
         sourceNoteId = sourceNoteId,
@@ -281,6 +288,7 @@ object ReviewCardStore {
 
     private fun ReviewCardEntity.toCard(): ReviewCard = ReviewCard(
         id = id,
+        sessionId = sessionId.orEmpty(),
         question = question,
         answer = answer,
         sourceNoteId = sourceNoteId,

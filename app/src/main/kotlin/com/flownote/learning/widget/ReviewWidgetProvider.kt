@@ -90,12 +90,13 @@ finally {
                 // 调用方已持有会话快照时直接复用，避免重复全库读取
                 val sessions = sessionsSnapshot ?: SessionStore.load()
                 if (sessions.isNotEmpty()) {
-                    val stored = ReviewCardStore.loadAll()
-                    val cards = if (stored.isNotEmpty()) {
-                        stored.filter { !it.resolved }
-                    } else {
+                    val stored = ReviewCardStore.loadAllOrNull()
+                    val cards = when {
+                        // 读不到卡片时沿用上一次写入的计数，不能把「读失败」显示成 0
+                        stored == null -> return SettingsStore.getString(KEY_PENDING, "0").toIntOrNull() ?: 0
+                        stored.isNotEmpty() -> stored.filter { !it.resolved }
                         // 应用尚未对账落盘时兜底：仅按已入库笔记生成知识点卡。
-                        sessions.flatMap { AIService.generateReviewCards(it.notes) }
+                        else -> sessions.flatMap { AIService.generateReviewCards(it.notes) }
                     }
                     val schedules = ReviewScheduler.parseAll(SettingsStore.getString(ReviewScheduler.KEY_SCHEDULE, ""))
                     val now = System.currentTimeMillis()

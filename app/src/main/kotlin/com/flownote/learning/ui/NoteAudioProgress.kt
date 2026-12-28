@@ -10,6 +10,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -23,7 +24,12 @@ import androidx.compose.ui.unit.dp
 import com.flownote.learning.R
 import com.flownote.learning.model.t
 
-/** 笔记页音频播放进度状态：只在进度条小部件内读取，避免进度刷新导致整页笔记列表重组。 */
+/**
+ * 笔记页音频播放进度状态：只在进度条小部件内读取，避免进度刷新导致整页笔记列表重组。
+ * 标 @Stable：内部字段全部是 mutableStateOf，变更会自行触发读取方重组，
+ * 不加注解时 Compose 会把 NoteCard 的该参数判为不稳定，连带整张卡片无法跳过重组。
+ */
+@Stable
 class AudioPlaybackProgress {
     var positionMs by mutableStateOf(0)
     var durationMs by mutableStateOf(0)
