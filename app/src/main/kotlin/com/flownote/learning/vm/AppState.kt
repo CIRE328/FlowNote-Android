@@ -1,4 +1,4 @@
-package com.flownote.learning.ui
+package com.flownote.learning.vm
 
 import android.app.Activity
 import android.app.Application
@@ -8,7 +8,6 @@ import android.nfc.NdefMessage
 import android.nfc.NfcAdapter
 import android.os.Build
 import androidx.core.content.IntentCompat
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.flownote.learning.MainActivity
 import com.flownote.learning.R
@@ -16,39 +15,26 @@ import com.flownote.learning.di.AppContainer
 import com.flownote.learning.data.Storage
 import com.flownote.learning.data.StorageState
 import com.flownote.learning.domain.NoteUseCases
-import com.flownote.learning.domain.SessionEditor
+import com.flownote.learning.domain.SessionRepository
 import com.flownote.learning.domain.SessionUseCases
-import com.flownote.learning.model.ColorSchemeService
-import com.flownote.learning.model.ConfirmedNoteStore
-import com.flownote.learning.model.DeviceService
 import com.flownote.learning.model.FlowLog
-import com.flownote.learning.model.HapticService
 import com.flownote.learning.model.LANG_ZH
-import com.flownote.learning.model.MaterialStore
 import com.flownote.learning.model.NfcRelayChannel
 import com.flownote.learning.model.RelayChannel
-import com.flownote.learning.model.RelayCrypto
 import com.flownote.learning.model.RelayLogItem
 import com.flownote.learning.model.RelayLogMode
 import com.flownote.learning.model.RelayLogResult
 import com.flownote.learning.model.RelayPackage
-import com.flownote.learning.model.RelayPairing
-import com.flownote.learning.model.RelayService
-import com.flownote.learning.model.RELAY_PACKAGE_MAX_AGE_MS
-import com.flownote.learning.model.ReviewCardStore
-import com.flownote.learning.model.ReviewReminderScheduler
-import com.flownote.learning.model.SessionStore
-import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.SpeechSession
 import com.flownote.learning.model.StudySession
-import com.flownote.learning.model.ThemeModeService
-import com.flownote.learning.model.VoiceCaptureService
 import com.flownote.learning.model.VoiceRecordingSession
 import com.flownote.learning.model.currentLanguage
 import com.flownote.learning.model.normalizeLanguage
 import com.flownote.learning.model.t
 import com.flownote.learning.widget.ReviewWidgetProvider
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -58,8 +44,12 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.lang.ref.WeakReference
 
+
 /** NfcAdapter.ACTION_TAG_DISCOVERED 已弃用但清单仍在监听，这里保留等价的动作名。 */
 private const val NFC_ACTION_TAG_DISCOVERED = "android.nfc.action.TAG_DISCOVERED"
+
+/** 资料整理请求的取消键前缀：每次请求拼上自增序号，避免旧请求在取消后被后续请求「复活」。 */
+internal const val MATERIAL_ORGANIZE_CANCEL_KEY = "material_organize"
 
 data class PendingRelayImport(
     val raw: String,
@@ -80,31 +70,49 @@ sealed interface RelayConfirmResult {
 }
 
 /**
- * 应用级状态：界面通过 StateFlow 订阅，协程统一走 viewModelScope。
- * 语音/录音会话句柄与滚动位置保持为普通字段，避免高频回调触发重组。
+ * 应用级共享状态（原 FlowNoteViewModel 的全局部分）：
+ * 会话仓库委托、语言 / 主题 / 配色 / 触感开关、存储状态、数据版本信号、接力待确认包与日志刷新、
+ * 语音采集会话句柄、笔记阅读位置、小组件刷新与清库重置。
+ *
+ * 进程内单例，由 [com.flownote.learning.di.AppContainer.appState] 持有；
+ * AppViewModel 与各屏级 ViewModel 共享同一实例，因此跨屏状态（当前会话、数据版本、接力状态等）始终一致。
  */
-class FlowNoteViewModel(application: Application) : AndroidViewModel(application), SessionEditor {
+class AppState(private val application: Application) {
 
-    private val _sessions = MutableStateFlow<List<StudySession>>(emptyList())
-    val sessions: StateFlow<List<StudySession>> = _sessions.asStateFlow()
+    /** 应用级协程作用域：状态在进程存活期间常驻（不随某个 ViewModel 清理而取消）。 */
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
-    private val _activeId = MutableStateFlow("")
-    val activeId: StateFlow<String> = _activeId.asStateFlow()
+
+    /** 会话状态与持久化的唯一持有者（进程内单例）；本 ViewModel 只做委托。 */
+    private val sessionRepository: SessionRepository = AppContainer.sessionRepository
+
+    // 用例层入口：ViewModel 只调用用例，不直接接触 Store / Service。
+    private val settingsUseCases = AppContainer.settingsUseCases
+    private val mediaUseCases = AppContainer.mediaUseCases
+    private val materialUseCases = AppContainer.materialUseCases
+    private val reviewUseCases = AppContainer.reviewUseCases
+    private val captureUseCases = AppContainer.captureUseCases
+    private val relayUseCases = AppContainer.relayUseCases
+    private val goalUseCases = AppContainer.goalUseCases
+
+    val sessions: StateFlow<List<StudySession>> = sessionRepository.sessions
+
+    val activeId: StateFlow<String> = sessionRepository.activeId
 
     private val _language = MutableStateFlow(LANG_ZH)
     val language: StateFlow<String> = _language.asStateFlow()
 
-    private val _themeMode = MutableStateFlow(ThemeModeService.SYSTEM)
+    private val _themeMode = MutableStateFlow(settingsUseCases.SYSTEM)
     val themeMode: StateFlow<String> = _themeMode.asStateFlow()
 
     /** 触感反馈总开关：默认开启；关闭后 FlowHaptics 的所有震动调用直接跳过。 */
     private val _hapticEnabled = MutableStateFlow(true)
     val hapticEnabled: StateFlow<Boolean> = _hapticEnabled.asStateFlow()
 
-    private val _colorMode = MutableStateFlow(ColorSchemeService.MODE_MONET)
+    private val _colorMode = MutableStateFlow(settingsUseCases.MODE_MONET)
     val colorMode: StateFlow<String> = _colorMode.asStateFlow()
 
-    private val _seedColor = MutableStateFlow(ColorSchemeService.DEFAULT_SEED_COLOR)
+    private val _seedColor = MutableStateFlow(settingsUseCases.DEFAULT_SEED_COLOR)
     val seedColor: StateFlow<Int> = _seedColor.asStateFlow()
 
     private val _continueDevice = MutableStateFlow("")
@@ -184,18 +192,23 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
      */
     @Volatile
     var voiceSession: SpeechSession? = null
+        private set
 
     @Volatile
     var recordSession: VoiceRecordingSession? = null
+        private set
 
     @Volatile
     var voiceTargetSessionId: String = ""
+        private set
 
     @Volatile
     var voiceStarting: Boolean = false
+        private set
 
     @Volatile
     var voiceStopping: Boolean = false
+        private set
 
     /** 语音启动/停止的互斥锁：任一过渡进行中时不再接受新的启动或停止请求。 */
     private val voiceTransitionMutex = Mutex()
@@ -223,13 +236,13 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
     private var lastWidgetRefreshAt = 0L
 
     /** 用例层入口（由依赖容器创建并绑定到本 ViewModel 的会话状态）。 */
-    val noteUseCases: NoteUseCases by lazy { AppContainer.noteUseCases(this) }
-    val sessionUseCases: SessionUseCases by lazy { AppContainer.sessionUseCases(this) }
+    val noteUseCases: NoteUseCases by lazy { AppContainer.noteUseCases }
+    val sessionUseCases: SessionUseCases by lazy { AppContainer.sessionUseCases }
 
-    override val currentSessions: List<StudySession> get() = _sessions.value
+    val currentSessions: List<StudySession> get() = sessionRepository.currentSessions
 
-    override fun publishSessions(sessions: List<StudySession>) {
-        _sessions.value = sessions
+    fun publishSessions(sessions: List<StudySession>) {
+        sessionRepository.publishSessions(sessions)
     }
 
     fun attachActivity(activity: Activity) {
@@ -238,25 +251,25 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
 
     suspend fun init() {
         updateLanguage(currentLanguage())
-        val mode = ThemeModeService.load()
+        val mode = settingsUseCases.loadThemeMode()
         updateThemeMode(mode)
-        _hapticEnabled.value = HapticService.load()
-        _colorMode.value = ColorSchemeService.loadMode()
-        _seedColor.value = ColorSchemeService.loadSeed()
+        _hapticEnabled.value = settingsUseCases.loadHapticEnabled()
+        _colorMode.value = settingsUseCases.loadColorMode()
+        _seedColor.value = settingsUseCases.loadSeedColor()
 
         // 存储读取与列表组装（groupBy/映射）都在 IO 线程完成，避免冷启动时占用主线程。
         val (saved, lastActive, hiddenRaw) = withContext(Dispatchers.IO) {
-            val loaded = SessionStore.load()
+            val loaded = sessionRepository.loadFromStore()
             Triple(
                 loaded,
-                SettingsStore.getString("flownote_active_id", ""),
-                SettingsStore.getString("flownote_capture_hidden", "")
+                settingsUseCases.getSetting("flownote_active_id", ""),
+                settingsUseCases.getSetting("flownote_capture_hidden", "")
             )
         }
-        _sessions.value = saved
+        sessionRepository.updateSessions(saved)
         if (saved.isNotEmpty()) {
             // 打开应用默认恢复上一次使用的会话（「上一个会话」），不存在时回落到最新会话
-            _activeId.value = if (saved.any { it.id == lastActive }) lastActive else saved[0].id
+            sessionRepository.updateActiveId(if (saved.any { it.id == lastActive }) lastActive else saved[0].id)
         }
         withContext(Dispatchers.IO) { backfillConfirmedMaterials(saved) }
         _captureHiddenIds.value = hiddenRaw.split("\n").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
@@ -264,14 +277,14 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
 
     private suspend fun backfillConfirmedMaterials(sessions: List<StudySession>) {
         try {
-            val records = ConfirmedNoteStore.all()
+            val records = materialUseCases.allConfirmed()
             if (records.isEmpty()) return
             // 对每条已确认记录对账镜像：补齐缺失或缺少 mirrorNoteId/lang/createdAt 的镜像。
             for (r in records) {
                 for (s in sessions) {
                     val found = s.notes.firstOrNull { it.id == r.noteId }
                     if (found != null) {
-                        MaterialStore.ensureFromNote(found, r.course, r.scene, s.createdAt, s.id)
+                        materialUseCases.ensureMaterialFromNote(found, r.course, r.scene, s.createdAt, s.id)
                         break
                     }
                 }
@@ -282,24 +295,19 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun updateSessions(list: List<StudySession>) {
-        _sessions.value = list
+        sessionRepository.updateSessions(list)
     }
 
     /**
-     * 会话唯一写入入口：按变换计算新快照并持久化，成功后替换内存状态。
+     * 会话唯一写入入口：委托给 [SessionRepository]，持久化成功后才替换内存状态。
      * 持久化失败时返回 false 且不改变任何状态，由调用方回滚其它存储。
      */
-    override suspend fun commitSessions(transform: (List<StudySession>) -> List<StudySession>): Boolean {
-        val next = transform(_sessions.value)
-        if (next === _sessions.value) return true
-        if (!SessionStore.save(next)) return false
-        _sessions.value = next
-        return true
-    }
+    suspend fun commitSessions(transform: (List<StudySession>) -> List<StudySession>): Boolean =
+        sessionRepository.commitSessions(transform)
 
     fun updateActiveId(id: String) {
-        _activeId.value = id
-        viewModelScope.launch { SettingsStore.putString("flownote_active_id", id) }
+        sessionRepository.updateActiveId(id)
+        scope.launch { settingsUseCases.putSetting("flownote_active_id", id) }
     }
 
     fun requestOpenNote(noteId: String) {
@@ -314,8 +322,8 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         if (noteId.isEmpty()) return
         val next = _captureHiddenIds.value + noteId
         _captureHiddenIds.value = next
-        viewModelScope.launch {
-            SettingsStore.putString("flownote_capture_hidden", next.joinToString("\n"))
+        scope.launch {
+            settingsUseCases.putSetting("flownote_capture_hidden", next.joinToString("\n"))
         }
     }
 
@@ -326,7 +334,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun updateThemeMode(mode: String) {
-        _themeMode.value = ThemeModeService.parse(mode)
+        _themeMode.value = settingsUseCases.parseThemeMode(mode)
     }
 
     fun updateHapticEnabled(enabled: Boolean) {
@@ -335,8 +343,8 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
 
     /** 取色模式与种子色写入串行化，避免快速切换时旧请求晚完成把状态覆盖回自定义模式。 */
     suspend fun updateColorMode(mode: String): Boolean = colorSettingsMutex.withLock {
-        val normalized = ColorSchemeService.normalizeMode(mode)
-        val saved = ColorSchemeService.saveMode(normalized)
+        val normalized = settingsUseCases.normalizeColorMode(mode)
+        val saved = settingsUseCases.saveColorMode(normalized)
         if (!saved) return@withLock false
         _colorMode.value = normalized
         refreshReviewWidget()
@@ -345,7 +353,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
 
     suspend fun updateSeedColor(color: Int): Boolean = colorSettingsMutex.withLock {
         val opaque = (0xFF000000L or (color.toLong() and 0xFFFFFFL)).toInt()
-        val saved = ColorSchemeService.saveSeed(opaque)
+        val saved = settingsUseCases.saveSeedColor(opaque)
         if (!saved) return@withLock false
         _seedColor.value = opaque
         refreshReviewWidget()
@@ -416,12 +424,12 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
             widgetRefreshRunning = true
             lastWidgetRefreshAt = now
         }
-        val app = getApplication<Application>()
-        val sessionsSnapshot = _sessions.value
-        viewModelScope.launch(Dispatchers.IO) {
+        val app = application
+        val sessionsSnapshot = sessionRepository.currentSessions
+        scope.launch(Dispatchers.IO) {
             try {
                 try {
-                    ReviewCardStore.sync(sessionsSnapshot)
+                    reviewUseCases.syncCards(sessionsSnapshot)
                 } catch (e: Exception) {
                     FlowLog.w("FlowNoteViewModel", "同步复习卡片失败", e)
                 }
@@ -433,7 +441,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                     FlowLog.w("FlowNoteViewModel", "刷新桌面小组件失败", e)
                 }
                 try {
-                    ReviewReminderScheduler.reschedule(app, sessionsSnapshot = sessionsSnapshot)
+                    reviewUseCases.rescheduleReminder(app, sessionsSnapshot)
                 } catch (e: Exception) {
                     FlowLog.w("FlowNoteViewModel", "重排复习提醒失败", e)
                 }
@@ -452,7 +460,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
     }
 
     suspend fun persistNotesOffset() {
-        SettingsStore.putString("flownote_notes_offset", notesOffset.toString())
+        settingsUseCases.putSetting("flownote_notes_offset", notesOffset.toString())
     }
 
     fun updateContinueDevice(text: String) {
@@ -473,7 +481,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun resetRuntimeState() {
-        voiceSession?.let { viewModelScope.launch { it.cancel() } }
+        voiceSession?.let { scope.launch { it.cancel() } }
         voiceSession = null
         try {
             recordSession?.cancel()
@@ -482,7 +490,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         }
         recordSession = null
         try {
-            VoiceCaptureService.stop(getApplication())
+            captureUseCases.stopVoiceCaptureService(application)
         } catch (e: Exception) {
             FlowLog.w("FlowNoteViewModel", "swallowed exception", e)
         }
@@ -498,17 +506,16 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
         _pendingRelayImport.value = null
         _previewImageUri.value = ""
         _captureHiddenIds.value = emptySet()
-        _sessions.value = emptyList()
-        _activeId.value = ""
+        sessionRepository.reset()
         _continueDevice.value = ""
         _relayStatus.value = ""
         notesOffset = 0
         notesIndex = 0
         _pendingScroll.value = 0
         refreshReviewWidget()
-        viewModelScope.launch {
-            SettingsStore.putString("flownote_active_id", "")
-            SettingsStore.putString("flownote_capture_hidden", "")
+        scope.launch {
+            settingsUseCases.putSetting("flownote_active_id", "")
+            settingsUseCases.putSetting("flownote_capture_hidden", "")
         }
         _dataRev.value = _dataRev.value + 1
     }
@@ -552,7 +559,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                 } else if (uri != null && context != null) {
                     channel = RelayChannel.FILE
                     withContext(Dispatchers.IO) {
-                        DeviceService.readUriTextLimited(context, uri.toString(), 2 * 1024 * 1024)
+                        mediaUseCases.readUriTextLimited(context, uri.toString(), 2 * 1024 * 1024)
                     }
                 } else null
             }
@@ -593,10 +600,10 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
     suspend fun queueIncomingRelay(raw: String?, channel: String = RelayChannel.LOCAL, peerName: String = ""): Boolean {
         if (raw.isNullOrBlank()) return false
         val text = raw.trim()
-        if (RelayCrypto.isEnvelope(text)) {
+        if (relayUseCases.isEnvelope(text)) {
             // 试错次数已用尽的密文载荷不再进入弹窗（重复入队无法重置计数）
-            val sealedFingerprint = withContext(Dispatchers.Default) { RelayCrypto.fingerprint(text) }
-            if (RelayService.failedAttempts(sealedFingerprint) >= RelayPairing.MAX_ATTEMPTS) {
+            val sealedFingerprint = withContext(Dispatchers.Default) { relayUseCases.fingerprint(text) }
+            if (relayUseCases.failedAttempts(sealedFingerprint) >= relayUseCases.maxPairingAttempts) {
                 updateRelayStatus(t(R.string.relaypairing_too_many_attempts))
                 return false
             }
@@ -614,26 +621,26 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
             updateRelayStatus(t(R.string.relaychannel_relay_data_was_incomplete_or_malformed))
             return false
         }
-        val pkg = withContext(Dispatchers.Default) { RelayService.fromJson(text) } ?: run {
+        val pkg = withContext(Dispatchers.Default) { relayUseCases.fromJson(text) } ?: run {
             updateRelayStatus(t(R.string.app_relay_package_data_is_corrupted_and))
             return false
         }
-        if (System.currentTimeMillis() - pkg.createdAt > RELAY_PACKAGE_MAX_AGE_MS) {
+        if (System.currentTimeMillis() - pkg.createdAt > relayUseCases.packageMaxAgeMs) {
             updateRelayStatus(t(R.string.relaypairing_package_expired))
             return false
         }
-        if (!RelayService.hasAuth(pkg)) {
+        if (!relayUseCases.hasAuth(pkg)) {
             updateRelayStatus(t(R.string.relaypairing_package_not_signed))
             return false
         }
         // 防重放：同一个 packageId 只允许导入一次
-        if (RelayService.isImported(pkg.packageId)) {
+        if (relayUseCases.isImported(pkg.packageId)) {
             updateRelayStatus(t(R.string.main_failed_to_import_relay_package))
             return false
         }
         // 试错次数已用尽的载荷不再进入弹窗（重复入队无法重置计数）
-        val fingerprint = withContext(Dispatchers.Default) { RelayCrypto.fingerprint(text) }
-        if (RelayService.failedAttempts(fingerprint) >= RelayPairing.MAX_ATTEMPTS) {
+        val fingerprint = withContext(Dispatchers.Default) { relayUseCases.fingerprint(text) }
+        if (relayUseCases.failedAttempts(fingerprint) >= relayUseCases.maxPairingAttempts) {
             updateRelayStatus(t(R.string.relaypairing_too_many_attempts))
             return false
         }
@@ -653,36 +660,36 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
      */
     suspend fun confirmPendingRelayImport(code: String): RelayConfirmResult {
         val pending = _pendingRelayImport.value ?: return RelayConfirmResult.Rejected
-        val fingerprint = withContext(Dispatchers.Default) { RelayCrypto.fingerprint(pending.raw) }
-        if (RelayService.failedAttempts(fingerprint) >= RelayPairing.MAX_ATTEMPTS) {
+        val fingerprint = withContext(Dispatchers.Default) { relayUseCases.fingerprint(pending.raw) }
+        if (relayUseCases.failedAttempts(fingerprint) >= relayUseCases.maxPairingAttempts) {
             _pendingRelayImport.value = null
             updateRelayStatus(t(R.string.relaypairing_too_many_attempts))
             return RelayConfirmResult.Rejected
         }
         // 密文信封必须先用配对码解封；解不开就是配对码错误，绝不按明文处理
         val plaintext = if (pending.encrypted) {
-            withContext(Dispatchers.Default) { RelayCrypto.open(code, pending.raw) }
+            withContext(Dispatchers.Default) { relayUseCases.openEnvelope(code, pending.raw) }
         } else {
             pending.raw
         }
         if (plaintext == null) return recordWrongCode(fingerprint)
-        val pkg = withContext(Dispatchers.Default) { RelayService.fromJson(plaintext) }
+        val pkg = withContext(Dispatchers.Default) { relayUseCases.fromJson(plaintext) }
         if (pkg == null) {
             _pendingRelayImport.value = null
             updateRelayStatus(t(R.string.app_relay_package_data_is_corrupted_and))
             return RelayConfirmResult.Rejected
         }
-        if (System.currentTimeMillis() - pkg.createdAt > RELAY_PACKAGE_MAX_AGE_MS) {
+        if (System.currentTimeMillis() - pkg.createdAt > relayUseCases.packageMaxAgeMs) {
             _pendingRelayImport.value = null
             updateRelayStatus(t(R.string.relaypairing_package_expired))
             return RelayConfirmResult.Rejected
         }
-        if (!RelayService.hasAuth(pkg)) {
+        if (!relayUseCases.hasAuth(pkg)) {
             _pendingRelayImport.value = null
             updateRelayStatus(t(R.string.relaypairing_package_not_signed))
             return RelayConfirmResult.Rejected
         }
-        val verified = withContext(Dispatchers.Default) { RelayService.verifyAuth(pkg, code) }
+        val verified = withContext(Dispatchers.Default) { relayUseCases.verifyAuth(pkg, code) }
         if (!verified) {
             if (pending.encrypted) {
                 // 能解封说明配对码正确，签名仍不匹配说明包被篡改：直接拒绝，不计入试错次数
@@ -693,7 +700,7 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
             return recordWrongCode(fingerprint)
         }
         // 防重放：同一个 packageId 只允许导入一次
-        if (RelayService.isImported(pkg.packageId)) {
+        if (relayUseCases.isImported(pkg.packageId)) {
             _pendingRelayImport.value = null
             updateRelayStatus(t(R.string.main_failed_to_import_relay_package))
             return RelayConfirmResult.Rejected
@@ -709,13 +716,13 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
 
     /** 记录一次配对码错误（按载荷指纹持久化），返回剩余次数或作废该包。 */
     private suspend fun recordWrongCode(fingerprint: String): RelayConfirmResult {
-        val used = RelayService.recordFailedAttempt(fingerprint)
-        if (used >= RelayPairing.MAX_ATTEMPTS) {
+        val used = relayUseCases.recordFailedAttempt(fingerprint)
+        if (used >= relayUseCases.maxPairingAttempts) {
             _pendingRelayImport.value = null
             updateRelayStatus(t(R.string.relaypairing_too_many_attempts))
             return RelayConfirmResult.Rejected
         }
-        return RelayConfirmResult.WrongCode(RelayPairing.MAX_ATTEMPTS - used)
+        return RelayConfirmResult.WrongCode(relayUseCases.maxPairingAttempts - used)
     }
 
     /**
@@ -724,21 +731,21 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
     private suspend fun applyRelayPackage(pkg: RelayPackage, channel: String, peerName: String): Boolean {
         return relayMutex.withLock {
             val localName = localDeviceName()
-            val restored = withContext(Dispatchers.Default) { RelayService.restoreSessions(pkg) }
+            val restored = withContext(Dispatchers.Default) { relayUseCases.restoreSessions(pkg) }
             if (restored != null && restored.isNotEmpty()) {
-                val baseSessions = _sessions.value
+                val baseSessions = sessionRepository.currentSessions
                 val merged = withContext(Dispatchers.Default) {
-                    RelayService.mergeSessions(baseSessions, restored, localName)
+                    relayUseCases.mergeSessions(baseSessions, restored, localName)
                 }
                 // 「已导入」标记与笔记落库在同一个事务里提交：崩溃也不会留下「笔记已存、标记没写」的窗口。
-                if (!SessionStore.save(merged, pkg.packageId)) {
+                if (!relayUseCases.saveMergedSessions(merged, pkg.packageId)) {
                     // 落盘失败必须返回 false：返回 true 会被记为「已导入」，同一包再也无法重试。
                     updateRelayStatus(t(R.string.app_receive_failed_failed_to_save_locally))
                     return@withLock false
                 }
                 updateSessions(merged)
-                val synced = ConfirmedNoteStore.syncFromSessions(merged)
-                if (RelayService.hasSession(merged, pkg.sessionId)) updateActiveId(pkg.sessionId)
+                val synced = relayUseCases.syncConfirmedFromSessions(merged)
+                if (relayUseCases.hasSession(merged, pkg.sessionId)) updateActiveId(pkg.sessionId)
                 if (pkg.scrollOffset > 0) applyPendingScroll(pkg.scrollOffset.toInt())
                 updateContinueDevice(t(R.string.app_continued_on_0, localName))
                 updateRelayStatus(
@@ -749,9 +756,9 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                 // 只有实际恢复了笔记内容才写入最近接力记录；没有实质性接收到内容不记录
                 val receivedCount = restored.sumOf { it.notes.size }
                 if (receivedCount > 0) {
-                    RelayService.appendLog(
+                    relayUseCases.appendLog(
                         RelayLogItem(
-                            RelayService.formatTime(System.currentTimeMillis()),
+                            relayUseCases.formatTime(System.currentTimeMillis()),
                             peerName.ifEmpty { t(R.string.app_other_device) }, localDeviceName(),
                             RelayLogMode.RECEIVE, pkg.noteCount, pkg.byteSize, RelayLogResult.RESTORED, channel
                         )
@@ -760,12 +767,26 @@ class FlowNoteViewModel(application: Application) : AndroidViewModel(application
                 return@withLock true
             }
             // 仅会话索引（NFC 超限裁剪 / 分享裁剪等）：切换会话并如实提示，不写入最近记录
-            if (RelayService.hasSession(_sessions.value, pkg.sessionId)) updateActiveId(pkg.sessionId)
+            if (relayUseCases.hasSession(sessionRepository.currentSessions, pkg.sessionId)) updateActiveId(pkg.sessionId)
             updateContinueDevice(t(R.string.app_continued_on_0, localName))
             updateRelayStatus(t(R.string.app_only_session_index_restored_the_package))
             // 这条路径不写会话数据，没有可绑定的事务，单独记录已导入即可
-            RelayService.markImported(pkg.packageId)
+            relayUseCases.markImported(pkg.packageId)
             true
         }
     }
+
+
+    // ── 语音采集会话句柄 / 启停标记的显式读写入口（供 CaptureViewModel 转接，避免外部直接改写字段） ──
+    val voiceSessionValue: SpeechSession? get() = voiceSession
+    fun setVoiceSession(session: SpeechSession?) { voiceSession = session }
+    val recordSessionValue: VoiceRecordingSession? get() = recordSession
+    fun setRecordSession(session: VoiceRecordingSession?) { recordSession = session }
+    val voiceTargetSessionIdValue: String get() = voiceTargetSessionId
+    fun setVoiceTargetSessionId(id: String) { voiceTargetSessionId = id }
+    val voiceStartingValue: Boolean get() = voiceStarting
+    fun setVoiceStarting(value: Boolean) { voiceStarting = value }
+    val voiceStoppingValue: Boolean get() = voiceStopping
+    fun setVoiceStopping(value: Boolean) { voiceStopping = value }
+
 }

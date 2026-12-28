@@ -205,4 +205,15 @@ object RoomTestSupport {
 
     fun deletedCard(id: String, contentHash: String = "hash-$id"): DeletedCardEntity =
         DeletedCardEntity(id = id, contentHash = contentHash)
+
+    /**
+     * 为需要 (sessionId, noteId) 外键的从表（confirmed_notes / materials / review_cards）准备父行：
+     * 先插入会话，再插入属于该会话的笔记。外键 NOT NULL 的列（confirmed_notes.sessionId 等）缺父行会直接报错。
+     */
+    suspend fun seedSessionWithNotes(db: FlowNoteDatabase, sessionId: String, vararg noteIds: String) {
+        db.sessionDao().upsertSessions(listOf(session(sessionId)))
+        if (noteIds.isNotEmpty()) {
+            db.sessionDao().upsertNotes(noteIds.map { note(sessionId, it) })
+        }
+    }
 }

@@ -97,7 +97,8 @@ object AICapabilityService {
         return try {
             val image = InputImage.fromBitmap(bitmap, 0)
             val result = client.process(image).awaitTask()
-            val text = result.text ?: ""
+            // ML Kit 的 Text.text 为 @NonNull，无需再兜底空串
+            val text = result.text
             OcrResult(true, text, t(R.string.aicapability_recognition_succeeded))
         } catch (e: Throwable) {
             // 单张图片识别失败属于瞬时/输入问题，不永久禁用端侧 OCR，交由本次云端兜底
@@ -257,7 +258,8 @@ class TtsReader {
         }
         if (result == null) {
             try {
-                tts?.shutdown()
+                // 走到这里 tts 已在 try 中成功创建（构造失败会提前 return），编译器已判定为非空
+                tts.shutdown()
             } catch (ignored: Exception) {
                 FlowLog.w("AICapabilityService", "swallowed exception", ignored)
             }

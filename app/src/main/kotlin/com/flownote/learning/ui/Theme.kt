@@ -1,5 +1,7 @@
 package com.flownote.learning.ui
 
+import com.flownote.learning.vm.AppViewModel
+
 import android.app.WallpaperManager
 import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -31,7 +33,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.flownote.learning.model.ColorSchemeService
+import com.flownote.learning.di.AppContainer
 
 data class FlowColors(
     val primary: Color,
@@ -123,7 +125,7 @@ fun flowColors(): FlowColors = LocalFlowColors.current
 
 @Composable
 fun isDarkFlow(): Boolean {
-    val vm: FlowNoteViewModel = viewModel()
+    val vm: AppViewModel = viewModel(factory = AppContainer.viewModelFactory)
     val mode by vm.themeMode.collectAsStateWithLifecycle()
     return when (mode) {
         "dark" -> true
@@ -141,7 +143,7 @@ fun FlowNoteTheme(content: @Composable () -> Unit) {
     val dark = isDarkFlow()
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
-    val vm: FlowNoteViewModel = viewModel()
+    val vm: AppViewModel = viewModel(factory = AppContainer.viewModelFactory)
     val colorMode by vm.colorMode.collectAsStateWithLifecycle()
     val seedColor by vm.seedColor.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -155,7 +157,7 @@ fun FlowNoteTheme(content: @Composable () -> Unit) {
         val observer = LifecycleEventObserver { _, event ->
             // 壁纸变化后系统动态色资源会更新；回到前台时先比对动态配色输入指纹，
             // 只有指纹真的变化（或读不到指纹）才让配色缓存失效并重新读取。
-            if (event == Lifecycle.Event.ON_RESUME && latestColorMode != ColorSchemeService.MODE_CUSTOM) {
+            if (event == Lifecycle.Event.ON_RESUME && latestColorMode != AppContainer.settingsUseCases.MODE_CUSTOM) {
                 // getWallpaperColors 是同步 binder 调用，放到 IO 线程，避免每次回到前台阻塞主线程；
                 // 指纹比较与状态写入仍在主线程，行为与原来一致。
                 scope.launch {
@@ -173,7 +175,7 @@ fun FlowNoteTheme(content: @Composable () -> Unit) {
     }
     val scheme = remember(dark, colorMode, seedColor, configuration, dynamicColorRevision) {
         val raw = when {
-            colorMode == ColorSchemeService.MODE_CUSTOM -> generateMaterialScheme(seedColor, dark)
+            colorMode == AppContainer.settingsUseCases.MODE_CUSTOM -> generateMaterialScheme(seedColor, dark)
             dark -> dynamicDarkColorScheme(context)
             else -> dynamicLightColorScheme(context)
         }

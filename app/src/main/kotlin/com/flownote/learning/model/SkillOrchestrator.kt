@@ -38,7 +38,8 @@ object SkillOrchestrator {
             }
             return failed(reason, true)
         }
-        val progress = { stage: String -> options?.onProgress?.invoke(stage) }
+        // 显式声明为 (String) -> Unit：否则可选链推断出 Unit? 返回值，调用处会报「Unused return value of 'invoke'」
+        val progress: (String) -> Unit = { stage -> options?.onProgress?.invoke(stage) }
         val tools = EdgeSkillRegistry.tools()
         var systemWithSkills = false
         val messages = ArrayList<LLMMessage>()

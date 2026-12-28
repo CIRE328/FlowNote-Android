@@ -1,5 +1,8 @@
 package com.flownote.learning.ui
 
+import com.flownote.learning.di.AppContainer
+import com.flownote.learning.vm.AppViewModel
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -202,7 +205,7 @@ class FlowHaptics internal constructor(
 @Composable
 fun rememberFlowHaptics(): FlowHaptics {
     val feedback = LocalHapticFeedback.current
-    val vm: FlowNoteViewModel = viewModel()
+    val vm: AppViewModel = viewModel(factory = AppContainer.viewModelFactory)
     // 在调用时读取触感开关：切换开关不会引起各页面重组，下一次点击立即使用最新值。
     return remember(feedback) { FlowHaptics(feedback) { vm.hapticEnabled.value } }
 }

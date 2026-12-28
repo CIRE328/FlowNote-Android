@@ -57,7 +57,8 @@ object I18nService {
         appContext = app
         val prefs = app.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val saved = prefs.getString(KEY_LANGUAGE, null)
-        val systemLang = app.resources.configuration.locales?.takeIf { !it.isEmpty }
+        // Configuration.locales 为 @NonNull LocaleList；空列表时回落到空串
+        val systemLang = app.resources.configuration.locales.takeIf { !it.isEmpty }
             ?.get(0)?.language.orEmpty()
         val initial = if (!saved.isNullOrEmpty()) normalizeLanguage(saved) else languageOf(systemLang)
         languageState.value = initial

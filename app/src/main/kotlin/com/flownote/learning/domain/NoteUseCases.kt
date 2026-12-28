@@ -1,17 +1,29 @@
 package com.flownote.learning.domain
 
 import com.flownote.learning.model.AIService
+import com.flownote.learning.model.CloudLLMService
 import com.flownote.learning.model.ConfirmedNoteStore
 import com.flownote.learning.model.ConfirmedRecord
+import com.flownote.learning.model.DoubtApplyResult
+import com.flownote.learning.model.DoubtDiscoveryService
+import com.flownote.learning.model.DoubtItem
+import com.flownote.learning.model.DoubtResult
 import com.flownote.learning.model.FlowLog
 import com.flownote.learning.model.MaterialBackup
 import com.flownote.learning.model.MaterialStore
+import com.flownote.learning.model.LLMConfig
+import com.flownote.learning.model.LLMConfigService
+import com.flownote.learning.model.LLM_FEATURE_AUDIO_TRANSCRIBE
+import com.flownote.learning.model.LLM_FEATURE_NOTE_OPTIMIZE
+import com.flownote.learning.model.LLMResult
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.NoteSource
 import com.flownote.learning.model.ProfileSnapshotStore
 import com.flownote.learning.model.ReviewScheduler
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VerifyState
+import com.flownote.learning.model.WebSearchOutcome
+import com.flownote.learning.model.WebSearchService
 import com.flownote.learning.model.findNote
 import com.flownote.learning.model.replaceNote
 import com.flownote.learning.model.updateNote
@@ -202,5 +214,54 @@ class NoteUseCases(private val editor: SessionEditor) {
         } catch (e: Exception) {
             FlowLog.w(tag, "回滚资料库失败", e)
         }
+    }
+
+    // ===== 阶段 1 新增：界面层不再直接接触 Store / Service（薄封装，语义与原调用逐字一致） =====
+
+    /** 已入库笔记 id 集合（确认库全量记录的 noteId）。 */
+    suspend fun confirmedNoteIds(): Set<String> = ConfirmedNoteStore.all().map { it.noteId }.toSet()
+
+    /** 取消一次进行中的云端大模型请求（离开页面时收尾）。 */
+    fun cancelLlmRequest(key: String) = CloudLLMService.cancel(key)
+
+    /** 读取当前云端大模型配置。 */
+    suspend fun loadLlmConfig(): LLMConfig = LLMConfigService.load()
+
+    /** 「笔记优化」功能开关是否打开。 */
+    fun isNoteOptimizeEnabled(config: LLMConfig): Boolean =
+        LLMConfigService.isFeatureEnabled(config, LLM_FEATURE_NOTE_OPTIMIZE)
+
+    /** 「音频转写」功能开关是否打开。 */
+    fun isAudioTranscribeEnabled(config: LLMConfig): Boolean =
+        LLMConfigService.isFeatureEnabled(config, LLM_FEATURE_AUDIO_TRANSCRIBE)
+
+    /** 云端大模型配置是否完整可用。 */
+    fun isLlmReady(config: LLMConfig): Boolean = LLMConfigService.ready(config)
+
+    /** 联网检索（是否真正发请求由检索开关决定）。 */
+    suspend fun searchWeb(query: String): WebSearchOutcome = WebSearchService.search(query)
+
+    /** 把检索结果拼成提示词上下文。 */
+    fun toWebContext(outcome: WebSearchOutcome): String = WebSearchService.toContext(outcome)
+
+    /** 用云端大模型优化一条笔记正文。 */
+    suspend fun optimizeNote(noteText: String, webContext: String, config: LLMConfig, cancelKey: String): LLMResult =
+        CloudLLMService.optimizeNote(noteText, webContext, config, cancelKey)
+
+    /** 用云端大模型转写录音文件。 */
+    suspend fun transcribeAudio(filePath: String, config: LLMConfig): LLMResult =
+        CloudLLMService.transcribeAudio(filePath, config)
+
+    /** 疑点发现（云端优先，不可用时本地降级）。 */
+    suspend fun discoverDoubts(note: NoteItem, sessions: List<StudySession>, config: LLMConfig, cancelKey: String): DoubtResult =
+        DoubtDiscoveryService.discover(note, sessions, config, cancelKey)
+
+    /** 采纳 / 忽略一条疑点，返回应当生效的会话列表。 */
+    suspend fun applyDoubt(item: DoubtItem, adopt: Boolean, sessions: List<StudySession>): DoubtApplyResult =
+        DoubtDiscoveryService.apply(item, adopt, sessions)
+
+    /** 刷新学习者画像快照。 */
+    suspend fun refreshProfileSnapshot(sessions: List<StudySession>) {
+        ProfileSnapshotStore.refresh(sessions)
     }
 }

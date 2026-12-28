@@ -44,11 +44,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.flownote.learning.R
-import com.flownote.learning.model.ColorSchemeService
+import com.flownote.learning.di.AppContainer
 import com.flownote.learning.model.t
 
 /** 自定义取色的预设色板（定义在数据层，首个同时作为默认种子色）。 */
-val MATERIAL_PRESET_COLORS: List<Int> = ColorSchemeService.PRESET_COLORS
+val MATERIAL_PRESET_COLORS: List<Int> get() = AppContainer.settingsUseCases.PRESET_COLORS
 
 @Composable
 fun ColorPickerDialog(

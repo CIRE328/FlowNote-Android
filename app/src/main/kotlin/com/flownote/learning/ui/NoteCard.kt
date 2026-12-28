@@ -51,7 +51,6 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -94,11 +93,11 @@ fun NoteCard(
     onOptimize: () -> Unit,
     onDoubt: () -> Unit,
     onDelete: () -> Unit,
+    previewUri: String = "",
     modifier: Modifier = Modifier
 ) {
     val c = flowColors()
     val haptics = rememberFlowHaptics()
-    val vm: FlowNoteViewModel = viewModel()
     val sharedScope = LocalSharedTransitionScope.current
     val motion = MaterialTheme.motionScheme
     var showHistory by remember(note.id) { mutableStateOf(false) }
@@ -113,9 +112,8 @@ fun NoteCard(
     // 标签/修改历史每次调用都会 split 出新集合；只在源字符串变化时重算，避免每次重组重复分配。
     val tagList = remember(note.id, note.tags) { note.tagList() }
     val historyLines = remember(note.id, note.editHistory) { note.historyLines() }
-    // 用 derivedStateOf 收敛失效范围：只有被预览的那张卡片会随 previewImageUri 变化重组。
-    val previewUri by vm.previewImageUri.collectAsStateWithLifecycle()
-    val previewOpen by remember(note.mediaUri, vm) {
+    // 用 derivedStateOf 收敛失效范围：只有被预览的那张卡片会随 previewUri 变化重组。
+    val previewOpen by remember(note.mediaUri, previewUri) {
         derivedStateOf { note.mediaUri.isNotEmpty() && previewUri == note.mediaUri }
     }
     Card(

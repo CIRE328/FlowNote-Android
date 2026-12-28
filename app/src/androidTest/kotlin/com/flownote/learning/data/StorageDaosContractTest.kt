@@ -15,7 +15,10 @@ import org.junit.runner.RunWith
  * 其余四个 DAO（confirmed / material / goal / review card）真实 Room 契约测试。
  *
  * 重点：排序口径、REPLACE 覆盖语义、自增主键（material_categories.rowId）、
- * plans 表没有外键（删除目标不会级联删除计划）。
+ * 外键级联（plans.goalId → goals(id) ON DELETE CASCADE：删除目标会级联删除其计划）。
+ *
+ * 注意：confirmed_notes / plans 的父键列非空且有外键约束，插入前必须先由
+ * [RoomTestSupport.seedSessionWithNotes] 或 goal 行准备好父记录。
  */
 @RunWith(AndroidJUnit4::class)
 class StorageDaosContractTest {
@@ -37,6 +40,7 @@ class StorageDaosContractTest {
     @Test
     fun confirmedAll_ordersBySortOrderThenNoteId() {
         runBlocking {
+            RoomTestSupport.seedSessionWithNotes(db, "s1", "n-a", "n-b", "n-c")
             val dao = db.confirmedDao()
             dao.upsertAll(
                 listOf(
@@ -54,6 +58,7 @@ class StorageDaosContractTest {
     @Test
     fun confirmedById_andReplaceOverwritesColumns() {
         runBlocking {
+            RoomTestSupport.seedSessionWithNotes(db, "s1", "n1")
             val dao = db.confirmedDao()
             dao.upsertAll(
                 listOf(
@@ -84,6 +89,7 @@ class StorageDaosContractTest {
     @Test
     fun confirmedDeleteByIds_andClear() {
         runBlocking {
+            RoomTestSupport.seedSessionWithNotes(db, "s1", "n1", "n2", "n3")
             val dao = db.confirmedDao()
             dao.upsertAll(
                 listOf(
@@ -198,9 +204,9 @@ class StorageDaosContractTest {
             )
             dao.upsertPlans(
                 listOf(
-                    RoomTestSupport.plan("p-b", sortOrder = 1),
-                    RoomTestSupport.plan("p-a", sortOrder = 1),
-                    RoomTestSupport.plan("p-c", sortOrder = 0)
+                    RoomTestSupport.plan("p-b", goalId = "g-b", sortOrder = 1),
+                    RoomTestSupport.plan("p-a", goalId = "g-a", sortOrder = 1),
+                    RoomTestSupport.plan("p-c", goalId = "g-c", sortOrder = 0)
                 )
             )
 
@@ -224,7 +230,7 @@ class StorageDaosContractTest {
     }
 
     @Test
-    fun deleteGoals_doesNotCascadeToPlans() {
+    fun deleteGoals_cascadesToPlans() {
         runBlocking {
             val dao = db.goalDao()
             dao.upsertGoals(listOf(RoomTestSupport.goal("g1")))
@@ -233,10 +239,9 @@ class StorageDaosContractTest {
             dao.deleteGoals(listOf("g1"))
 
             assertTrue(dao.allGoals().isEmpty())
-            assertEquals(
-                "plans 只有 goalId 索引、没有外键：删除目标不会级联删除计划",
-                listOf("p1"),
-                dao.allPlans().map { it.id }
+            assertTrue(
+                "plans.goalId 外键 ON DELETE CASCADE：删除目标会级联删除其计划",
+                dao.allPlans().isEmpty()
             )
 
             dao.clearPlans()
@@ -248,6 +253,7 @@ class StorageDaosContractTest {
     fun deletePlans_removesOnlyGivenIds() {
         runBlocking {
             val dao = db.goalDao()
+            dao.upsertGoals(listOf(RoomTestSupport.goal("g1")))
             dao.upsertPlans(
                 listOf(
                     RoomTestSupport.plan("p1"),

@@ -183,12 +183,18 @@ dependencies {
 
     testImplementation(libs.junit)
     debugImplementation(libs.compose.ui.tooling)
+    // Compose UI 测试需要 debug 清单里的测试 Activity（createComposeRule 宿主）
+    debugImplementation(libs.compose.ui.test.manifest)
 
     // 仪器测试：真实 Room DAO 契约、事务回滚、接力验签契约（app/src/androidTest）。
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test.junit4)
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.androidx.test.runner)
+    // 较新的 Espresso：旧版 3.5.0 在 Android 17 上会调已被移除的 InputManager.getInstance 导致 onIdle 崩溃
+    androidTestImplementation(libs.androidx.test.espresso.core)
     // Room 迁移测试（MigrationTestHelper，1 → 2）
     androidTestImplementation(libs.androidx.room.testing)
 }

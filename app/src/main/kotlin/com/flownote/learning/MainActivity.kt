@@ -1,5 +1,6 @@
 package com.flownote.learning
 
+import com.flownote.learning.di.AppContainer
 import com.flownote.learning.model.FlowLog
 import android.content.Context
 import android.content.Intent
@@ -16,14 +17,14 @@ import com.flownote.learning.model.KEY_THEME_MODE
 import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.ThemeModeService
 import com.flownote.learning.ui.FlowNoteTheme
-import com.flownote.learning.ui.FlowNoteViewModel
-import com.flownote.learning.ui.MainScreen
+import com.flownote.learning.vm.AppViewModel
+import com.flownote.learning.ui.main.MainScreen
 import com.flownote.learning.widget.ReviewWidgetProvider
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
-    private val vm: FlowNoteViewModel by viewModels()
+    private val vm: AppViewModel by viewModels { AppContainer.viewModelFactory }
     private var lastNightMode: Int = -1
     private var lastLocales: String = ""
 

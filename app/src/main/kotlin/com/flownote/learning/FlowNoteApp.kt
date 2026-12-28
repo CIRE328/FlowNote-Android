@@ -4,6 +4,7 @@ import com.flownote.learning.model.FlowLog
 import android.app.Application
 import android.content.Context
 import com.flownote.learning.data.Storage
+import com.flownote.learning.di.AppContainer
 import com.flownote.learning.model.I18nService
 import com.flownote.learning.model.SecretStore
 import com.flownote.learning.model.SettingsStore
@@ -15,6 +16,8 @@ class FlowNoteApp : Application() {
     override fun onCreate() {
         super.onCreate()
         appContext = applicationContext
+        // 供 AppContainer.appState（全局界面状态）与 ViewModel 工厂使用。
+        AppContainer.init(this)
         // 语言最先恢复：后续初始化（含后台迁移/桌面小组件）取文案时立即使用正确语言。
         I18nService.init(this)
         SettingsStore.init(this)

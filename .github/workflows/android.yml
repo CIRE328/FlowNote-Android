@@ -28,6 +28,11 @@ jobs:
       - name: Verify DB migration SQL (sqlite)
         run: python3 tools/verify_migration.py
 
+      # 分层守卫：ui/ 不得直接调 Store/Service、不得出现 viewModelScope、Content 不得引用 ViewModel。
+      # 尚未迁移完成的文件在脚本 PENDING 里告警不阻断；新出现的违规直接失败。
+      - name: Verify UI layer boundaries
+        run: python3 tools/check_ui_layer.py
+
       # gradle/gradle-daemon-jvm.properties 要求 toolchainVersion=25。
       # 这里直接装 JDK 25，避免 Gradle 在 runner 上走 foojay 自动下载。
       - name: Set up JDK 25
@@ -52,6 +57,10 @@ jobs:
 
       - name: Assemble debug APK
         run: ./gradlew --no-daemon :app:assembleDebug --console=plain
+
+      # 仪器测试（Room 契约 / 迁移 / Compose UI 测试）在无模拟器环境不执行，这里只保证其编译通过。
+      - name: Compile instrumented tests
+        run: ./gradlew --no-daemon :app:assembleDebugAndroidTest --console=plain
 
       - name: Assemble release APK (R8 + proguard-rules)
         run: ./gradlew --no-daemon :app:assembleRelease --console=plain

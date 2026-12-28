@@ -46,7 +46,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,7 +60,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.flownote.learning.R
@@ -146,20 +144,21 @@ internal fun androidx.compose.foundation.layout.RowScope.CaptureStat(label: Stri
 }
 
 /**
- * 语音识别状态面板：只在该组件作用域内读取 voiceText/voicePaused，
- * 实时转写的中间结果高频更新时只重组这块小面板，不再整页重组采集页。
+ * 语音识别状态面板：只在该组件作用域内读取实时转写中间结果，
+ * 中间结果高频更新时只重组这块小面板，不再整页重组采集页。
+ *
+ * 无状态：语音状态由采集屏传入，不直接引用 ViewModel。
  */
 @Composable
-internal fun VoiceCapturePanel(onTogglePause: () -> Unit) {
+internal fun VoiceCapturePanel(
+    voiceActive: Boolean,
+    voicePaused: Boolean,
+    vmVoiceText: String,
+    onTogglePause: () -> Unit
+) {
     val c = flowColors()
     val motion = MaterialTheme.motionScheme
-    val vm: FlowNoteViewModel = viewModel()
-    val vmVoiceActive by vm.voiceActive.collectAsStateWithLifecycle()
-    val vmVoiceMode by vm.voiceMode.collectAsStateWithLifecycle()
-    val voicePaused by vm.voicePaused.collectAsStateWithLifecycle()
-    val vmVoiceText by vm.voiceText.collectAsStateWithLifecycle()
     val voiceScroll = rememberScrollState()
-    val voiceActive = vmVoiceActive && vmVoiceMode == "realtime"
     LaunchedEffect(vmVoiceText, voiceActive) {
         if (voiceActive) {
             delay(30.milliseconds)
@@ -239,16 +238,16 @@ internal fun formatRecordDuration(ms: Long): String {
     else "%02d:%02d".format(java.util.Locale.US, minutes, seconds)
 }
 
+/** 纯录音状态面板：无状态，录音进度与暂停态由采集屏传入。 */
 @Composable
-internal fun RecordingCapturePanel(onTogglePause: () -> Unit) {
+internal fun RecordingCapturePanel(
+    recording: Boolean,
+    voicePaused: Boolean,
+    recordElapsedMs: Long,
+    onTogglePause: () -> Unit
+) {
     val c = flowColors()
     val motion = MaterialTheme.motionScheme
-    val vm: FlowNoteViewModel = viewModel()
-    val vmVoiceActive by vm.voiceActive.collectAsStateWithLifecycle()
-    val vmVoiceMode by vm.voiceMode.collectAsStateWithLifecycle()
-    val voicePaused by vm.voicePaused.collectAsStateWithLifecycle()
-    val recordElapsedMs by vm.recordElapsedMs.collectAsStateWithLifecycle()
-    val recording = vmVoiceActive && vmVoiceMode == "record"
     AnimatedVisibility(
         visible = recording,
         enter = expandVertically(animationSpec = motion.fastSpatialSpec()) +

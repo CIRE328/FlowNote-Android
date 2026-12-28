@@ -74,7 +74,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.flownote.learning.R
-import com.flownote.learning.model.DeviceService
+import com.flownote.learning.di.AppContainer
 import com.flownote.learning.model.t
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -405,7 +405,7 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                         val bmp = withContext(Dispatchers.Default) { exportBitmap() }
                         if (bmp != null) {
                             try {
-                                withContext(Dispatchers.IO) { DeviceService.saveHandwritingPng(context, bmp) }
+                                withContext(Dispatchers.IO) { AppContainer.mediaUseCases.saveHandwritingPng(context, bmp) }
                             } finally {
                                 // 保存成功、失败或协程被取消都要回收导出位图，避免异常路径泄漏。
                                 bmp.recycle()

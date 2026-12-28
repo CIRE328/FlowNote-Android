@@ -1,7 +1,6 @@
 package com.flownote.learning.ui
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -9,24 +8,17 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ExpandMore
@@ -34,7 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,26 +34,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.flownote.learning.R
-import com.flownote.learning.model.ColorSchemeService
-import com.flownote.learning.model.DataResetService
-import com.flownote.learning.model.HapticService
-import com.flownote.learning.model.I18nService
-import com.flownote.learning.model.LANG_EN
-import com.flownote.learning.model.LANG_ZH
-import com.flownote.learning.model.ThemeModeService
-import com.flownote.learning.model.normalizeLanguage
 import com.flownote.learning.model.t
-import kotlinx.coroutines.launch
 
 private const val APP_VERSION = "1.8.0"
 
@@ -104,332 +81,6 @@ fun TipsPanel() {
                 t(R.string.apppanels_no_network_requests_are_made_when_the),
             style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
         )
-    }
-}
-
-@Composable
-fun SettingsPanel() {
-    val c = flowColors()
-    val context = LocalContext.current
-    val toast = rememberToast()
-    val haptics = rememberFlowHaptics()
-    val motion = MaterialTheme.motionScheme
-    val vm: FlowNoteViewModel = viewModel()
-    val lang by vm.language.collectAsStateWithLifecycle()
-    val sessions by vm.sessions.collectAsStateWithLifecycle()
-    val themeMode by vm.themeMode.collectAsStateWithLifecycle()
-    val colorMode by vm.colorMode.collectAsStateWithLifecycle()
-    val seedColor by vm.seedColor.collectAsStateWithLifecycle()
-    val hapticEnabled by vm.hapticEnabled.collectAsStateWithLifecycle()
-
-    var confirmClearAll by remember { mutableStateOf(false) }
-    var confirmClearLearning by remember { mutableStateOf(false) }
-    var showColorPicker by remember { mutableStateOf(false) }
-
-    val totalNotes = sessions.sumOf { it.notes.size }
-    val correctedCount = sessions.sumOf { s -> s.notes.count { it.hasHistory() } }
-    val doubtCount = sessions.sumOf { it.doubtCount() }
-
-    fun chooseTheme(mode: String) {
-        val normalized = ThemeModeService.parse(mode)
-        val prev = vm.themeMode.value
-        vm.updateThemeMode(normalized)
-        vm.viewModelScope.launch {
-            val saved = ThemeModeService.save(normalized)
-            if (!saved) {
-                vm.updateThemeMode(prev)
-                toast(t(R.string.apppanels_failed_to_save_settings_please_try))
-            } else {
-                vm.refreshReviewWidget()
-            }
-        }
-    }
-
-    fun chooseLanguage(value: String) {
-        val next = normalizeLanguage(value)
-        if (next == vm.language.value) return
-        I18nService.apply(next)
-        vm.updateLanguage(next)
-        vm.refreshReviewWidget()
-    }
-
-    fun chooseHaptic(enabled: Boolean) {
-        val prev = vm.hapticEnabled.value
-        if (prev == enabled) return
-        vm.updateHapticEnabled(enabled)
-        // 打开时立刻给一次触感确认；关闭时调用会被 FlowHaptics 总开关拦截。
-        if (enabled) haptics.toggle()
-        vm.viewModelScope.launch {
-            val saved = HapticService.save(enabled)
-            if (!saved) {
-                vm.updateHapticEnabled(prev)
-                toast(t(R.string.apppanels_failed_to_save_settings_please_try))
-            }
-        }
-    }
-
-    fun chooseColorMode(mode: String) {
-        vm.viewModelScope.launch {
-            val saved = vm.updateColorMode(mode)
-            if (!saved) {
-                toast(t(R.string.apppanels_failed_to_save_color_settings_please))
-                return@launch
-            }
-        }
-    }
-
-    fun chooseSeed(color: Int) {
-        vm.viewModelScope.launch {
-            val saved = vm.updateSeedColor(color)
-            if (!saved) {
-                toast(t(R.string.apppanels_failed_to_save_color_settings_please))
-                return@launch
-            }
-        }
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
-    ) {
-        Text(t(R.string.apppanels_settings), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
-
-        LlmSettingsPanel()
-
-        FlowDivider(Modifier.padding(vertical = 16.dp))
-
-        // 外观
-        Text(t(R.string.apppanels_appearance), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 4.dp))
-        Text(t(R.string.apppanels_follows_the_system_by_default_you_can), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 12.dp))
-        FlowSegmented(
-            options = listOf(
-                t(R.string.apppanels_system) to ThemeModeService.SYSTEM,
-                t(R.string.apppanels_light) to ThemeModeService.LIGHT,
-                t(R.string.apppanels_dark) to ThemeModeService.DARK
-            ),
-            selected = themeMode,
-            onSelect = { chooseTheme(it) }
-        )
-
-        // Material You 取色方式：默认莫奈取色，可选自定义颜色
-        Spacer(Modifier.height(16.dp))
-        Text(t(R.string.apppanels_color_source), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary, modifier = Modifier.padding(bottom = 8.dp))
-        FlowSegmented(
-            options = listOf(
-                t(R.string.apppanels_monet_colors) to ColorSchemeService.MODE_MONET,
-                t(R.string.apppanels_custom_color) to ColorSchemeService.MODE_CUSTOM
-            ),
-            selected = colorMode,
-            onSelect = { chooseColorMode(it) }
-        )
-        Text(
-            if (colorMode == ColorSchemeService.MODE_CUSTOM) t(R.string.apppanels_pick_a_primary_color_from_presets_or)
-            else t(R.string.apppanels_follow_wallpaper_dynamic_colors_by),
-            style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp)
-        )
-        AnimatedVisibility(
-            visible = colorMode == ColorSchemeService.MODE_CUSTOM,
-            enter = expandVertically(animationSpec = motion.defaultSpatialSpec()) +
-                fadeIn(animationSpec = motion.fastEffectsSpec()),
-            exit = shrinkVertically(animationSpec = motion.defaultSpatialSpec()) +
-                fadeOut(animationSpec = motion.fastEffectsSpec())
-        ) {
-            Column {
-                Spacer(Modifier.height(10.dp))
-                Text(t(R.string.apppanels_presets), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.fillMaxWidth())
-                FlowRow(modifier = Modifier.fillMaxWidth().padding(top = 4.dp).selectableGroup()) {
-                    for (preset in MATERIAL_PRESET_COLORS) {
-                        val selected = (preset and 0xFFFFFF) == (seedColor and 0xFFFFFF)
-                        val hex = ColorUtils.hexString(preset)
-                        val interaction = remember { MutableInteractionSource() }
-                        val borderWidth by animateDpAsState(
-                            targetValue = if (selected) 3.dp else 1.dp,
-                            animationSpec = motion.fastEffectsSpec(),
-                            label = "presetBorder"
-                        )
-                        // 48dp 触控目标 + 32dp 色块，符合 M3 最小可点击目标要求，并提供单选/色值语义
-                        Box(
-                            modifier = Modifier
-                                .size(48.dp)
-                                .pressScale(interaction, pressedScale = 0.88f)
-                                .clip(CircleShape)
-                                .selectable(
-                                    selected = selected,
-                                    interactionSource = interaction,
-                                    indication = LocalIndication.current,
-                                    role = Role.RadioButton
-                                ) { haptics.tick(); chooseSeed(preset) }
-                                .semantics { contentDescription = hex },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(32.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(preset))
-                                    .border(
-                                        borderWidth,
-                                        if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outlineVariant,
-                                        CircleShape
-                                    )
-                            )
-                        }
-                    }
-                }
-                Spacer(Modifier.height(4.dp))
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .background(Color(seedColor))
-                            .border(1.dp, c.divider, CircleShape)
-                    )
-                    Column(modifier = Modifier.padding(start = 10.dp).weight(1f)) {
-                        Text(t(R.string.apppanels_current_color), style = MaterialTheme.typography.labelSmall, color = c.textHint)
-                        Text(ColorUtils.hexString(seedColor), style = MaterialTheme.typography.bodyMedium, color = c.text)
-                    }
-                    FlowButton(
-                        t(R.string.apppanels_pick_a_color), { showColorPicker = true }, height = 34.dp,
-                        bg = c.primaryLight, fg = c.onPrimaryLight, fontSize = 12
-                    )
-                }
-            }
-        }
-
-        FlowDivider(Modifier.padding(vertical = 16.dp))
-
-        // 触感反馈：上层统一控制 FlowHaptics 是否执行震动
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(t(R.string.apppanels_haptic_feedback), style = MaterialTheme.typography.bodyMedium, color = c.text)
-                Text(
-                    t(R.string.apppanels_provide_subtle_vibration_for_button),
-                    style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 2.dp)
-                )
-            }
-            FlowSwitch(hapticEnabled, { chooseHaptic(it) })
-        }
-
-        FlowDivider(Modifier.padding(vertical = 16.dp))
-
-        // 语言
-        Text(t(R.string.apppanels_language), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 4.dp))
-        Text(t(R.string.apppanels_choose_the_display_language), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 12.dp))
-        FlowSegmented(
-            options = listOf(t(R.string.material_chinese) to LANG_ZH, t(R.string.apppanels_english) to LANG_EN),
-            selected = lang,
-            onSelect = { chooseLanguage(it) }
-        )
-
-        FlowDivider(Modifier.padding(vertical = 16.dp))
-
-        // 使用统计
-        Text(t(R.string.apppanels_usage_stats), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 8.dp))
-        Row(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-            SettingStat(t(R.string.apppanels_sessions), sessions.size, Modifier.weight(1f))
-            SettingStat(t(R.string.apppanels_notes), totalNotes, Modifier.weight(1f))
-            SettingStat(t(R.string.data_corrected), correctedCount, Modifier.weight(1f))
-            SettingStat(t(R.string.apppanels_doubts), doubtCount, Modifier.weight(1f))
-        }
-
-        FlowDivider(Modifier.padding(vertical = 16.dp))
-
-        // 数据管理
-        Text(t(R.string.apppanels_data_management), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 4.dp))
-        Text(
-            t(R.string.apppanels_both_clearing_options_only_affect_this),
-            style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 12.dp)
-        )
-        FlowButton(
-            t(R.string.apppanels_clear_all_information), { confirmClearAll = true }, modifier = Modifier.fillMaxWidth(), height = 42.dp,
-            bg = c.danger, fg = c.onDanger, fontSize = 12
-        )
-        Text(
-            t(R.string.apppanels_clears_all_local_data_notes_confirmed) +
-                t(R.string.apppanels_material_library_goals_plans_cloud),
-            style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 12.dp)
-        )
-        FlowButton(
-            t(R.string.apppanels_delete_notes_relay_review_progress), { confirmClearLearning = true }, modifier = Modifier.fillMaxWidth(), height = 42.dp,
-            bg = c.card, fg = c.danger, borderColor = c.danger, fontSize = 12
-        )
-        Text(
-            t(R.string.apppanels_only_learning_process_data_is_deleted),
-            style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
-        )
-    }
-
-    if (confirmClearAll) {
-        FlowDialog(
-            title = t(R.string.apppanels_clear_all_information),
-            message = t(R.string.apppanels_this_will_clear_all_local_data_all) +
-                t(R.string.apppanels_learner_profile_snapshots_material) +
-                t(R.string.apppanels_the_app_will_restart_automatically),
-            confirmText = t(R.string.apppanels_confirm_clear),
-            onConfirm = {
-                confirmClearAll = false
-                vm.viewModelScope.launch {
-                    val ok = DataResetService.clearAllInformation(context)
-                    if (ok) {
-                        vm.updateThemeMode(ThemeModeService.SYSTEM)
-                        vm.resetRuntimeState()
-                        vm.restartApp(context)
-                    } else {
-                        toast(t(R.string.apppanels_clear_failed_please_retry_later))
-                    }
-                }
-            },
-            onDismiss = { confirmClearAll = false },
-            dismissText = t(R.string.apppanels_cancel),
-            danger = true
-        )
-    }
-
-    if (confirmClearLearning) {
-        FlowDialog(
-            title = t(R.string.apppanels_delete_notes_relay_review_progress),
-            message = t(R.string.apppanels_this_will_delete_all_local_notes) +
-                t(R.string.apppanels_the_material_library_goals_plans_profile),
-            confirmText = t(R.string.apppanels_confirm_delete),
-            onConfirm = {
-                confirmClearLearning = false
-                vm.viewModelScope.launch {
-                    val ok = DataResetService.clearLearningData(context)
-                    if (ok) {
-                        vm.resetRuntimeState()
-                        toast(t(R.string.apppanels_notes_relay_and_review_progress_deleted))
-                    } else {
-                        toast(t(R.string.apppanels_delete_failed_please_retry_later))
-                    }
-                }
-            },
-            onDismiss = { confirmClearLearning = false },
-            dismissText = t(R.string.apppanels_cancel),
-            danger = true
-        )
-    }
-
-    if (showColorPicker) {
-        ColorPickerDialog(
-            initialColor = seedColor,
-            onConfirm = { color ->
-                showColorPicker = false
-                chooseSeed(color)
-            },
-            onDismiss = { showColorPicker = false }
-        )
-    }
-}
-
-@Composable
-private fun SettingStat(label: String, value: Int, modifier: Modifier) {
-    val c = flowColors()
-    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        AnimatedNumber(value = value, style = MaterialTheme.typography.titleLarge, color = c.primary)
-        Text(label, style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(top = 2.dp))
     }
 }
 
