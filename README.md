@@ -4,7 +4,7 @@
 
 - **包名与版本**：`com.flownote.learning`，版本 `1.8.0`（versionCode `1008000`）
 - **系统要求**：Android 12（API 31）及以上；`compileSdk` / `targetSdk` 均为 37（Android 17）
-- **语言与架构**：全 Kotlin，单 Activity + Jetpack Compose，业务与数据层位于 `app/src/main/kotlin/com/flownote/learning/model`，界面层位于 `ui`
+- **语言与架构**：全 Kotlin，单 Activity + Jetpack Compose，四层结构 `ui`（Screen / Content / UiState / Action）→ `vm`（AppViewModel + 10 个屏级 ViewModel）→ `domain`（UseCase + SessionRepository）→ `data`（Room / DataStore），端侧与云端能力位于 `model`；分层约定见 `docs/ui-conventions.md`
 - **本地优先、端云协同**：端侧识别、统计、复习、画像与接力均可离线完成；云端大模型与联网检索为可选能力，由用户自行配置兼容 OpenAI 协议的服务，应用不内置任何密钥或代理
 - **空白起步**：首次启动不含演示/测试数据，所有内容来自用户采集或导入；测试夹具仅存在于 `app/src/test`
 
@@ -34,7 +34,7 @@ gradlew.bat :app:testDebugUnitTest
 ```
 
 - Debug APK 输出：`app/build/outputs/apk/debug/` 下按 ABI 拆分的两个包（`arm64-v8a` 与 `x86_64`，文件名形如 `app-<abi>-debug.apk`，以实际构建产物为准）；真机安装 arm64-v8a、模拟器安装 x86_64，不再产出单一的 `app-debug.apk`；也可直接用 Android Studio 打开本目录并运行 `app`。
-- `gradle/wrapper/gradle-wrapper.properties` 使用腾讯云镜像下载 Gradle 9.9.0，可自行改回 `https://services.gradle.org/distributions/gradle-9.9.0-bin.zip`。
+- `gradle/wrapper/gradle-wrapper.properties` 使用 `https://services.gradle.org/distributions/gradle-9.9.4-bin.zip`（Gradle 9.9.4）。
 - `settings.gradle.kts` 中依赖仓库优先使用阿里云镜像（google / public / gradle-plugin），并保留官方仓库兜底。
 - 首次启动为空白数据：请先在「采集」页新建会话；没有任何会话时，点击任意采集入口都会提示「请先新建一个会话」。
 - 不配置云端也可使用全部端侧能力；如需云端能力：右上角菜单「设置 → 在线大模型」，填写服务地址、API Key 与模型名并开启（服务地址必须以 `https://` 开头）。
@@ -193,7 +193,7 @@ gradlew.bat :app:testDebugUnitTest
 
 ### 2.7 跨设备接力
 
-面向**任意安装了 FlowNote 的 Android 设备**（不区分手机、平板或电脑）。所有通道统一走 `FlowNoteViewModel.applyIncomingRelayJson()`：后台解析 → 字段完整性校验 → 固定 7 天有效期（`createdAt <= 0` 或已过期均拒绝）→ FNV-1a 校验和 → 串行互斥合并 → 落盘校验 → 同步确认库 → 切换会话与阅读位置 → 写入带通道标识的接力日志。
+面向**任意安装了 FlowNote 的 Android 设备**（不区分手机、平板或电脑）。所有通道统一走 `AppState.applyIncomingRelayJson()`（`vm/AppState.kt`）：后台解析 → 字段完整性校验 → 固定 7 天有效期（`createdAt <= 0` 或已过期均拒绝）→ FNV-1a 校验和 → 串行互斥合并 → 落盘校验 → 同步确认库 → 切换会话与阅读位置 → 写入带通道标识的接力日志。
 
 - **接力包**：
   - 打包当前选中会话（会话信息、笔记正文、来源、置信度、校验状态、纠错留痕、阅读位置等）与设备信息；包含版本号、时间、笔记数、存疑数、UTF-8 字节数、FNV-1a 校验和。
@@ -220,7 +220,7 @@ gradlew.bat :app:testDebugUnitTest
 
 右上角菜单「设置」打开设置面板，包含：
 
-- **在线大模型**（`LlmSettingsPanel`）：
+- **在线大模型**（`LlmSettingsScreen`，`ui/llmsettings/`）：
   - 总开关「启用云端大模型」（关闭后不发出任何云端请求）；「详细功能设置」可展开 7 个功能子开关，默认全开并自动保存，总开关关闭时提示「总开关未开启」并禁用子开关，支持「恢复全开」：
     1. `captureTranslate` 采集后自动翻译
     2. `audioTranscribe` 音频云端转写
@@ -342,14 +342,14 @@ gradlew.bat :app:testDebugUnitTest
 
 | 分类 | 选型 |
 |---|---|
-| 构建 | Android Gradle Plugin 9.5.3、Gradle 9.9.0、Kotlin 2.5.0（含 Serialization 插件）、KSP `2.3.16`、JVM 25（`sourceCompatibility` / `targetCompatibility` / `jvmTarget` 三项统一为 25，Gradle 守护进程 toolchain 亦为 25）、`compileSdk` / `targetSdk` 37、`minSdk` 31；release 包开启 R8 代码压缩与资源压缩（规则见 `app/proguard-rules.pro`）；debug 包不混淆且写 logcat、release 包不写 logcat（`FlowLog` 依 `BuildConfig.DEBUG`）；按 ABI 拆分（`arm64-v8a` / `x86_64`，不产出 universal APK），并排除 PDFBox 传递引入的 `org/bouncycastle/pqc/**` 资源 |
+| 构建 | Android Gradle Plugin 9.5.3、Gradle 9.9.4、Kotlin 2.5.0（含 Serialization 插件）、KSP `2.3.16`、JVM 25（`sourceCompatibility` / `targetCompatibility` / `jvmTarget` 三项统一为 25，Gradle 守护进程 toolchain 亦为 25）、`compileSdk` / `targetSdk` 37、`minSdk` 31；release 包开启 R8 代码压缩与资源压缩（规则见 `app/proguard-rules.pro`）；debug 包不混淆且写 logcat、release 包不写 logcat（`FlowLog` 依 `BuildConfig.DEBUG`）；按 ABI 拆分（`arm64-v8a` / `x86_64`，不产出 universal APK），并排除 PDFBox 传递引入的 `org/bouncycastle/pqc/**` 资源 |
 | UI | Jetpack Compose BOM `2026.08.00`、Material 3 `1.5.0`（Expressive API）、`com.google.android.material:material:1.14.0`（含 Material Color Utilities）、`material-icons-extended`、`activity-compose:1.11.0`、`core-ktx:1.17.0`、`lifecycle-runtime-*` / `lifecycle-viewmodel-compose:2.9.4`、`appcompat:1.8.0`、`kotlinx-coroutines-android:1.10.2` |
 | 端侧 AI / 解析 | ML Kit `text-recognition-chinese:16.0.1`、PDFBox-Android `2.0.27.0` |
 | 数据与安全 | Room `2.8.5`（业务数据按行持久化）、Preferences DataStore `1.3.0`（设置与轻量状态）、kotlinx.serialization-json `1.9.0`（JSON 树 API）、Tink `1.24.0` + Android Keystore（AEAD 凭据加密）、进程内语言快照 + 配置上下文资源（应用内原地切换语言，不重建 Activity） |
 | Android 系统 API | Camera Intent + `FileProvider`、Photo Picker、SAF、`SpeechRecognizer`、`TextToSpeech`、`MediaPlayer`、`AudioRecord`、`MediaMetadataRetriever` / `MediaExtractor`、`PdfRenderer`、`NotificationManager`、`AlarmManager`、`AppWidgetManager`、`CalendarContract`、`WifiP2pManager`、`NsdManager`、`ServerSocket` / `Socket`、`BluetoothAdapter` / RFCOMM、`NfcAdapter` + `HostApduService`、Android Keystore |
 | 云端与检索 | `HttpURLConnection` + `kotlinx.serialization` JSON；OpenAI 兼容 `/chat/completions`（含 `tools` / `response_format`）与 `/audio/transcriptions`；必应 RSS + 自定义 GET 端点 |
 | 可视化 | Canvas 自绘饼图与手写画板（无第三方图表库） |
-| 测试与 CI | JUnit `4.13.2`（单元测试，内存存储后端注入）+ androidTest 仪器测试（真实 Room DAO 契约、事务回滚、接力验签契约；`androidx.test` 1.7.0 / `ext:junit` 1.3.0）、GitHub Actions（JDK 25、lint + 单测 + debug / release 构建、归档 release APK 与 `mapping.txt` 及单测 / lint 报告，见 `.github/workflows/android.yml`） |
+| 测试与 CI | JUnit `4.13.2`（73 个本地单元测试，内存存储后端注入）+ androidTest 仪器测试（真实 Room DAO 契约、1→2→3→4 迁移、事务回滚、端侧 OCR / PDFBox 冒烟、接力验签契约、10 屏 Compose UI 测试；`androidx.test` 1.7.0 / `ext:junit` 1.3.0 / Espresso 3.7.0 / `compose ui-test-junit4`）、GitHub Actions（JDK 25、迁移校验 + UI 分层守卫 + lint + 单测 + debug / androidTest 编译 / release 构建、归档 release APK 与 `mapping.txt` 及单测 / lint 报告，见 `.github/workflows/android.yml`） |
 
 ---
 
@@ -390,10 +390,19 @@ FlowNote-Android/
 │       │   │   │   ├── Entities.kt / Daos.kt   9 张 Room 表实体与 DAO（含排序、级联删除、事务）
 │       │   │   │   ├── FlowNoteDatabase.kt     Room 数据库单例 + 存储后端抽象（测试注入内存实现）
 │       │   │   ├── domain/
-│       │   │   │   ├── SessionEditor.kt        会话状态读写口（由 ViewModel 实现，解耦用例层与 UI）
-│       │   │   │   ├── NoteUseCases.kt         确认入库 / 修正 / 撤销入库 / 删除的多存储编排与回滚
-│       │   │   │   └── SessionUseCases.kt      新建 / 改名 / 删除会话（级联清理确认库与资料库）
-│       │   │   ├── di/AppContainer.kt  手动依赖容器：为 ViewModel 创建用例实例
+│       │   │   │   ├── SessionEditor.kt        会话状态读写口（由 SessionRepository 实现，解耦用例层与界面）
+│       │   │   │   ├── SessionRepository.kt    进程内单例会话仓库：持有 sessions / activeId 并负责持久化
+│       │   │   │   ├── NoteUseCases.kt         确认入库 / 修正 / 撤销入库 / 删除 / 疑点采纳 / 转写写回的编排与回滚
+│       │   │   │   ├── SessionUseCases.kt      新建 / 改名 / 删除会话（级联清理确认库与资料库）
+│       │   │   │   ├── CaptureUseCases.kt      语音 / 录音会话、OCR、文档与媒体导入、云转写、翻译
+│       │   │   │   ├── MaterialUseCases.kt     资料增删改、分类、镜像与媒体引用判定
+│       │   │   │   ├── MediaUseCases.kt        沙箱文件拷贝 / 删除、文件名与后缀、URI 文本读取
+│       │   │   │   ├── ReviewUseCases.kt       对账、判分、调度与提醒
+│       │   │   │   ├── ProfileUseCases.kt      画像快照、VARK 校准、问答与反馈
+│       │   │   │   ├── GoalUseCases.kt         目标 / 计划 CRUD、AI 生成计划与日历写入
+│       │   │   │   ├── RelayUseCases.kt        接力打包 / 验签、配对码、查询与合并
+│       │   │   │   └── SettingsUseCases.kt     模型配置、密钥、主题 / 配色 / 触感 / 语言、清库
+│       │   │   ├── di/AppContainer.kt  手动依赖容器：进程内单例（sessionRepository / appState / 各 UseCase）+ ViewModelProvider.Factory
 │       │   │   ├── model/
 │       │   │   │   ├── DataModels.kt                 数据模型（来源/置信度/校验态/场景/修正历史/占位标记/时间格式化）
 │       │   │   │   ├── SettingsStore.kt / SessionStore.kt  本地键值（Preferences DataStore）与会话笔记持久化（Room，含接力包线格式编解码）
@@ -423,35 +432,46 @@ FlowNote-Android/
 │       │   │   │   ├── GoalPlanService.kt            目标计划（云端 + 本地排期算法 + 每日计划拆分）
 │       │   │   │   └── DataResetService.kt           两档数据清除与回滚
 │       │   │   ├── ui/
-│       │   │   │   ├── FlowNoteViewModel.kt / Theme.kt / ColorSchemeFactory.kt / ColorPicker.kt
-│       │   │   │   │                                 应用级状态（ViewModel + StateFlow）、Material 3 Expressive 主题、种子色配色生成、取色弹窗
-│       │   │   │   ├── Components.kt / NoteCard.kt / NoteAudioProgress.kt / MainScreen.kt / PieChart.kt
-│       │   │   │   │                                 通用组件、笔记卡片、音频进度条、主界面导航、Canvas 饼图
-│       │   │   │   ├── CaptureScreen.kt / CapturePanels.kt / HandwritingBoard.kt / PhotoCropPanel.kt  采集页、采集面板组件、手写画板、拍照裁剪
-│       │   │   │   ├── NotesScreen.kt / DoubtPanel.kt  笔记页与疑点面板
-│       │   │   │   ├── LibraryScreen.kt / MaterialPanel.kt / GoalPanel.kt  资料与目标页
-│       │   │   │   ├── ReviewScreen.kt                 复习页
-│       │   │   │   ├── ProfileScreen.kt                画像页与规划问答
-│       │   │   │   ├── RelayScreen.kt                  跨设备接力页
-│       │   │   │   └── AppPanels.kt / LlmSettingsPanel.kt  设置/快速上手/功能说明/关于、大模型与联网检索设置
+│       │   │   │   ├── capture/  goal/  llmsettings/  main/  material/  notes/
+│       │   │   │   │   profile/  relay/  review/  settings/
+│       │   │   │   │                          每屏四件套：XxxScreen（有状态，只发 Action、只读 UiState）+
+│       │   │   │   │                          XxxContent（无状态，零 ViewModel 引用）+ XxxUiState（@Immutable）+ XxxAction；每屏 1 个 @Preview
+│       │   │   │   ├── Theme.kt / ColorSchemeFactory.kt / ColorPicker.kt    Material 3 Expressive 主题、种子色配色生成、取色弹窗
+│       │   │   │   ├── Components.kt / NoteCard.kt / NoteAudioProgress.kt / PieChart.kt   通用组件、笔记卡片、音频进度条、Canvas 饼图
+│       │   │   │   ├── CapturePanels.kt / HandwritingBoard.kt / PhotoCropPanel.kt   采集面板组件（语音 / 录音状态面板）、手写画板、拍照裁剪
+│       │   │   │   ├── DoubtPanel.kt / LibraryScreen.kt / AppPanels.kt   疑点面板、资料与目标分段页、设置 / 快速上手 / 功能说明 / 关于
+│       │   │   │   └── （纯 UI 文件不含 Store / Service 调用，也不出现 viewModelScope）
+│       │   │   ├── vm/
+│       │   │   │   ├── AppState.kt             应用级共享状态（原 FlowNoteViewModel 全局部分），进程内单例
+│       │   │   │   ├── AppViewModel.kt         全局只读入口 + Activity 生命周期钩子
+│       │   │   │   └── GoalViewModel.kt / LlmSettingsViewModel.kt / ProfileViewModel.kt / ReviewViewModel.kt /
+│       │   │   │       SettingsViewModel.kt / MainViewModel.kt / MaterialViewModel.kt / NotesViewModel.kt /
+│       │   │   │       RelayViewModel.kt / CaptureViewModel.kt   10 个屏级 ViewModel（UiState / 一次性事件 / onAction）
 │       │   │   └── widget/ReviewWidgetProvider.kt     2×2 复习提醒桌面小组件
 │       │   └── res/                      drawable / layout / values / values-en / values-night / xml（启动图标、小组件、中英字符串资源、NFC AID、FileProvider 路径、备份排除规则）
 │       ├── test/kotlin/com/flownote/learning/
-│       │   ├── TestData.kt              4 会话 / 14 条记录夹具 + 超限会话夹具（仅测试使用）
-│       │   ├── TestSettingsBackends.kt  内存 / 不可用 Settings 后端（仅测试使用）
-│       │   ├── TestStorageBackends.kt   内存 Room DAO 后端：排序、级联删除、事务回滚（仅测试使用）
-│       │   └── TestSuiteTest.kt         31 个 JUnit 单元测试
+│       │   ├── TestData.kt                4 会话 / 14 条记录夹具 + 超限会话夹具（仅测试使用）
+│       │   ├── TestSettingsBackends.kt    内存 / 不可用 Settings 后端（仅测试使用）
+│       │   ├── TestStorageBackends.kt     内存 Room DAO 后端：排序、级联删除、事务回滚（仅测试使用）
+│       │   ├── DomainTestSupport.kt       用例层单测共用的内存后门与会话夹具
+│       │   ├── TestSuiteTest.kt           31 个 JUnit 单元测试（模型 / 序列化 / 复习 / 画像 / 规则 / 国际化）
+│       │   ├── DomainSessionRepositoryTest.kt      8 个（SessionRepository / SessionEditor）
+│       │   ├── DomainUseCasesMemoryTest.kt         11 个（NoteUseCases / SessionUseCases 等）
+│       │   ├── DomainSettingsRelayMediaTest.kt     21 个（Settings / Relay / Media 用例）
+│       │   └── ui/notes/NotesPureFunctionsTest.kt  2 个（笔记展示顺序 / 对照阅读筛选）
 │       └── androidTest/kotlin/com/flownote/learning/
-│           ├── data/RoomTestSupport.kt                 真实 Room 内存库 + 实体构造工厂（androidTest 共用）
-│           ├── data/Migration1To2Test.kt               Room 1 → 2 迁移契约（读取 app/schemas 导出的 1.json / 2.json）
+│           ├── data/RoomTestSupport.kt                 真实 Room 内存库 + 实体构造工厂 + 父行 seed 辅助（androidTest 共用）
+│           ├── data/Migration1To2Test.kt / Migration2To3Test.kt / Migration3To4Test.kt   Room 迁移契约（读取 app/schemas 导出 JSON）
 │           ├── data/SessionDaoContractTest.kt          sessions + notes DAO 契约（排序、外键级联、@Upsert 冲突语义）
 │           ├── data/StorageDaosContractTest.kt         confirmed / material / goal / review card DAO 契约
 │           ├── data/RoomTransactionContractTest.kt     withTransaction 提交与回滚契约
 │           ├── model/RelayPairingContractTest.kt       配对码格式、PBKDF2+HMAC 签名 / 验签、有效期契约
-│           └── model/RelayServiceAuthContractTest.kt  接力包签名校验、篡改失效与线格式往返契约
-├── build.gradle.kts / settings.gradle.kts / gradle.properties
-└── gradle/wrapper/                      Gradle Wrapper
-```
+│           ├── model/RelayServiceAuthContractTest.kt  接力包签名校验、篡改失效与线格式往返契约
+│           ├── model/MlKitOcrSmokeTest.kt / PdfBoxSmokeTest.kt   端侧 OCR 与 PDF 解析冒烟
+│           └── ui/{capture,goal,llmsettings,main,material,notes,profile,relay,review,settings}/
+│               └── XxxContentTest.kt                  10 屏 Compose UI 测试（createComposeRule，假 UiState 喂 Content）
+├── docs/ui-conventions.md / ui-refactor-plan.md   分层约定与重构规划 / 进度
+└── tools/verify_migration.py / check_ui_layer.py  迁移 SQL 校验、UI 分层守卫（CI 执行）
 
 ---
 
@@ -465,7 +485,7 @@ gradlew.bat :app:testDebugUnitTest
 ./gradlew :app:testDebugUnitTest
 ```
 
-当前共 **31 个本地单元测试**，实测全部通过（`tests="31" skipped="0" failures="0" errors="0"`）。测试全部基于内存后端与纯函数，不写入用户数据、不访问网络；CI（`.github/workflows/android.yml`）在每次 push / PR 上执行 lint、单测、debug 构建与 release 构建（R8），并归档 release APK、`mapping.txt`、单测报告与 lint 报告：
+当前共 **73 个本地单元测试**，实测全部通过（`tests="73" skipped="0" failures="0" errors="0"`），分布在 `TestSuiteTest`（31）、`DomainSessionRepositoryTest`（8）、`DomainUseCasesMemoryTest`（11）、`DomainSettingsRelayMediaTest`（21）、`ui/notes/NotesPureFunctionsTest`（2）。测试基于内存后端与纯函数，不写入用户数据、不访问网络；CI（`.github/workflows/android.yml`）在每次 push / PR 上执行迁移 SQL 校验、UI 分层守卫、lint、单测、debug 构建、androidTest 编译与 release 构建（R8），并归档 release APK、`mapping.txt`、单测报告与 lint 报告：
 
 | 覆盖范围 | 用例内容 |
 |---|---|
@@ -475,9 +495,10 @@ gradlew.bat :app:testDebugUnitTest
 | 画像 | 维度权重、笔记镜像不重复计数与旧镜像同步更新、VARK 校准真正改写主导偏向并可恢复、目标计划孤儿保护、单个计划删除不影响目标与其他计划 |
 | 云端与规则 | 端侧技能参数校验与统计、中英文 Prompt 与画像紧凑上下文、英文笔记规则（出题/分词/疑点降级）、规则切词对 emoji/韩文/全角字符不会死循环 |
 | 存储与国际化 | 存储失败如实返回与回滚路径（内存 / 不可用 Settings 后端注入）、SessionStore 编解码与脏数据兜底、中英 `strings.xml` 键集合一致 / 代码引用键齐全 / 占位符一致与动态取词、触感反馈开关默认开启/持久化/失败回滚、每日计划生成 7 天与序列化往返 |
-| 用例层 | 笔记用例（确认入库 / 已入库改正文 / 撤销入库 / 删除 / 录音无转写拒绝 / 重复确认幂等）、会话用例（新建 / 改名 / 删除级联清理确认库与资料库） |
+| 用例层 | 笔记用例（确认入库 / 已入库改正文 / 撤销入库 / 删除 / 录音无转写拒绝 / 重复确认幂等）、会话用例（新建 / 改名 / 删除级联清理确认库与资料库）、`SessionRepository` 委托 `SessionEditor` |
+| UI 纯函数 | 笔记展示顺序（倒序）与原文-译文对照阅读筛选（`notesOrdered` / `notesBilingual`） |
 
-**仪器测试（`app/src/androidTest`）**：共 7 个文件、66 个 `@Test`（按源码统计），针对真实 Room 生成的 SQL 与接力签名逻辑，需要连接设备或模拟器运行：
+**仪器测试（`app/src/androidTest`）**：共 20 个测试文件、84 个 `@Test`（按源码统计；模拟器实测 84/84 通过），覆盖真实 Room SQL、数据库迁移、端侧 OCR / PDF 解析冒烟、接力签名与 10 屏 Compose UI 渲染，需要连接设备或模拟器运行：
 
 ```bash
 # Windows
@@ -489,14 +510,16 @@ gradlew.bat :app:connectedDebugAndroidTest
 
 | 覆盖范围 | 用例内容 |
 |---|---|
-| Room 迁移 | 1 → 2 迁移（读取 `app/schemas` 导出的 `1.json` / `2.json`）：既有会话与笔记不丢行、`index_notes_sessionId_sortOrder` 建成、通过 Room schema 校验 |
+| Room 迁移 | 1 → 2、2 → 3、3 → 4 迁移（读取 `app/schemas` 导出的 `1.json` ~ `4.json`）：既有会话与笔记不丢行、`index_notes_sessionId_sortOrder` 建成、补列与回填正确、通过 Room schema 校验 |
 | 会话与笔记 DAO | `(sortOrder, 主键)` 排序语义、外键 `ON DELETE CASCADE`、`@Upsert` 与 `INSERT OR REPLACE` 冲突语义（含「更新会话不得级联删除未变化笔记」）、外键拒绝孤儿行、复合主键按行删除 |
-| 其余 DAO | confirmed / material / goal / review card 的排序口径、REPLACE 覆盖语义、自增主键、`plans` 表无外键（删除目标不级联删除计划） |
+| 其余 DAO | confirmed / material / goal / review card 的排序口径、REPLACE 覆盖语义、自增主键、外键约束与级联（删除目标级联删除计划；`confirmed_notes` / `plans` 插入前先准备父行） |
 | 事务 | `withTransaction` 成功提交、块内异常整体回滚、外键失败连带回滚、返回值透传 |
 | 接力配对码 | 格式校验、PBKDF2 + HMAC 签名 / 验签、有效期语义 |
 | 接力包验签 | 未签名包拒绝、正确配对码通过 / 错误配对码失败、`authPayload` 覆盖字段被篡改后签名失效、签名随 JSON 线格式往返 |
+| 端侧能力冒烟 | ML Kit 中文 OCR 与 PDFBox 文本提取在真实设备上的最小冒烟 |
+| Compose UI 渲染 | 10 屏 `XxxContentTest` 共 14 个用例：假 UiState 喂无状态 `Content`，断言空态 / 关键区块与点击回调（Notes 确认入库、Relay 重新生成配对码、Capture 拍照识别、Material / Profile 渲染等） |
 
-CI 不执行仪器测试（未引入模拟器 Action），仅在本地或真机验证。
+CI 不执行仪器测试（未引入模拟器 Action），只通过 `:app:assembleDebugAndroidTest` 保证仪器测试可编译；运行需在本地或真机 / 模拟器执行 `connectedDebugAndroidTest`。Compose UI 测试使用 `androidx.compose.ui:ui-test-junit4`（含 `ui-test-manifest`），Espresso 固定 3.7.0（旧版 3.5.0 在 Android 17 上 `onIdle` 会因 `InputManager.getInstance` 被移除而崩溃）。
 
 ---
 
