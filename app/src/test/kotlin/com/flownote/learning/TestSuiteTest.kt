@@ -77,7 +77,8 @@ private object TestStringResources {
         if (File(dir, "src/main/res/values/strings.xml").exists()) dir else File(dir, "app")
     }
 
-    val zh: Map<String, String> by lazy { parse(File(moduleDir, "src/main/res/values/strings.xml")) }
+    // 默认 values/ 已迁为英文回退，简体中文位于 values-zh-rCN/。
+    val zh: Map<String, String> by lazy { parse(File(moduleDir, "src/main/res/values-zh-rCN/strings.xml")) }
     val en: Map<String, String> by lazy { parse(File(moduleDir, "src/main/res/values-en/strings.xml")) }
 
     /** 代码里通过 R.string.xxx 引用的全部键。 */
@@ -98,8 +99,9 @@ private object TestStringResources {
 
     fun provide(resId: Int, args: Array<out String>): String {
         val key = idToKey[resId] ?: error("未知的字符串资源 id=$resId")
-        val table = if (currentLanguage() == LANG_EN) en else zh
-        val raw = table[key] ?: error("缺少字符串：$key")
+        // 简体中文读 zh，其余语言按 D1 回退英文。
+        val table = if (currentLanguage() == LANG_ZH) zh else en
+        val raw = table[key] ?: en[key] ?: error("缺少字符串：$key")
         return if (args.isEmpty()) raw else raw.format(Locale.US, *args)
     }
 

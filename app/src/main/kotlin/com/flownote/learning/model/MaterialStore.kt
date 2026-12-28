@@ -107,8 +107,14 @@ data class MaterialItem(
  * [com.flownote.learning.ui.MaterialPanel] 的 categoryDisplay 映射为本地化文案。
  */
 object MaterialBuiltinCategory {
-    const val UNCATEGORIZED = "未分类"
-    const val OTHER = "其他资料"
+    // 新数据只落稳定 key（与界面语言无关）；历史数据里的中文名保留兼容映射，展示层按当前语言翻译。
+    const val UNCATEGORIZED = "__uncategorized__"
+    const val OTHER = "__other__"
+    const val LEGACY_UNCATEGORIZED = "未分类"
+    const val LEGACY_OTHER = "其他资料"
+
+    fun isUncategorized(name: String): Boolean = name == UNCATEGORIZED || name == LEGACY_UNCATEGORIZED
+    fun isOther(name: String): Boolean = name == OTHER || name == LEGACY_OTHER
 }
 
 data class MaterialCategory(

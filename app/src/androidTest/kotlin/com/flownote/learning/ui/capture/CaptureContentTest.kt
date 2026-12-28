@@ -5,10 +5,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.flownote.learning.R
+import com.flownote.learning.model.LanguageOption
 import com.flownote.learning.model.t
 import com.flownote.learning.ui.FlowHaptics
 import org.junit.Assert.assertTrue
@@ -102,5 +105,53 @@ class CaptureContentTest {
         rule.onNodeWithText(t(R.string.capture_photo_recognition)).performClick()
         rule.waitForIdle()
         assertTrue(cameraRequested)
+    }
+
+    @Test
+    fun voiceLanguageDropdown_defaultsToFollowDeviceAndEmitsSelectedTag() {
+        var selected = ""
+        rule.setContent {
+            MaterialTheme {
+                CaptureContent(
+                    state = CaptureUiState(
+                        voiceLanguageOptions = listOf(
+                            LanguageOption("en-US", "English"),
+                            LanguageOption("de-DE", "Deutsch", incomplete = true)
+                        )
+                    ),
+                    draft = remember { CaptureDraftState() },
+                    sessions = emptyList(),
+                    activeId = "",
+                    voiceActive = false,
+                    voiceMode = "",
+                    voicePaused = false,
+                    voiceText = "",
+                    voiceLanguage = "",
+                    recordElapsedMs = 0L,
+                    captureHiddenIds = emptySet(),
+                    haptics = noopHaptics,
+                    onAction = {},
+                    onCamera = {},
+                    onGallery = {},
+                    onDocumentImport = {},
+                    onMediaImport = {},
+                    onToggleRealtime = {},
+                    onToggleRecording = {},
+                    onOpenCreateSession = {},
+                    onOpenEditSession = {},
+                    onOpenHandwriting = {},
+                    onSelectVoiceLanguage = { selected = it },
+                    onMarkDoubt = {},
+                    onOpenNote = {},
+                    onGoNotes = {}
+                )
+            }
+        }
+        // 默认显示「跟随设备语言」；点击后从下拉中选择 Deutsch
+        rule.onAllNodesWithText(t(R.string.language_follow_system))[0].performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Deutsch").performClick()
+        rule.waitForIdle()
+        assertTrue(selected == "de-DE")
     }
 }

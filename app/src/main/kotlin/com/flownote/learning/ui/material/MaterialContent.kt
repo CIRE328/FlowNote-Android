@@ -71,9 +71,10 @@ import com.flownote.learning.ui.rememberLocalBitmap
 import java.io.File
 
 /** 内置分类名的本地化展示（存储层用规范名，界面展示文案）。 */
-private fun categoryDisplay(name: String): String = when (name) {
-    MaterialBuiltinCategory.UNCATEGORIZED -> t(R.string.material_uncategorized)
-    MaterialBuiltinCategory.OTHER -> t(R.string.materialorganize_other_materials)
+private fun categoryDisplay(name: String): String = when {
+    // 兼容历史库里的中文旧名与新的稳定 key，展示时统一按当前语言翻译。
+    MaterialBuiltinCategory.isUncategorized(name) -> t(R.string.material_uncategorized)
+    MaterialBuiltinCategory.isOther(name) -> t(R.string.materialorganize_other_materials)
     else -> name
 }
 

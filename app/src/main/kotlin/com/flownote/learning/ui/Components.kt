@@ -45,9 +45,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -55,6 +59,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.DropdownMenuGroup
+import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -65,11 +71,13 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -129,6 +137,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.Morph
 import com.flownote.learning.R
+import com.flownote.learning.model.LanguageOption
 import com.flownote.learning.model.t
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -750,6 +759,116 @@ fun FlowSegmented(
                 shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
                 label = { Text(label, maxLines = 1) }
             )
+        }
+    }
+}
+
+/**
+ * 语言下拉选择器（仅用于设置页「界面显示语言」与采集页「实时语音转写语言」两处）。
+ *
+ * 下拉内可搜索；翻译不完善的语言项标注 [incompleteBadge]；tag 为空串的项为「跟随设备语言」，
+ * 搜索时固定保留在首位。所有选项由 ViewModel 通过 UiState 传入，本组件不读取 I18nService。
+ */
+@Composable
+fun FlowLanguageDropdown(
+    options: List<LanguageOption>,
+    selectedTag: String,
+    selectedLabel: String,
+    onSelect: (String) -> Unit,
+    searchHint: String,
+    noResultText: String,
+    incompleteBadge: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+) {
+    val c = flowColors()
+    var expanded by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") }
+    LaunchedEffect(expanded) { if (!expanded) query = "" }
+    Box(modifier = modifier) {
+        FlowButton(
+            text = selectedLabel,
+            onClick = { if (enabled) expanded = true },
+            modifier = Modifier.fillMaxWidth(),
+            bg = c.card,
+            fg = c.text,
+            height = 44.dp,
+            enabled = enabled,
+            borderColor = c.divider,
+            horizontalPadding = 12.dp,
+            icon = Icons.Rounded.KeyboardArrowDown,
+            iconSize = 18.dp
+        )
+        DropdownMenuPopup(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            // 与右上角菜单一致：用 DropdownMenuGroup 提供不透明的小区域底，避免列表透出后面 UI。
+            DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
+                Column(modifier = Modifier.width(300.dp).padding(8.dp)) {
+                FlowTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    placeholder = searchHint,
+                    singleLine = true,
+                    minHeight = 40.dp,
+                    fontSize = 12
+                )
+                Spacer(Modifier.height(4.dp))
+                val filtered = remember(options, query) {
+                    val q = query.trim()
+                    if (q.isEmpty()) options else options.filterIndexed { index, opt ->
+                        (index == 0 && opt.tag.isEmpty()) ||
+                            opt.label.contains(q, ignoreCase = true) ||
+                            opt.tag.contains(q, ignoreCase = true)
+                    }
+                }
+                if (filtered.isEmpty()) {
+                    Text(
+                        noResultText,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = c.textHint,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                } else {
+                    // 用 verticalScroll + Column 而非 LazyColumn：DropdownMenuPopup 会查询内容固有高度，
+                    // LazyColumn（SubcomposeLayout）不支持固有测量；语言项数量有限，普通滚动足够。
+                    Column(modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
+                        filtered.forEachIndexed { index, opt ->
+                            SelectableDropdownMenuItem(
+                                selected = opt.tag == selectedTag,
+                                onClick = {
+                                    expanded = false
+                                    onSelect(opt.tag)
+                                },
+                                text = {
+                                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                                        Text(
+                                            opt.label,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        if (opt.incomplete) {
+                                            Text(
+                                                incompleteBadge,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = c.textHint,
+                                                maxLines = 1,
+                                                modifier = Modifier.padding(start = 8.dp)
+                                            )
+                                        }
+                                    }
+                                },
+                                shapes = MenuDefaults.itemShape(index, filtered.size),
+                                selectedLeadingIcon = { Icon(Icons.Rounded.Check, contentDescription = null) }
+                            )
+                        }
+                    }
+                }
+                }
+            }
         }
     }
 }

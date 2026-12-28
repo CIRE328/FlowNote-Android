@@ -337,7 +337,7 @@ object ProfileEngine {
     }
 
     fun compact(profile: LearnerProfile): String {
-        val en = currentLanguage() == LANG_EN
+        val en = !LanguageDirective.useChineseBase()
         var text = buildString {
             append(
                 t(R.string.profile_learner_profile_local_snapshot_on_device)

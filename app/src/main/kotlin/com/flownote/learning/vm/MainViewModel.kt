@@ -115,7 +115,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 app.pendingRelayImport,
                 app.storageState,
                 app.storageWarningDismissed,
-                app.language
+                app.language,
+                app.effectiveLanguage
             ).collect {
                 _mainUiState.value = mainSnapshot()
             }

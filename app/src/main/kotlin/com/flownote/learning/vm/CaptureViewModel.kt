@@ -7,8 +7,12 @@ import androidx.lifecycle.viewModelScope
 import com.flownote.learning.R
 import com.flownote.learning.di.AppContainer
 import com.flownote.learning.model.FlowLog
+import com.flownote.learning.model.I18nService
+import com.flownote.learning.model.LANG_EN
+import com.flownote.learning.model.LANG_ZH
 import com.flownote.learning.model.LLM_FEATURE_AUDIO_TRANSCRIBE
 import com.flownote.learning.model.LLM_FEATURE_CAPTURE_TRANSLATE
+import com.flownote.learning.model.LocaleCatalog
 import com.flownote.learning.model.MediaType
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.NoteSource
@@ -16,12 +20,16 @@ import com.flownote.learning.model.SpeechSession
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VerifyState
 import com.flownote.learning.model.VoiceRecordingSession
+import com.flownote.learning.model.currentLanguage
 import com.flownote.learning.model.formatDateTime
+import com.flownote.learning.model.normalizeLanguage
 import com.flownote.learning.model.t
 import com.flownote.learning.model.updateSession
 import com.flownote.learning.ui.capture.CaptureAction
 import com.flownote.learning.ui.capture.CaptureEvent
 import com.flownote.learning.ui.capture.CaptureUiState
+import com.flownote.learning.ui.capture.TranslateTargetOption
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -61,6 +69,47 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
 
     /** 采集屏一次性事件（toast / 会话引导 / 信息对话框 / 跳转笔记页），由界面单次消费。 */
     val captureEvents: Flow<CaptureEvent> = captureEventChannel.receiveAsFlow()
+
+    init {
+        refreshLocalizedOptions()
+        viewModelScope.launch {
+            app.effectiveLanguage.collect { refreshLocalizedOptions() }
+        }
+    }
+
+    /** 语言目录与采集后翻译目标语随界面语言变化刷新（显示名与选项文案走当前语言）。 */
+    private fun refreshLocalizedOptions() {
+        val options = I18nService.languageOptions()
+        val targets = buildTranslateTargets()
+        _captureUiState.update { state ->
+            val target = if (targets.any { it.tag == state.targetLang }) state.targetLang
+            else targets.firstOrNull()?.tag ?: LANG_EN
+            state.copy(voiceLanguageOptions = options, translateTargets = targets, targetLang = target)
+        }
+    }
+
+    private fun buildTranslateTargets(): List<TranslateTargetOption> {
+        val ui = currentLanguage()
+        if (ui == LANG_ZH) {
+            return listOf(
+                TranslateTargetOption(LANG_EN, t(R.string.capture_zh_en)),
+                TranslateTargetOption(LANG_ZH, t(R.string.capture_en_zh))
+            )
+        }
+        if (ui == LANG_EN) {
+            return listOf(
+                TranslateTargetOption(LANG_EN, t(R.string.capture_zh_en)),
+                TranslateTargetOption(LANG_ZH, t(R.string.capture_en_zh))
+            )
+        }
+        // 其它界面语言：第一项翻译成当前界面语言，第二项翻译成英语（保持两段控件形态不变）。
+        val locale = Locale.forLanguageTag(ui)
+        val nativeName = locale.getDisplayLanguage(locale).ifBlank { LocaleCatalog.displayName(ui, locale) }
+        return listOf(
+            TranslateTargetOption(ui, t(R.string.capture_translate_to_0, nativeName)),
+            TranslateTargetOption(LANG_EN, t(R.string.capture_translate_to_english))
+        )
+    }
 
     /** 录音计时刷新任务：录音期间每 200ms 把已录时长写回 [recordElapsedMs]。 */
     private var captureRecordTickJob: Job? = null
@@ -158,23 +207,24 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
         if (allowTranslate && translateEnabled && finalized.source != NoteSource.TRANSLATION &&
             finalized.text.trim().isNotEmpty() && !finalized.placeholder
         ) {
-            val langLabel = if (targetLang == "en") t(R.string.capture_zh_en) else t(R.string.capture_en_zh)
-            viewModelScope.launch { captureTranslate(finalized.text, session.id, langLabel) }
+            viewModelScope.launch { captureTranslate(finalized.text, session.id, targetLang) }
         }
         return true
     }
 
-    /** 采集后自动翻译：成功时再生成一条译文笔记。 */
-    private suspend fun captureTranslate(text: String, targetSessionId: String, langLabel: String) {
+    /** 采集后自动翻译：成功时再生成一条译文笔记。targetTag 为目标语言 BCP-47 tag（不再按文案相等判断）。 */
+    private suspend fun captureTranslate(text: String, targetSessionId: String, targetTag: String) {
         val cancelKey = "capture-translate-" + System.currentTimeMillis()
+        val normalizedTarget = normalizeLanguage(targetTag).ifEmpty { LANG_EN }
+        val targetOption = _captureUiState.value.translateTargets.firstOrNull { it.tag == normalizedTarget }
+        val langLabel = targetOption?.label ?: normalizedTarget
         try {
             val config = captureUseCases.loadLlmConfig()
             if (!captureUseCases.isLlmFeatureEnabled(config, captureUseCases.LLM_FEATURE_CAPTURE_TRANSLATE)) {
                 captureToast(t(R.string.capture_auto_translate_after_capture_is_off))
                 return
             }
-            val target = if (langLabel == t(R.string.capture_zh_en)) t(R.string.apppanels_english) else t(R.string.material_chinese)
-            val result = captureUseCases.translate(text, target, config, cancelKey)
+            val result = captureUseCases.translate(text, normalizedTarget, config, cancelKey)
             if (result.ok && result.content.trim().isNotEmpty()) {
                 val note = NoteItem(
                     id = mediaUseCases.newId("trans-"),
@@ -186,7 +236,7 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
                     originalText = text,
                     verify = VerifyState.DOUBT
                 )
-                if (captureCommitNote(note, targetSessionId, false, "en", allowTranslate = false)) {
+                if (captureCommitNote(note, targetSessionId, false, normalizedTarget, allowTranslate = false)) {
                     captureToast(t(R.string.capture_translation_note_generated))
                 }
             } else if (!result.cancelled) {
@@ -214,9 +264,21 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
                 captureToast(t(R.string.capture_create_a_session_first))
                 return
             }
+            val voiceLang = app.effectiveVoiceLanguage()
+            // Android 13+ 启动前按语言查询系统识别支持情况：端侧未安装离线包且无在线语言支持时，
+            // 复用既有文案给出明确提示并提前返回（不新增额外 UI）；查询失败/低版本回退原有启动与报错链路。
+            val availability = SpeechSession.checkLanguageAvailability(voiceLang)
+            if (availability.checked && !availability.onDeviceInstalled && !availability.onlineSupported) {
+                if (availability.onDeviceSupported || availability.onDevicePending) {
+                    captureToast(t(R.string.speech_local_speech_recognition_does_not))
+                } else {
+                    captureToast(t(R.string.capture_live_transcription_cannot_start_on))
+                }
+                return
+            }
             val speech = SpeechSession()
             val ok = speech.start(
-                language = app.voiceLanguage.value,
+                language = voiceLang,
                 onUpdate = { text -> if (voiceSession === speech) app.setVoiceText(text) },
                 onError = { message ->
                     if (voiceSession == null || voiceSession === speech) {

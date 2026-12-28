@@ -11,8 +11,14 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.core.text.TextUtilsCompat
+import androidx.core.view.ViewCompat
 import androidx.lifecycle.lifecycleScope
 import com.flownote.learning.model.I18nService
+import java.util.Locale
 import com.flownote.learning.model.KEY_THEME_MODE
 import com.flownote.learning.model.SettingsStore
 import com.flownote.learning.model.ThemeModeService
@@ -53,8 +59,16 @@ class MainActivity : AppCompatActivity() {
         // 首帧不再等待存储读取完成。
         lifecycleScope.launch { applyLaunchWindowBackground() }
         setContent {
-            FlowNoteTheme {
-                MainScreen()
+            // 读取当前生效语言快照：语言切换（含系统应用语言设置）时驱动重组与布局方向更新。
+            val languageTag = I18nService.currentLanguage()
+            val layoutDirection = if (
+                TextUtilsCompat.getLayoutDirectionFromLocale(Locale.forLanguageTag(languageTag.ifEmpty { "en-US" })) ==
+                ViewCompat.LAYOUT_DIRECTION_RTL
+            ) LayoutDirection.Rtl else LayoutDirection.Ltr
+            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+                FlowNoteTheme {
+                    MainScreen()
+                }
             }
         }
         consumeCapturePageRequest(intent)
@@ -84,6 +98,9 @@ class MainActivity : AppCompatActivity() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        // 系统「应用语言」或系统语言变化：刷新进程内语言状态，不重建 Activity。
+        I18nService.onSystemConfigurationChanged()
+        vm.syncLanguageFromI18n()
         // 只有影响配色/文案的配置真正变化（深浅色、语言）才刷新小组件，滑动分屏等不触发。
         val night = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
         val locales = newConfig.locales.toLanguageTags()

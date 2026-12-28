@@ -84,7 +84,7 @@ object EdgeSkillRegistry {
     fun describe(): String = buildString {
         append(t(R.string.edgeskill_the_following_helper_skills_can_be)).append("\n")
         for (spec in specs()) {
-            append("- ").append(spec.name).append("：").append(spec.description).append("\n")
+            append("- ").append(spec.name).append(": ").append(spec.description).append("\n")
         }
         append(t(R.string.edgeskill_if_the_current_model_does_not_support))
     }

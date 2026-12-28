@@ -6,6 +6,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.flownote.learning.R
 import com.flownote.learning.di.AppContainer
+import com.flownote.learning.model.I18nService
+import com.flownote.learning.model.LocaleCatalog
 import com.flownote.learning.model.normalizeLanguage
 import com.flownote.learning.model.t
 import com.flownote.learning.ui.settings.SettingsAction
@@ -75,6 +77,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         val list = app.sessions.value
         return SettingsUiState(
             language = app.language.value,
+            languages = I18nService.languageOptions(),
+            languageIncomplete = LocaleCatalog.isIncomplete(I18nService.currentLanguage()),
             themeMode = app.themeMode.value,
             colorMode = app.colorMode.value,
             seedColor = app.seedColor.value,
@@ -102,7 +106,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         settingsInstanceId = instanceId
         _settingsUiState.value = settingsSnapshot()
         settingsObserveJob = viewModelScope.launch {
-            merge<Any?>(app.language, app.themeMode, app.colorMode, app.seedColor, app.hapticEnabled, app.sessions).collect {
+            merge<Any?>(app.language, app.effectiveLanguage, app.themeMode, app.colorMode, app.seedColor, app.hapticEnabled, app.sessions).collect {
                 _settingsUiState.value = settingsSnapshot()
             }
         }

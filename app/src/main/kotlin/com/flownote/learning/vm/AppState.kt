@@ -18,7 +18,8 @@ import com.flownote.learning.domain.NoteUseCases
 import com.flownote.learning.domain.SessionRepository
 import com.flownote.learning.domain.SessionUseCases
 import com.flownote.learning.model.FlowLog
-import com.flownote.learning.model.LANG_ZH
+import com.flownote.learning.model.I18nService
+import com.flownote.learning.model.LANG_FOLLOW_SYSTEM
 import com.flownote.learning.model.NfcRelayChannel
 import com.flownote.learning.model.RelayChannel
 import com.flownote.learning.model.RelayLogItem
@@ -28,7 +29,7 @@ import com.flownote.learning.model.RelayPackage
 import com.flownote.learning.model.SpeechSession
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VoiceRecordingSession
-import com.flownote.learning.model.currentLanguage
+import com.flownote.learning.model.currentLanguagePreference
 import com.flownote.learning.model.normalizeLanguage
 import com.flownote.learning.model.t
 import com.flownote.learning.widget.ReviewWidgetProvider
@@ -99,8 +100,13 @@ class AppState(private val application: Application) {
 
     val activeId: StateFlow<String> = sessionRepository.activeId
 
-    private val _language = MutableStateFlow(LANG_ZH)
+    /** 语言偏好：空串 = 跟随设备语言；否则为显式选择的 BCP-47 tag。 */
+    private val _language = MutableStateFlow(LANG_FOLLOW_SYSTEM)
     val language: StateFlow<String> = _language.asStateFlow()
+
+    /** 实际生效语言（跟随系统解析后的结果）；系统语言变化时也会发射，用于刷新语言目录显示名等派生状态。 */
+    private val _effectiveLanguage = MutableStateFlow(I18nService.currentLanguage())
+    val effectiveLanguage: StateFlow<String> = _effectiveLanguage.asStateFlow()
 
     private val _themeMode = MutableStateFlow(settingsUseCases.SYSTEM)
     val themeMode: StateFlow<String> = _themeMode.asStateFlow()
@@ -174,8 +180,8 @@ class AppState(private val application: Application) {
     private val _voiceText = MutableStateFlow("")
     val voiceText: StateFlow<String> = _voiceText.asStateFlow()
 
-    /** "zh-CN" / "en-US"；默认与界面语言一致，保持系统端侧识别可用 */
-    private val _voiceLanguage = MutableStateFlow("zh-CN")
+    /** 语音转写语言偏好：空串 = 跟随设备语言；否则为 BCP-47 tag，与界面语言互相独立。 */
+    private val _voiceLanguage = MutableStateFlow(LANG_FOLLOW_SYSTEM)
     val voiceLanguage: StateFlow<String> = _voiceLanguage.asStateFlow()
 
     /** 当前语音采集模式："" 无 / "realtime" 实时语音转写 / "record" 纯录音 */
@@ -250,7 +256,7 @@ class AppState(private val application: Application) {
     }
 
     suspend fun init() {
-        updateLanguage(currentLanguage())
+        updateLanguage(currentLanguagePreference())
         val mode = settingsUseCases.loadThemeMode()
         updateThemeMode(mode)
         _hapticEnabled.value = settingsUseCases.loadHapticEnabled()
@@ -328,9 +334,15 @@ class AppState(private val application: Application) {
     }
 
     fun updateLanguage(lang: String) {
-        val normalized = normalizeLanguage(lang)
-        _language.value = normalized
-        _voiceLanguage.value = if (normalized == "en-US") "en-US" else "zh-CN"
+        // 只同步界面语言偏好，不重置语音转写语言（两者已解耦）。
+        _language.value = normalizeLanguage(lang)
+        _effectiveLanguage.value = I18nService.currentLanguage()
+    }
+
+    /** 系统「应用语言」设置变化后，把 I18nService 的最新偏好同步给各屏订阅者。 */
+    fun syncLanguageFromI18n() {
+        _language.value = currentLanguagePreference()
+        _effectiveLanguage.value = I18nService.currentLanguage()
     }
 
     fun updateThemeMode(mode: String) {
@@ -393,8 +405,11 @@ class AppState(private val application: Application) {
     }
 
     fun setVoiceLanguage(value: String) {
-        _voiceLanguage.value = value
+        _voiceLanguage.value = normalizeLanguage(value)
     }
+
+    /** 传给识别器的实际语音语言：未指定时跟随设备语言。 */
+    fun effectiveVoiceLanguage(): String = I18nService.resolveSpeechLanguage(_voiceLanguage.value)
 
     fun setVoiceMode(value: String) {
         _voiceMode.value = value

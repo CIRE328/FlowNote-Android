@@ -443,7 +443,7 @@ class NotesViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 if (resultText.isEmpty()) {
                     // 在线大模型不可用/失败：尝试系统离线音频文件转写（Android 13+ 端侧识别，不支持则提示需要在线大模型）。
-                    val sysResult = SystemAudioTranscriber.transcribe(note.mediaUri, app.voiceLanguage.value)
+                    val sysResult = SystemAudioTranscriber.transcribe(note.mediaUri, app.effectiveVoiceLanguage())
                     if (sysResult.ok && sysResult.text.trim().isNotEmpty()) {
                         resultText = sysResult.text.trim()
                         engineLabel = t(R.string.notes_system_offline_transcription)

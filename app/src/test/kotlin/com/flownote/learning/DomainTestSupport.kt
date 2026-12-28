@@ -23,7 +23,8 @@ internal object DomainTestStrings {
         if (File(dir, "src/main/res/values/strings.xml").exists()) dir else File(dir, "app")
     }
 
-    private val zh: Map<String, String> by lazy { parse(File(moduleDir, "src/main/res/values/strings.xml")) }
+    // 默认 values/ 已迁为英文回退，简体中文位于 values-zh-rCN/。
+    private val zh: Map<String, String> by lazy { parse(File(moduleDir, "src/main/res/values-zh-rCN/strings.xml")) }
 
     private val idToKey: Map<Int, String> by lazy {
         val map = HashMap<Int, String>()

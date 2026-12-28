@@ -21,6 +21,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val sessions: StateFlow<List<StudySession>> get() = state.sessions
     val activeId: StateFlow<String> get() = state.activeId
     val language: StateFlow<String> get() = state.language
+    val effectiveLanguage: StateFlow<String> get() = state.effectiveLanguage
     val themeMode: StateFlow<String> get() = state.themeMode
     val hapticEnabled: StateFlow<Boolean> get() = state.hapticEnabled
     val colorMode: StateFlow<String> get() = state.colorMode
@@ -30,6 +31,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val pendingRelayImport: StateFlow<PendingRelayImport?> get() = state.pendingRelayImport
 
     fun attachActivity(activity: Activity) = state.attachActivity(activity)
+
+    fun syncLanguageFromI18n() = state.syncLanguageFromI18n()
 
     suspend fun init() = state.init()
 

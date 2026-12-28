@@ -285,15 +285,33 @@ class TtsReader {
     }
 
     private fun applyLanguage(tts: TextToSpeech, text: String) {
-        val hasCjk = text.any { it.code in 0x4E00..0x9FFF }
-        val desired = if (hasCjk) Locale.SIMPLIFIED_CHINESE else Locale.US
+        // 优先按文本文字系统选择发音：
+        // - 假名 → 日语；谚文 → 韩语；汉字 → 中文；
+        // - 拉丁/其它文本：界面本身是中日韩时保持原有的英文发音，其余按当前有效界面语言 Locale，
+        //   不再固定 en-US；引擎不支持时统一回退到进程默认 Locale（I18nService 已同步）。
+        val hasKana = text.any { it.code in 0x3040..0x30FF }
+        val hasHangul = text.any { it.code in 0xAC00..0xD7AF || it.code in 0x1100..0x11FF }
+        val hasHan = text.any { it.code in 0x4E00..0x9FFF }
+        val uiLocale = Locale.forLanguageTag(LanguageDirective.currentTag())
+        val desired = when {
+            hasKana -> Locale.JAPANESE
+            hasHangul -> Locale.KOREAN
+            hasHan -> Locale.SIMPLIFIED_CHINESE
+            uiLocale.language == "zh" || uiLocale.language == "ja" || uiLocale.language == "ko" -> Locale.US
+            else -> uiLocale
+        }
         if (desired == lastLocale) return
         try {
-            val res = tts.setLanguage(desired)
+            val primary = desired
+            val fallback = Locale.forLanguageTag(LanguageDirective.currentTag())
+            var res = tts.setLanguage(primary)
             if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
-                tts.setLanguage(Locale.getDefault())
+                res = tts.setLanguage(fallback)
+                if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                    tts.setLanguage(Locale.getDefault())
+                }
             }
-            lastLocale = desired
+            lastLocale = primary
         } catch (e: Throwable) {
             FlowLog.w("AICapabilityService", "swallowed exception", e)
         }

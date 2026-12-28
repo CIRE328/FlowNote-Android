@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 由迁移脚本生成：中文原文与英文译文一一对应；请勿手工改动键名。 -->
 <resources>
     <string name="ai_briefly_describe_the_steps_or_process">"Briefly describe the steps or process of \"%1$s\""</string>
     <string name="ai_mistake_redo">"Mistake redo:\u0020"</string>
@@ -66,7 +65,6 @@
     <string name="apppanels_doubt_discovery">"Doubt Discovery"</string>
     <string name="apppanels_doubts">"Doubts"</string>
     <string name="apppanels_each_note_shows_its_creation_time_to">"Each note shows its creation time (to the minute), source, confidence, scene and verification status. Tapping a Recent Capture entry jumps straight to that note on the Notes page; long-pressing a capture entry only removes it from the Recent Capture list without deleting the note."</string>
-    <string name="apppanels_english">"English"</string>
     <string name="apppanels_entry_for_the_20th_national_college">"Entry for the 20th National College Student Software Innovation Competition, Track 1: AI-empowered learning productivity — mobile scenario innovation"</string>
     <string name="apppanels_every_note_has_an_ai_optimize_note">"Every note has an \"AI Optimize Note\" button: it calls the cloud LLM to polish wording and structure, lets you preview and edit before applying, and saves the result as a correction and ingests it. When web search is enabled, public search results are used as reference to clarify terminology."</string>
     <string name="apppanels_expand">"Expand"</string>
@@ -87,6 +85,7 @@
     <string name="apppanels_knowledge_cards_are_generated_on_the">"Knowledge cards are generated on the \"Review\" page from ingested notes; Need Practice or wrong answers create mistake cards; reminders are sent automatically when due; feedback flows back to the profile."</string>
     <string name="apppanels_knowledge_cards_come_only_from_confirmed">"Knowledge cards come only from confirmed or corrected ingested notes, split into atomic knowledge points (long notes become several cards) with question types such as definition, process, comparison and cloze; doubtful or low-confidence notes do not become mistake cards directly. The three buttons below each card — View Answer, Need Practice and Mastered — help you self-test quickly."</string>
     <string name="apppanels_language">"Language"</string>
+    <string name="apppanels_language_incomplete_notice">"This language is not fully translated yet. Missing text is shown in English."</string>
     <string name="apppanels_learner_profile_snapshots_material">"learner profile &amp; snapshots, material library, goals &amp; plans, cloud LLM &amp; search config and keys."</string>
     <string name="apppanels_light">"Light"</string>
     <string name="apppanels_marking_mastered_schedules_the_next">"Marking \"Mastered\" schedules the next review after 1 day, then 3 days, then progressively longer intervals (capped at 365 days); \"Need Practice\" brings the card back after 1 hour and records the knowledge point as a mistake card. Rating the same card again within a short time will not advance its schedule again. \"Due Today Only\" focuses on cards due today; when review reminders are on, a system notification is sent automatically when a card becomes due (you can also send one manually), and the home widget shows the due count."</string>
@@ -136,13 +135,13 @@
     <string name="apppanels_with_translate_after_capture_on_the">"With \"Translate after capture\" on, the cloud LLM generates translation notes. After class you can import PDF, Word and PPT documents, audio and video: documents are parsed on-device, while audio/video transcription requires cloud LLM support. When the cloud is off, no requests are sent and no fake content is generated."</string>
     <string name="apppanels_your_api_key_is_encrypted_by_android">"Your API Key is encrypted by Android Keystore and stored on this device, never in plain text; Settings shows whether the key is saved securely and lets you clear it anytime."</string>
     <string name="calendarsync_added_to_system_calendar_0_events">"Added to system calendar: %1$s events"</string>
-    <string name="calendarsync_updated_system_calendar_0_events">"Updated system calendar: %1$s events"</string>
-    <string name="calendarsync_synced_system_calendar_0_events">"Synced system calendar: %1$s events"</string>
     <string name="calendarsync_calendar_permission_not_granted">"Calendar permission not granted"</string>
     <string name="calendarsync_failed_to_add_to_system_calendar">"Failed to add to system calendar"</string>
     <string name="calendarsync_failed_to_add_to_system_calendar_please">"Failed to add to system calendar, please retry"</string>
     <string name="calendarsync_no_daily_plans_to_add_to_the_calendar">"No daily plans to add to the calendar"</string>
     <string name="calendarsync_no_system_calendar_available">"No system calendar available"</string>
+    <string name="calendarsync_synced_system_calendar_0_events">"Synced system calendar: %1$s events"</string>
+    <string name="calendarsync_updated_system_calendar_0_events">"Updated system calendar: %1$s events"</string>
     <string name="capture_added_to_notes">", added to notes"</string>
     <string name="capture_after_class_import">"After-class Import"</string>
     <string name="capture_all">"All →"</string>
@@ -168,7 +167,6 @@
     <string name="capture_content_transcription_is_not_available">"Content transcription is not available; media info only was kept."</string>
     <string name="capture_content_transcription_is_not_available_2">"Content transcription is not available yet"</string>
     <string name="capture_content_transcription_media_info_only">"content transcription; media info only was kept."</string>
-    <string name="capture_n_content_truncated_see_the_original">"\n… (Content truncated; see the original file for full text)"</string>
     <string name="capture_course_optional">"Course (optional)"</string>
     <string name="capture_create_a_session_first">"Create a session first"</string>
     <string name="capture_create_a_study_session_manually_before">"Create a study session manually before taking photos, recording audio, writing by hand, or importing materials."</string>
@@ -206,7 +204,7 @@
     <string name="capture_live_recording">"Live recording ·\u0020"</string>
     <string name="capture_live_transcribing_recognized_text">"Live transcribing; recognized text appears in real time"</string>
     <string name="capture_live_transcription">"Live Transcription"</string>
-    <string name="capture_live_transcription_cannot_start_on">"Live transcription cannot start on this device; check the system speech recognition service and Chinese/English language packs, or use Recording"</string>
+    <string name="capture_live_transcription_cannot_start_on">"Live transcription cannot start on this device; check the system speech recognition service and the language pack for the selected language, or use Recording"</string>
     <string name="capture_live_transcription_language">"Live Transcription Language"</string>
     <string name="capture_live_transcription_on_device_recognition">"Live transcription · On-device recognition"</string>
     <string name="capture_live_transcription_system_recognition">"Live transcription · System recognition"</string>
@@ -214,6 +212,7 @@
     <string name="capture_media_info_kept">"(media info kept)"</string>
     <string name="capture_media_info_only">", media info only"</string>
     <string name="capture_more_capture_options">"More capture options"</string>
+    <string name="capture_n_content_truncated_see_the_original">"\n… (Content truncated; see the original file for full text)"</string>
     <string name="capture_new_session">"New Session"</string>
     <string name="capture_no_speech_recognized">"No speech recognized"</string>
     <string name="capture_no_study_session_yet">"No study session yet"</string>
@@ -221,7 +220,6 @@
     <string name="capture_no_text_recognized_you_can_add_it">"(No text recognized; you can add it manually in Notes later)"</string>
     <string name="capture_note_what_you_didn_t_understand">"Note what you didn\'t understand"</string>
     <string name="capture_notes">"\u0020notes"</string>
-    <string name="capture_u0020notes_and_removes_confirmed_records">"\u0020notes, and removes confirmed records and library mirrors irreversibly. Delete?"</string>
     <string name="capture_notification_permission_not_granted">"Notification permission not granted; the ongoing notification for background voice capture may not appear"</string>
     <string name="capture_on_device_offline_transcription">"(On-device offline transcription unavailable:\u0020"</string>
     <string name="capture_on_device_offline_transcription_2">"On-device offline transcription unavailable:\u0020"</string>
@@ -275,9 +273,12 @@
     <string name="capture_transcribing_video_content_in_the_cloud">"Transcribing video content in the cloud…"</string>
     <string name="capture_transcription_failed">"Transcription failed:\u0020"</string>
     <string name="capture_translate_after_capture">"Translate After Capture"</string>
+    <string name="capture_translate_to_0">"Translate to %1$s"</string>
+    <string name="capture_translate_to_english">"Translate to English"</string>
     <string name="capture_translation_failed">"Translation failed:\u0020"</string>
     <string name="capture_translation_note_generated">"Translation note generated"</string>
     <string name="capture_turned_off_in_detailed_feature_settings">"turned off in \"Detailed Feature Settings\""</string>
+    <string name="capture_u0020notes_and_removes_confirmed_records">"\u0020notes, and removes confirmed records and library mirrors irreversibly. Delete?"</string>
     <string name="capture_unable_to_launch_gallery_picker">"Unable to launch gallery picker:\u0020"</string>
     <string name="capture_unable_to_launch_the_system_camera">"Unable to launch the system camera:\u0020"</string>
     <string name="capture_unavailable">"Unavailable"</string>
@@ -611,6 +612,10 @@
     <string name="handwriting_save_failed">"Save failed:\u0020"</string>
     <string name="handwriting_saving">"Saving…"</string>
     <string name="handwriting_this_will_clear_all_handwriting_clear">"This will clear all handwriting. Clear?"</string>
+    <string name="language_follow_system">"Follow device language"</string>
+    <string name="language_incomplete_badge">"Incomplete translation"</string>
+    <string name="language_no_results">"No matching languages"</string>
+    <string name="language_search_hint">"Search languages"</string>
     <string name="learnerprofile_class_after_class">"Class / After Class"</string>
     <string name="learnerprofile_course_distribution">"Course Distribution"</string>
     <string name="learnerprofile_learning_preference">"Learning Preference"</string>
@@ -691,6 +696,7 @@
     <string name="llmsettings_when_off_the_local_scheduling_algorithm">"When off, the local scheduling algorithm is used (allocated by duration, review and profile)"</string>
     <string name="llmsettings_when_off_translation_notes_are_no_longer">"When off, translation notes are no longer auto-generated (no local fallback)"</string>
     <string name="main_back">"Back"</string>
+    <string name="main_encrypted_relay_package_received_hint">"Source: %1$s; this relay package is encrypted. Enter the pairing code to decrypt and import."</string>
     <string name="main_external_source">"External source"</string>
     <string name="main_failed_to_import_relay_package">"Failed to import relay package"</string>
     <string name="main_import">"Import"</string>
@@ -720,6 +726,7 @@
     <string name="material_course">"Course"</string>
     <string name="material_course_leave_blank_to_use_current">"Course (leave blank to use current session\'s course)"</string>
     <string name="material_delete_material">"Delete Material"</string>
+    <string name="material_document_file_too_large_import_not">"File exceeds 32MB; import not supported"</string>
     <string name="material_edit">"Edit"</string>
     <string name="material_edit_material">"Edit Material"</string>
     <string name="material_english">"English"</string>
@@ -779,6 +786,7 @@
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Foreign Material Summary · Cloud generated]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Long-text Extractive Summary ·\u0020"</string>
     <string name="materialorganize_material_topic">"Material Topic"</string>
+    <string name="materialorganize_materials_in_cluster_with_tf_idf_cosine">"; %1$s materials in cluster with TF-IDF cosine ≥%2$s or Jaccard ≥%3$s"</string>
     <string name="materialorganize_model_did_not_categorize_it_or_returned">"Model did not categorize it or returned an invalid id; placed under \"Uncategorized\" locally"</string>
     <string name="materialorganize_model_response_could_not_be_parsed">"Model response could not be parsed"</string>
     <string name="materialorganize_model_response_is_not_valid_json_fell">"Model response is not valid JSON; fell back to on-device rule classification"</string>
@@ -789,15 +797,14 @@
     <string name="materialorganize_organized_by_cloud_according_to_profile">"Organized by cloud according to profile preferences"</string>
     <string name="materialorganize_other_materials">"Other Materials"</string>
     <string name="materialorganize_please_check_whether_they_are_duplicates">", please check whether they are duplicates."</string>
-    <string name="materialorganize_u0020plus_tf_idf_keyword_clustering">"\u0020plus TF-IDF keyword clustering and extractive summarization, not generative AI inference."</string>
     <string name="materialorganize_rule_based_tokenization_with_stop_word">"rule-based tokenization with stop-word filtering"</string>
-    <string name="materialorganize_materials_in_cluster_with_tf_idf_cosine">"; %1$s materials in cluster with TF-IDF cosine ≥%2$s or Jaccard ≥%3$s"</string>
     <string name="materialorganize_same_title">"\u0020(same title)"</string>
     <string name="materialorganize_similarity_about">"\" similarity about\u0020"</string>
     <string name="materialorganize_suspected_duplicate">"Suspected duplicate: \""</string>
     <string name="materialorganize_terminology">"Terminology:\u0020"</string>
     <string name="materialorganize_the_following_use_on_device">". The following use on-device"</string>
     <string name="materialorganize_the_library_is_empty_add_materials">"The library is empty; add materials first"</string>
+    <string name="materialorganize_u0020plus_tf_idf_keyword_clustering">"\u0020plus TF-IDF keyword clustering and extractive summarization, not generative AI inference."</string>
     <string name="mediaimport_audio_video_imported">"Audio/video imported:\u0020"</string>
     <string name="mediaimport_duration">"Duration:\u0020"</string>
     <string name="mediaimport_format">"Format:\u0020"</string>
@@ -874,7 +881,6 @@
     <string name="notes_tts_is_not_supported_on_this_device">"TTS is not supported on this device"</string>
     <string name="notes_undo_ingestion_before_transcribing">"Undo ingestion before transcribing this note"</string>
     <string name="notes_undo_saving_before_correcting_a_saved">"Undo saving before correcting a saved note"</string>
-    <string name="notes_undo_saving_before_deleting_a_saved">"Undo saving before deleting a saved note"</string>
     <string name="notes_will_delete">"Will delete \""</string>
     <string name="notification_flownote_relay_style_ai_learning_flow">"FlowNote · Relay-style AI learning flow"</string>
     <string name="notification_review_reminders">"Review Reminders"</string>
@@ -982,7 +988,6 @@
     <string name="profile_once_doubtful">"Once Doubtful"</string>
     <string name="profile_other">"Other"</string>
     <string name="profile_partially_degraded">"(partially degraded)"</string>
-    <string name="profile_u0020_plans_must_separate_in_class">"\u0020(plans must separate In Class / After Class)\n"</string>
     <string name="profile_profile_calibration_and_feedback_reset">"Profile calibration and feedback reset"</string>
     <string name="profile_profile_is_empty_confirm_records_on">"Profile is empty: confirm records on the Notes page or upload materials on the Materials page first."</string>
     <string name="profile_profile_recomputed_and_saved_locally">"Profile recomputed and saved locally"</string>
@@ -1015,6 +1020,7 @@
     <string name="profile_this_question_was_cancelled">"This question was cancelled"</string>
     <string name="profile_this_will_clear_the_learning_style">"This will clear the learning style calibration and all profile feedback and recompute. Reset anyway?"</string>
     <string name="profile_top_topics">"Top topics:\u0020"</string>
+    <string name="profile_u0020_plans_must_separate_in_class">"\u0020(plans must separate In Class / After Class)\n"</string>
     <string name="profile_unknown">"Unknown"</string>
     <string name="profile_unknown_course">"Unknown Course"</string>
     <string name="profile_uploaded_materials">"\u0020/ uploaded materials\u0020"</string>
@@ -1083,8 +1089,8 @@
     <string name="relay_relay_history">"Relay History"</string>
     <string name="relay_relay_log_deleted">"Relay log deleted"</string>
     <string name="relay_relay_package_0_notes_1_b_2_of_100kb">"Relay package: %1$s notes · %2$sB (%3$s%% of 100KB)"</string>
-    <string name="relay_relay_package_notes_b_over_100kb_full">"Relay package: %1$s notes · %2$sB (over 100KB: full content via Wi-Fi Direct/LAN, Bluetooth, local, Share sheet or JSON file; NFC sends the session index only)"</string>
     <string name="relay_relay_package_exported_as_json">"Relay package exported as JSON"</string>
+    <string name="relay_relay_package_notes_b_over_100kb_full">"Relay package: %1$s notes · %2$sB (over 100KB: full content via Wi-Fi Direct/LAN, Bluetooth, local, Share sheet or JSON file; NFC sends the session index only)"</string>
     <string name="relay_required_permissions_not_granted">"Required permissions not granted"</string>
     <string name="relay_restored">"Restored"</string>
     <string name="relay_same_wi_fi_lan">"Same Wi-Fi LAN"</string>
@@ -1285,6 +1291,4 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct receive cancelled or failed:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct receive failed:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct send failed:\u0020"</string>
-    <string name="main_encrypted_relay_package_received_hint">"Source: %1$s; this relay package is encrypted. Enter the pairing code to decrypt and import."</string>
-    <string name="material_document_file_too_large_import_not">"File exceeds 32MB; import not supported"</string>
 </resources>

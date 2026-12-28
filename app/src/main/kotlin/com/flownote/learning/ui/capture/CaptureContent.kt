@@ -66,6 +66,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.flownote.learning.R
+import com.flownote.learning.model.LANG_FOLLOW_SYSTEM
+import com.flownote.learning.model.LanguageOption
 import com.flownote.learning.model.MediaType
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.SceneUtil
@@ -79,6 +81,7 @@ import com.flownote.learning.ui.CaptureTile
 import com.flownote.learning.ui.CardBox
 import com.flownote.learning.ui.FlowButton
 import com.flownote.learning.ui.FlowHaptics
+import com.flownote.learning.ui.FlowLanguageDropdown
 import com.flownote.learning.ui.FlowSegmented
 import com.flownote.learning.ui.FlowSwitch
 import com.flownote.learning.ui.FlowTextField
@@ -494,7 +497,7 @@ fun CaptureContent(
             }
             Spacer(Modifier.height(8.dp))
 
-            // 实时语音转写语言：原生 SingleChoiceSegmentedButtonRow，支持中文 / 英文
+            // 实时语音转写语言：下拉选择器，默认「跟随设备语言」；转写/录音进行中禁用切换。
             Column(modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
                 Text(
                     t(R.string.capture_live_transcription_language),
@@ -502,11 +505,20 @@ fun CaptureContent(
                     color = c.textSecondary,
                     modifier = Modifier.padding(bottom = 6.dp)
                 )
-                FlowSegmented(
-                    options = listOf(t(R.string.material_chinese) to "zh-CN", t(R.string.apppanels_english) to "en-US"),
-                    selected = voiceLanguage,
-                    enabled = !realtimeActive && !recordingActive,
-                    onSelect = { value -> onSelectVoiceLanguage(value) }
+                val followLabel = t(R.string.language_follow_system)
+                val voiceOptions = listOf(LanguageOption(LANG_FOLLOW_SYSTEM, followLabel)) +
+                    state.voiceLanguageOptions.map { it.copy(incomplete = false) }
+                val voiceSelectedLabel = voiceOptions.firstOrNull { it.tag == voiceLanguage }?.label
+                    ?: voiceLanguage.ifEmpty { followLabel }
+                FlowLanguageDropdown(
+                    options = voiceOptions,
+                    selectedTag = voiceLanguage,
+                    selectedLabel = voiceSelectedLabel,
+                    onSelect = { value -> onSelectVoiceLanguage(value) },
+                    searchHint = t(R.string.language_search_hint),
+                    noResultText = t(R.string.language_no_results),
+                    incompleteBadge = t(R.string.language_incomplete_badge),
+                    enabled = !realtimeActive && !recordingActive
                 )
             }
 
@@ -538,8 +550,14 @@ fun CaptureContent(
                 ) {
                     Column {
                         Spacer(Modifier.height(12.dp))
+                        val targetOptions = state.translateTargets.ifEmpty {
+                            listOf(
+                                com.flownote.learning.ui.capture.TranslateTargetOption("en-US", t(R.string.capture_zh_en)),
+                                com.flownote.learning.ui.capture.TranslateTargetOption("zh-CN", t(R.string.capture_en_zh))
+                            )
+                        }
                         FlowSegmented(
-                            options = listOf(t(R.string.capture_zh_en) to "en", t(R.string.capture_en_zh) to "zh"),
+                            options = targetOptions.map { it.label to it.tag },
                             selected = state.targetLang,
                             onSelect = { onAction(CaptureAction.SetTargetLang(it)) }
                         )
@@ -709,8 +727,8 @@ private fun CaptureContentPreview() {
             voiceActive = false,
             voiceMode = "",
             voicePaused = false,
-            voiceText = "",
-            voiceLanguage = "zh-CN",
+                    voiceText = "",
+                    voiceLanguage = "",
             recordElapsedMs = 0L,
             captureHiddenIds = emptySet(),
             haptics = FlowHapticsPreview,

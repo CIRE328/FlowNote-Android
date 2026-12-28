@@ -581,8 +581,10 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
     /** 重命名整理结果里的第 index 个分类：界面展示文案映射回规范名。 */
     private fun materialRenameCategory(index: Int, name: String) {
         val canonical = when (name) {
-            t(R.string.material_uncategorized) -> MaterialBuiltinCategory.UNCATEGORIZED
-            t(R.string.materialorganize_other_materials) -> MaterialBuiltinCategory.OTHER
+            t(R.string.material_uncategorized), MaterialBuiltinCategory.LEGACY_UNCATEGORIZED ->
+                MaterialBuiltinCategory.UNCATEGORIZED
+            t(R.string.materialorganize_other_materials), MaterialBuiltinCategory.LEGACY_OTHER ->
+                MaterialBuiltinCategory.OTHER
             else -> name
         }
         _materialUiState.update { state ->
@@ -613,7 +615,7 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
             }
             var merged = false
             for (i in next.indices) {
-                if (next[i].name == MaterialBuiltinCategory.UNCATEGORIZED) {
+                if (MaterialBuiltinCategory.isUncategorized(next[i].name)) {
                     val ids = next[i].itemIds.toMutableList()
                     for (id in rest) if (!ids.contains(id)) ids.add(id)
                     next[i] = MaterialCategory(MaterialBuiltinCategory.UNCATEGORIZED, ids, next[i].reason)

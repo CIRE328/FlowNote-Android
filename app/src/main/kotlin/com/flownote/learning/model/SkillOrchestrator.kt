@@ -4,8 +4,13 @@ import com.flownote.learning.R
 
 const val MAX_TOOL_ROUNDS = 3
 
+// 兼容各语言服务端返回的“不支持工具/函数调用”错误文案（仅用于降级判断，不是给模型的提示词）。
 private val TOOL_UNSUPPORTED_HINTS = listOf(
-    "tool", "function", "function_call", "tool_choice", "tool_calls", "工具", "函数"
+    "tool", "function", "function_call", "tool_choice", "tool_calls",
+    "工具", "函数", "ツール", "関数", "도구", "함수",
+    "werkzeug", "funktion", "outil", "fonction", "herramienta", "función",
+    "strumento", "funzione", "ferramenta", "função", "инструмент", "функция",
+    "أداة", "دالة", "औजार", "फ़ंक्शन", "การเรียกใช้เครื่องมือ", "פונקציה", "כלי"
 )
 
 data class SkillRunOptions(

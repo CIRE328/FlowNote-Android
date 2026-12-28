@@ -87,9 +87,25 @@ object GoalPlanService {
 
     private fun hasRequiredSections(content: String): Boolean {
         val lower = content.lowercase()
-        val inClass = content.contains("课堂内") || lower.contains("in class") || lower.contains("in-class")
-        val afterClass = content.contains("课下") || content.contains("课后") ||
-            lower.contains("after class") || lower.contains("after-class")
+        fun hasAny(markers: List<String>): Boolean =
+            markers.any { it.isNotBlank() && lower.contains(it.lowercase()) }
+
+        // 解析提示词统一要求保留 [In Class] / [After Class] 字面标记，中文基线使用【课堂内】/【课下】；
+        // 同时兼容各语言界面的本地化场景词（data_*/profile_in_class 等资源已随翻译流水线覆盖全语言）。
+        val inClass = hasAny(
+            listOf(
+                "课堂内", "in class", "in-class", "[in class]",
+                t(R.string.data_in_class),
+                t(R.string.profile_in_class)
+            )
+        )
+        val afterClass = hasAny(
+            listOf(
+                "课下", "课后", "after class", "after-class", "[after class]",
+                t(R.string.data_after_class),
+                t(R.string.goalplan_in_class_and_after_class)
+            )
+        )
         return inClass && afterClass
     }
 

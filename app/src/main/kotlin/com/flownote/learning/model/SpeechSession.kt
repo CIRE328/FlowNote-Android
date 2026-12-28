@@ -1,11 +1,14 @@
 package com.flownote.learning.model
 
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.RecognitionListener
+import android.speech.RecognitionSupport
+import android.speech.RecognitionSupportCallback
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import com.flownote.learning.FlowNoteApp
@@ -15,14 +18,37 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.util.Locale
+import java.util.concurrent.Executor
+import kotlin.coroutines.resume
 import kotlin.time.Duration.Companion.milliseconds
+
+/** 按语言查询到的系统语音识别可用性（API 33+ 通过 checkRecognitionSupport 获取）。 */
+data class SpeechLanguageAvailability(
+    val checked: Boolean,
+    val onDeviceInstalled: Boolean,
+    val onDeviceSupported: Boolean,
+    val onDevicePending: Boolean,
+    val onlineSupported: Boolean
+) {
+    /** 端侧未安装但系统支持（可下载离线包）。 */
+    val needsOnDeviceDownload: Boolean get() = onDeviceSupported && !onDeviceInstalled
+
+    companion object {
+        fun unchecked(): SpeechLanguageAvailability = SpeechLanguageAvailability(
+            checked = false, onDeviceInstalled = false, onDeviceSupported = false,
+            onDevicePending = false, onlineSupported = false
+        )
+    }
+}
 
 /**
  * 实时语音转写会话（仅本地系统 SpeechRecognizer，不自动切换云端录音）：
  * 优先端侧离线识别（API 31+ createOnDeviceSpeechRecognizer），不可用时回退系统识别服务；
- * 支持中文 / 英文；
+ * 支持任意 BCP-47 语言 tag，启动前用 checkRecognitionSupport 查询端侧安装/可下载/在线支持状态；
  * 采集期间配合 microphone 类型前台服务保持后台持续识别。
  */
 class SpeechSession {
@@ -39,7 +65,7 @@ class SpeechSession {
     private var paused = false
     @Volatile
     private var active = false
-    private var language: String = "zh-CN"
+    private var language: String = ""
     private var startToken = 0
     private var rotateRunnable: Runnable? = null
     private var restartRunnable: Runnable? = null
@@ -53,6 +79,90 @@ class SpeechSession {
 
     /** 本次会话是否退回到了系统识别服务（非端侧离线识别）。 */
     fun usedSystemFallback(): Boolean = systemFallbackTried && !usingOnDevice
+
+    companion object {
+        /**
+         * 启动前按语言查询系统识别可用性：
+         * - API 33+ 使用 SpeechRecognizer.checkRecognitionSupport 获取端侧已安装 / 可下载（pending/supported）/ 在线支持；
+         * - API < 33 或查询失败/超时返回 unchecked()，调用方保持既有启动与错误回退逻辑。
+         * 不区分界面语言，任意 BCP-47 tag 都可查询。
+         */
+        suspend fun checkLanguageAvailability(language: String): SpeechLanguageAvailability {
+            if (Build.VERSION.SDK_INT < 33) return SpeechLanguageAvailability.unchecked()
+            val ctx = FlowNoteApp.appContext
+            if (!SpeechRecognizer.isRecognitionAvailable(ctx)) return SpeechLanguageAvailability.unchecked()
+            val target = normalizeLanguage(language).ifEmpty { currentLanguage() }
+            return withContext(Dispatchers.Main) {
+                withTimeoutOrNull(2200) {
+                    suspendCancellableCoroutine { cont ->
+                        var recognizer: SpeechRecognizer? = null
+                        var finished = false
+                        fun finish(result: SpeechLanguageAvailability) {
+                            if (finished) return
+                            finished = true
+                            runCatching { recognizer?.destroy() }
+                            if (cont.isActive) cont.resume(result)
+                        }
+                        try {
+                            val r = SpeechRecognizer.createSpeechRecognizer(ctx)
+                            recognizer = r
+                            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                                putExtra(RecognizerIntent.EXTRA_LANGUAGE, target)
+                                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, target)
+                                putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+                            }
+                            r.checkRecognitionSupport(
+                                intent,
+                                Executor { it.run() },
+                                object : RecognitionSupportCallback {
+                                    override fun onSupportResult(support: RecognitionSupport) {
+                                        val installed = matchesLanguage(support.installedOnDeviceLanguages, target)
+                                        val supported = matchesLanguage(support.supportedOnDeviceLanguages, target)
+                                        val pending = matchesLanguage(support.pendingOnDeviceLanguages, target)
+                                        val online = matchesLanguage(support.onlineLanguages, target)
+                                        finish(
+                                            SpeechLanguageAvailability(
+                                                checked = true,
+                                                onDeviceInstalled = installed,
+                                                onDeviceSupported = supported || pending || installed,
+                                                onDevicePending = pending,
+                                                onlineSupported = online
+                                            )
+                                        )
+                                    }
+
+                                    override fun onError(error: Int) {
+                                        finish(SpeechLanguageAvailability.unchecked())
+                                    }
+                                }
+                            )
+                            cont.invokeOnCancellation { runCatching { recognizer?.destroy() } }
+                        } catch (e: Throwable) {
+                            FlowLog.w("SpeechSession", "checkRecognitionSupport failed", e)
+                            finish(SpeechLanguageAvailability.unchecked())
+                        }
+                    }
+                } ?: SpeechLanguageAvailability.unchecked()
+            }
+        }
+
+        /** 语言列表匹配：精确 tag 优先，其次同语言族且任一方缺地区（避免 zh-CN 误匹配 zh-TW）。 */
+        private fun matchesLanguage(tags: List<String>?, target: String): Boolean {
+            if (tags.isNullOrEmpty()) return false
+            val normTarget = normalizeLanguage(target).ifEmpty { currentLanguage() }
+            val targetLocale = Locale.forLanguageTag(normTarget)
+            for (raw in tags) {
+                val tag = normalizeLanguage(raw)
+                if (tag.isEmpty()) continue
+                if (tag == normTarget) return true
+                val locale = Locale.forLanguageTag(tag)
+                if (locale.language != targetLocale.language) continue
+                if (targetLocale.country.isEmpty() || locale.country.isEmpty() || targetLocale.country == locale.country) return true
+            }
+            return false
+        }
+    }
 
     private fun currentText(): String = collected.toString() + partial
 
@@ -289,7 +399,7 @@ class SpeechSession {
     }
 
     suspend fun start(
-        language: String = "zh-CN",
+        language: String = "",
         onUpdate: (String) -> Unit,
         onError: ((String) -> Unit)? = null
     ): Boolean = withContext(Dispatchers.Main) {
@@ -298,7 +408,8 @@ class SpeechSession {
         usingOnDevice = false
         systemFallbackTried = false
         paused = false
-        this@SpeechSession.language = language
+        val resolvedLanguage = normalizeLanguage(language).ifEmpty { currentLanguage() }
+        this@SpeechSession.language = resolvedLanguage
         collected.setLength(0)
         partial = ""
         updater = onUpdate
@@ -310,7 +421,7 @@ class SpeechSession {
             r.setRecognitionListener(makeListener())
             active = true
             try {
-                r.startListening(buildIntent(preferOffline = usingOnDevice, lang = language))
+                r.startListening(buildIntent(preferOffline = usingOnDevice, lang = resolvedLanguage))
                 scheduleRotate()
                 VoiceCaptureService.startRealtime(FlowNoteApp.appContext)
                 return@withContext true

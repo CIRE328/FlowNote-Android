@@ -43,15 +43,10 @@ private data class ScoredCandidate(
 private data class WeakTerm(val term: String, var lapses: Int, var lowEase: Boolean)
 
 object DoubtDiscoveryService {
-    private val UNCERTAIN_WORDS = listOf("好像", "大概", "可能", "似乎", "不确定", "??", "？", "约", "或许")
-    private val QUESTION_WORDS = listOf("为什么", "怎么", "如何", "是否", "难道", "吗", "？", "?", "什么", "哪")
-    private val CONTRAST_WORDS = listOf("但是", "然而", "不过", "可是", "其实", "实际上", "相反", "反而", "却", "只是", "问题是", "容易混淆", "注意")
-    private val UNCERTAIN_WORDS_EN = listOf("maybe", "perhaps", "probably", "possibly", "might", "may be", "unsure", "not sure", "uncertain", "i think", "guess", "??", "?")
-    private val QUESTION_WORDS_EN = listOf("why", "how", "what", "which", "whether", "is it", "are there", "could it", "should it", "?")
-    private val CONTRAST_WORDS_EN = listOf("but", "however", "although", "though", "actually", "in fact", "on the other hand", "instead", "whereas", "note that", "careful", "easily confused", "it seems")
-    private val ALL_UNCERTAIN_WORDS = UNCERTAIN_WORDS + UNCERTAIN_WORDS_EN
-    private val ALL_QUESTION_WORDS = QUESTION_WORDS + QUESTION_WORDS_EN
-    private val ALL_CONTRAST_WORDS = CONTRAST_WORDS + CONTRAST_WORDS_EN
+    // 关键词表统一由 LanguageLexicon 提供（中英保持原词表，多语言词表集中维护）。
+    private val ALL_UNCERTAIN_WORDS: List<String> get() = LanguageLexicon.uncertainWords
+    private val ALL_QUESTION_WORDS: List<String> get() = LanguageLexicon.questionWords
+    private val ALL_CONTRAST_WORDS: List<String> get() = LanguageLexicon.contrastWords
     private const val TOP_N = 5
 
     suspend fun discover(

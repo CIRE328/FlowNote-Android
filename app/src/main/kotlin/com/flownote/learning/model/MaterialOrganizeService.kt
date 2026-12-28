@@ -25,7 +25,7 @@ object MaterialOrganizeService {
     private const val DUP_COSINE = 0.68
     private const val DUP_JACCARD = 0.60
 
-    private fun maxCategoryNameLength(): Int = if (currentLanguage() == LANG_EN) 40 else 10
+    private fun maxCategoryNameLength(): Int = if (LanguageDirective.useChineseBase()) 10 else 40
 
     suspend fun organize(
         materials: List<MaterialItem>, sessions: List<StudySession>,
@@ -74,7 +74,7 @@ object MaterialOrganizeService {
         if (!parsed.ok) {
             return localFallback(materials, profile, citation, dims, t(R.string.materialorganize_model_response_could_not_be_parsed), search.reason)
         }
-        val validCategorized = parsed.categories.count { it.name != MaterialBuiltinCategory.UNCATEGORIZED && it.itemIds.isNotEmpty() }
+        val validCategorized = parsed.categories.count { !MaterialBuiltinCategory.isUncategorized(it.name) && it.itemIds.isNotEmpty() }
         if (validCategorized == 0 && materials.isNotEmpty()) {
             return localFallback(materials, profile, citation, dims, t(R.string.materialorganize_model_response_could_not_be_parsed), search.reason)
         }

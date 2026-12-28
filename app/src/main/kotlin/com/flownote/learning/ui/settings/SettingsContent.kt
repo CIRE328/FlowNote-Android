@@ -41,8 +41,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.flownote.learning.R
-import com.flownote.learning.model.LANG_EN
+import com.flownote.learning.model.LANG_FOLLOW_SYSTEM
 import com.flownote.learning.model.LANG_ZH
+import com.flownote.learning.model.LanguageOption
 import com.flownote.learning.model.t
 import com.flownote.learning.ui.AnimatedNumber
 import com.flownote.learning.ui.ColorPickerDialog
@@ -50,6 +51,7 @@ import com.flownote.learning.ui.ColorUtils
 import com.flownote.learning.ui.FlowButton
 import com.flownote.learning.ui.FlowDialog
 import com.flownote.learning.ui.FlowDivider
+import com.flownote.learning.ui.FlowLanguageDropdown
 import com.flownote.learning.ui.FlowSegmented
 import com.flownote.learning.ui.FlowSwitch
 import com.flownote.learning.ui.flowColors
@@ -108,6 +110,8 @@ fun SettingsContent(
 
         SettingsLanguageSection(
             language = state.language,
+            languages = state.languages,
+            languageIncomplete = state.languageIncomplete,
             onChooseLanguage = { onAction(SettingsAction.ChooseLanguage(it)) }
         )
 
@@ -295,19 +299,34 @@ private fun SettingsHapticSection(
     }
 }
 
-/** 语言：中文 / English 分段。 */
+/** 语言：下拉选择器（顶部固定「跟随设备语言」）；翻译不完善时复用本区块既有说明文字位提示。 */
 @Composable
 private fun SettingsLanguageSection(
     language: String,
+    languages: List<LanguageOption>,
+    languageIncomplete: Boolean,
     onChooseLanguage: (String) -> Unit
 ) {
     val c = flowColors()
+    val followLabel = t(R.string.language_follow_system)
+    val options = listOf(LanguageOption(LANG_FOLLOW_SYSTEM, followLabel)) + languages
+    val selectedLabel = options.firstOrNull { it.tag == language }?.label ?: language.ifEmpty { followLabel }
     Text(t(R.string.apppanels_language), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 4.dp))
-    Text(t(R.string.apppanels_choose_the_display_language), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(bottom = 12.dp))
-    FlowSegmented(
-        options = listOf(t(R.string.material_chinese) to LANG_ZH, t(R.string.apppanels_english) to LANG_EN),
-        selected = language,
-        onSelect = onChooseLanguage
+    Text(
+        if (languageIncomplete) t(R.string.apppanels_language_incomplete_notice)
+        else t(R.string.apppanels_choose_the_display_language),
+        style = MaterialTheme.typography.bodySmall,
+        color = c.textSecondary,
+        modifier = Modifier.padding(bottom = 12.dp)
+    )
+    FlowLanguageDropdown(
+        options = options,
+        selectedTag = language,
+        selectedLabel = selectedLabel,
+        onSelect = onChooseLanguage,
+        searchHint = t(R.string.language_search_hint),
+        noResultText = t(R.string.language_no_results),
+        incompleteBadge = t(R.string.language_incomplete_badge)
     )
 }
 

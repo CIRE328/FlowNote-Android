@@ -1,6 +1,7 @@
 package com.flownote.learning.ui.settings
 
 import androidx.compose.runtime.Immutable
+import com.flownote.learning.model.LanguageOption
 
 /**
  * 设置面板业务态快照：只放由 ViewModel 持有的业务数据与只读常量。
@@ -13,8 +14,12 @@ import androidx.compose.runtime.Immutable
  */
 @Immutable
 data class SettingsUiState(
-    /** 当前界面语言（"zh" / "en"，与原实现 vm.language 一致）。 */
+    /** 当前界面语言偏好：空串 = 跟随设备语言；否则为 BCP-47 tag。 */
     val language: String = "",
+    /** 语言下拉目录（设备可用语言，按当前界面语言显示名称并排序；不含「跟随设备语言」项）。 */
+    val languages: List<LanguageOption> = emptyList(),
+    /** 当前生效语言翻译是否不完善（复用语区块既有说明文字位提示）。 */
+    val languageIncomplete: Boolean = false,
     /** 当前主题模式（system / light / dark）。 */
     val themeMode: String = "",
     /** 当前取色方式（monet / custom）。 */

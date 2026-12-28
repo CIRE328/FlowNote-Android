@@ -99,7 +99,8 @@ object SystemAudioTranscriber {
         var pfd: ParcelFileDescriptor? = null
         return@withContext try {
             pfd = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
-            val primary = if (preferredLanguage == "en-US") "en-US" else "zh-CN"
+            // 支持任意 BCP-47 标签；为空时跟随当前界面语言，不再硬编码中英二选一。
+            val primary = normalizeLanguage(preferredLanguage).ifEmpty { currentLanguage() }
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE, primary)

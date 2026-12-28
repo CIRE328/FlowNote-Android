@@ -80,7 +80,10 @@ object AIService {
         val sb = StringBuilder()
         for (ch in text) {
             sb.append(ch)
-            if (ch == '。' || ch == '！' || ch == '？' || ch == '；' || ch == '!' || ch == '?' || ch == ';' || ch == '\n') {
+            // 覆盖中英及常见语言的句末/分句标点（阿拉伯 ؟ / 乌尔都 ۔ / 印地 । 等）。
+            if (ch == '。' || ch == '！' || ch == '？' || ch == '；' || ch == '!' || ch == '?' || ch == ';' || ch == '\n' ||
+                ch == '؟' || ch == '۔' || ch == '।' || ch == '።' || ch == '။' || ch == '។'
+            ) {
                 val p = sb.toString().trim()
                 if (p.isNotEmpty()) parts.add(p)
                 sb.setLength(0)
@@ -130,30 +133,26 @@ object AIService {
 
     private fun isProcessSentence(text: String): Boolean {
         val lower = text.lowercase()
-        val zh = listOf("步骤", "过程", "流程", "算法", "公式", "方程", "方法", "首先", "然后", "接着", "最后", "遍历", "更新", "实现")
-        if (zh.any { text.contains(it) }) return true
-        val en = listOf("step", "process", "algorithm", "formula", "method", "procedure", "update", "iterate")
-        return en.any { lower.contains(it) }
+        return LanguageLexicon.processWords.any { it.isNotBlank() && (text.contains(it) || lower.contains(it.lowercase())) }
     }
 
     private fun isDefinitionSentence(text: String): Boolean {
         val lower = text.lowercase()
-        return text.contains("是指") || text.contains("定义") ||
-            lower.contains("refers to") || lower.contains("is defined as") ||
-            lower.contains("defined as") || lower.contains(" means ") ||
-            lower.contains("definition")
+        return LanguageLexicon.definitionWords.any {
+            val w = it.lowercase()
+            text.contains(it) || lower.contains(w)
+        }
     }
 
     private fun stripDefinitionMarker(text: String): String {
-        var out = text.replace("是指", "")
+        var out = text
         val lower = out.lowercase()
-        val markers = listOf(" refers to", " is defined as", " defined as", " means")
-        for (marker in markers) {
-            val pos = lower.indexOf(marker)
+        for (marker in LanguageLexicon.definitionWords) {
+            val pos = lower.indexOf(marker.lowercase())
             if (pos >= 0) {
                 val start = pos.coerceIn(0, out.length)
                 val end = (pos + marker.length).coerceIn(start, out.length)
-                out = out.substring(0, start) + out.substring(end)
+                out = (out.substring(0, start) + out.substring(end)).trim()
                 break
             }
         }
