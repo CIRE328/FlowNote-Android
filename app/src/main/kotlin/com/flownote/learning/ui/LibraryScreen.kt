@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.flownote.learning.R
 import com.flownote.learning.model.t
+import com.flownote.learning.ui.goal.GoalScreen
 import com.flownote.learning.ui.material.MaterialScreen
 
 @Composable
@@ -64,7 +65,7 @@ fun LibraryScreen() {
                 },
                 label = "libraryTab"
             ) { tab ->
-                if (tab == 0) MaterialScreen() else GoalPanelContent()
+                if (tab == 0) MaterialScreen() else GoalScreen()
             }
         }
     }
