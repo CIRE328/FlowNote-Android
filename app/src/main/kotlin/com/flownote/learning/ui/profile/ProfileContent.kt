@@ -51,6 +51,7 @@ import com.flownote.learning.ui.FlowFilterChip
 import com.flownote.learning.ui.FlowSegmented
 import com.flownote.learning.ui.FlowSwitch
 import com.flownote.learning.ui.FlowTextField
+import com.flownote.learning.ui.NativeVerticalScrollbar
 import com.flownote.learning.ui.PieChart
 import com.flownote.learning.ui.SmallWavyLoading
 import com.flownote.learning.ui.StateScoped
@@ -78,11 +79,12 @@ fun ProfileContent(
     val profile = state.profile
     val dim = profile.dimensions.getOrNull(draft.dimIndex)
 
+    val pageScroll = rememberScrollState()
     Box(modifier = Modifier.fillMaxSize().background(c.bg)) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(pageScroll)
                 .padding(start = 16.dp, end = 16.dp, top = screenTopPadding(), bottom = screenBottomPadding())
         ) {
             // 概览卡
@@ -127,6 +129,7 @@ fun ProfileContent(
                 onAction = onAction
             )
         }
+        NativeVerticalScrollbar(pageScroll)
     }
 
     ProfileDialogs(

@@ -56,6 +56,7 @@ import com.flownote.learning.ui.FlowButton
 import com.flownote.learning.ui.FlowDialog
 import com.flownote.learning.ui.FlowDivider
 import com.flownote.learning.ui.FlowWavyProgress
+import com.flownote.learning.ui.NativeVerticalScrollbar
 import com.flownote.learning.ui.SmallLoading
 import com.flownote.learning.ui.TagChip
 import com.flownote.learning.ui.flowColors
@@ -153,11 +154,12 @@ fun RelayContent(
     val c = flowColors()
     val logs = state.logs
 
+    val pageScroll = rememberScrollState()
     Box(modifier = Modifier.fillMaxSize().background(c.bg)) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(pageScroll)
                 .padding(start = 16.dp, end = 16.dp, top = screenTopPadding(), bottom = screenBottomPadding())
         ) {
             // 当前任务卡
@@ -683,6 +685,7 @@ fun RelayContent(
                 }
             }
         }
+        NativeVerticalScrollbar(pageScroll)
     }
 
     draft.logDeleteTarget?.let { target ->

@@ -78,6 +78,7 @@ import com.flownote.learning.model.t
 import com.flownote.learning.ui.CaptureCreatedStat
 import com.flownote.learning.ui.CaptureStat
 import com.flownote.learning.ui.CaptureTile
+import com.flownote.learning.ui.NativeVerticalScrollbar
 import com.flownote.learning.ui.CardBox
 import com.flownote.learning.ui.FlowButton
 import com.flownote.learning.ui.FlowHaptics
@@ -232,11 +233,12 @@ fun CaptureContent(
     val handwritingActive = draft.showHandwriting || state.handwritingBusy
     val photoGalleryBusy = imageFlowActive || handwritingActive
 
+    val pageScroll = rememberScrollState()
     Box(modifier = Modifier.fillMaxSize().background(c.bg)) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(pageScroll)
                 .padding(start = 16.dp, end = 16.dp, top = screenTopPadding(), bottom = screenBottomPadding())
         ) {
             // 当前会话选择与编辑；没有任何会话时显示手动新建引导，不生成占位会话
@@ -698,6 +700,7 @@ fun CaptureContent(
             // 为右下角 FAB 菜单留出滚动余量，避免遮挡最后一张卡片
             Spacer(Modifier.height(76.dp))
         }
+        NativeVerticalScrollbar(pageScroll)
     }
 }
 

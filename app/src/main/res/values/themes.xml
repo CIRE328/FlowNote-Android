@@ -8,4 +8,15 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
     </style>
+
+    <!-- 原生滚动条 View 的浅色 / 深色主题覆盖：滚动条颜色跟随应用内明暗主题 -->
+    <style name="Theme.FlowNote.ScrollbarLight" parent="Theme.FlowNote">
+        <item name="android:scrollbarThumbVertical">@drawable/native_scrollbar_thumb_light</item>
+        <item name="android:colorControlNormal">#66000000</item>
+    </style>
+
+    <style name="Theme.FlowNote.ScrollbarDark" parent="Theme.FlowNote">
+        <item name="android:scrollbarThumbVertical">@drawable/native_scrollbar_thumb_dark</item>
+        <item name="android:colorControlNormal">#66FFFFFF</item>
+    </style>
 </resources>

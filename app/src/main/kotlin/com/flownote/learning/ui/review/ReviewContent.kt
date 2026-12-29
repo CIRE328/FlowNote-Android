@@ -57,6 +57,7 @@ import com.flownote.learning.ui.CardBox
 import com.flownote.learning.ui.FlowButton
 import com.flownote.learning.ui.FlowDivider
 import com.flownote.learning.ui.FlowSwitch
+import com.flownote.learning.ui.NativeVerticalScrollbar
 import com.flownote.learning.ui.TagChip
 import com.flownote.learning.ui.flowColors
 import com.flownote.learning.ui.screenBottomPadding
@@ -101,9 +102,10 @@ fun ReviewContent(
     val dueWrongCards = remember(wrongCards, schedules, draft.dueOnly, now, state.cardsRev) { filterDue(wrongCards) }
     val dueReviewCards = remember(reviewCards, schedules, draft.dueOnly, now, state.cardsRev) { filterDue(reviewCards) }
 
+    val listState = rememberLazyListState()
     Box(modifier = Modifier.fillMaxSize().background(c.bg)) {
         LazyColumn(
-            state = rememberLazyListState(),
+            state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 start = 16.dp, end = 16.dp,
@@ -182,6 +184,7 @@ fun ReviewContent(
                 item(key = "emptyAll") { ReviewEmptyAllItem(onGoNotes) }
             }
         }
+        NativeVerticalScrollbar(listState)
     }
 }
 

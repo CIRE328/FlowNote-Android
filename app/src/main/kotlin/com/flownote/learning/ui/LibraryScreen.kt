@@ -35,11 +35,12 @@ fun LibraryScreen() {
     val motion = MaterialTheme.motionScheme
     var libTab by remember { mutableStateOf(0) }
 
+    val pageScroll = rememberScrollState()
     Box(modifier = Modifier.fillMaxSize().background(c.bg)) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(pageScroll)
                 .padding(start = 16.dp, end = 16.dp, top = screenTopPadding(), bottom = screenBottomPadding())
         ) {
             FlowSegmented(
@@ -68,5 +69,6 @@ fun LibraryScreen() {
                 if (tab == 0) MaterialScreen() else GoalScreen()
             }
         }
+        NativeVerticalScrollbar(pageScroll)
     }
 }

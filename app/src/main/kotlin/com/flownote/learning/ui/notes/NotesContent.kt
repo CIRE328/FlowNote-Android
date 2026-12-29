@@ -59,6 +59,7 @@ import com.flownote.learning.ui.FlowSegmented
 import com.flownote.learning.ui.FlowSwitch
 import com.flownote.learning.ui.FlowTextField
 import com.flownote.learning.ui.FlowWavyProgress
+import com.flownote.learning.ui.NativeVerticalScrollbar
 import com.flownote.learning.ui.NoteCard
 import com.flownote.learning.ui.TagChip
 import com.flownote.learning.ui.flowColors
@@ -507,6 +508,7 @@ fun NotesContent(
                 }
             }
         }
+        NativeVerticalScrollbar(listState)
     }
 
     // 修正弹层

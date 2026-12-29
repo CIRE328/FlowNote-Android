@@ -4,7 +4,7 @@
 
 - **包名与版本**：`com.flownote.learning`，版本 `1.8.0`（versionCode `1008000`）
 - **系统要求**：Android 12（API 31）及以上；`compileSdk` / `targetSdk` 均为 37（Android 17）
-- **语言与架构**：全 Kotlin，单 Activity + Jetpack Compose，四层结构 `ui`（Screen / Content / UiState / Action）→ `vm`（AppViewModel + 10 个屏级 ViewModel）→ `domain`（UseCase + SessionRepository）→ `data`（Room / DataStore），端侧与云端能力位于 `model`；分层约定见 `docs/ui-conventions.md`
+- **语言与架构**：全 Kotlin，单 Activity + Jetpack Compose，四层结构 `ui`（Screen / Content / UiState / Action）→ `vm`（AppViewModel + 10 个屏级 ViewModel）→ `domain`（UseCase + SessionRepository）→ `data`（Room / DataStore），端侧与云端能力位于 `model`；分层约束由 `tools/check_ui_layer.py` 守卫，多语言方案见 `docs/locale-support-plan.md`
 - **本地优先、端云协同**：端侧识别、统计、复习、画像与接力均可离线完成；云端大模型与联网检索为可选能力，由用户自行配置兼容 OpenAI 协议的服务，应用不内置任何密钥或代理
 - **空白起步**：首次启动不含演示/测试数据，所有内容来自用户采集或导入；测试夹具仅存在于 `app/src/test`
 
@@ -39,7 +39,7 @@ gradlew.bat :app:testDebugUnitTest
 - 首次启动为空白数据：请先在「采集」页新建会话；没有任何会话时，点击任意采集入口都会提示「请先新建一个会话」。
 - 不配置云端也可使用全部端侧能力；如需云端能力：右上角菜单「设置 → 在线大模型」，填写服务地址、API Key 与模型名并开启（服务地址必须以 `https://` 开头）。
 - 联网搜索默认关闭（内置必应 RSS，无需 Key）；需在「设置 → 在线大模型 → 联网检索」中显式开启，开启后可改用自定义检索端点。未开启时不发起任何检索请求，也不会外发笔记内容。
-- 界面语言支持简体中文 / English，在设置中切换后原地立即生效（进程内语言快照原地重组，不重建 Activity、不闪烁）；外观支持跟随系统 / 浅色 / 深色，以及莫奈取色 / 自定义颜色。
+- **语言**：界面语言默认跟随设备语言，可在设置中以可搜索下拉菜单选择设备支持的语言；Android 13+ 同时接入系统「应用语言」设置并与应用内选择双向同步。当前 168 个 locale 有完整译文（简体中文、英文基线，其余机器翻译 + 校对），其余小语种回退英文并在语言下拉项与设置页提示翻译不完善；语言切换原地生效（进程内语言快照原地重组，不重建 Activity、不闪烁，并适配 RTL 布局方向）。外观支持跟随系统 / 浅色 / 深色，以及莫奈取色 / 自定义颜色。
 
 ---
 
@@ -67,8 +67,8 @@ gradlew.bat :app:testDebugUnitTest
   - 识别成功生成「图片识别」笔记（置信度 0.90）；未识别到文字时写入占位文案并标记「待确认」（置信度 0.40）；端侧 OCR 失败且已配置可用云端大模型时，回退在线视觉大模型（`/chat/completions`，`image_url` base64），否则如实提示失败。
 - **相册选图**：使用系统 Photo Picker（`PickVisualMedia`）选择图片，先复制到应用沙箱再持久化（避免临时授权失效），随后走同一 OCR 流程并保存图片附件。
 - **实时语音转写**：
-  - 使用 Android `SpeechRecognizer`，优先端侧离线识别（API 31+ `createOnDeviceSpeechRecognizer`，API 33+ 先检查端侧能力）；端侧不可用或识别出错时尝试系统默认识别服务一次，仍失败则如实提示并建议改用「录音」。
-  - 支持中文 / English 切换（默认跟随界面语言），识别中间结果实时显示；支持暂停 / 继续 / 结束；单次识别 55 秒自动停止并自动续接下一段。
+  - 使用 Android `SpeechRecognizer`，优先端侧离线识别（API 31+ `createOnDeviceSpeechRecognizer`，API 33+ 启动前通过 `checkRecognitionSupport` 查询该语言端侧离线包与在线支持）；端侧不可用或识别出错时尝试系统默认识别服务一次，仍失败则如实提示并建议改用「录音」。
+  - 转写语言支持设备语言列表中的任意 BCP-47 标签（与界面语言相互独立，默认「跟随设备语言」），通过可搜索下拉菜单选择；识别中间结果实时显示；支持暂停 / 继续 / 结束；单次识别 55 秒自动停止并自动续接下一段。
   - 运行期间由 `VoiceCaptureService`（`microphone` 类型前台服务）保持常驻通知，切到后台或打开系统相机/相册/文件选择器时仍可继续采集。
   - 结束时有文字则生成语音笔记（来源「语音转写」，来源引用「实时语音转写 · 端侧识别」或「实时语音转写 · 系统识别」，置信度 0.92）；不自动切换云端录音。
 - **录音**：
@@ -77,7 +77,7 @@ gradlew.bat :app:testDebugUnitTest
   - 录音笔记可在「笔记」页播放、暂停、拖动进度、停止，并点击「转写为文字」；转写前不可确认入库。
 - **手写批注**：全屏手写画板（Canvas 自绘平滑笔迹），提供 5 种画笔颜色（深色模式首色为白色）、橡皮擦、画笔/橡皮粗细滑块、清除（二次确认）与保存为笔记；导出 PNG 时合成纸面背景并适配状态栏/手势条安全区。保存后生成「手写笔记」笔记（图片附件，置信度 0.95），确认入库后进入资料库。
 - **标记存疑**：输入没听懂的问题，生成「手动存疑」笔记（置信度 0.50，状态为待确认）。
-- **采集后翻译**：可选开关，支持「中→英 / 英→中」。开启后，新采集的非空文本笔记（非译文、非 OCR 占位文案）会调用云端翻译，生成独立的译文笔记（来源「翻译」，来源引用「云端翻译 · 中→英 / 英→中」，置信度 0.70，待确认，原文保存在 `originalText` 中供对照阅读）；需要云端总开关、完整配置与「采集后自动翻译」子开关，否则提示而不生成。
+- **采集后翻译**：可选开关，按目标语言 tag 翻译（中文界面为「中→英 / 英→中」，其它界面语言为「译成当前界面语言 / 译成英语」）。开启后，新采集的非空文本笔记（非译文、非 OCR 占位文案）会调用云端翻译，生成独立的译文笔记（来源「翻译」，来源引用「云端翻译 · 目标语言」，置信度 0.70，待确认，原文保存在 `originalText` 中供对照阅读）；需要云端总开关、完整配置与「采集后自动翻译」子开关，否则提示而不生成。
 - **课下导入**（仅当当前会话场景为「课下」时显示）：
   - **导入文档**（PDF / DOCX / PPTX）：
     - PDF 优先用 PDFBox-Android 提取文字层（最多前 300 页，单页提取异常跳过）；文字层为空时判定为扫描件，用 `PdfRenderer` 逐页渲染（最多前 12 页）后交端侧 OCR（端侧不可用且云端可用时走视觉兜底）。
@@ -103,7 +103,7 @@ gradlew.bat :app:testDebugUnitTest
   - **修正笔记**：仅未入库笔记可修正；保存修正会记录「原文 → 新文 + 时间」留痕、保持原校验状态（待确认仍待确认，未核对仍未核对）、置信度置为 1.0，并按需补齐术语标签；修正不会自动入库，确认无误后需手动点击「放入资料库」。
   - **AI 优化笔记**：调用云端大模型润色文字、梳理条理（可结合联网检索结果澄清术语），先展示「原笔记 / 优化后（可继续修改）」预览；点击「应用并入库」后作为一次修正保存并写入确认库与资料库（已入库笔记也可应用更新），失败如实提示；需要「笔记 AI 优化」子开关。
   - **结合画像找疑点**：结合本机画像与可选联网检索判断容易混淆或出错之处；云端结果须以严格 JSON 返回且引用原文中逐字存在的句子，校验失败的条目会被丢弃；采纳后把笔记标记为待确认并追加「AI 疑点 · 用户采纳」留痕（若此前已入库，会同时移出确认库与资料库镜像，重新确认后才能再次入库），忽略则不改笔记正文；采纳与忽略都会调整画像反馈权重并重算快照。云端不可用或开关关闭时降级为端侧多信号加权（疑问/转折/不确定表述、低置信度/存疑/修正留痕、术语低频或未确认、关联知识点复习遗忘次数与低难度因子），并如实标注「端侧规则与学习统计」。
-  - **朗读文字**：使用系统 `TextToSpeech` 按句切分为不超过 180 字的分段顺序朗读，支持停止与状态回调；根据文本是否包含 CJK 字符自动选择中文或英文发音，不可用时如实提示。
+  - **朗读文字**：使用系统 `TextToSpeech` 按句切分为不超过 180 字的分段顺序朗读，支持停止与状态回调；按文本文字系统（假名 → 日语、谚文 → 韩语、汉字 → 中文）与当前界面语言选择发音，不支持时沿用统一回退链，不可用时如实提示。
   - **播放音频**：录音与导入的音频笔记支持播放 / 暂停 / 继续 / 拖动进度 / 停止，并显示进度；文件缺失或损坏时如实提示。
   - **转写为文字 / 重新转写**：仅未入库且带音频附件的笔记可用。优先调用云端 `/audio/transcriptions`（需云端已配置且「音频云端转写」开启）；失败或不可用时尝试 Android 13+ 系统端侧语音识别读取本地音频文件（`EXTRA_AUDIO_SOURCE`，16 kHz PCM16 单声道，超时 180 秒）；仍不可用则提示先配置在线大模型。转写结果写入正文（原文本非空时保留在 `originalText`），置信度 0.78，校验状态置为待确认，来源引用更新为「现场录音 · 大模型转写」或「现场录音 · 系统离线转写」，音频文件继续保留可回放。
   - **撤销入库**：移除确认库记录与资料库镜像、恢复为未核对，清理该笔记的复习掌握度 / 次数 / 排期，刷新画像与小组件；入库期间不显示删除按钮。
@@ -144,7 +144,7 @@ gradlew.bat :app:testDebugUnitTest
 - **知识点卡**：
   - 仅由已核对 / 已修正入库的笔记生成（待确认与未核对笔记不生成卡片）。
   - 按句子、分号、换行拆分为最多 4 个原子知识点（过短句与相邻句合并且总段数受限），每个知识点生成一张卡片，id 为 `card-<noteId>` / `card-<noteId>-N`。
-  - 出题规则（`AIService`）：单术语时根据句式生成定义解释、步骤过程说明或作用说明；多术语时优先挖空（前两个术语替换为「____」），无法挖空则要求对比辨析；无术语时按首句生成复述解释；支持中英文定义与过程句式。每张卡记录题型与内容哈希。
+  - 出题规则（`AIService`）：单术语时根据句式生成定义解释、步骤过程说明或作用说明；多术语时优先挖空（前两个术语替换为「____」），无法挖空则要求对比辨析；无术语时按首句生成复述解释；定义与过程句式由 `LanguageLexicon` 多语言词表识别。每张卡记录题型与内容哈希。
 - **错题卡**：
   - 错题卡不是由待确认笔记预先生成，而只来自真实错误事件：对知识点卡选择「需巩固」时创建错题卡（题目加「错题重练：」前缀）；对错题卡再次「需巩固」会累计错误次数、更新错因并恢复激活。
   - 对错题卡选择「已攻克」会归档（不再计入待复习与错题统计），再次出错时自动恢复；已删除或撤销入库的笔记对应的知识点卡与错题卡会在同步时一并清理。
@@ -162,7 +162,7 @@ gradlew.bat :app:testDebugUnitTest
   - 开启时由 `ReviewReminderScheduler` 用 `AlarmManager.setAndAllowWhileIdle` 在最近到期时间唤醒（无需精确闹钟权限）：到期卡片数大于 0 时发送系统通知，未复习的到期卡片每 12 小时最多重复提醒一次；无到期卡片时取消提醒并清零记录。应用数据变化、从后台回到前台、开机或应用更新后自动重排；Android 13+ 发送前需授予 `POST_NOTIFICATIONS`，用户禁用通知渠道时会如实判定失败。
   - 提供「立即发送复习提醒」按钮；手动发送后记录发送时间，避免自动闹钟立即重复提醒。
 - **桌面小组件**：
-  - 2×2 AppWidget 显示今日待复习数量（未归档且已到期的卡片），中英双语，配色跟随应用内浅色/深色设置与莫奈 / 自定义取色。
+  - 2×2 AppWidget 显示今日待复习数量（未归档且已到期的卡片），文案跟随应用当前语言，配色跟随应用内浅色/深色设置与莫奈 / 自定义取色。
   - 笔记、会话、复习状态变化后即时刷新；回到前台或配置变化时同步刷新配色；点击小组件始终回到应用「采集」页并关闭浮层。
 
 ### 2.6 学习者画像
@@ -238,10 +238,15 @@ gradlew.bat :app:testDebugUnitTest
   - 自定义端点失败时**不会自动回退必应 RSS**，而是如实标注「未联网检索」并说明原因。
 - **外观**：跟随系统 / 浅色 / 深色；取色方式默认「莫奈取色」（跟随系统壁纸动态配色），可选「自定义颜色」——10 个预设色板 + 色相/饱和度/亮度取色器，使用 Material Color Utilities 的 HCT 与 `SchemeTonalSpot` 基于种子色生成完整明暗 `ColorScheme`（保持种子色主色色相）。
 - **触感反馈**：默认开启，关闭后所有触觉反馈调用被统一拦截；设置立即生效并持久化，保存失败回滚并提示。
-- **语言**：简体中文 / English；点击另一语言即原地切换（`I18nService` 进程内语言状态 + Compose 快照状态，所有 `t()` 文案在一次重组内替换，不重建 Activity、不闪烁、保留当前页面/滚动/弹窗状态），同时更新桌面小组件与进程默认 Locale；选择结果保存在独立 SharedPreferences 文件 `flownote_ui`（不写入 DataStore，不随「清除所有信息」清空），冷启动首帧即为上次语言。界面文案、端侧服务输出、云端提示词、画像紧凑上下文、复习题目与错误提示均随语言切换；英文模式下云端输出要求使用英文，复习卡支持英文定义句式，端侧规则词表 / 停用词 / 疑点降级补充英文词表。
+- **语言**：
+  - 默认「跟随设备语言」：解析系统语言列表中第一个有完整资源的语言，否则回退英文。设置页语言选择器为可搜索下拉菜单（与采集页转写语言下拉共用 `FlowLanguageDropdown`），顶部固定「跟随设备语言」并按当前显示语言取文案；其他语言项主行显示该语言自身本地名，下方小字以当前显示语言标注译名（如 `Deutsch / 德语`）；不透明小卡片底与右上角菜单风格一致。
+  - Android 13+ 通过 `LocaleManager` 与系统「应用语言」设置双向同步（`res/xml/locales_config.xml` 列出 266 个 locale，Manifest 声明 `android:localeConfig`）；Android 12/12L 仅支持跟随系统语言与应用内选择，语言偏好保存在独立 SharedPreferences `flownote_ui`（API 33+ 以系统应用语言为准并自动迁移旧偏好，不写入 DataStore、不随「清除所有信息」清空）。
+  - 切换后原地生效：`I18nService` 维护语言偏好与实际生效语言 Compose 快照，所有 `t()` 文案在一次重组内替换，不重建 Activity、不闪烁、保留当前页面/滚动/弹窗状态；同时更新 `LocalLayoutDirection`（支持阿拉伯语等 RTL 语言）、进程默认 Locale、桌面小组件与通知文案。
+  - 资源默认目录 `values/` 为英文回退，简体中文在 `values-zh-rCN/`；当前 168 个 locale 有完整译文（每语言 1291 条，占位符与 XML 校验通过），其余小语种回退英文，并在语言下拉项（`incompleteBadge`）与设置页既有说明文字位提示翻译不完善。
+  - 语言联动：`LanguageDirective` 统一生成云端 AI 回复语言指令；朗读 TTS 按文字系统与有效语言选发音；采集后翻译按目标语言 tag 处理；`LanguageLexicon` / `GeneratedLanguageLexicon` 提供多语言关键词与停用词；翻译与生成流水线脚本位于 `tools/`（`i18n_coverage.py`、`i18n_import.py`、`i18n_mt.py`、`gen_language_lexicon.py`、`gen_locales_config.py`、`i18n_glossary.md`）。
 - **使用统计**：会话数、笔记数、已修正数、存疑数。
 - **数据管理**（均二次确认、均有失败回滚）：
-  - **清除所有信息**：清空本机会话、确认库、接力包与日志、复习掌握度 / 次数 / 排期 / 卡片 / 提醒、画像快照与签名、资料库、目标与计划、云端与检索配置及密钥、外观 / 触感等 DataStore 设置（界面语言保存在独立 SharedPreferences `flownote_ui`，不受清除影响），并回收相关沙箱媒体文件，清除成功后自动重启应用；取消则不做任何修改。
+  - **清除所有信息**：清空本机会话、确认库、接力包与日志、复习掌握度 / 次数 / 排期 / 卡片 / 提醒、画像快照与签名、资料库、目标与计划、云端与检索配置及密钥、外观 / 触感等 DataStore 设置（界面语言不受清除影响：API 33+ 由系统应用语言保存，API 31-32 保存在独立 SharedPreferences `flownote_ui`），并回收相关沙箱媒体文件，清除成功后自动重启应用；取消则不做任何修改。
   - **删除笔记、接力与复习进度**：仅删除会话与笔记、确认库、接力包与日志、复习进度 / 卡片 / 提醒与画像快照（保留资料库、目标与计划、画像校准与反馈、云端与检索配置、外观 / 语言 / 触感设置；仍被资料库引用的媒体文件不删除）。
 - **快速上手 / 功能说明 / 关于**：快速上手列出 6 步使用引导与数据边界提示；功能说明为默认折叠的分组卡片，覆盖采集识别、笔记与入库、跨设备接力、复习与间隔重复、画像与问答、疑难发现、资料整理、目标计划、在线大模型与技能编排、AI 能力来源与数据说明；关于面板显示版本 `1.8.0`、核心能力与赛事信息。
 
@@ -254,13 +259,13 @@ gradlew.bat :app:testDebugUnitTest
 | 能力 | 实现 | 说明 |
 |---|---|---|
 | 图片文字识别 OCR | Google ML Kit `text-recognition-chinese` 16.0.1 | 中文 + 拉丁文字，模型随 APK 打包，离线运行；长边 2048 降采样；不可用且云端已配置时回退云端视觉模型 |
-| 实时语音识别 | Android `SpeechRecognizer`（API 31+ 优先调用 `createOnDeviceSpeechRecognizer`，否则使用系统识别服务） | 支持中文 / 英文、实时中间结果、暂停 / 继续、55 秒自动续接；不自动切云端；依赖设备系统语音服务与离线语言包 |
+| 实时语音识别 | Android `SpeechRecognizer`（API 31+ 优先调用 `createOnDeviceSpeechRecognizer`，否则使用系统识别服务） | 支持任意 BCP-47 语言（默认跟随设备语言，与界面语言独立）、实时中间结果、暂停 / 继续、55 秒自动续接；API 33+ 启动前通过 `checkRecognitionSupport` 校验端侧语言包 / 在线支持，缺失时复用既有文案提前提示；不自动切云端；依赖设备系统语音服务与离线语言包 |
 | 录音 | `AudioRecord` 16 kHz 单声道 PCM16 | 流式写入 WAV（44 字节头 + PCM 数据），支持暂停 / 继续 / 取消，前台服务保活 |
 | 系统音频文件转写 | `SpeechRecognizer.createOnDeviceSpeechRecognizer` + `EXTRA_AUDIO_SOURCE` | 仅 Android 13（API 33）及以上且设备支持端侧语音识别时可用；16 kHz PCM16 单声道，180 秒超时；作为录音笔记转写在云端不可用时的回退 |
 | 语音朗读 TTS | Android `TextToSpeech` | 按句分段（每段 ≤180 字）顺序朗读、可停止、有状态回调；不可用时如实提示 |
 | 本地音频播放 | Android `MediaPlayer` | 播放 / 暂停 / 继续 / 拖动进度 / 停止，支持完成与错误回调 |
 | 文档解析 | PDFBox-Android 2.0.27.0 + Android `PdfRenderer` + 原生 Zip 解析 OOXML | PDF 提取文字层（前 300 页），扫描件渲染 OCR（前 12 页）；DOCX/PPTX 抽取段落并处理 XML 转义 |
-| 术语与实体抽取 | 云端大模型结构化抽取（已配置时）；本地规则切词作为降级 | Android 无系统级中文 NLP；未配置云端时只用正则切词 + 停用词（中文 2 字滑窗 bigram、英文单词），不声称模型分词 |
+| 术语与实体抽取 | 云端大模型结构化抽取（已配置时）；本地规则切词作为降级 | Android 无系统级 NLP；未配置云端时按 Unicode 文字系统切分（汉字 2 字滑窗 bigram、假名 / 泰文等无空格脚本 bigram、拉丁 / 西里尔 / 阿拉伯等按词切分并小写）+ 多语言停用词，不声称模型分词 |
 | 相机与图片选择 | 系统相机 `ACTION_IMAGE_CAPTURE` + `FileProvider`、应用内框选裁剪、系统 Photo Picker | 相机与图片均拷贝到沙箱后使用；裁剪支持 EXIF 方向与重拍 / 使用整张 |
 | 文档 / 音视频选择 | SAF `OpenDocument` | 复制到沙箱后解析或读取元数据 |
 | 敏感凭据存储 | Google Tink AEAD（AES-256-GCM）+ Android Keystore 托管主密钥；密文写入 Preferences DataStore `flownote_secrets` | 写入串行化，保存失败如实返回并回滚；主存储不落明文密钥 |
@@ -278,7 +283,7 @@ gradlew.bat :app:testDebugUnitTest
 | 资料整理与摘要 | `/chat/completions` + JSON（`materialOrganize`） | 分类、摘要、重复提示、外文中文摘要与术语对照；`itemIds` 校验；结果须用户确认保存 |
 | 目标与学习计划 | `/chat/completions`（`goalPlan`） | 强制包含【课堂内】【课下】两节；缺失或为空/失败时降级本地排期 |
 | 笔记 AI 优化 | `/chat/completions`（`noteOptimize`） | 保持原意与原语言优化正文；可结合联网检索参考；先预览后应用 |
-| 采集后翻译 | `/chat/completions`（`captureTranslate`） | 中→英 / 英→中；译文单独成笔记（待确认） |
+| 采集后翻译 | `/chat/completions`（`captureTranslate`） | 按目标语言 tag 翻译（中文界面中→英 / 英→中，其它界面为当前语言 / 英语）；译文单独成笔记（待确认） |
 | 云端视觉 OCR 兜底 | `/chat/completions`（`image_url` base64） | 端侧 OCR 失败且云端已配置可用时触发（会上传图片） |
 | 术语与实体抽取 | `/chat/completions` + JSON（入库术语补齐受 `noteOptimize` 约束；技能内受 `profileQA` 约束） | 术语最多 6 个，实体仅时间 / 地点 / 人物 / 链接且须为原文子串 |
 | 音频 / 视频内容转写 | `/audio/transcriptions`（`audioTranscribe`） | 先探测服务商是否支持并缓存；单文件上限 25 MB；404/405/501 标记不支持；支持时用于课下音视频导入、录音笔记转写 |
@@ -315,7 +320,7 @@ gradlew.bat :app:testDebugUnitTest
 | 模型不支持 `tools` | 仅当 400 与 tool/function 相关时去掉 `tools` 重试一次并标记降级 |
 | 模型返回非法 JSON / 字段结构异常 | 资料整理改用端侧关键词聚簇 / 抽取式摘要；疑点发现降级为端侧规则与学习统计；目标计划缺少课堂内/课下小节时改用本地排期算法 |
 | 端侧 OCR 不可用或识别失败 | 已配置可用云端时走视觉大模型；否则提示失败，不填充假数据 |
-| 实时语音识别不可用 | 先尝试系统识别服务一次；仍失败如实提示并建议改用「录音」；不自动切云端 |
+| 实时语音识别不可用 | API 33+ 先按语言查询识别支持，无离线包且无在线支持时复用既有文案提前提示；启动后先端侧、再尝试系统识别服务一次，仍失败如实提示并建议改用「录音」；不自动切云端 |
 | 录音笔记转写 | 云端 `/audio/transcriptions` → Android 13+ 系统离线音频文件转写 → 仍不可用提示先配置在线大模型 |
 | 课下音视频转写 | 服务商不支持 / 未配置时弹窗「内容转写暂不开放」，保留媒体信息笔记；单文件超过 25 MB 直接失败提示 |
 | 联网检索 | 用户关闭则不发请求；自定义端点失败不回退必应，标注「未联网检索」并说明原因 |
@@ -334,7 +339,7 @@ gradlew.bat :app:testDebugUnitTest
   - 默认莫奈取色（`dynamicLightColorScheme` / `dynamicDarkColorScheme`，跟随壁纸；返回前台时刷新动态配色缓存）；可选自定义种子色（10 个预设色 + HSV 取色器），基于 HCT 与 `SchemeTonalSpot` 生成明暗完整 `ColorScheme`，保证主色色相与所选种子色一致。
   - 所有语义色由 `ColorScheme` 角色映射：警告与危险映射 `error` / `errorContainer`，成功映射 `secondary` / `secondaryContainer`，强调使用 `tertiary` / `tertiaryContainer`。
 - **提示与无障碍**：统一由 `SnackbarHost` + `SnackbarManager`（单一消费者 + `CONFLATED` 通道，新提示立即替换旧提示）展示；图标统一使用 Material Rounded / AutoMirrored；可点击行提供至少 48dp / 56dp 触控高度、`Role`、点击/长按标签与展开状态描述；饼图提供可访问性图例与来源明细。
-- **滚动与性能**：顶栏内边距与底部安全区使用 `derivedStateOf` / 布局阶段更新；图片预览按最大边采样解码；笔记滚动位置使用普通字段避免每帧写入快照；长列表使用 `LazyColumn` 稳定 key 与细粒度状态读取。
+- **滚动与性能**：顶栏内边距与底部安全区使用 `derivedStateOf` / 布局阶段更新；图片预览按最大边采样解码；笔记滚动位置使用普通字段避免每帧写入快照；长列表使用 `LazyColumn` 稳定 key 与细粒度状态读取；主界面各页、设置 / 快速上手 / 功能说明 / 关于四个菜单页及两个语言下拉统一使用 Android 原生 View 滚动条（`FlowScrollableColumn` / `NativeVerticalScrollbar` 包装系统 ScrollView 滚动条绘制与淡出，滚动条颜色随应用明暗主题切换），不占布局空间。
 
 ---
 
@@ -345,11 +350,11 @@ gradlew.bat :app:testDebugUnitTest
 | 构建 | Android Gradle Plugin 9.5.3、Gradle 9.9.4、Kotlin 2.5.0（含 Serialization 插件）、KSP `2.3.16`、JVM 25（`sourceCompatibility` / `targetCompatibility` / `jvmTarget` 三项统一为 25，Gradle 守护进程 toolchain 亦为 25）、`compileSdk` / `targetSdk` 37、`minSdk` 31；release 包开启 R8 代码压缩与资源压缩（规则见 `app/proguard-rules.pro`）；debug 包不混淆且写 logcat、release 包不写 logcat（`FlowLog` 依 `BuildConfig.DEBUG`）；按 ABI 拆分（`arm64-v8a` / `x86_64`，不产出 universal APK），并排除 PDFBox 传递引入的 `org/bouncycastle/pqc/**` 资源；全面 64 位：`packaging.jniLibs.excludes` 在合并阶段剔除 `lib/armeabi-v7a/**` 与 `lib/x86/**`，`splits.abi` 只产出 `arm64-v8a` / `x86_64` 两个包（`ndk.abiFilters` 与 `splits.abi.include` 互斥，不可同时配置） |
 | UI | Jetpack Compose BOM `2026.08.00`、Material 3 `1.5.0`（Expressive API）、`com.google.android.material:material:1.14.0`（含 Material Color Utilities）、`material-icons-extended`、`activity-compose:1.11.0`、`core-ktx:1.17.0`、`lifecycle-runtime-*` / `lifecycle-viewmodel-compose:2.9.4`、`appcompat:1.8.0`、`kotlinx-coroutines-android:1.10.2` |
 | 端侧 AI / 解析 | ML Kit `text-recognition-chinese:16.0.1`、PDFBox-Android `2.0.27.0` |
-| 数据与安全 | Room `2.8.5`（业务数据按行持久化）、Preferences DataStore `1.3.0`（设置与轻量状态）、kotlinx.serialization-json `1.9.0`（JSON 树 API）、Tink `1.24.0` + Android Keystore（AEAD 凭据加密）、进程内语言快照 + 配置上下文资源（应用内原地切换语言，不重建 Activity） |
+| 数据与安全 | Room `2.8.5`（业务数据按行持久化）、Preferences DataStore `1.3.0`（设置与轻量状态）、kotlinx.serialization-json `1.9.0`（JSON 树 API）、Tink `1.24.0` + Android Keystore（AEAD 凭据加密）、进程内语言快照 + 配置上下文资源 + `LocaleManager`（API 33+ 系统应用语言双向同步，应用内原地切换语言，不重建 Activity） |
 | Android 系统 API | Camera Intent + `FileProvider`、Photo Picker、SAF、`SpeechRecognizer`、`TextToSpeech`、`MediaPlayer`、`AudioRecord`、`MediaMetadataRetriever` / `MediaExtractor`、`PdfRenderer`、`NotificationManager`、`AlarmManager`、`AppWidgetManager`、`CalendarContract`、`WifiP2pManager`、`NsdManager`、`ServerSocket` / `Socket`、`BluetoothAdapter` / RFCOMM、`NfcAdapter` + `HostApduService`、Android Keystore |
 | 云端与检索 | `HttpURLConnection` + `kotlinx.serialization` JSON；OpenAI 兼容 `/chat/completions`（含 `tools` / `response_format`）与 `/audio/transcriptions`；必应 RSS + 自定义 GET 端点 |
 | 可视化 | Canvas 自绘饼图与手写画板（无第三方图表库） |
-| 测试与 CI | JUnit `4.13.2`（73 个本地单元测试，内存存储后端注入）+ androidTest 仪器测试（真实 Room DAO 契约、1→2→3→4 迁移、事务回滚、端侧 OCR / PDFBox 冒烟、接力验签契约、10 屏 Compose UI 测试；`androidx.test` 1.7.0 / `ext:junit` 1.3.0 / Espresso 3.7.0 / `compose ui-test-junit4`）、GitHub Actions（JDK 25、迁移校验 + UI 分层守卫 + 64 位 ABI 守卫 + lint + 单测 + debug / androidTest 编译 / release 构建、归档 release APK 与 `mapping.txt` 及单测 / lint 报告，见 `.github/workflows/android.yml`） |
+| 测试与 CI | JUnit `4.13.2`（81 个本地单元测试，内存存储后端注入）+ androidTest 仪器测试（真实 Room DAO 契约、1→2→3→4 迁移、事务回滚、端侧 OCR / PDFBox 冒烟、接力验签契约、10 屏 Compose UI 测试；`androidx.test` 1.7.0 / `ext:junit` 1.3.0 / Espresso 3.7.0 / `compose ui-test-junit4`）、GitHub Actions（JDK 25、迁移校验 + UI 分层守卫 + 64 位 ABI 守卫 + lint + 单测 + debug / androidTest 编译 / release 构建、归档 release APK 与 `mapping.txt` 及单测 / lint 报告，见 `.github/workflows/android.yml`） |
 
 ---
 
@@ -409,7 +414,8 @@ FlowNote-Android/
 │       │   │   │   ├── FlowLog.kt                    统一日志出口（logcat + 500 条环形缓冲）
 │       │   │   │   ├── Json.kt                       kotlinx.serialization JSON 容错读取工具
 │       │   │   │   ├── SecretStore.kt                Tink AEAD + Android Keystore 密钥存储
-│       │   │   │   ├── I18nService.kt                中英双语：进程内语言状态（Compose 快照状态原地切换）+ 配置上下文资源，独立 SharedPreferences `flownote_ui` 持久化
+│       │   │   │   ├── I18nService.kt                多语言核心：BCP-47 解析 / 跟随设备语言 / 默认回退英文 / API 33+ LocaleManager 双向同步 / 进程内快照原地切换 + 配置上下文资源 / 翻译不完善判定
+│       │   │   │   ├── LocaleCatalog.kt / LanguageDirective.kt / LanguageLexicon.kt / GeneratedLocaleCoverage.kt / GeneratedLanguageLexicon.kt  语言目录与本地名 + 当前语言译名、统一 AI 回复语言指令、多语言关键词与停用词、翻译覆盖表
 │       │   │   │   ├── ThemeModeService.kt / ColorSchemeService.kt / HapticService.kt  外观、取色与触感设置
 │       │   │   │   ├── AICapabilityService.kt        ML Kit OCR、TtsReader、AudioFilePlayer
 │       │   │   │   ├── SpeechSession.kt              实时语音转写会话（端侧优先 + 系统服务回退 + 55s 续接）
@@ -437,7 +443,7 @@ FlowNote-Android/
 │       │   │   │   │                          每屏四件套：XxxScreen（有状态，只发 Action、只读 UiState）+
 │       │   │   │   │                          XxxContent（无状态，零 ViewModel 引用）+ XxxUiState（@Immutable）+ XxxAction；每屏 1 个 @Preview
 │       │   │   │   ├── Theme.kt / ColorSchemeFactory.kt / ColorPicker.kt    Material 3 Expressive 主题、种子色配色生成、取色弹窗
-│       │   │   │   ├── Components.kt / NoteCard.kt / NoteAudioProgress.kt / PieChart.kt   通用组件、笔记卡片、音频进度条、Canvas 饼图
+│       │   │   │   ├── Components.kt / FlowScrollableColumn.kt / NoteCard.kt / NoteAudioProgress.kt / PieChart.kt   通用组件（含两处语言下拉）、原生 Android 滚动条滚动容器、笔记卡片、音频进度条、Canvas 饼图
 │       │   │   │   ├── CapturePanels.kt / HandwritingBoard.kt / PhotoCropPanel.kt   采集面板组件（语音 / 录音状态面板）、手写画板、拍照裁剪
 │       │   │   │   ├── DoubtPanel.kt / LibraryScreen.kt / AppPanels.kt   疑点面板、资料与目标分段页、设置 / 快速上手 / 功能说明 / 关于
 │       │   │   │   └── （纯 UI 文件不含 Store / Service 调用，也不出现 viewModelScope）
@@ -448,7 +454,7 @@ FlowNote-Android/
 │       │   │   │       SettingsViewModel.kt / MainViewModel.kt / MaterialViewModel.kt / NotesViewModel.kt /
 │       │   │   │       RelayViewModel.kt / CaptureViewModel.kt   10 个屏级 ViewModel（UiState / 一次性事件 / onAction）
 │       │   │   └── widget/ReviewWidgetProvider.kt     2×2 复习提醒桌面小组件
-│       │   └── res/                      drawable / layout / values / values-en / values-night / xml（启动图标、小组件、中英字符串资源、NFC AID、FileProvider 路径、备份排除规则）
+│       │   └── res/                      drawable / layout / values（英文回退）/ values-zh-rCN / values-en / 168 个完整翻译 locale 的 values-* / values-night / xml（启动图标、小组件、多语言字符串资源、`locales_config.xml`、NFC AID、FileProvider 路径、备份排除规则）
 │       ├── test/kotlin/com/flownote/learning/
 │       │   ├── TestData.kt                4 会话 / 14 条记录夹具 + 超限会话夹具（仅测试使用）
 │       │   ├── TestSettingsBackends.kt    内存 / 不可用 Settings 后端（仅测试使用）
@@ -458,6 +464,7 @@ FlowNote-Android/
 │       │   ├── DomainSessionRepositoryTest.kt      8 个（SessionRepository / SessionEditor）
 │       │   ├── DomainUseCasesMemoryTest.kt         11 个（NoteUseCases / SessionUseCases 等）
 │       │   ├── DomainSettingsRelayMediaTest.kt     21 个（Settings / Relay / Media 用例）
+│       │   ├── I18nLocaleTest.kt                   8 个（多语言 tag 归一化 / 跟随系统解析 / 覆盖判定 / 语言目录 / 回复语言指令 / 翻译目标）
 │       │   └── ui/notes/NotesPureFunctionsTest.kt  2 个（笔记展示顺序 / 对照阅读筛选）
 │       └── androidTest/kotlin/com/flownote/learning/
 │           ├── data/RoomTestSupport.kt                 真实 Room 内存库 + 实体构造工厂 + 父行 seed 辅助（androidTest 共用）
@@ -470,8 +477,8 @@ FlowNote-Android/
 │           ├── model/MlKitOcrSmokeTest.kt / PdfBoxSmokeTest.kt   端侧 OCR 与 PDF 解析冒烟
 │           └── ui/{capture,goal,llmsettings,main,material,notes,profile,relay,review,settings}/
 │               └── XxxContentTest.kt                  10 屏 Compose UI 测试（createComposeRule，假 UiState 喂 Content）
-├── docs/ui-conventions.md / ui-refactor-plan.md   分层约定与重构规划 / 进度
-└── tools/verify_migration.py / check_ui_layer.py / check_abi_64bit.py  迁移 SQL 校验、UI 分层守卫、64 位 ABI 守卫（CI 执行）
+├── docs/locale-support-plan.md   多语言与系统应用语言接入方案 / 进度
+└── tools/verify_migration.py / check_ui_layer.py / check_abi_64bit.py / gen_locales_config.py / i18n_coverage.py / i18n_import.py / i18n_mt.py / gen_language_lexicon.py / i18n_glossary.md  迁移 SQL 校验、UI 分层守卫、64 位 ABI 守卫（CI 执行）、语言配置生成与翻译流水线
 
 ---
 
@@ -485,7 +492,7 @@ gradlew.bat :app:testDebugUnitTest
 ./gradlew :app:testDebugUnitTest
 ```
 
-当前共 **73 个本地单元测试**，实测全部通过（`tests="73" skipped="0" failures="0" errors="0"`），分布在 `TestSuiteTest`（31）、`DomainSessionRepositoryTest`（8）、`DomainUseCasesMemoryTest`（11）、`DomainSettingsRelayMediaTest`（21）、`ui/notes/NotesPureFunctionsTest`（2）。测试基于内存后端与纯函数，不写入用户数据、不访问网络；CI（`.github/workflows/android.yml`）在每次 push / PR 上执行迁移 SQL 校验、UI 分层守卫、lint、单测、debug 构建、androidTest 编译、release 构建（R8）与 64 位 ABI 守卫（`tools/check_abi_64bit.py` 检查 debug / release 产物的 `lib/` 只含 `arm64-v8a`、`x86_64`），并归档 release APK、`mapping.txt`、单测报告与 lint 报告：
+当前共 **81 个本地单元测试**，分布在 `TestSuiteTest`（31）、`DomainSessionRepositoryTest`（8）、`DomainUseCasesMemoryTest`（11）、`DomainSettingsRelayMediaTest`（21）、`I18nLocaleTest`（8）、`ui/notes/NotesPureFunctionsTest`（2）。测试基于内存后端与纯函数，不写入用户数据、不访问网络；CI（`.github/workflows/android.yml`）在每次 push / PR 上执行迁移 SQL 校验、UI 分层守卫、lint、单测、debug 构建、androidTest 编译、release 构建（R8）与 64 位 ABI 守卫（`tools/check_abi_64bit.py` 检查 debug / release 产物的 `lib/` 只含 `arm64-v8a`、`x86_64`），并归档 release APK、`mapping.txt`、单测报告与 lint 报告：
 
 | 覆盖范围 | 用例内容 |
 |---|---|
@@ -493,12 +500,12 @@ gradlew.bat :app:testDebugUnitTest
 | 接力 | FNV-1a 校验和与 UTF-8 字节数、接力包构建 / 恢复 / 篡改拒绝 / 超限裁剪 / 缺少 createdAt 拒绝、合并去重与本地已确认内容保护 |
 | 复习 | 知识点卡/错题卡生成、多句笔记拆分原子卡、错题卡创建/累计/攻克归档/恢复/清理、删除卡片持久化与内容变化后再生、排期算法（间隔/ease/lapses/上限/下限）、复习状态清理与失效掌握度过滤 |
 | 画像 | 维度权重、笔记镜像不重复计数与旧镜像同步更新、VARK 校准真正改写主导偏向并可恢复、目标计划孤儿保护、单个计划删除不影响目标与其他计划 |
-| 云端与规则 | 端侧技能参数校验与统计、中英文 Prompt 与画像紧凑上下文、英文笔记规则（出题/分词/疑点降级）、规则切词对 emoji/韩文/全角字符不会死循环 |
-| 存储与国际化 | 存储失败如实返回与回滚路径（内存 / 不可用 Settings 后端注入）、SessionStore 编解码与脏数据兜底、中英 `strings.xml` 键集合一致 / 代码引用键齐全 / 占位符一致与动态取词、触感反馈开关默认开启/持久化/失败回滚、每日计划生成 7 天与序列化往返 |
+| 云端与规则 | 端侧技能参数校验与统计、多语言回复语言指令与画像紧凑上下文、多语言笔记规则（出题/分词/疑点降级）、规则切词对 emoji/韩文/全角字符不会死循环 |
+| 存储与国际化 | 存储失败如实返回与回滚路径（内存 / 不可用 Settings 后端注入）、SessionStore 编解码与脏数据兜底、多语言 `strings.xml` 键集合 / 占位符 / 代码引用键齐全与英文回退动态取词、语言 tag 归一化 / 跟随系统解析 / 语言目录主副文案 / 回复语言指令与翻译目标、触感反馈开关默认开启/持久化/失败回滚、每日计划生成 7 天与序列化往返 |
 | 用例层 | 笔记用例（确认入库 / 已入库改正文 / 撤销入库 / 删除 / 录音无转写拒绝 / 重复确认幂等）、会话用例（新建 / 改名 / 删除级联清理确认库与资料库）、`SessionRepository` 委托 `SessionEditor` |
 | UI 纯函数 | 笔记展示顺序（倒序）与原文-译文对照阅读筛选（`notesOrdered` / `notesBilingual`） |
 
-**仪器测试（`app/src/androidTest`）**：共 20 个测试文件、84 个 `@Test`（按源码统计；模拟器实测 84/84 通过），覆盖真实 Room SQL、数据库迁移、端侧 OCR / PDF 解析冒烟、接力签名与 10 屏 Compose UI 渲染，需要连接设备或模拟器运行：
+**仪器测试（`app/src/androidTest`）**：共 20 个测试文件、87 个 `@Test`（按源码统计），覆盖真实 Room SQL、数据库迁移、端侧 OCR / PDF 解析冒烟、接力签名与 10 屏 Compose UI 渲染（含语言下拉与翻译不完善提示用例），需要连接设备或模拟器运行：
 
 ```bash
 # Windows
@@ -517,7 +524,7 @@ gradlew.bat :app:connectedDebugAndroidTest
 | 接力配对码 | 格式校验、PBKDF2 + HMAC 签名 / 验签、有效期语义 |
 | 接力包验签 | 未签名包拒绝、正确配对码通过 / 错误配对码失败、`authPayload` 覆盖字段被篡改后签名失效、签名随 JSON 线格式往返 |
 | 端侧能力冒烟 | ML Kit 中文 OCR 与 PDFBox 文本提取在真实设备上的最小冒烟 |
-| Compose UI 渲染 | 10 屏 `XxxContentTest` 共 14 个用例：假 UiState 喂无状态 `Content`，断言空态 / 关键区块与点击回调（Notes 确认入库、Relay 重新生成配对码、Capture 拍照识别、Material / Profile 渲染等） |
+| Compose UI 渲染 | 10 屏 `XxxContentTest` 共 17 个用例：假 UiState 喂无状态 `Content`，断言空态 / 关键区块与点击回调（Notes 确认入库、Relay 重新生成配对码、Capture 拍照识别、设置 / 采集语言下拉与译名副行 / 翻译不完善提示、Material / Profile 渲染等） |
 
 CI 不执行仪器测试（未引入模拟器 Action），只通过 `:app:assembleDebugAndroidTest` 保证仪器测试可编译；运行需在本地或真机 / 模拟器执行 `connectedDebugAndroidTest`。Compose UI 测试使用 `androidx.compose.ui:ui-test-junit4`（含 `ui-test-manifest`），Espresso 固定 3.7.0（旧版 3.5.0 在 Android 17 上 `onIdle` 会因 `InputManager.getInstance` 被移除而崩溃）。
 
@@ -548,7 +555,8 @@ CI 不执行仪器测试（未引入模拟器 Action），只通过 `:app:assemb
 - **系统版本**：最低 Android 12（API 31），目标 Android 17（API 37）；低于 Android 12 启动时会显示拒绝提示页，不进入应用。
 - **无内置演示数据**：首次启动为空；所有内容来自用户采集或导入。`TestData.kt` 仅存在于 `app/src/test`，不会进入主程序。
 - **云端能力取决于用户配置**：不内置任何密钥或代理；大模型地址与自定义检索端点必须为 `https://`；接口兼容性因服务商而异（`tools`、`response_format`、`/audio/transcriptions` 需服务商支持，不支持时按降级策略处理并如实标注）。
-- **OCR / ASR / TTS 依赖设备能力**：ML Kit 中文模型随 APK 打包，离线可用；`SpeechRecognizer` 的端侧识别依赖系统语音服务与对应语言包，缺失或不可用时回退系统识别一次后如实提示；模拟器通常无真实麦克风输入。实时语音转写不自动切换云端。
+- **OCR / ASR / TTS 依赖设备能力**：ML Kit 中文模型随 APK 打包，离线可用；`SpeechRecognizer` 的端侧识别依赖系统语音服务与对应语言包，转写语言虽可选择设备支持语言，但实际能否识别取决于设备语音引擎与离线语言包，缺失或不可用时按 API 33+ 语言支持检查与既有回退链路如实提示；模拟器通常无真实麦克风输入。实时语音转写不自动切换云端。TTS 发音同样受设备已安装语音数据限制。
+- **多语言翻译覆盖**：当前 168 个 locale 有完整译文（简体中文、英文基线，其余经机器翻译 + 校对）；其余小语种保留在语言列表中并回退英文，同时在语言下拉项与设置页提示「翻译不完善」。翻译未覆盖语句时界面会中英混排，属预期回退行为。
 - **录音转写**：Android 没有系统级离线文件转写接口；录音笔记优先走云端 `/audio/transcriptions`，Android 13 及以上且系统支持端侧语音识别时可用系统音频文件转写兜底，Android 12 只能依赖云端；单文件上限 25 MB；转写后的文本会置为待确认供用户核对。
 - **课下音视频**：支持读取元数据并进行云端内容转写，但视频暂不支持应用内播放、不随接力包迁移；长视频的切片与进度提示未实现；服务商不支持转写接口时只保留媒体信息并弹窗说明。
 - **中文分词与实体抽取**：Android 无系统级中文 NLP；配置并开启对应云端功能时由云端模型抽取术语与实体；未配置或开关关闭时降级为规则切词（中文 bigram + 停用词），不声称具备语义级分词；入库术语标签可能缺失。
@@ -561,6 +569,6 @@ CI 不执行仪器测试（未引入模拟器 Action），只通过 `:app:assemb
 - **联网检索**：默认必应 RSS 依赖网络与必应服务可用性；自定义端点失败不回退必应；检索结果最多 4 条；关闭联网搜索后不发起任何检索请求。
 - **本地存储**：业务数据保存在 Room 数据库 `flownote.db`（按行读写、差异写入、事务回滚），设置与画像快照等轻量键值仍在 Preferences DataStore；除云端密钥外，笔记正文、接力包等本地数据未加密；卸载或清除应用数据将丢失全部内容。
 - **旧版本升级（1.8.0 起不再兼容旧数据）**：1.8.0 删除了所有旧版本数据兼容与迁移代码——不再读取或迁移此前版本保存在 SharedPreferences（`flownote_store`）与 Preferences DataStore 整块 JSON（`sessions_json`、`flownote_confirmed_db_json`、`flownote_materials_json`、`flownote_material_cats_json`、`flownote_goals_json`、`flownote_plans_json`、`review_cards_v1`、`review_deleted_cards_v1`）中的业务数据，也不再把旧版配置 JSON 中的明文 API Key 迁入安全存储或清理旧版 Keystore 数据；从 1.7 及更早版本覆盖安装后，本地笔记 / 资料 / 目标 / 复习进度与云端配置均视为不存在，需在旧版本中通过接力 JSON 导出备份并重新填写云端配置。
-- **资源与混淆**：中英 `strings.xml` 键集合一致、代码引用键齐全、占位符一致（lint 将 `MissingTranslation` / `UnusedResources` 视为错误）；发布包开启 R8，项目与 Tink / PDFBox / ML Kit / Room / kotlinx.serialization 的保留规则见 `app/proguard-rules.pro`。
-- **语言切换**：原地切换（不重建 Activity），界面文案在一次重组内替换；仅影响界面与提示文案、端侧规则输出及云端提示词语言，不改变功能逻辑、用户笔记正文或存储结构。切换前已经显示在界面上的临时状态文案（如进行中的识别/导入进度、上一次测试连接结果、日历同步结果提示）在下次更新前会保留旧语言；不改写系统 per-app locale，Activity 自身资源在创建时由 `attachBaseContext` 按当前语言包装。
+- **资源与混淆**：默认 `values/` 为英文回退，各语言 `strings.xml` 与基准键集合 / 占位符一致、代码引用键齐全（lint 将 `MissingTranslation` / `UnusedResources` 视为错误）；未翻译 key 自动回退英文。发布包开启 R8，项目与 Tink / PDFBox / ML Kit / Room / kotlinx.serialization 的保留规则见 `app/proguard-rules.pro`。
+- **语言切换**：默认跟随设备语言；可在应用内下拉菜单或 Android 13+ 系统「应用语言」设置中更改，两者双向同步。切换原地生效（不重建 Activity），界面文案、布局方向（RTL）、桌面小组件、通知、朗读 TTS、云端回复语言与规则词表随之更新；仅影响语言展示与输出语言，不改变功能逻辑、用户笔记正文或存储结构。切换前已经显示在界面上的临时状态文案（如进行中的识别/导入进度、上一次测试连接结果、日历同步结果提示）在下次更新前会保留旧语言。API 31-32 无系统应用语言入口，仅支持应用内选择与跟随系统语言。
 - **界面自适应**：应用以 Compose 响应式布局与系统 insets 适配不同屏幕尺寸与折叠/横竖屏变化，但不区分设备类型，也不提供设备类型手动校正或按设备类型切换布局。
