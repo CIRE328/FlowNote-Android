@@ -205,111 +205,133 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
             )
         }
 
-        // M3E FloatingToolbar：浮动工具栏承载画笔颜色与橡皮擦切换。
+        // M3E FloatingToolbar：浮动工具栏承载画笔颜色、橡皮擦切换与当前工具的粗细调节。
         // 固定工具栏高度并让画笔列表可横向滚动，避免在部分屏幕/字体缩放下挤占画布空间。
         HorizontalFloatingToolbar(
             expanded = true,
-            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).height(64.dp),
+            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).height(112.dp),
             contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp)
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.weight(1f).selectableGroup().horizontalScroll(rememberScrollState())
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Brush,
-                    contentDescription = t(R.string.handwriting_brush),
-                    tint = c.textSecondary,
-                    modifier = Modifier.padding(start = 6.dp, end = 2.dp).size(18.dp)
-                )
-                for (color in penColors) {
-                    val selected = penColor == color && !eraserOn
-                    val colorHex = ColorUtils.hexString(color.toArgb())
-                    val interaction = remember { MutableInteractionSource() }
-                    val dotSize by animateDpAsState(
-                        targetValue = if (selected) 30.dp else 24.dp,
-                        animationSpec = motion.fastSpatialSpec(),
-                        label = "penDotSize"
-                    )
-                    val borderWidth by animateDpAsState(
-                        targetValue = if (selected) 3.dp else 1.dp,
-                        animationSpec = motion.fastEffectsSpec(),
-                        label = "penDotBorder"
-                    )
-                    Box(
-                        modifier = Modifier
-                            .size(46.dp)
-                            .pressScale(interaction, pressedScale = 0.88f)
-                            .clip(CircleShape)
-                            .selectable(
-                                selected = selected,
-                                interactionSource = interaction,
-                                indication = LocalIndication.current,
-                                role = Role.RadioButton
-                            ) {
-                                haptics.tick()
-                                penColor = color
-                                eraserOn = false
-                            }
-                            .semantics { contentDescription = t(R.string.handwriting_brush) + " " + colorHex },
-                        contentAlignment = Alignment.Center
+            Column(modifier = Modifier.weight(1f)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f).fillMaxWidth()
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(start = 6.dp, end = 2.dp)
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(dotSize)
-                                .clip(CircleShape)
-                                .background(color)
-                                .border(borderWidth, if (selected) c.primary else c.divider, CircleShape)
+                        Icon(
+                            imageVector = Icons.Rounded.Brush,
+                            contentDescription = t(R.string.handwriting_brush),
+                            tint = c.textSecondary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            t(R.string.handwriting_brush),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = c.textSecondary
+                        )
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f).selectableGroup().horizontalScroll(rememberScrollState())
+                    ) {
+                        for (color in penColors) {
+                            val selected = penColor == color && !eraserOn
+                            val colorHex = ColorUtils.hexString(color.toArgb())
+                            val interaction = remember { MutableInteractionSource() }
+                            val dotSize by animateDpAsState(
+                                targetValue = if (selected) 30.dp else 24.dp,
+                                animationSpec = motion.fastSpatialSpec(),
+                                label = "penDotSize"
+                            )
+                            val borderWidth by animateDpAsState(
+                                targetValue = if (selected) 3.dp else 1.dp,
+                                animationSpec = motion.fastEffectsSpec(),
+                                label = "penDotBorder"
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(46.dp)
+                                    .pressScale(interaction, pressedScale = 0.88f)
+                                    .clip(CircleShape)
+                                    .selectable(
+                                        selected = selected,
+                                        interactionSource = interaction,
+                                        indication = LocalIndication.current,
+                                        role = Role.RadioButton
+                                    ) {
+                                        haptics.tick()
+                                        penColor = color
+                                        eraserOn = false
+                                    }
+                                    .semantics { contentDescription = t(R.string.handwriting_brush) + " " + colorHex },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(dotSize)
+                                        .clip(CircleShape)
+                                        .background(color)
+                                        .border(borderWidth, if (selected) c.primary else c.divider, CircleShape)
+                                )
+                            }
+                        }
+                    }
+                    FilledTonalToggleButton(
+                        checked = eraserOn,
+                        onCheckedChange = { checked ->
+                            haptics.toggle()
+                            eraserOn = checked
+                        },
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(
+                                imageVector = Icons.Rounded.AutoFixNormal,
+                                contentDescription = t(R.string.handwriting_eraser),
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Text(
+                                t(R.string.handwriting_eraser),
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        }
+                    }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    if (eraserOn) {
+                        Text(
+                            t(R.string.handwriting_eraser_size), style = MaterialTheme.typography.labelSmall, color = c.textSecondary,
+                            modifier = Modifier.width(58.dp)
+                        )
+                        Slider(
+                            state = eraserSliderState,
+                            onValueChange = { eraserWidthDp = it },
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            eraserWidthDp.roundToInt().toString(), style = MaterialTheme.typography.labelSmall, color = c.textHint,
+                            modifier = Modifier.width(24.dp)
+                        )
+                    } else {
+                        Text(
+                            t(R.string.handwriting_brush_size), style = MaterialTheme.typography.labelSmall, color = c.textSecondary,
+                            modifier = Modifier.width(58.dp)
+                        )
+                        Slider(
+                            state = penSliderState,
+                            onValueChange = { penWidthDp = it },
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            penWidthDp.roundToInt().toString(), style = MaterialTheme.typography.labelSmall, color = c.textHint,
+                            modifier = Modifier.width(24.dp)
                         )
                     }
                 }
             }
-            FilledTonalToggleButton(
-                checked = eraserOn,
-                onCheckedChange = { checked ->
-                    haptics.toggle()
-                    eraserOn = checked
-                },
-                icon = {
-                    Icon(
-                        imageVector = Icons.Rounded.AutoFixNormal,
-                        contentDescription = t(R.string.handwriting_eraser),
-                        modifier = Modifier.size(20.dp)
-                    )
-                },
-                contentPadding = PaddingValues(10.dp)
-            ) { }
-        }
-
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 2.dp)) {
-            Text(
-                t(R.string.handwriting_brush_size), style = MaterialTheme.typography.labelSmall, color = c.textSecondary,
-                modifier = Modifier.width(58.dp)
-            )
-            Slider(
-                state = penSliderState,
-                onValueChange = { penWidthDp = it },
-                modifier = Modifier.weight(1f)
-            )
-            Text(
-                penWidthDp.roundToInt().toString(), style = MaterialTheme.typography.labelSmall, color = c.textHint,
-                modifier = Modifier.width(24.dp)
-            )
-        }
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
-            Text(
-                t(R.string.handwriting_eraser_size), style = MaterialTheme.typography.labelSmall, color = c.textSecondary,
-                modifier = Modifier.width(58.dp)
-            )
-            Slider(
-                state = eraserSliderState,
-                onValueChange = { eraserWidthDp = it },
-                modifier = Modifier.weight(1f)
-            )
-            Text(
-                eraserWidthDp.roundToInt().toString(), style = MaterialTheme.typography.labelSmall, color = c.textHint,
-                modifier = Modifier.width(24.dp)
-            )
         }
         Box(
             modifier = Modifier

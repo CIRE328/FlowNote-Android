@@ -57,11 +57,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
 import com.flownote.learning.R
 import com.flownote.learning.model.formatDateOnly
 import com.flownote.learning.model.formatTimeOfDay
@@ -89,6 +91,14 @@ fun FullScreenDialog(visible: Boolean, onDismiss: () -> Unit, content: @Composab
         }
     }
     if (keep) {
+        // 关闭时内容还会做 320ms 的退场动画，但窗口遮罩必须立刻撤掉，否则主界面会被压暗残留。
+        val dialogWindow = (LocalView.current.parent as? DialogWindowProvider)?.window
+        var defaultDim by remember { mutableStateOf<Float?>(null) }
+        LaunchedEffect(dialogWindow, shown) {
+            val window = dialogWindow ?: return@LaunchedEffect
+            if (defaultDim == null) defaultDim = window.attributes.dimAmount
+            window.setDimAmount(if (shown) defaultDim ?: 0f else 0f)
+        }
         val motion = MaterialTheme.motionScheme
         Dialog(
             onDismissRequest = onDismiss,
