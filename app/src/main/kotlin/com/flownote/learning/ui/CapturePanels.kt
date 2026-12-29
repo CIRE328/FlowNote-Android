@@ -91,19 +91,19 @@ fun FullScreenDialog(visible: Boolean, onDismiss: () -> Unit, content: @Composab
         }
     }
     if (keep) {
-        // 关闭时内容还会做 320ms 的退场动画，但窗口遮罩必须立刻撤掉，否则主界面会被压暗残留。
-        val dialogWindow = (LocalView.current.parent as? DialogWindowProvider)?.window
-        var defaultDim by remember { mutableStateOf<Float?>(null) }
-        LaunchedEffect(dialogWindow, shown) {
-            val window = dialogWindow ?: return@LaunchedEffect
-            if (defaultDim == null) defaultDim = window.attributes.dimAmount
-            window.setDimAmount(if (shown) defaultDim ?: 0f else 0f)
-        }
         val motion = MaterialTheme.motionScheme
         Dialog(
             onDismissRequest = onDismiss,
             properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
         ) {
+            // 关闭时内容还会做 320ms 的退场动画，但窗口遮罩必须立刻撤掉，否则主界面会被压暗残留。
+            val dialogWindow = (LocalView.current.parent as? DialogWindowProvider)?.window
+            var defaultDim by remember { mutableStateOf<Float?>(null) }
+            LaunchedEffect(dialogWindow, shown) {
+                val window = dialogWindow ?: return@LaunchedEffect
+                if (defaultDim == null) defaultDim = window.attributes.dimAmount
+                window.setDimAmount(if (shown) defaultDim ?: 0f else 0f)
+            }
             AnimatedVisibility(
                 visible = shown,
                 enter = fadeIn(animationSpec = motion.fastEffectsSpec<Float>()) +

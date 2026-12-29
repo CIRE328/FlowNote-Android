@@ -33,6 +33,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoFixNormal
 import androidx.compose.material.icons.rounded.Brush
@@ -210,7 +211,8 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
         HorizontalFloatingToolbar(
             expanded = true,
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).height(112.dp),
-            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp)
+            shape = RoundedCornerShape(12.dp),
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Row(
