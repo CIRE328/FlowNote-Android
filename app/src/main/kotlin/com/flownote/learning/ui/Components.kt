@@ -801,83 +801,95 @@ fun FlowLanguageDropdown(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
-            // 与右上角菜单一致：用 DropdownMenuGroup 提供不透明的小区域底，避免列表透出后面 UI。
-            DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
-                Column(modifier = Modifier.width(300.dp).padding(8.dp)) {
+            val filtered = remember(options, query) {
+                val q = query.trim()
+                if (q.isEmpty()) options else options.filterIndexed { index, opt ->
+                    (index == 0 && opt.tag.isEmpty()) ||
+                        opt.label.contains(q, ignoreCase = true) ||
+                        opt.localizedLabel.contains(q, ignoreCase = true) ||
+                        opt.tag.contains(q, ignoreCase = true)
+                }
+            }
+            val hasList = filtered.isNotEmpty()
+            val groupCount = if (hasList) 2 else 1
+            // 与切换会话菜单一致：搜索框与语言列表拆成前/后两个 DropdownMenuGroup（无结果时合并为一个独立分组），
+            // 列表项直接放进分组，不再额外套 8dp 内边距，使菜单项到不透明底的边界距离与会话菜单一致。
+            DropdownMenuGroup(
+                shapes = MenuDefaults.groupShape(0, groupCount),
+                modifier = Modifier.width(300.dp)
+            ) {
+                Box(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
                     FlowTextField(
                         value = query,
                         onValueChange = { query = it },
                         placeholder = searchHint,
                         singleLine = true,
                         minHeight = 40.dp,
-                        fontSize = 12
+                        fontSize = 12,
+                        modifier = Modifier.fillMaxWidth()
                     )
-                    Spacer(Modifier.height(4.dp))
-                    val filtered = remember(options, query) {
-                        val q = query.trim()
-                        if (q.isEmpty()) options else options.filterIndexed { index, opt ->
-                            (index == 0 && opt.tag.isEmpty()) ||
-                                opt.label.contains(q, ignoreCase = true) ||
-                                opt.localizedLabel.contains(q, ignoreCase = true) ||
-                                opt.tag.contains(q, ignoreCase = true)
-                        }
-                    }
-                    if (filtered.isEmpty()) {
-                        Text(
-                            noResultText,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = c.textHint,
-                            modifier = Modifier.padding(12.dp)
-                        )
-                    } else {
-                        // 用 FlowScrollableColumn（verticalScroll + Column）而非 LazyColumn：
-                        // DropdownMenuPopup 会查询内容固有高度，LazyColumn（SubcomposeLayout）不支持固有测量；
-                        // 列表超出最大高度并在滚动时显示右侧滚动条。
-                        FlowScrollableColumn(
-                            modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp)
-                        ) {
-                            filtered.forEachIndexed { index, opt ->
-                                SelectableDropdownMenuItem(
-                                    selected = opt.tag == selectedTag,
-                                    onClick = {
-                                        expanded = false
-                                        onSelect(opt.tag)
-                                    },
-                                    text = {
-                                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                                            Column(modifier = Modifier.weight(1f)) {
+                }
+                if (!hasList) {
+                    Text(
+                        noResultText,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = c.textHint,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
+            if (hasList) {
+                DropdownMenuGroup(
+                    shapes = MenuDefaults.groupShape(1, groupCount),
+                    modifier = Modifier.width(300.dp)
+                ) {
+                    // 用 FlowScrollableColumn（verticalScroll + Column）而非 LazyColumn：
+                    // DropdownMenuPopup 会查询内容固有高度，LazyColumn（SubcomposeLayout）不支持固有测量；
+                    // 列表超出最大高度并在滚动时显示右侧滚动条。
+                    FlowScrollableColumn(
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp)
+                    ) {
+                        filtered.forEachIndexed { index, opt ->
+                            SelectableDropdownMenuItem(
+                                selected = opt.tag == selectedTag,
+                                onClick = {
+                                    expanded = false
+                                    onSelect(opt.tag)
+                                },
+                                text = {
+                                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                opt.label,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                            if (opt.localizedLabel.isNotBlank()) {
                                                 Text(
-                                                    opt.label,
-                                                    style = MaterialTheme.typography.bodyMedium,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis
-                                                )
-                                                if (opt.localizedLabel.isNotBlank()) {
-                                                    Text(
-                                                        opt.localizedLabel,
-                                                        style = MaterialTheme.typography.labelSmall,
-                                                        color = c.textHint,
-                                                        maxLines = 1,
-                                                        overflow = TextOverflow.Ellipsis,
-                                                        modifier = Modifier.padding(top = 1.dp)
-                                                    )
-                                                }
-                                            }
-                                            if (opt.incomplete) {
-                                                Text(
-                                                    incompleteBadge,
+                                                    opt.localizedLabel,
                                                     style = MaterialTheme.typography.labelSmall,
                                                     color = c.textHint,
                                                     maxLines = 1,
-                                                    modifier = Modifier.padding(start = 8.dp)
+                                                    overflow = TextOverflow.Ellipsis,
+                                                    modifier = Modifier.padding(top = 1.dp)
                                                 )
                                             }
                                         }
-                                    },
-                                    shapes = MenuDefaults.itemShape(index, filtered.size),
-                                    selectedLeadingIcon = { Icon(Icons.Rounded.Check, contentDescription = null) }
-                                )
-                            }
+                                        if (opt.incomplete) {
+                                            Text(
+                                                incompleteBadge,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = c.textHint,
+                                                maxLines = 1,
+                                                modifier = Modifier.padding(start = 8.dp)
+                                            )
+                                        }
+                                    }
+                                },
+                                shapes = MenuDefaults.itemShape(index, filtered.size),
+                                selectedLeadingIcon = { Icon(Icons.Rounded.Check, contentDescription = null) }
+                            )
                         }
                     }
                 }
