@@ -115,8 +115,8 @@ class CaptureContentTest {
                 CaptureContent(
                     state = CaptureUiState(
                         voiceLanguageOptions = listOf(
-                            LanguageOption("en-US", "English"),
-                            LanguageOption("de-DE", "Deutsch", incomplete = true)
+                            LanguageOption("en-US", "English", localizedLabel = "英语"),
+                            LanguageOption("de-DE", "Deutsch", localizedLabel = "德语", incomplete = true)
                         )
                     ),
                     draft = remember { CaptureDraftState() },

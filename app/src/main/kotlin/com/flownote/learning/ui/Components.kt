@@ -45,9 +45,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
@@ -806,67 +804,82 @@ fun FlowLanguageDropdown(
             // 与右上角菜单一致：用 DropdownMenuGroup 提供不透明的小区域底，避免列表透出后面 UI。
             DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
                 Column(modifier = Modifier.width(300.dp).padding(8.dp)) {
-                FlowTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    placeholder = searchHint,
-                    singleLine = true,
-                    minHeight = 40.dp,
-                    fontSize = 12
-                )
-                Spacer(Modifier.height(4.dp))
-                val filtered = remember(options, query) {
-                    val q = query.trim()
-                    if (q.isEmpty()) options else options.filterIndexed { index, opt ->
-                        (index == 0 && opt.tag.isEmpty()) ||
-                            opt.label.contains(q, ignoreCase = true) ||
-                            opt.tag.contains(q, ignoreCase = true)
-                    }
-                }
-                if (filtered.isEmpty()) {
-                    Text(
-                        noResultText,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = c.textHint,
-                        modifier = Modifier.padding(12.dp)
+                    FlowTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        placeholder = searchHint,
+                        singleLine = true,
+                        minHeight = 40.dp,
+                        fontSize = 12
                     )
-                } else {
-                    // 用 verticalScroll + Column 而非 LazyColumn：DropdownMenuPopup 会查询内容固有高度，
-                    // LazyColumn（SubcomposeLayout）不支持固有测量；语言项数量有限，普通滚动足够。
-                    Column(modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
-                        filtered.forEachIndexed { index, opt ->
-                            SelectableDropdownMenuItem(
-                                selected = opt.tag == selectedTag,
-                                onClick = {
-                                    expanded = false
-                                    onSelect(opt.tag)
-                                },
-                                text = {
-                                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                                        Text(
-                                            opt.label,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            modifier = Modifier.weight(1f)
-                                        )
-                                        if (opt.incomplete) {
-                                            Text(
-                                                incompleteBadge,
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = c.textHint,
-                                                maxLines = 1,
-                                                modifier = Modifier.padding(start = 8.dp)
-                                            )
-                                        }
-                                    }
-                                },
-                                shapes = MenuDefaults.itemShape(index, filtered.size),
-                                selectedLeadingIcon = { Icon(Icons.Rounded.Check, contentDescription = null) }
-                            )
+                    Spacer(Modifier.height(4.dp))
+                    val filtered = remember(options, query) {
+                        val q = query.trim()
+                        if (q.isEmpty()) options else options.filterIndexed { index, opt ->
+                            (index == 0 && opt.tag.isEmpty()) ||
+                                opt.label.contains(q, ignoreCase = true) ||
+                                opt.localizedLabel.contains(q, ignoreCase = true) ||
+                                opt.tag.contains(q, ignoreCase = true)
                         }
                     }
-                }
+                    if (filtered.isEmpty()) {
+                        Text(
+                            noResultText,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = c.textHint,
+                            modifier = Modifier.padding(12.dp)
+                        )
+                    } else {
+                        // 用 FlowScrollableColumn（verticalScroll + Column）而非 LazyColumn：
+                        // DropdownMenuPopup 会查询内容固有高度，LazyColumn（SubcomposeLayout）不支持固有测量；
+                        // 列表超出最大高度并在滚动时显示右侧滚动条。
+                        FlowScrollableColumn(
+                            modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp)
+                        ) {
+                            filtered.forEachIndexed { index, opt ->
+                                SelectableDropdownMenuItem(
+                                    selected = opt.tag == selectedTag,
+                                    onClick = {
+                                        expanded = false
+                                        onSelect(opt.tag)
+                                    },
+                                    text = {
+                                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Text(
+                                                    opt.label,
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                                if (opt.localizedLabel.isNotBlank()) {
+                                                    Text(
+                                                        opt.localizedLabel,
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = c.textHint,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis,
+                                                        modifier = Modifier.padding(top = 1.dp)
+                                                    )
+                                                }
+                                            }
+                                            if (opt.incomplete) {
+                                                Text(
+                                                    incompleteBadge,
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = c.textHint,
+                                                    maxLines = 1,
+                                                    modifier = Modifier.padding(start = 8.dp)
+                                                )
+                                            }
+                                        }
+                                    },
+                                    shapes = MenuDefaults.itemShape(index, filtered.size),
+                                    selectedLeadingIcon = { Icon(Icons.Rounded.Check, contentDescription = null) }
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }

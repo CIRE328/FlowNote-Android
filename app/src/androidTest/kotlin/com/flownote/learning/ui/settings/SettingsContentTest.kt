@@ -25,8 +25,8 @@ class SettingsContentTest {
         state: SettingsUiState = SettingsUiState(
             language = "",
             languages = listOf(
-                LanguageOption("en-US", "English"),
-                LanguageOption("de-DE", "Deutsch", incomplete = true)
+                LanguageOption("en-US", "English", localizedLabel = "英语"),
+                LanguageOption("de-DE", "Deutsch", localizedLabel = "德语", incomplete = true)
             ),
             themeMode = "system",
             colorMode = "monet",
@@ -75,6 +75,8 @@ class SettingsContentTest {
         // 默认为「跟随设备语言」：下拉按钮显示该文案
         rule.onNodeWithText(t(R.string.language_follow_system)).performScrollTo().performClick()
         rule.waitForIdle()
+        rule.onNodeWithText("Deutsch").assertExists()
+        rule.onNodeWithText("德语").assertExists()
         rule.onNodeWithText("Deutsch").performClick()
         rule.waitForIdle()
         assertEquals("de-DE", chosen)

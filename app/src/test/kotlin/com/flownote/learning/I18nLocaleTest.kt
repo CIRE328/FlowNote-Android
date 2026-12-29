@@ -12,6 +12,7 @@ import com.flownote.learning.model.normalizeLanguage
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import java.util.Locale
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -84,6 +85,17 @@ class I18nLocaleTest {
         assertFalse(de.incomplete)
         val agq = options.firstOrNull { it.tag == "agq" }
         assertTrue(agq == null || agq.incomplete)
+    }
+
+    @Test
+    fun languageOptions_useNativePrimaryNameAndLocalizedSubtitle() {
+        val options = LocaleCatalog.buildOptions(LANG_ZH)
+        val de = options.first { it.tag == "de-DE" }
+        assertTrue(de.label.contains("Deutsch"))
+        assertTrue(de.localizedLabel.contains("德"))
+        assertEquals("日本語", LocaleCatalog.nativeName("ja"))
+        // 未翻译语言回退英文展示副行译名
+        assertEquals(Locale.ENGLISH.language, LocaleCatalog.displayLocaleFor("agq").language)
     }
 
     @Test

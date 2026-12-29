@@ -100,7 +100,11 @@ class SpeechSession {
                         fun finish(result: SpeechLanguageAvailability) {
                             if (finished) return
                             finished = true
-                            runCatching { recognizer?.destroy() }
+                            try {
+                                recognizer?.destroy()
+                            } catch (_: Throwable) {
+                                // 释放失败不影响识别结果回调
+                            }
                             if (cont.isActive) cont.resume(result)
                         }
                         try {
@@ -137,7 +141,13 @@ class SpeechSession {
                                     }
                                 }
                             )
-                            cont.invokeOnCancellation { runCatching { recognizer?.destroy() } }
+                            cont.invokeOnCancellation {
+                                try {
+                                    recognizer?.destroy()
+                                } catch (_: Throwable) {
+                                    // 取消失败不影响协程退出
+                                }
+                            }
                         } catch (e: Throwable) {
                             FlowLog.w("SpeechSession", "checkRecognitionSupport failed", e)
                             finish(SpeechLanguageAvailability.unchecked())

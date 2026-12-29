@@ -4,11 +4,16 @@ import androidx.compose.runtime.Immutable
 import java.text.Collator
 import java.util.Locale
 
-/** 语言下拉项：tag 为空串表示「跟随设备语言」；[incomplete] 为 true 时界面标注翻译不完善。 */
+/**
+ * 语言下拉项：tag 为空串表示「跟随设备语言」；[incomplete] 为 true 时界面标注翻译不完善。
+ * [label] 是主行文案（普通语言为该语言自身语言的本地名；「跟随设备语言」为当前界面语言文案）；
+ * [localizedLabel] 是副行小字（当前界面语言下的译名，为空时不显示）。
+ */
 @Immutable
 data class LanguageOption(
     val tag: String,
     val label: String,
+    val localizedLabel: String = "",
     val incomplete: Boolean = false
 )
 
@@ -41,7 +46,7 @@ object LocaleCatalog {
 
     fun isIncomplete(tag: String): Boolean = !isComplete(tag)
 
-    /** 取语言的本地化展示名：用当前界面语言显示该语言名称。 */
+    /** 取语言的本地化展示名：用指定界面语言显示该语言名称。 */
     fun displayName(tag: String, uiLocale: Locale): String {
         if (tag.isEmpty()) return ""
         val locale = Locale.forLanguageTag(tag)
@@ -50,14 +55,32 @@ object LocaleCatalog {
         return locale.getDisplayLanguage(uiLocale).ifBlank { tag }
     }
 
+    /** 取语言的自身显示名：用该语言本身显示该语言名称（主行）。 */
+    fun nativeName(tag: String): String {
+        if (tag.isEmpty()) return ""
+        val locale = Locale.forLanguageTag(tag)
+        val full = locale.getDisplayName(locale).ifBlank { locale.getDisplayLanguage(locale) }
+        if (full.isNotBlank() && !full.equals(tag, ignoreCase = true)) return full
+        return locale.getDisplayLanguage(locale).ifBlank { tag }
+    }
+
+    /**
+     * 界面实际用于展示译名的语言：未翻译 locale 运行时文案回退英文，
+     * 此时副行小字也按英文显示，避免与界面语言不一致。
+     */
+    fun displayLocaleFor(uiTag: String): Locale {
+        val normalized = normalizeLanguage(uiTag).ifEmpty { LANG_EN }
+        return if (isIncomplete(normalized)) Locale.forLanguageTag(LANG_EN) else Locale.forLanguageTag(normalized)
+    }
+
     /**
      * 从设备可用语言构造语言目录：按 BCP-47 tag 去重（en/zh 归一为 en-US/zh-CN），
-     * 过滤无效/构造型语言，按当前界面语言名称排序。返回列表不含「跟随设备语言」项。
+     * 过滤无效/构造型语言，按当前界面语言的译名排序。返回列表不含「跟随设备语言」项。
      */
     fun buildOptions(uiTag: String): List<LanguageOption> {
-        val uiLocale = Locale.forLanguageTag(normalizeLanguage(uiTag).ifEmpty { LANG_EN })
+        val uiLocale = displayLocaleFor(uiTag)
         val seen = LinkedHashMap<String, LanguageOption>()
-        val available = runCatching { Locale.getAvailableLocales() }.getOrDefault(emptyArray())
+        val available = Locale.getAvailableLocales()
         for (locale in available) {
             val lang = locale.language.orEmpty().lowercase(Locale.ROOT)
             if (lang.isEmpty() || lang == "und" || lang == "root" || lang == "zxx" || lang == "mul" || lang == "mis") continue
@@ -72,11 +95,14 @@ object LocaleCatalog {
             if (seen.containsKey(key)) continue
             seen[key] = LanguageOption(
                 tag = tag,
-                label = displayName(tag, uiLocale),
+                label = nativeName(tag),
+                localizedLabel = displayName(tag, uiLocale),
                 incomplete = isIncomplete(tag)
             )
         }
         val collator = Collator.getInstance(uiLocale)
-        return seen.values.sortedWith { a, b -> collator.compare(a.label, b.label) }
+        return seen.values.sortedWith { a, b ->
+            collator.compare(a.localizedLabel.ifBlank { a.label }, b.localizedLabel.ifBlank { b.label })
+        }
     }
 }

@@ -12,14 +12,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.Icon
@@ -54,11 +54,9 @@ fun TipsPanel() {
         Triple("5", R.string.main_materials_goals, R.string.apppanels_add_or_import_materials_on_the_materials),
         Triple("6", R.string.apppanels_integration, R.string.apppanels_fill_in_the_service_url_key_and_model)
     )
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+    FlowScrollableColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp)
     ) {
         Text(t(R.string.apppanels_getting_started), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
         for ((no, titleRes, descRes) in steps) {
@@ -149,11 +147,9 @@ fun HelpPanel() {
                 t(R.string.apppanels_data_clearing_in_settings_only_affects)
         )
     )
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+    FlowScrollableColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp)
     ) {
         Text(t(R.string.apppanels_features), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
         Column(modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.card)) {
@@ -214,11 +210,9 @@ fun HelpPanel() {
 @Composable
 fun AboutPanel() {
     val c = flowColors()
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+    FlowScrollableColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp)
     ) {
         Text(t(R.string.apppanels_about), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
         Text(t(R.string.apppanels_relay_style_ai_learning_flow), style = MaterialTheme.typography.titleLarge, color = c.primary)

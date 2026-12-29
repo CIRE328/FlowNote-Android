@@ -14,8 +14,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.core.text.TextUtilsCompat
-import androidx.core.view.ViewCompat
+import android.text.TextUtils
+import android.view.View
 import androidx.lifecycle.lifecycleScope
 import com.flownote.learning.model.I18nService
 import java.util.Locale
@@ -62,8 +62,8 @@ class MainActivity : AppCompatActivity() {
             // 读取当前生效语言快照：语言切换（含系统应用语言设置）时驱动重组与布局方向更新。
             val languageTag = I18nService.currentLanguage()
             val layoutDirection = if (
-                TextUtilsCompat.getLayoutDirectionFromLocale(Locale.forLanguageTag(languageTag.ifEmpty { "en-US" })) ==
-                ViewCompat.LAYOUT_DIRECTION_RTL
+                TextUtils.getLayoutDirectionFromLocale(Locale.forLanguageTag(languageTag.ifEmpty { "en-US" })) ==
+                View.LAYOUT_DIRECTION_RTL
             ) LayoutDirection.Rtl else LayoutDirection.Ltr
             CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
                 FlowNoteTheme {
