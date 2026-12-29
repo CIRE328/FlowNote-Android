@@ -26,3 +26,7 @@ output/
 # DuMate 助手产生的本地工作文件（审查记录与子代理报告）
 .dumate/
 .dumate-task-results*/
+
+# Python 字节码缓存
+__pycache__/
+*.pyc
