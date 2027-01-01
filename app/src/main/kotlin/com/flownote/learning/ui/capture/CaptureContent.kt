@@ -118,7 +118,6 @@ class CaptureDraftState(
     needSessionDialog: Boolean = false,
     quickAddOpen: Boolean = false,
     doubtText: String = "",
-    showHandwriting: Boolean = false,
     showCropPanel: Boolean = false,
     pendingCapturePath: String = "",
     cropDialogPath: String = ""
@@ -136,7 +135,6 @@ class CaptureDraftState(
     var needSessionDialog by mutableStateOf(needSessionDialog)
     var quickAddOpen by mutableStateOf(quickAddOpen)
     var doubtText by mutableStateOf(doubtText)
-    var showHandwriting by mutableStateOf(showHandwriting)
     var showCropPanel by mutableStateOf(showCropPanel)
     var pendingCapturePath by mutableStateOf(pendingCapturePath)
     var cropDialogPath by mutableStateOf(cropDialogPath)
@@ -155,7 +153,7 @@ private val CaptureDraftSaver = listSaver<CaptureDraftState, Any>(
             it.newSessionTitle, it.newSessionCourse, it.newSessionScene,
             it.editSessionTitle, it.editSessionCourse, it.editSessionScene,
             it.deleteSessionConfirm, it.needSessionDialog, it.quickAddOpen,
-            it.doubtText, it.showHandwriting,
+            it.doubtText,
             it.showCropPanel, it.pendingCapturePath, it.cropDialogPath
         )
     },
@@ -174,10 +172,9 @@ private val CaptureDraftSaver = listSaver<CaptureDraftState, Any>(
             needSessionDialog = it[10] as Boolean,
             quickAddOpen = it[11] as Boolean,
             doubtText = it[12] as String,
-            showHandwriting = it[13] as Boolean,
-            showCropPanel = it[14] as Boolean,
-            pendingCapturePath = it[15] as String,
-            cropDialogPath = it[16] as String
+            showCropPanel = it[13] as Boolean,
+            pendingCapturePath = it[14] as String,
+            cropDialogPath = it[15] as String
         )
     }
 )
@@ -219,7 +216,8 @@ fun CaptureContent(
     onSelectVoiceLanguage: (String) -> Unit,
     onMarkDoubt: (String) -> Unit,
     onOpenNote: (String) -> Unit,
-    onGoNotes: () -> Unit
+    onGoNotes: () -> Unit,
+    handwritingOpen: Boolean = false
 ) {
     val c = flowColors()
     val motion = MaterialTheme.motionScheme
@@ -230,7 +228,7 @@ fun CaptureContent(
     val busy = state.busy
     val busyText = state.busyText
     val imageFlowActive = busy || state.imagePicking || draft.pendingCapturePath.isNotEmpty() || draft.showCropPanel
-    val handwritingActive = draft.showHandwriting || state.handwritingBusy
+    val handwritingActive = handwritingOpen || state.handwritingBusy
     val photoGalleryBusy = imageFlowActive || handwritingActive
 
     val pageScroll = rememberScrollState()

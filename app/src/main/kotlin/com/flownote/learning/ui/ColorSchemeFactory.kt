@@ -163,9 +163,12 @@ fun FlowColors.Companion.fromScheme(scheme: ColorScheme, dark: Boolean): FlowCol
         textSecondary = scheme.onSurfaceVariant,
         textHint = scheme.onSurfaceVariant,
         divider = scheme.outlineVariant,
-        bg = scheme.surface,
-        card = scheme.surfaceContainerHighest,
-        inputBg = scheme.surfaceContainerHighest,
+        // 分层表面：画布用 container 级，卡片用比画布更亮的表面；
+        // 卡片内的分区块用 subCard（浅色略深于卡片但浅于画布，深色略亮于卡片），输入槽等小控件用 inputBg。
+        bg = scheme.surfaceContainer,
+        card = if (dark) scheme.surfaceContainerHigh else scheme.surface,
+        subCard = if (dark) scheme.surfaceContainerHighest else scheme.surfaceContainerLow,
+        inputBg = if (dark) scheme.surfaceContainerHighest else scheme.surfaceContainerHigh,
         onPrimary = scheme.onPrimary,
         onPrimaryLight = scheme.onPrimaryContainer,
         onAccent = scheme.onTertiary,

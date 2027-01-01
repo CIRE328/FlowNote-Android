@@ -21,7 +21,7 @@ import com.flownote.learning.vm.PendingRelayImport
 import java.util.concurrent.atomic.AtomicLong
 
 /**
- * 主界面草稿态：更多菜单开关、快捷采集 FAB 展开、侧栏面板类型，以及接力弹窗的配对码输入与错误提示。
+ * 主界面草稿态：更多菜单开关、快捷采集 FAB 展开、二级页类型（设置 / 入门 / 功能说明 / 关于），以及接力弹窗的配对码输入与错误提示。
  *
  * 留在 Composable 层（不进 [MainUiState]），由 [rememberMainDraftState] 用 rememberSaveable 持有：
  * 前三项在旋转 / 配置变化后仍保留——这是相对原实现（remember）的有意行为改善。
@@ -33,11 +33,16 @@ import java.util.concurrent.atomic.AtomicLong
 class MainDraftState(
     menuOpen: Boolean = false,
     captureFabOpen: Boolean = false,
-    panelType: String? = null
+    panelType: String? = null,
+    showHandwriting: Boolean = false
 ) {
     var menuOpen by mutableStateOf(menuOpen)
     var captureFabOpen by mutableStateOf(captureFabOpen)
     var panelType by mutableStateOf(panelType)
+    var showHandwriting by mutableStateOf(showHandwriting)
+
+    /** 当前手写画板是否已有笔迹；由手写页回写，供返回按钮判断是否需要二次确认。 */
+    var handwritingHasInk by mutableStateOf(false)
 
     /** 接力弹窗输入与错误提示所属的待确认包：包换新时旧输入整体作废（等价于原实现 remember(pending)）。 */
     private var relayOwner by mutableStateOf<PendingRelayImport?>(null)
@@ -64,12 +69,13 @@ class MainDraftState(
 
 // panelType 用空串表示 null：保存列表里不放可空值，避免 Bundle / canBeSaved 的可空元素问题。
 private val MainDraftSaver: Saver<MainDraftState, Any> = listSaver<MainDraftState, Any>(
-    save = { listOf(it.menuOpen, it.captureFabOpen, it.panelType ?: "") },
+    save = { listOf(it.menuOpen, it.captureFabOpen, it.panelType ?: "", it.showHandwriting) },
     restore = {
         MainDraftState(
             menuOpen = it[0] as Boolean,
             captureFabOpen = it[1] as Boolean,
-            panelType = (it[2] as String).ifEmpty { null }
+            panelType = (it[2] as String).ifEmpty { null },
+            showHandwriting = it[3] as Boolean
         )
     }
 )

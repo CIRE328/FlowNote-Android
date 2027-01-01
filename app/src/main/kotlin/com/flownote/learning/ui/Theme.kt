@@ -5,7 +5,6 @@ import com.flownote.learning.vm.AppViewModel
 import android.app.WallpaperManager
 import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -53,6 +52,7 @@ data class FlowColors(
     val divider: Color,
     val bg: Color,
     val card: Color,
+    val subCard: Color,
     val inputBg: Color,
     val onPrimary: Color,
     val onPrimaryLight: Color,
@@ -70,18 +70,8 @@ data class FlowColors(
     companion object
 }
 
-/**
- * 浅色模式采用“深背景 + 浅色前景框”的反转层次：交换 surface 与 surfaceContainerHighest，
- * 使页面背景使用较深的 surfaceContainerHighest，卡片与各前景框使用较浅的 surface。
- * 深色模式保持标准 M3 Expressive 层次不变。
- */
-private fun ColorScheme.invertLightSurfaces(): ColorScheme = copy(
-    surface = surfaceContainerHighest,
-    surfaceContainerHighest = surface
-)
-
 /** 回退色板：直接由 Material 3 基线明暗配色映射；实际配色始终由 FlowNoteTheme 注入（默认莫奈动态取色）。 */
-val LightFlowColors: FlowColors = FlowColors.fromScheme(lightColorScheme().invertLightSurfaces(), false)
+val LightFlowColors: FlowColors = FlowColors.fromScheme(lightColorScheme(), false)
 
 /**
  * 莫奈动态配色的“输入指纹”：壁纸主色 + 系统强调色。
@@ -174,12 +164,11 @@ fun FlowNoteTheme(content: @Composable () -> Unit) {
         onDispose { lifecycle.removeObserver(observer) }
     }
     val scheme = remember(dark, colorMode, seedColor, configuration, dynamicColorRevision) {
-        val raw = when {
+        when {
             colorMode == AppContainer.settingsUseCases.MODE_CUSTOM -> generateMaterialScheme(seedColor, dark)
             dark -> dynamicDarkColorScheme(context)
             else -> dynamicLightColorScheme(context)
         }
-        if (dark) raw else raw.invertLightSurfaces()
     }
     val c = remember(scheme, dark) { FlowColors.fromScheme(scheme, dark) }
     CompositionLocalProvider(LocalFlowColors provides c) {

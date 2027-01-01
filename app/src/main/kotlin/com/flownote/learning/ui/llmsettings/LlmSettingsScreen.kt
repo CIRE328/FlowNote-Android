@@ -7,6 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -15,6 +16,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.flownote.learning.ui.rememberToast
 import com.flownote.learning.vm.LlmSettingsViewModel
+import java.util.concurrent.atomic.AtomicLong
 
 /** 草稿字段名：与原实现 dirtyFields 的键保持一致。 */
 internal const val FIELD_BASE_URL = "baseUrl"
@@ -22,6 +24,9 @@ internal const val FIELD_API_KEY = "apiKey"
 internal const val FIELD_MODEL = "model"
 internal const val FIELD_SEARCH_ENDPOINT = "searchEndpoint"
 internal const val FIELD_SEARCH_KEY = "searchKey"
+
+/** 界面实例编号：宿主页面切换动画窗口内新旧实例并存时，用它区分「谁才是当前实例」。 */
+private val llmSettingsInstanceIds = AtomicLong(0L)
 
 /**
  * 设置屏草稿态：输入框文本、展开项、弹窗开关、脏字段标记。
@@ -112,13 +117,14 @@ fun LlmSettingsScreen() {
     val state by vm.llmSettingsUiState.collectAsStateWithLifecycle()
     val toast = rememberToast()
     val draft = rememberLlmSettingsDraftState()
+    val instanceId = remember { llmSettingsInstanceIds.incrementAndGet() }
 
     val onAction: (LlmSettingsAction) -> Unit = { vm.onAction(it) }
 
-    LaunchedEffect(Unit) { vm.onAction(LlmSettingsAction.Enter) }
+    LaunchedEffect(Unit) { vm.onAction(LlmSettingsAction.Enter(instanceId)) }
 
     DisposableEffect(Unit) {
-        onDispose { vm.onAction(LlmSettingsAction.Leave) }
+        onDispose { vm.onAction(LlmSettingsAction.Leave(instanceId)) }
     }
 
     LaunchedEffect(Unit) {

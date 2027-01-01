@@ -20,17 +20,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Description
@@ -40,18 +39,19 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Lightbulb
-import androidx.compose.material.icons.rounded.Menu
-import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.MediumFlexibleTopAppBar
@@ -62,6 +62,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -77,7 +78,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.input.KeyboardType
@@ -91,8 +95,8 @@ import com.flownote.learning.R
 import com.flownote.learning.model.FlowLog
 import com.flownote.learning.model.t
 import com.flownote.learning.ui.AboutPanel
-import com.flownote.learning.ui.BottomSheetBox
 import com.flownote.learning.ui.CaptureFabMenu
+import com.flownote.learning.ui.FlowDialog
 import com.flownote.learning.ui.FlowIconButton
 import com.flownote.learning.ui.FlowTextField
 import com.flownote.learning.ui.FullScreenImagePreview
@@ -100,6 +104,7 @@ import com.flownote.learning.ui.HelpPanel
 import com.flownote.learning.ui.InfoDialog
 import com.flownote.learning.ui.capture.CaptureFabBridge
 import com.flownote.learning.ui.capture.CaptureScreen
+import com.flownote.learning.ui.capture.HandwritingScreen
 import com.flownote.learning.ui.LibraryScreen
 import com.flownote.learning.ui.LocalScreenBottomPadding
 import com.flownote.learning.ui.LocalScreenTopPadding
@@ -122,7 +127,12 @@ private val PAGE_TITLE_RES = listOf(
     R.string.main_materials_goals,
     R.string.main_review_loop,
     R.string.main_learner_profile,
-    R.string.apppanels_cross_device_relay
+    R.string.apppanels_cross_device_relay,
+    R.string.apppanels_settings,
+    R.string.apppanels_getting_started,
+    R.string.apppanels_features,
+    R.string.apppanels_about,
+    R.string.capture_handwritten_notes
 )
 private val TAB_LABEL_RES = listOf(
     R.string.capture_capture,
@@ -132,13 +142,21 @@ private val TAB_LABEL_RES = listOf(
     R.string.main_profile
 )
 
+/** 更多菜单二级页的页号（接力页为 5，这里为 6~9）；key 与 [MainDraftState.panelType] 一致。 */
+private fun panelPage(type: String): Int = when (type) {
+    "settings" -> 6
+    "tips" -> 7
+    "help" -> 8
+    else -> 9
+}
+
 /**
  * 主界面无状态内容：只接收 [MainUiState]、草稿态容器与回调。
  *
  * 不持有视图模型引用、不调存储 / 服务、不起业务协程；所有可变输入都来自参数。
- * 草稿态（菜单 / FAB / 侧栏开关、接力弹窗输入）由 [MainDraftState] 传入，这里只读值并回写。
+ * 草稿态（菜单 / FAB / 二级页开关、接力弹窗输入）由 [MainDraftState] 传入，这里只读值并回写。
  *
- * 各子屏入口（采集 / 笔记 / 资料 / 复习 / 画像 / 接力 / 设置 / 入门 / 帮助 / 关于）
+ * 各子屏入口（采集 / 笔记 / 资料 / 复习 / 画像 / 接力 / 设置 / 入门 / 功能说明 / 关于）
  * 全部原样保留在这里调用，位置与原实现一致。
  */
 @Composable
@@ -151,7 +169,7 @@ fun MainContent(
     val view = LocalView.current
     val dark = isDarkFlow()
     val fabBridge = remember { CaptureFabBridge() }
-    var relayBackProgress by remember { mutableFloatStateOf(0f) }
+    var secondaryBackProgress by remember { mutableFloatStateOf(0f) }
     var lastPreviewUri by remember { mutableStateOf("") }
     val previewUri = state.previewImageUri
     LaunchedEffect(previewUri) {
@@ -161,20 +179,56 @@ fun MainContent(
     val motion = MaterialTheme.motionScheme
     val fadeSpec = motion.fastEffectsSpec<Float>()
     val showRelay = state.showRelay
-    val currentPage = if (showRelay) 5 else state.currentTab
+    val panelPageIndex = draft.panelType?.let(::panelPage)
+    val secondaryPage = when {
+        showRelay -> 5
+        panelPageIndex != null -> panelPageIndex
+        draft.showHandwriting -> 10
+        else -> null
+    }
+    val currentPage = secondaryPage ?: state.currentTab
+    var confirmAbandonHandwriting by remember { mutableStateOf(false) }
+    val dismissHandwriting: () -> Unit = {
+        draft.showHandwriting = false
+        draft.handwritingHasInk = false
+        confirmAbandonHandwriting = false
+    }
+    val closeSecondary: () -> Unit = {
+        when {
+            secondaryPage == 10 && draft.handwritingHasInk -> confirmAbandonHandwriting = true
+            secondaryPage == 10 -> dismissHandwriting()
+            showRelay -> onAction(MainAction.CloseRelay)
+            else -> draft.panelType = null
+        }
+    }
     val selectTab: (Int) -> Unit = { index -> onAction(MainAction.SelectTab(index)) }
 
-    // 预测性返回：接力页随返回手势进度缩放/右移并淡出，取消手势则回弹。
-    PredictiveBackHandler(enabled = showRelay && previewUri.isEmpty()) { progress ->
+    // 预测性返回：任意二级页（接力页、四个菜单页与手写页）随返回手势进度缩放/右移并淡出，取消手势则回弹。
+    // 手写页有笔迹时不做预测性返回动画，改为通过普通返回手势弹出放弃确认框。
+    PredictiveBackHandler(
+        enabled = secondaryPage != null && previewUri.isEmpty() &&
+            !(secondaryPage == 10 && draft.handwritingHasInk)
+    ) { progress ->
         try {
             progress.collect { event ->
-                relayBackProgress = event.progress
+                secondaryBackProgress = event.progress
             }
-            relayBackProgress = 0f
-            onAction(MainAction.CloseRelay)
+            secondaryBackProgress = 0f
+            closeSecondary()
         } catch (e: CancellationException) {
-            relayBackProgress = 0f
+            secondaryBackProgress = 0f
             throw e
+        }
+    }
+
+    BackHandler(enabled = secondaryPage == 10 && draft.handwritingHasInk && previewUri.isEmpty()) {
+        confirmAbandonHandwriting = true
+    }
+
+    LaunchedEffect(draft.showHandwriting) {
+        if (!draft.showHandwriting) {
+            draft.handwritingHasInk = false
+            confirmAbandonHandwriting = false
         }
     }
 
@@ -204,9 +258,12 @@ fun MainContent(
 
     LaunchedEffect(state.capturePageRequest) {
         if (state.capturePageRequest > 0) {
-            // 桌面小组件点击：显式跳转到采集页（Tab 0），并关闭接力浮层、菜单与面板
+            // 桌面小组件点击：显式跳转到采集页（Tab 0），并关闭接力页、菜单页、手写页与更多菜单
             draft.panelType = null
             draft.menuOpen = false
+            draft.showHandwriting = false
+            draft.handwritingHasInk = false
+            confirmAbandonHandwriting = false
             onAction(MainAction.ConsumeCapturePageRequest)
         }
     }
@@ -226,12 +283,13 @@ fun MainContent(
             Box(modifier = Modifier.fillMaxSize()) {
                 MainScaffold(
                     currentPage = currentPage,
-                    showRelay = showRelay,
+                    secondaryPage = secondaryPage,
                     draft = draft,
                     fabBridge = fabBridge,
-                    relayBackProgress = { relayBackProgress },
+                    secondaryBackProgress = { secondaryBackProgress },
                     onTick = onTick,
                     onAction = onAction,
+                    onCloseSecondary = closeSecondary,
                     selectTab = selectTab
                 )
 
@@ -253,8 +311,16 @@ fun MainContent(
         }
     }
 
-    draft.panelType?.let { type ->
-        MainSidePanel(type = type, onDismiss = { draft.panelType = null })
+    if (confirmAbandonHandwriting) {
+        FlowDialog(
+            title = t(R.string.llmsettings_not_saved_yet),
+            message = t(R.string.handwriting_this_will_clear_all_handwriting_clear),
+            confirmText = t(R.string.apppanels_ok),
+            onConfirm = { dismissHandwriting() },
+            onDismiss = { confirmAbandonHandwriting = false },
+            dismissText = t(R.string.apppanels_cancel),
+            danger = true
+        )
     }
 
     if (state.storageUnavailable && !state.storageWarningDismissed) {
@@ -286,24 +352,34 @@ fun MainContent(
 @Composable
 private fun MainScaffold(
     currentPage: Int,
-    showRelay: Boolean,
+    secondaryPage: Int?,
     draft: MainDraftState,
     fabBridge: CaptureFabBridge,
-    relayBackProgress: () -> Float,
+    secondaryBackProgress: () -> Float,
     onTick: () -> Unit,
     onAction: (MainAction) -> Unit,
+    onCloseSecondary: () -> Unit,
     selectTab: (Int) -> Unit
 ) {
     val c = flowColors()
+    val motion = MaterialTheme.motionScheme
+    val barFadeSpec = motion.fastEffectsSpec<Float>()
+    val barSlideSpec = motion.fastSpatialSpec<IntOffset>()
+    val barVisible = secondaryPage == null
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    // 主页面保留可折叠顶栏；二级页刻意不挂滚动折叠行为，让返回按钮与标题固定在上方标题栏。
+    val topBarScrollBehavior = if (secondaryPage == null) scrollBehavior else null
     Scaffold(
-        modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier.fillMaxSize().then(
+            if (topBarScrollBehavior == null) Modifier
+            else Modifier.nestedScroll(topBarScrollBehavior.nestedScrollConnection)
+        ),
         containerColor = c.bg,
         contentColor = c.text,
         snackbarHost = { SnackbarHost(SnackbarManager.hostState) },
         floatingActionButton = {
-            // 仅采集页显示快捷采集悬浮菜单；交给 Scaffold 槽位自动避让底部导航栏与 Snackbar。
-            if (!showRelay && currentPage == 0 && fabBridge.registered) {
+            // 仅一级采集页显示快捷采集悬浮菜单；交给 Scaffold 槽位自动避让底部导航栏与 Snackbar。
+            if (secondaryPage == null && currentPage == 0 && fabBridge.registered) {
                 CaptureFabMenu(
                     expanded = draft.captureFabOpen,
                     onExpandedChange = { draft.captureFabOpen = it },
@@ -319,48 +395,84 @@ private fun MainScaffold(
             }
         },
         topBar = {
-            MediumFlexibleTopAppBar(
-                title = { MainTopBarTitle(currentPage = currentPage) },
-                navigationIcon = {
-                    if (showRelay) {
-                        FlowIconButton(onClick = { onTick(); onAction(MainAction.CloseRelay) }) {
+            val topBarColors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
+                navigationIconContentColor = c.textSecondary,
+                actionIconContentColor = c.textSecondary
+            )
+            if (secondaryPage != null) {
+                // 二级页使用固定高度的标准顶栏：标题与返回按钮固定在顶部同一行，不随内容折叠/位移。
+                TopAppBar(
+                    title = { MainTopBarTitle(currentPage = currentPage) },
+                    navigationIcon = {
+                        FlowIconButton(
+                            onClick = { onTick(); onCloseSecondary() },
+                            colors = IconButtonDefaults.iconButtonColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                            )
+                        ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                                 contentDescription = t(R.string.main_back),
                                 modifier = Modifier.size(24.dp)
                             )
                         }
-                    }
-                },
-                actions = {
-                    MainTopBarActions(
-                        showRelay = showRelay,
-                        menuOpen = draft.menuOpen,
-                        onOpenRelay = { onTick(); onAction(MainAction.OpenRelay) },
-                        onOpenMenu = { onTick(); draft.menuOpen = true },
-                        onDismissMenu = { draft.menuOpen = false },
-                        onPickPanel = { type ->
-                            draft.menuOpen = false
-                            draft.panelType = type
-                        }
-                    )
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = c.bg,
-                    scrolledContainerColor = c.bg
-                ),
-                scrollBehavior = scrollBehavior
-            )
+                    },
+                    colors = topBarColors
+                )
+            } else {
+                MediumFlexibleTopAppBar(
+                    title = { MainTopBarTitle(currentPage = currentPage) },
+                    actions = {
+                        MainTopBarActions(
+                            menuOpen = draft.menuOpen,
+                            onOpenRelay = { onTick(); onAction(MainAction.OpenRelay) },
+                            onOpenMenu = { onTick(); draft.menuOpen = true },
+                            onDismissMenu = { draft.menuOpen = false },
+                            onPickPanel = { type ->
+                                draft.menuOpen = false
+                                draft.panelType = type
+                            }
+                        )
+                    },
+                    colors = topBarColors,
+                    scrollBehavior = topBarScrollBehavior
+                )
+            }
         },
         bottomBar = {
-            MainBottomBar(currentPage = currentPage, onTick = onTick, onSelectTab = selectTab)
+            // 二级页不显示底部页签栏：只做淡出 + 位移（不做高度动画，避免 innerPadding 每帧变化导致页面重排）。
+            AnimatedVisibility(
+                visible = barVisible,
+                enter = fadeIn(animationSpec = barFadeSpec) +
+                    slideInVertically(animationSpec = barSlideSpec) { fullHeight -> fullHeight / 2 },
+                exit = fadeOut(animationSpec = barFadeSpec) +
+                    slideOutVertically(animationSpec = barSlideSpec) { fullHeight -> fullHeight / 2 }
+            ) {
+                // 退出动画期间栏仍留在组合里：禁用点击并清空无障碍语义，避免点到正在淡出的隐藏 Tab。
+                Box(
+                    modifier = if (barVisible) Modifier else Modifier
+                        .pointerInput(Unit) {
+                            awaitPointerEventScope {
+                                while (true) {
+                                    awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+                                }
+                            }
+                        }
+                        .clearAndSetSemantics {}
+                ) {
+                    MainBottomBar(currentPage = currentPage, onTick = onTick, onSelectTab = selectTab)
+                }
+            }
         }
     ) { innerPadding ->
         MainPageHost(
             page = currentPage,
             innerPadding = innerPadding,
+            draft = draft,
             fabBridge = fabBridge,
-            relayBackProgress = relayBackProgress,
+            secondaryBackProgress = secondaryBackProgress,
             onGoNotes = { selectTab(1) },
             onGoLibrary = { selectTab(2) },
             onGoReview = { selectTab(3) }
@@ -395,29 +507,26 @@ private fun MainTopBarTitle(currentPage: Int) {
     }
 }
 
-/** 顶栏操作区：接力入口（接力页打开时隐藏）+ 更多菜单。 */
+/** 顶栏操作区：接力入口 + 更多菜单（仅一级页签显示）。 */
 @Composable
 private fun MainTopBarActions(
-    showRelay: Boolean,
     menuOpen: Boolean,
     onOpenRelay: () -> Unit,
     onOpenMenu: () -> Unit,
     onDismissMenu: () -> Unit,
     onPickPanel: (String) -> Unit
 ) {
-    if (!showRelay) {
-        FlowIconButton(onClick = onOpenRelay) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.Send,
-                contentDescription = t(R.string.apppanels_cross_device_relay),
-                modifier = Modifier.size(24.dp)
-            )
-        }
+    FlowIconButton(onClick = onOpenRelay) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Rounded.Send,
+            contentDescription = t(R.string.apppanels_cross_device_relay),
+            modifier = Modifier.size(24.dp)
+        )
     }
     Box(modifier = Modifier.padding(end = 4.dp)) {
         FlowIconButton(onClick = onOpenMenu) {
             Icon(
-                imageVector = Icons.Rounded.Menu,
+                imageVector = Icons.Rounded.MoreVert,
                 contentDescription = t(R.string.main_more_menu),
                 modifier = Modifier.size(24.dp)
             )
@@ -427,10 +536,10 @@ private fun MainTopBarActions(
             onDismissRequest = onDismissMenu
         ) {
             val items = listOf(
-                Triple("settings", t(R.string.apppanels_settings), Icons.Rounded.Settings),
-                Triple("tips", t(R.string.apppanels_getting_started), Icons.Rounded.Lightbulb),
-                Triple("help", t(R.string.apppanels_features), Icons.Rounded.Info),
-                Triple("about", t(R.string.apppanels_about), Icons.AutoMirrored.Rounded.HelpOutline)
+                Triple("settings", t(R.string.apppanels_settings), Icons.Outlined.Settings),
+                Triple("tips", t(R.string.apppanels_getting_started), Icons.Outlined.Lightbulb),
+                Triple("help", t(R.string.apppanels_features), Icons.AutoMirrored.Outlined.MenuBook),
+                Triple("about", t(R.string.apppanels_about), Icons.Outlined.Info)
             )
             DropdownMenuGroup(shapes = MenuDefaults.groupShape(0, 1)) {
                 for ((index, item) in items.withIndex()) {
@@ -460,17 +569,16 @@ private fun MainBottomBar(
     onTick: () -> Unit,
     onSelectTab: (Int) -> Unit
 ) {
-    val c = flowColors()
     val motion = MaterialTheme.motionScheme
     val fadeSpec = motion.fastEffectsSpec<Float>()
-    ShortNavigationBar(containerColor = c.bg) {
+    ShortNavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
         for (index in 0 until 5) {
             val selected = currentPage == index
             val icon: ImageVector = when (index) {
                 0 -> if (selected) Icons.Filled.CameraAlt else Icons.Outlined.CameraAlt
                 1 -> if (selected) Icons.Filled.Description else Icons.Outlined.Description
                 2 -> if (selected) Icons.Filled.Folder else Icons.Outlined.Folder
-                3 -> if (selected) Icons.Filled.Star else Icons.Outlined.Star
+                3 -> if (selected) Icons.Filled.Star else Icons.Outlined.StarBorder
                 else -> if (selected) Icons.Filled.Person else Icons.Outlined.Person
             }
             ShortNavigationBarItem(
@@ -507,15 +615,16 @@ private fun MainBottomBar(
 /**
  * 页签内容宿主：注入页面上下留白（顶栏 / 底部导航 / 键盘）并做页签切换动画。
  *
- * [relayBackProgress] 以 lambda 传入：读取必须发生在 graphicsLayer 的绘制阶段，
+ * [secondaryBackProgress] 以 lambda 传入：读取必须发生在 graphicsLayer 的绘制阶段，
  * 否则预测性返回手势的每一帧都会触发整页重组（与原实现一致）。
  */
 @Composable
 private fun MainPageHost(
     page: Int,
     innerPadding: PaddingValues,
+    draft: MainDraftState,
     fabBridge: CaptureFabBridge,
-    relayBackProgress: () -> Float,
+    secondaryBackProgress: () -> Float,
     onGoNotes: () -> Unit,
     onGoLibrary: () -> Unit,
     onGoReview: () -> Unit
@@ -531,11 +640,12 @@ private fun MainPageHost(
     // innerPadding 的顶部会随顶栏折叠每帧变化：底部值只在真正变化时才需要通知重组；
     // 顶部偏移交给布局阶段的 topAppBarContentInset，避免整页组合与滚动内容重排。
     val bottomInset = innerPadding.calculateBottomPadding()
-    CompositionLocalProvider(
-        LocalScreenTopPadding provides 12.dp,
-        // 键盘弹出时只避让页面内容，底部导航栏留在键盘下方，不随 IME 抬起。
-        LocalScreenBottomPadding provides if (imeVisible) 12.dp else bottomInset + 12.dp
-    ) {
+    // 二级页不显示底部页签栏；底部页签栏退场动画期间 innerPadding 仍短暂包含其高度，
+    // 直接用系统导航栏 inset 计算二级页底部留白，避免手写页保存按钮等元素先上后下跳动。
+    val navigationBarBottom = with(density) {
+        WindowInsets.navigationBars.getBottom(this).toDp()
+    }
+    CompositionLocalProvider(LocalScreenTopPadding provides 12.dp) {
         Box(modifier = Modifier.fillMaxSize().imePadding()) {
             AnimatedContent(
                 targetState = page,
@@ -560,31 +670,47 @@ private fun MainPageHost(
                 },
                 label = "pageContent"
             ) { target ->
-                MainPageContent(
-                    page = target,
-                    fabBridge = fabBridge,
-                    relayBackProgress = relayBackProgress,
-                    onGoNotes = onGoNotes,
-                    onGoLibrary = onGoLibrary,
-                    onGoReview = onGoReview
-                )
+                val pageBottomInset = if (target >= 5) navigationBarBottom else bottomInset
+                CompositionLocalProvider(
+                    // 键盘弹出时只避让页面内容，底部导航栏留在键盘下方，不随 IME 抬起。
+                    LocalScreenBottomPadding provides if (imeVisible) 12.dp else pageBottomInset + 12.dp
+                ) {
+                    MainPageContent(
+                        page = target,
+                        draft = draft,
+                        fabBridge = fabBridge,
+                        secondaryBackProgress = secondaryBackProgress,
+                        onGoNotes = onGoNotes,
+                        onGoLibrary = onGoLibrary,
+                        onGoReview = onGoReview
+                    )
+                }
             }
         }
     }
 }
 
-/** 页签内容：各子屏入口按页签分发（接力页带预测性返回手势的缩放 / 位移 / 淡出）。 */
+/** 页签内容：各子屏入口按页签分发（二级页带预测性返回手势的缩放 / 位移 / 淡出）。 */
 @Composable
 private fun MainPageContent(
     page: Int,
+    draft: MainDraftState,
     fabBridge: CaptureFabBridge,
-    relayBackProgress: () -> Float,
+    secondaryBackProgress: () -> Float,
     onGoNotes: () -> Unit,
     onGoLibrary: () -> Unit,
     onGoReview: () -> Unit
 ) {
     when (page) {
-        0 -> CaptureScreen(onGoNotes = onGoNotes, fabBridge = fabBridge)
+        0 -> CaptureScreen(
+            onGoNotes = onGoNotes,
+            fabBridge = fabBridge,
+            handwritingOpen = draft.showHandwriting,
+            onOpenHandwriting = {
+                draft.handwritingHasInk = false
+                draft.showHandwriting = true
+            }
+        )
         1 -> NotesScreen(onGoLibrary = onGoLibrary)
         2 -> LibraryScreen()
         3 -> ReviewScreen(onGoNotes = onGoNotes)
@@ -593,36 +719,26 @@ private fun MainPageContent(
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
-                    val progress = relayBackProgress()
+                    val progress = secondaryBackProgress()
                     alpha = 1f - 0.35f * progress
                     translationX = size.width * 0.18f * progress
                     scaleX = 1f - 0.06f * progress
                     scaleY = 1f - 0.06f * progress
                 }
         ) {
-            RelayScreen(onGoReview = onGoReview)
-        }
-    }
-}
-
-/** 更多菜单打开的侧栏面板：设置 / 入门 / 帮助 / 关于。 */
-@Composable
-private fun MainSidePanel(type: String, onDismiss: () -> Unit) {
-    BottomSheetBox(onDismiss = onDismiss) {
-        val panelHeight = when (type) {
-            "about" -> 0.52f
-            "tips" -> 0.72f
-            else -> 0.92f
-        }
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(panelHeight)
-        ) {
-            when (type) {
-                "settings" -> SettingsScreen()
-                "tips" -> TipsPanel()
-                "help" -> HelpPanel()
+            when (page) {
+                5 -> RelayScreen(onGoReview = onGoReview)
+                6 -> SettingsScreen()
+                7 -> TipsPanel()
+                8 -> HelpPanel()
+                9 -> AboutPanel()
+                10 -> HandwritingScreen(
+                    onInkChanged = { draft.handwritingHasInk = it },
+                    onClose = {
+                        draft.showHandwriting = false
+                        draft.handwritingHasInk = false
+                    }
+                )
                 else -> AboutPanel()
             }
         }

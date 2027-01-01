@@ -63,6 +63,9 @@ class LlmSettingsViewModel(application: Application) : AndroidViewModel(applicat
 
     private var llmSettingsObserveJob: Job? = null
 
+    /** 当前界面实例编号：新旧实例并存时，过期实例的 Leave 不会停掉新实例刚建立的订阅。 */
+    private var llmSettingsInstanceId = 0L
+
     /** 用户是否动过开关：动过之后，重新加载不再覆盖开关值（对应原实现 userChangedToggles）。 */
     private var llmSettingsUserChangedToggles = false
 
@@ -80,8 +83,8 @@ class LlmSettingsViewModel(application: Application) : AndroidViewModel(applicat
     /** 设置屏统一入口：把用户意图翻译成用例调用。 */
     fun onAction(action: LlmSettingsAction) {
         when (action) {
-            LlmSettingsAction.Enter -> llmSettingsEnter()
-            LlmSettingsAction.Leave -> llmSettingsLeave()
+            is LlmSettingsAction.Enter -> llmSettingsEnter(action.instanceId)
+            is LlmSettingsAction.Leave -> llmSettingsLeave(action.instanceId)
             is LlmSettingsAction.SetLlmEnabled -> llmSettingsSetEnabled(action)
             is LlmSettingsAction.SetFeature -> llmSettingsSetFeature(action)
             is LlmSettingsAction.RestoreAllFeatures -> llmSettingsRestoreAllFeatures(action.form)
@@ -97,8 +100,11 @@ class LlmSettingsViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     /** 进入界面：回到一个全新状态，并在数据版本变化时重新加载配置。 */
-    private fun llmSettingsEnter() {
-        if (llmSettingsObserveJob != null) return
+    private fun llmSettingsEnter(instanceId: Long) {
+        // 先取消旧订阅再重建（不用「已有订阅则 return」去重），避免动画窗口内旧实例的订阅残留。
+        llmSettingsObserveJob?.cancel()
+        llmSettingsObserveJob = null
+        llmSettingsInstanceId = instanceId
         llmSettingsEpoch++
         llmSettingsSeq++
         llmSettingsUserChangedToggles = false
@@ -108,8 +114,10 @@ class LlmSettingsViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
-    /** 离开界面：停止订阅；之后完成的异步结果不再写状态、不再回写草稿（对应原实现协程随组合取消）。 */
-    private fun llmSettingsLeave() {
+    /** 离开界面：只有当前实例的离开才会停止订阅；之后完成的异步结果不再写状态、不再回写草稿（对应原实现协程随组合取消）。 */
+    private fun llmSettingsLeave(instanceId: Long) {
+        if (instanceId != llmSettingsInstanceId) return
+        llmSettingsInstanceId = 0L
         llmSettingsEpoch++
         llmSettingsSeq++
         llmSettingsObserveJob?.cancel()

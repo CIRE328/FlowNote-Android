@@ -417,7 +417,7 @@ private fun MaterialItemFileRow(item: MaterialItem, onOpenFile: (MaterialItem) -
             .fillMaxWidth()
             .padding(top = 6.dp)
             .clip(MaterialTheme.shapes.small)
-            .background(c.bg)
+            .background(c.subCard)
             .clickable(onClickLabel = t(R.string.components_tap_to_view)) { onOpenFile(item) }
             .padding(horizontal = 10.dp, vertical = 8.dp)
     ) {
@@ -449,7 +449,7 @@ private fun MaterialItemMedia(item: MaterialItem, draft: MaterialDraftState, onP
                 Image(
                     bitmap = imageBitmap, contentDescription = t(R.string.components_tap_to_view),
                     modifier = Modifier.fillMaxWidth().height(110.dp)
-                        .clip(MaterialTheme.shapes.small).background(c.bg)
+                        .clip(MaterialTheme.shapes.small).background(c.subCard)
                         .clickable(onClickLabel = t(R.string.components_tap_to_view)) { onPreview(item.mediaUri) },
                     contentScale = ContentScale.Fit
                 )
@@ -464,7 +464,7 @@ private fun MaterialItemMedia(item: MaterialItem, draft: MaterialDraftState, onP
     } else if (item.mediaUri.isNotEmpty()) {
         Text(
             t(R.string.components_image_file_is_missing_or_invalid_and), style = MaterialTheme.typography.labelSmall, color = c.textHint,
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clip(MaterialTheme.shapes.small).background(c.bg).padding(8.dp)
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clip(MaterialTheme.shapes.small).background(c.subCard).padding(8.dp)
         )
     }
 }

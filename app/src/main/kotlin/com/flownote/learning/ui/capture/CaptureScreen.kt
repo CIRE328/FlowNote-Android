@@ -91,7 +91,12 @@ class CaptureFabBridge {
  * 这里保留的只有界面层职责：相机 / 相册 / 文档 / 音视频选择器、运行时权限、裁剪与手写全屏弹层、草稿态回写。
  */
 @Composable
-fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
+fun CaptureScreen(
+    onGoNotes: () -> Unit,
+    fabBridge: CaptureFabBridge,
+    handwritingOpen: Boolean = false,
+    onOpenHandwriting: () -> Unit = {}
+) {
     val c = flowColors()
     val context = LocalContext.current
     val toast = rememberToast()
@@ -116,7 +121,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     val realtimeActive = voiceActive && voiceMode == "realtime"
     val recordingActive = voiceActive && voiceMode == "record"
     val photoGalleryBusy = state.busy || state.imagePicking || draft.pendingCapturePath.isNotEmpty() ||
-        draft.showCropPanel || draft.showHandwriting || state.handwritingBusy
+        draft.showCropPanel || handwritingOpen || state.handwritingBusy
 
     var pendingVoiceMode by remember { mutableStateOf("") }
 
@@ -132,12 +137,12 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
     fun openHandwritingBoard() {
         if (!hasSessionOrPrompt()) return
         if (state.busy || state.imagePicking || draft.showCropPanel || draft.pendingCapturePath.isNotEmpty() ||
-            state.handwritingBusy || draft.showHandwriting
+            state.handwritingBusy || handwritingOpen
         ) {
-            if (!draft.showHandwriting) toast(t(R.string.capture_finish_the_current_photo_gallery))
+            if (!handwritingOpen) toast(t(R.string.capture_finish_the_current_photo_gallery))
             return
         }
-        draft.showHandwriting = true
+        onOpenHandwriting()
     }
 
     fun cleanupPendingCapture() {
@@ -171,7 +176,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
 
     fun launchSystemCamera() {
         if (!hasSessionOrPrompt()) return
-        if (state.busy || state.imagePicking || draft.showHandwriting || state.handwritingBusy ||
+        if (state.busy || state.imagePicking || handwritingOpen || state.handwritingBusy ||
             draft.showCropPanel || draft.pendingCapturePath.isNotEmpty()
         ) {
             if (!draft.showCropPanel) toast(t(R.string.capture_finish_the_current_photo_gallery_2))
@@ -279,7 +284,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
             onAction(CaptureAction.SetImagePicking(false))
             return@rememberLauncherForActivityResult
         }
-        if (state.busy || draft.showHandwriting || state.handwritingBusy || draft.showCropPanel ||
+        if (state.busy || handwritingOpen || state.handwritingBusy || draft.showCropPanel ||
             draft.pendingCapturePath.isNotEmpty()
         ) {
             onAction(CaptureAction.SetImagePicking(false))
@@ -291,7 +296,7 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
 
     fun launchGalleryPicker() {
         if (!hasSessionOrPrompt()) return
-        if (state.busy || state.imagePicking || draft.showHandwriting || state.handwritingBusy ||
+        if (state.busy || state.imagePicking || handwritingOpen || state.handwritingBusy ||
             draft.showCropPanel || draft.pendingCapturePath.isNotEmpty()
         ) {
             toast(t(R.string.capture_finish_the_current_photo_gallery_2))
@@ -399,7 +404,8 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
         onOpenNote = { noteId ->
             if (session != null) onAction(CaptureAction.OpenNote(noteId))
         },
-        onGoNotes = onGoNotes
+        onGoNotes = onGoNotes,
+        handwritingOpen = handwritingOpen
     )
 
     // 把快捷采集动作注册给 MainScreen 的 Scaffold floatingActionButton 槽位
@@ -562,17 +568,23 @@ fun CaptureScreen(onGoNotes: () -> Unit, fabBridge: CaptureFabBridge) {
         )
     }
 
-    FullScreenDialog(visible = draft.showHandwriting, onDismiss = { draft.showHandwriting = false }) {
-        HandwritingBoard(
-            onSave = { uri ->
-                draft.showHandwriting = false
-                onAction(CaptureAction.SavedHandwriting(uri))
-            },
-            onCancel = { draft.showHandwriting = false }
-        )
-    }
-
     draft.infoDialog?.let { (title, message) ->
         InfoDialog(title = title, message = message, onDismiss = { draft.infoDialog = null })
     }
+}
+
+/** 手写批注二级页入口：保存成功后交给采集 ViewModel 写入笔记并关闭页面。 */
+@Composable
+fun HandwritingScreen(
+    onInkChanged: (Boolean) -> Unit,
+    onClose: () -> Unit
+) {
+    val vm: CaptureViewModel = viewModel(factory = AppContainer.viewModelFactory)
+    HandwritingBoard(
+        onSave = { uri ->
+            vm.onAction(CaptureAction.SavedHandwriting(uri))
+            onClose()
+        },
+        onInkChanged = onInkChanged
+    )
 }

@@ -314,7 +314,7 @@ private fun GoalPlanCard(
             .fillMaxWidth()
             .padding(top = 6.dp)
             .clip(MaterialTheme.shapes.small)
-            .background(c.inputBg)
+            .background(c.subCard)
             .padding(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {

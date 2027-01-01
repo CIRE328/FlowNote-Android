@@ -121,7 +121,7 @@ fun NoteCard(
             .fillMaxWidth()
             .animateContentSize(animationSpec = motion.defaultSpatialSpec<IntSize>()),
         shape = CardDefaults.shape,
-        colors = CardDefaults.cardColors(),
+        colors = CardDefaults.cardColors(containerColor = c.card, contentColor = c.text),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -174,7 +174,7 @@ fun NoteCard(
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp)
-                            .clip(MaterialTheme.shapes.medium).background(c.inputBg).padding(10.dp)
+                            .clip(MaterialTheme.shapes.medium).background(c.subCard).padding(10.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.WarningAmber,
@@ -324,7 +324,7 @@ fun NoteCard(
                     }
                     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                         Column(
-                            modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.medium).background(c.inputBg).padding(10.dp)
+                            modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.medium).background(c.subCard).padding(10.dp)
                         ) {
                             Text(t(R.string.components_original), style = MaterialTheme.typography.labelSmall, color = c.textHint)
                             Text(
@@ -430,7 +430,7 @@ fun NoteCard(
                 ) {
                     Column(
                         modifier = Modifier.fillMaxWidth().padding(top = 6.dp)
-                            .clip(MaterialTheme.shapes.medium).background(c.inputBg).padding(10.dp)
+                            .clip(MaterialTheme.shapes.medium).background(c.subCard).padding(10.dp)
                     ) {
                         for (line in historyLines) {
                             Text(

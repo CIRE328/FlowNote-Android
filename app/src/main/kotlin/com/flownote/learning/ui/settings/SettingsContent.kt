@@ -57,6 +57,8 @@ import com.flownote.learning.ui.FlowSegmented
 import com.flownote.learning.ui.FlowSwitch
 import com.flownote.learning.ui.flowColors
 import com.flownote.learning.ui.pressScale
+import com.flownote.learning.ui.screenBottomPadding
+import com.flownote.learning.ui.screenTopPadding
 
 /**
  * 设置面板无状态内容：只接收 [SettingsUiState]、草稿态容器与回调。
@@ -81,11 +83,12 @@ fun SettingsContent(
     val context = LocalContext.current
 
     FlowScrollableColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp)
+        modifier = Modifier.fillMaxSize().background(c.bg),
+        contentPadding = PaddingValues(
+            start = 16.dp, end = 16.dp,
+            top = screenTopPadding(), bottom = screenBottomPadding()
+        )
     ) {
-        Text(t(R.string.apppanels_settings), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
-
         llmSettings()
 
         FlowDivider(Modifier.padding(vertical = 16.dp))

@@ -55,10 +55,12 @@ fun TipsPanel() {
         Triple("6", R.string.apppanels_integration, R.string.apppanels_fill_in_the_service_url_key_and_model)
     )
     FlowScrollableColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp)
+        modifier = Modifier.fillMaxSize().background(c.bg),
+        contentPadding = PaddingValues(
+            start = 16.dp, end = 16.dp,
+            top = screenTopPadding(), bottom = screenBottomPadding()
+        )
     ) {
-        Text(t(R.string.apppanels_getting_started), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
         for ((no, titleRes, descRes) in steps) {
             Row(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp), verticalAlignment = Alignment.Top) {
                 Box(
@@ -148,10 +150,12 @@ fun HelpPanel() {
         )
     )
     FlowScrollableColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp)
+        modifier = Modifier.fillMaxSize().background(c.bg),
+        contentPadding = PaddingValues(
+            start = 16.dp, end = 16.dp,
+            top = screenTopPadding(), bottom = screenBottomPadding()
+        )
     ) {
-        Text(t(R.string.apppanels_features), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
         Column(modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(c.card)) {
             for ((index, item) in topics.withIndex()) {
                 val open = openKey == item.key
@@ -211,10 +215,12 @@ fun HelpPanel() {
 fun AboutPanel() {
     val c = flowColors()
     FlowScrollableColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp)
+        modifier = Modifier.fillMaxSize().background(c.bg),
+        contentPadding = PaddingValues(
+            start = 16.dp, end = 16.dp,
+            top = screenTopPadding(), bottom = screenBottomPadding()
+        )
     ) {
-        Text(t(R.string.apppanels_about), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.padding(bottom = 12.dp))
         Text(t(R.string.apppanels_relay_style_ai_learning_flow), style = MaterialTheme.typography.titleLarge, color = c.primary)
         Text(t(R.string.apppanels_flownote_learning_that_never_stops), style = MaterialTheme.typography.bodySmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp, bottom = 16.dp))
         AboutRow(t(R.string.apppanels_version), APP_VERSION)

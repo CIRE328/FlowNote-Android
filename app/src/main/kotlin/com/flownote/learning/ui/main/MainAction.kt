@@ -34,7 +34,7 @@ sealed interface MainAction {
     /**
      * 消费「跳到采集页」信号：回到采集页、关闭接力页并清零信号。
      *
-     * 侧栏面板与更多菜单的收起属于草稿态，由界面在发出本 Action 之前完成（顺序与原实现一致）。
+     * 二级页与更多菜单的收起属于草稿态，由界面在发出本 Action 之前完成（顺序与原实现一致）。
      */
     data object ConsumeCapturePageRequest : MainAction
 

@@ -350,7 +350,7 @@ private fun ReviewCardItem(
                 Column {
                     Text(
                         card.answer, style = MaterialTheme.typography.bodySmall, color = c.textSecondary,
-                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clip(MaterialTheme.shapes.small).background(c.bg).padding(8.dp)
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp).clip(MaterialTheme.shapes.small).background(c.subCard).padding(8.dp)
                     )
                     Text(t(R.string.components_source) + card.sourceRef, style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 6.dp))
                     if (isWrong && card.errorReason.isNotEmpty()) {

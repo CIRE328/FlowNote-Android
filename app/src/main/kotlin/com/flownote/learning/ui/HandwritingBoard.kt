@@ -16,18 +16,18 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -38,6 +38,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoFixNormal
 import androidx.compose.material.icons.rounded.Brush
 import androidx.compose.material3.FilledTonalToggleButton
+import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +46,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -89,7 +91,7 @@ private val PEN_COLORS = listOf(
 )
 
 @Composable
-fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
+fun HandwritingBoard(onSave: (String) -> Unit, onInkChanged: (Boolean) -> Unit = {}) {
     val c = flowColors()
     val haptics = rememberFlowHaptics()
     val motion = MaterialTheme.motionScheme
@@ -120,6 +122,8 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
     var canvasSize by remember { mutableStateOf(IntSize.Zero) }
     var confirmClear by remember { mutableStateOf(false) }
     val density = androidx.compose.ui.platform.LocalDensity.current
+
+    LaunchedEffect(hasInk) { onInkChanged(hasInk) }
 
     fun startStroke(offset: Offset) {
         val width = with(density) { (if (eraserOn) eraserWidthDp.dp else penWidthDp.dp).toPx() }
@@ -189,29 +193,18 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .background(c.bg)
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .padding(16.dp)
+            .padding(start = 16.dp, end = 16.dp, top = screenTopPadding(), bottom = screenBottomPadding())
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-            Text(t(R.string.capture_handwritten_notes), style = MaterialTheme.typography.titleMedium, color = c.text, modifier = Modifier.weight(1f))
-            FlowButton(
-                t(R.string.handwriting_clear), { if (hasInk) { haptics.tick(); confirmClear = true } }, bg = c.warningLight, fg = c.onWarningLight,
-                height = 30.dp, radius = 8.dp, horizontalPadding = 10.dp
-            )
-            Spacer(Modifier.width(8.dp))
-            FlowButton(
-                t(R.string.apppanels_cancel), { haptics.tick(); onCancel() }, bg = c.card, fg = c.textSecondary,
-                height = 30.dp, radius = 8.dp, horizontalPadding = 10.dp
-            )
-        }
-
-        // M3E FloatingToolbar：浮动工具栏承载画笔颜色、橡皮擦切换与当前工具的粗细调节。
-        // 固定工具栏高度并让画笔列表可横向滚动，避免在部分屏幕/字体缩放下挤占画布空间。
+        // M3E FloatingToolbar：浮动工具栏承载画笔颜色、橡皮擦切换、清空与当前工具的粗细调节。
+        // 右侧固定一列放置橡皮与清空，使两者上下对齐，左侧粗细调节相应缩短。
         HorizontalFloatingToolbar(
             expanded = true,
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).height(112.dp),
             shape = RoundedCornerShape(12.dp),
+            colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
+                toolbarContainerColor = c.card,
+                toolbarContentColor = c.text
+            ),
             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
         ) {
             Column(modifier = Modifier.weight(1f)) {
@@ -281,26 +274,6 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                             }
                         }
                     }
-                    FilledTonalToggleButton(
-                        checked = eraserOn,
-                        onCheckedChange = { checked ->
-                            haptics.toggle()
-                            eraserOn = checked
-                        },
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
-                    ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Icon(
-                                imageVector = Icons.Rounded.AutoFixNormal,
-                                contentDescription = t(R.string.handwriting_eraser),
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Text(
-                                t(R.string.handwriting_eraser),
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                        }
-                    }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                     if (eraserOn) {
@@ -333,6 +306,43 @@ fun HandwritingBoard(onSave: (String) -> Unit, onCancel: () -> Unit) {
                         )
                     }
                 }
+            }
+            Spacer(Modifier.width(6.dp))
+            Column(
+                modifier = Modifier.fillMaxHeight(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
+            ) {
+                FilledTonalToggleButton(
+                    checked = eraserOn,
+                    onCheckedChange = { checked ->
+                        haptics.toggle()
+                        eraserOn = checked
+                    },
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(
+                            imageVector = Icons.Rounded.AutoFixNormal,
+                            contentDescription = t(R.string.handwriting_eraser),
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Text(
+                            t(R.string.handwriting_eraser),
+                            style = MaterialTheme.typography.labelSmall
+                        )
+                    }
+                }
+                FlowButton(
+                    text = t(R.string.handwriting_clear),
+                    onClick = { if (hasInk) { haptics.tick(); confirmClear = true } },
+                    modifier = Modifier.width(48.dp),
+                    bg = c.warningLight,
+                    fg = c.onWarningLight,
+                    height = 32.dp,
+                    radius = 8.dp,
+                    horizontalPadding = 4.dp
+                )
             }
         }
         Box(

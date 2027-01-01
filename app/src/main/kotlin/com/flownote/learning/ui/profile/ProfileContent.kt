@@ -296,7 +296,7 @@ private fun ProfilePieCard(
                             .fillMaxWidth()
                             .padding(top = 8.dp)
                             .clip(MaterialTheme.shapes.small)
-                            .background(c.bg)
+                            .background(c.subCard)
                             .padding(8.dp)
                     )
                 }

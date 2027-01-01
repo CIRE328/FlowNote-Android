@@ -358,7 +358,7 @@ fun NotesContent(
                                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                                     Column(
                                         modifier = Modifier.weight(1f).clip(MaterialTheme.shapes.small)
-                                            .background(c.bg).padding(8.dp)
+                                            .background(c.subCard).padding(8.dp)
                                     ) {
                                         Text(
                                             t(R.string.components_original),

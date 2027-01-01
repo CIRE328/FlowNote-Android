@@ -277,7 +277,7 @@ fun RelayContent(
                 Spacer(Modifier.height(12.dp))
                 Column(
                     modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.largeIncreased)
-                        .background(c.inputBg).padding(14.dp)
+                        .background(c.subCard).padding(14.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         TagChip("Wi-Fi Direct", c.onPrimary, c.primary)
@@ -354,7 +354,7 @@ fun RelayContent(
                 Spacer(Modifier.height(10.dp))
                 Column(
                     modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.largeIncreased)
-                        .background(c.inputBg).padding(14.dp)
+                        .background(c.subCard).padding(14.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         TagChip(t(R.string.relay_wi_fi), c.onPrimaryLight, c.primaryLight)
@@ -422,7 +422,7 @@ fun RelayContent(
                 Spacer(Modifier.height(10.dp))
                 Column(
                     modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.largeIncreased)
-                        .background(c.inputBg).padding(14.dp)
+                        .background(c.subCard).padding(14.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         TagChip(t(R.string.relay_bluetooth), c.onPrimaryLight, c.primaryLight)
@@ -516,7 +516,7 @@ fun RelayContent(
                 Spacer(Modifier.height(10.dp))
                 Column(
                     modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.largeIncreased)
-                        .background(c.inputBg).padding(14.dp)
+                        .background(c.subCard).padding(14.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                         TagChip("NFC", c.onPrimaryLight, c.primaryLight)

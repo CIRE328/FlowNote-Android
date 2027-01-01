@@ -402,6 +402,7 @@ fun CardBox(
     animateSize: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val c = flowColors()
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -411,7 +412,7 @@ fun CardBox(
                 ) else Modifier
             ),
         shape = CardDefaults.shape,
-        colors = CardDefaults.cardColors(),
+        colors = CardDefaults.cardColors(containerColor = c.card, contentColor = c.text),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(modifier = Modifier.padding(padding), content = content)

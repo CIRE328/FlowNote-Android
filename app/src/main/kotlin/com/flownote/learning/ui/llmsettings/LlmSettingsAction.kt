@@ -19,11 +19,16 @@ data class LlmSettingsForm(
  */
 sealed interface LlmSettingsAction {
 
-    /** 界面进入组合：开始订阅数据版本变化并加载配置。 */
-    data object Enter : LlmSettingsAction
+    /**
+     * 界面进入组合：开始订阅数据版本变化并加载配置。
+     *
+     * @param instanceId 界面实例编号：宿主页面切换动画窗口内新旧实例并存时，
+     *                    用它区分「谁才是当前实例」，过期实例的 [Leave] 不会停掉新实例刚建立的订阅。
+     */
+    data class Enter(val instanceId: Long) : LlmSettingsAction
 
-    /** 界面离开组合：停止订阅，之后完成的异步结果不再写状态、不再回写草稿。 */
-    data object Leave : LlmSettingsAction
+    /** 界面离开组合：停止订阅，之后完成的异步结果不再写状态、不再回写草稿；只有当前实例的离开才会真正生效。 */
+    data class Leave(val instanceId: Long) : LlmSettingsAction
 
     /** 切换在线大模型总开关（切换后立即自动保存）。 */
     data class SetLlmEnabled(val enabled: Boolean, val form: LlmSettingsForm) : LlmSettingsAction
