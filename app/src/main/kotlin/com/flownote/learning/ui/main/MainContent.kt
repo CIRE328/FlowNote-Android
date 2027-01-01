@@ -6,10 +6,12 @@ import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
@@ -89,6 +91,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import com.flownote.learning.R
@@ -401,44 +404,66 @@ private fun MainScaffold(
                 navigationIconContentColor = c.textSecondary,
                 actionIconContentColor = c.textSecondary
             )
-            if (secondaryPage != null) {
-                // 二级页使用固定高度的标准顶栏：标题与返回按钮固定在顶部同一行，不随内容折叠/位移。
-                TopAppBar(
-                    title = { MainTopBarTitle(currentPage = currentPage) },
-                    navigationIcon = {
-                        FlowIconButton(
-                            onClick = { onTick(); onCloseSecondary() },
-                            colors = IconButtonDefaults.iconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                            )
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                contentDescription = t(R.string.main_back),
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                    },
-                    colors = topBarColors
-                )
-            } else {
-                MediumFlexibleTopAppBar(
-                    title = { MainTopBarTitle(currentPage = currentPage) },
-                    actions = {
-                        MainTopBarActions(
-                            menuOpen = draft.menuOpen,
-                            onOpenRelay = { onTick(); onAction(MainAction.OpenRelay) },
-                            onOpenMenu = { onTick(); draft.menuOpen = true },
-                            onDismissMenu = { draft.menuOpen = false },
-                            onPickPanel = { type ->
-                                draft.menuOpen = false
-                                draft.panelType = type
-                            }
+            // 主页面与二级页两套顶栏用 AnimatedContent 过渡，避免切换时顶栏按钮与标题瞬间消失/出现。
+            AnimatedContent(
+                targetState = secondaryPage != null,
+                transitionSpec = {
+                    (fadeIn(animationSpec = motion.fastEffectsSpec<Float>()) +
+                        expandVertically(
+                            animationSpec = motion.fastSpatialSpec<IntSize>(),
+                            expandFrom = Alignment.Top,
+                            clip = false
+                        ))
+                        .togetherWith(
+                            fadeOut(animationSpec = motion.fastEffectsSpec<Float>()) +
+                                shrinkVertically(
+                                    animationSpec = motion.fastSpatialSpec<IntSize>(),
+                                    shrinkTowards = Alignment.Top,
+                                    clip = false
+                                )
                         )
-                    },
-                    colors = topBarColors,
-                    scrollBehavior = topBarScrollBehavior
-                )
+                },
+                label = "topBar"
+            ) { isSecondary ->
+                if (isSecondary) {
+                    // 二级页使用固定高度的标准顶栏：标题与返回按钮固定在顶部同一行，不随内容折叠/位移。
+                    TopAppBar(
+                        title = { MainTopBarTitle(currentPage = currentPage) },
+                        navigationIcon = {
+                            FlowIconButton(
+                                onClick = { onTick(); onCloseSecondary() },
+                                colors = IconButtonDefaults.iconButtonColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                                )
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                    contentDescription = t(R.string.main_back),
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
+                        },
+                        colors = topBarColors
+                    )
+                } else {
+                    MediumFlexibleTopAppBar(
+                        title = { MainTopBarTitle(currentPage = currentPage) },
+                        actions = {
+                            MainTopBarActions(
+                                menuOpen = draft.menuOpen,
+                                onOpenRelay = { onTick(); onAction(MainAction.OpenRelay) },
+                                onOpenMenu = { onTick(); draft.menuOpen = true },
+                                onDismissMenu = { draft.menuOpen = false },
+                                onPickPanel = { type ->
+                                    draft.menuOpen = false
+                                    draft.panelType = type
+                                }
+                            )
+                        },
+                        colors = topBarColors,
+                        scrollBehavior = scrollBehavior
+                    )
+                }
             }
         },
         bottomBar = {
