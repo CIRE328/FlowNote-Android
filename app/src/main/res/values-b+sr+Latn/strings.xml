@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; додатни материјали преко ограничења су спојени у ову категорију"</string>
     <string name="materialorganize_and">"\" и \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Позив у облаку за организовање материјала је искључен у детаљним подешавањима функција"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Откривено је %1$s страних материјала (ид: %2$s). Обрада на уређају не може да се преведе, тако да није генерисан превод на кинески; дају се кључне речи на уређају и изводни резимеи. Омогућите облак за кинеске сажетке и терминологију."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Детектовано је %1$s страних материјала (ид: %2$s). Обрада на уређају не може да се преведе, тако да превод није генерисан; дају се кључне речи на уређају и сажети резимеи. Омогућите облак за резимее и терминологију на свом језику."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Прекорачује ограничење од 6 категорија; спојено у „Други материјали“ груписањем на уређају"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Сажетак страног материјала · генерисан у облаку]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Изводни сажетак дугачког текста ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Ви-Фи Дирецт пријем је отказан или није успео:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Ви-Фи Дирецт пријем није успео:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Слање путем Ви-Фи Дирецт-а није успело:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Калибрисано)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Претпостављено, калибрирано)"</string>
+    <string name="profile_summary_full">"Потврђени %1$s записи; отпремљени материјали: %2$s; сесије: %3$s; доминантна преференција: %4$s%5$s; примарни курс студија: %6$s; главна сцена: %7$s."</string>
+    <string name="profile_material_evidence_full">"Директно броји отпремљене материјале према језичкој ознаци; организованих %1$s / %2$s датотека; уобичајене категорије: %3$s."</string>
+    <string name="profile_stats_full">"Потврђено %1$s · Материјали %2$s"</string>
+    <string name="profile_skill_confirm_full">"Модел је захтевао да позове „%1$s“ (%2$s), који обавља стварне операције на овом уређају. Дозволити извршење?"</string>
+    <string name="profile_compact_header">"[Профил ученика · Локални снимак, статистика на уређају, није генерисана у облаку]\nПотврђени записи: %1$s / отпремљени материјали: %2$s; довољан узорак: %3$s"</string>
+    <string name="profile_compact_weights">"Тежина димензија (прилагођено повратним информацијама корисника): %1$s"</string>
+    <string name="profile_compact_vark">"Поставке учења: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Основни курс студија: %1$s"</string>
+    <string name="profile_compact_scene">"Сцена учења: %1$s (планови морају да буду одвојени на часу/после часа)"</string>
+    <string name="profile_compact_topics">"Најпопуларније теме: %1$s"</string>
+    <string name="profile_compact_weak">"Слабе области: %1$s"</string>
+    <string name="profile_compact_study_time">"Главно време учења: %1$s"</string>
+    <string name="profile_compact_material">"Поставке материјала: %1$s"</string>
+    <string name="profile_compact_user_vark">"Кориснички калибрисана подешавања: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Враћено %1$s белешки са другог уређаја"</item>
+        <item quantity="one">"Враћена је %1$s белешка са другог уређаја"</item>
+        <item quantity="two">"Враћене су %1$s белешке са другог уређаја"</item>
+        <item quantity="few">"Враћене %1$s белешке са другог уређаја"</item>
+        <item quantity="many">"Враћено је %1$s белешки са другог уређаја"</item>
+        <item quantity="other">"Враћено је %1$s белешки са другог уређаја"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Имате %1$s картица за рецензије за консолидацију"</item>
+        <item quantity="one">"Имате %1$s картицу за рецензије за обједињавање"</item>
+        <item quantity="two">"Имате %1$s картице за рецензије за консолидацију"</item>
+        <item quantity="few">"Имате %1$s картице за преглед за консолидацију"</item>
+        <item quantity="many">"Имате %1$s картица за преглед за консолидацију"</item>
+        <item quantity="other">"Имате %1$s картица за преглед за консолидацију"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"За %1$s дана"</item>
+        <item quantity="one">"За %1$s дан"</item>
+        <item quantity="two">"За %1$s дана"</item>
+        <item quantity="few">"За %1$s дана"</item>
+        <item quantity="many">"За %1$s дана"</item>
+        <item quantity="other">"За %1$s дана"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Библиотека (%1$s комплета)"</item>
+        <item quantity="one">"Библиотека (%1$s сет)"</item>
+        <item quantity="two">"Библиотека (%1$s комплета)"</item>
+        <item quantity="few">"Библиотека (%1$s комплета)"</item>
+        <item quantity="many">"Библиотека (%1$s комплета)"</item>
+        <item quantity="other">"Библиотека (%1$s комплета)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Погледајте постојећих %1$s планова"</item>
+        <item quantity="one">"Погледајте постојећи %1$s план"</item>
+        <item quantity="two">"Погледајте постојећа %1$s плана"</item>
+        <item quantity="few">"Погледајте постојећа %1$s плана"</item>
+        <item quantity="many">"Погледајте постојећих %1$s планова"</item>
+        <item quantity="other">"Погледајте постојећих %1$s планова"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Прочитајте %1$s материјала додатих у последњих 7 дана; водите белешке и додајте их у библиотеку."</item>
+        <item quantity="one">"Прочитајте %1$s материјал додат у последњих 7 дана; водите белешке и додајте је у библиотеку."</item>
+        <item quantity="two">"Прочитајте %1$s материјала додата у последњих 7 дана; водите белешке и додајте их у библиотеку."</item>
+        <item quantity="few">"Прочитајте %1$s материјала додата у последњих 7 дана; водите белешке и додајте их у библиотеку."</item>
+        <item quantity="many">"Прочитајте %1$s материјала додатих у последњих 7 дана; водите белешке и додајте их у библиотеку."</item>
+        <item quantity="other">"Прочитајте %1$s материјала додатих у последњих 7 дана; водите белешке и додајте их у библиотеку."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Попуните %1$s картица за преглед који треба да будете данас понављањем у размаку, дајући приоритет доспелим картицама и новим картицама."</item>
+        <item quantity="one">"Попуните %1$s картицу за преглед која треба да буде данас понављањем у размаку, дајући приоритет доспелим картицама и новим картицама."</item>
+        <item quantity="two">"Попуните %1$s картице за преглед које треба да будете данас понављањем у размаку, дајући приоритет доспелим картицама и новим картицама."</item>
+        <item quantity="few">"Попуните %1$s картице за преглед које треба да будете данас понављањем у размаку, дајући приоритет доспелим картицама и новим картицама."</item>
+        <item quantity="many">"Попуните %1$s картица за преглед који треба да будете данас понављањем у размаку, дајући приоритет доспелим картицама и новим картицама."</item>
+        <item quantity="other">"Довршите %1$s картица за преглед које треба да будете данас понављањем у размаку, дајући приоритет доспелим картицама и новим картицама."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ставки, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ставка, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ставке, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ставке, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ставки, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s ставки, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Исправљено %1$s пута"</item>
+        <item quantity="one">"Исправљено %1$s пут"</item>
+        <item quantity="two">"Исправљено %1$s пута"</item>
+        <item quantity="few">"Исправљено %1$s пута"</item>
+        <item quantity="many">"Исправљено %1$s пута"</item>
+        <item quantity="other">"Исправљено %1$s пута"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Укупно %1$s група"</item>
+        <item quantity="one">"Укупно %1$s група"</item>
+        <item quantity="two">"Укупно %1$s групе"</item>
+        <item quantity="few">"Укупно %1$s групе"</item>
+        <item quantity="many">"Укупно %1$s група"</item>
+        <item quantity="other">"Укупно %1$s група"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s белешке"</item>
+        <item quantity="one">"%1$s · %2$s белешка"</item>
+        <item quantity="two">"%1$s · %2$s белешке"</item>
+        <item quantity="few">"%1$s · %2$s белешке"</item>
+        <item quantity="many">"%1$s · %2$s белешки"</item>
+        <item quantity="other">"%1$s · %2$s белешки"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

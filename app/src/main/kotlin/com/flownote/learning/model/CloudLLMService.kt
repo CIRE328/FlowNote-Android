@@ -164,7 +164,10 @@ object CloudLLMService {
     }
 
     private fun explainHttp(code: Int, raw: String): String = when {
-        code == 401 || code == 403 -> t(R.string.cloudllm_invalid_api_key_or_insufficient) + code.toString() + "）"
+        code == 401 || code == 403 -> {
+            val prefix = t(R.string.cloudllm_invalid_api_key_or_insufficient)
+            prefix + code.toString() + closingPunctuationFor(prefix)
+        }
         code == 404 -> t(R.string.cloudllm_incorrect_endpoint_url_please_check)
         code == 400 -> {
             val detail = if (raw.isNotEmpty()) raw.take(200) else t(R.string.cloudllm_server_returned_no_detailed_reason)
@@ -172,8 +175,14 @@ object CloudLLMService {
         }
         code == 429 -> t(R.string.cloudllm_server_rate_limited_busy_please_try)
         code == 502 || code == 503 -> t(R.string.cloudllm_server_busy) + code.toString() + t(R.string.cloudllm_please_try_again_later)
-        code >= 500 -> t(R.string.cloudllm_service_temporarily_unavailable) + code.toString() + "）"
-        else -> t(R.string.cloudllm_request_failed) + code.toString() + "）：" + raw.take(120)
+        code >= 500 -> {
+            val prefix = t(R.string.cloudllm_service_temporarily_unavailable)
+            prefix + code.toString() + closingPunctuationFor(prefix)
+        }
+        else -> {
+            val prefix = t(R.string.cloudllm_request_failed)
+            prefix + code.toString() + closingPunctuationFor(prefix) + t(R.string.punct_colon) + raw.take(120)
+        }
     }
 
     private fun explainException(err: Throwable): String {
@@ -430,9 +439,15 @@ object CloudLLMService {
         return chat(messages, config, false, emptyList(), cancelKey)
     }
 
-    suspend fun translate(text: String, targetLang: String, config: LLMConfig, cancelKey: String = ""): LLMResult {
-        // targetLang 传目标语言 BCP-47 tag（如 en-US / zh-CN / de-DE），统一走语言指令构造器。
-        val messages = LanguageDirective.translationMessages(text, targetLang)
+    suspend fun translate(
+        text: String,
+        sourceLang: String,
+        targetLang: String,
+        config: LLMConfig,
+        cancelKey: String = ""
+    ): LLMResult {
+        // sourceLang / targetLang 传 BCP-47 tag（如 en-US / zh-CN / de-DE），统一走语言指令构造器。
+        val messages = LanguageDirective.translationMessages(text, sourceLang, targetLang)
         return chat(messages, config, false, emptyList(), cancelKey)
     }
 
@@ -613,8 +628,14 @@ object CloudLLMService {
             }
             cap = when (code) {
                 200, 400, 415, 422 -> AudioCapability("supported", t(R.string.cloudllm_service_provides_the_audio_transcription), code)
-                404, 405, 501 -> AudioCapability("unsupported", t(R.string.cloudllm_service_does_not_provide_the_audio) + code.toString() + "）", code)
-                401, 403 -> AudioCapability("auth_error", t(R.string.cloudllm_invalid_api_key_or_insufficient) + code.toString() + "）", code)
+                404, 405, 501 -> {
+                    val prefix = t(R.string.cloudllm_service_does_not_provide_the_audio)
+                    AudioCapability("unsupported", prefix + code.toString() + closingPunctuationFor(prefix), code)
+                }
+                401, 403 -> {
+                    val prefix = t(R.string.cloudllm_invalid_api_key_or_insufficient)
+                    AudioCapability("auth_error", prefix + code.toString() + closingPunctuationFor(prefix), code)
+                }
                 else -> AudioCapability("unknown", t(R.string.cloudllm_capability_check_returned) + code.toString(), code)
             }
         } catch (e: Exception) {

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; dafar ouzhpenn dreist ar vevenn zo bet kendeuzet er rummad-mañ"</string>
     <string name="materialorganize_and">"\" ha \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Diweredekaet eo galv ar c\'hoad evit aozañ an dafar e-barzh arventennoù an elfennoù resis"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Kavet ez eus bet %1$s dafar estren (id : %2$s). N\'hall ket an tretañ war an dafariad treiñ, neuze n\'eus bet savet troidigezh sinaek ebet ; gerioù-alc\'hwez war an dafariad ha diverradennoù tennañ a vez kinniget. Gweredekaat ar c\'hoad evit an diverradennoù hag an termenadurezh sinaek."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Kavet ez eus bet %1$s dafar estren (id: %2$s). N\'hall ket an tretañ war an dafariad treiñ, neuze n\'eus bet krouet troidigezh ebet ; gerioù-alc\'hwez war an dafariad ha diverradennoù tennañ a vez kinniget. Gweredekaat ar c\'hoad evit an diverradennoù hag an termenadurezh en ho yezh."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Tremen a ra ar vevenn 6 rummad ; kendeuzet e \"Dafar all\" dre strollañ war an dafariad"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Diverrañ dafar estren · Krouet gant ar c\'hoad]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Diverrañ testenn hir ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Nullet pe c\'hwitet eo bet ar resev Wi-Fi Direct :\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"C\'hwitet en deus ar resev Wi-Fi Direct :\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"C\'hwitet en deus ar c\'has Wi-Fi war-eeun :\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibret)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Diverket, kalibret)"</string>
+    <string name="profile_summary_full">"%1$s enrolladennoù kadarnaet; dafar pellgarget : %2$s; emvodoù : %3$s; dibab pennañ : %4$s%5$s; stummadur kentañ : %6$s; arvest pennañ : %7$s."</string>
+    <string name="profile_material_evidence_full">"Kontañ a ra an dafar pellgarget dre balizennoù yezh war-eeun ; aozet %1$s / %2$s restroù; rummadoù boutin : %3$s."</string>
+    <string name="profile_stats_full">"Kadarnaet %1$s · Dafar %2$s"</string>
+    <string name="profile_skill_confirm_full">"Goulenn a ra ar patrom galv \"%1$s\" (%2$s), hag a ra obererezhioù gwirion war an dafariad-mañ. Aotren an obererezh ?"</string>
+    <string name="profile_compact_header">"[Profil ar skoliad · Skeudenn lec\'hel, stadegoù war an dafariad, n\'int ket krouet dre ar c\'hoad]\nEnrolladennoù kadarnaet : %1$s / dafar pellgarget : %2$s; skouer a-walc\'h : %3$s"</string>
+    <string name="profile_compact_weights">"Pouez ar vent (kemmet gant evezhiadennoù an implijer) : %1$s"</string>
+    <string name="profile_compact_vark">"Gwellvezioù deskiñ : %1$s%2$s"</string>
+    <string name="profile_compact_course">"Stummadur kentañ : %1$s"</string>
+    <string name="profile_compact_scene">"Skeudenn deskiñ : %1$s (ar raktresoù a rank bezañ dispartiet E-barzh ar c\'hlas / Goude ar c\'hlas)"</string>
+    <string name="profile_compact_topics">"Danvezioù pennañ : %1$s"</string>
+    <string name="profile_compact_weak">"Tachennoù gwan : %1$s"</string>
+    <string name="profile_compact_study_time">"Amzer studi pennañ : %1$s"</string>
+    <string name="profile_compact_material">"Gwellvezioù dafar : %1$s"</string>
+    <string name="profile_compact_user_vark">"Gwellvezioù kalibret gant an implijer : %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Adsavet %1$s notenn diwar un dafariad all"</item>
+        <item quantity="one">"Adsavet %1$s notenn diwar un dafariad all"</item>
+        <item quantity="two">"Adsavet %1$s notenn diwar un dafariad all"</item>
+        <item quantity="few">"Adsavet %1$s notenn diwar un dafariad all"</item>
+        <item quantity="many">"Adsavet %1$s notenn diwar un dafariad all"</item>
+        <item quantity="other">"Adsavet %1$s notenn diwar un dafariad all"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"%1$s kartenn adwelet ho peus da vodañ"</item>
+        <item quantity="one">"Ur gartenn adwelet %1$s ho peus da genderc\'hel"</item>
+        <item quantity="two">"%1$s kartenn adwelet ho peus da vodañ"</item>
+        <item quantity="few">"%1$s gartenn adwelet ho peus da vodañ"</item>
+        <item quantity="many">"%1$s kartenn adwelet ho peus da vodañ"</item>
+        <item quantity="other">"%1$s kartenn adwelet ho peus da vodañ"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"E-korf %1$s devezh"</item>
+        <item quantity="one">"E-barzh %1$s devezh"</item>
+        <item quantity="two">"A-benn %1$s zevezh"</item>
+        <item quantity="few">"E-korf %1$s devezh"</item>
+        <item quantity="many">"E-korf %1$s devezh"</item>
+        <item quantity="other">"E-korf %1$s devezh"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Levraoueg (%1$s strollad)"</item>
+        <item quantity="one">"Levraoueg (%1$s strollad)"</item>
+        <item quantity="two">"Levraoueg (%1$s strollad)"</item>
+        <item quantity="few">"Levraoueg (%1$s strollad)"</item>
+        <item quantity="many">"Levraoueg (%1$s strollad)"</item>
+        <item quantity="other">"Levraoueg (%1$s strollad)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Gwelet %1$s raktres zo anezho dija"</item>
+        <item quantity="one">"Gwelet ar raktres %1$s zo anezhañ"</item>
+        <item quantity="two">"Gwelet an %1$s raktres zo anezho dija"</item>
+        <item quantity="few">"Gwelet an %1$s raktres zo anezho dija"</item>
+        <item quantity="many">"Gwelet an %1$s raktres zo anezho dija"</item>
+        <item quantity="other">"Gwelet ar %1$s raktres zo anezho dija"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Lenn an %1$s dafar ouzhpennet e-kerzh ar 7 devezh diwezhañ ; kemer notennoù ha lakaat anezho el levraoueg."</item>
+        <item quantity="one">"Lenn an %1$s danvez ouzhpennet e-kerzh ar 7 devezh diwezhañ; kemer notennoù ha lakaat anezho el levraoueg."</item>
+        <item quantity="two">"Lenn an %1$s dafar bet ouzhpennet e-kerzh ar 7 devezh diwezhañ ; kemer notennoù ha lakaat anezho el levraoueg."</item>
+        <item quantity="few">"Lenn an %1$s danvez ouzhpennet e-kerzh ar 7 devezh diwezhañ ; kemer notennoù ha lakaat anezho el levraoueg."</item>
+        <item quantity="many">"Lennit an %1$s danvez ouzhpennet e-kerzh ar 7 devezh diwezhañ ; kemer notennoù ha lakaat anezho el levraoueg."</item>
+        <item quantity="other">"Lennit ar %1$s danvez ouzhpennet e-kerzh ar 7 devezh diwezhañ ; kemer notennoù ha lakaat anezho el levraoueg."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Leuniañ ar c\'hartennoù adwelet %1$s a ranker paeañ hiziv dre adlavaret etrezo, o lakaat ar c\'hartennoù dleet hag ar c\'hartennoù nevez da gentañ."</item>
+        <item quantity="one">"Leuniañ ar gartenn adwelet %1$s dleet hiziv dre adlavaret etrezo, o lakaat ar c\'hartennoù dleet hag ar c\'hartennoù nevez da gentañ."</item>
+        <item quantity="two">"Leuniañ an %1$s gartenn evezhiañ a ranker reiñ hiziv dre adlavaret etrezo, o lakaat ar c\'hartennoù dleet hag ar c\'hartennoù nevez da gentañ."</item>
+        <item quantity="few">"Leuniañ an %1$s gartenn evezhiañ a ranker reiñ hiziv dre adlavaret etrezo, o lakaat ar c\'hartennoù dleet hag ar c\'hartennoù nevez da gentañ."</item>
+        <item quantity="many">"Leuniañ an %1$s kartenn adwelet hiziv dre adlavaret etrezo, o lakaat ar c\'hartennoù dleet hag ar c\'hartennoù nevez da gentañ."</item>
+        <item quantity="other">"Leuniañ ar %1$s kartenn adwelet a ranker reiñ hiziv dre adlavaret etrezo, o lakaat ar c\'hartennoù dleet hag ar c\'hartennoù nevez da gentañ."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s elfenn, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s elfenn, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s elfenn, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s elfenn, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s elfenn, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s elfenn, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Reizhet %1$s gwech"</item>
+        <item quantity="one">"Reizhet %1$s wech"</item>
+        <item quantity="two">"Reizhet %1$s wech"</item>
+        <item quantity="few">"Reizhet %1$s gwech"</item>
+        <item quantity="many">"Reizhet %1$s gwech"</item>
+        <item quantity="other">"Reizhet %1$s gwech"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"%1$s strollad en holl"</item>
+        <item quantity="one">"%1$s strollad en holl"</item>
+        <item quantity="two">"%1$s strollad en holl"</item>
+        <item quantity="few">"%1$s strollad en holl"</item>
+        <item quantity="many">"%1$s strollad en holl"</item>
+        <item quantity="other">"%1$s strollad en holl"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s notennoù"</item>
+        <item quantity="one">"%1$s · %2$s notenn"</item>
+        <item quantity="two">"%1$s · %2$s notenn"</item>
+        <item quantity="few">"%1$s · %2$s notenn"</item>
+        <item quantity="many">"%1$s · %2$s notenn"</item>
+        <item quantity="other">"%1$s · %2$s notenn"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

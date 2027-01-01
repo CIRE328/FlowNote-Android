@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ອຸ​ປະ​ກອນ​ເພີ່ມ​ເຕີມ​ເກີນ​ກໍາ​ນົດ​ໄດ້​ຖືກ​ລວມ​ເຂົ້າ​ໃນ​ປະ​ເພດ​ນີ້​"</string>
     <string name="materialorganize_and">"\"ແລະ\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"ການໂທຫາ Cloud ສໍາລັບການຈັດລະບຽບວັດສະດຸຖືກປິດຢູ່ໃນການຕັ້ງຄ່າຄຸນສົມບັດລະອຽດ"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"ກວດພົບ %1$s ວັດຖຸຕ່າງປະເທດ (id: %2$s). ການປະມວນຜົນໃນອຸປະກອນບໍ່ສາມາດແປໄດ້, ດັ່ງນັ້ນຈຶ່ງບໍ່ມີການແປພາສາຈີນ; ຄໍາສໍາຄັນໃນອຸປະກອນແລະສະຫຼຸບສັງລວມໄດ້ຖືກສະຫນອງໃຫ້. ເປີດໃຊ້ຄລາວສຳລັບບົດສະຫຼຸບ ແລະຄຳສັບພາສາຈີນ."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"ກວດພົບ %1$s ວັດສະດຸຕ່າງປະເທດ (id: %2$s). ການປະມວນຜົນໃນອຸປະກອນບໍ່ສາມາດແປໄດ້, ສະນັ້ນບໍ່ມີການແປທີ່ສ້າງຂຶ້ນ; ຄໍາສໍາຄັນໃນອຸປະກອນແລະສະຫຼຸບສັງລວມໄດ້ຖືກສະຫນອງໃຫ້. ເປີດໃຊ້ຄລາວເພື່ອສະຫຼຸບ ແລະຄຳສັບໃນພາສາຂອງເຈົ້າ."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"ເກີນຂອບເຂດຈໍາກັດ 6 ປະເພດ; ລວມເຂົ້າເປັນ \"ວັດສະດຸອື່ນໆ\" ໂດຍການຈັດກຸ່ມຢູ່ໃນອຸປະກອນ"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[ສັງລວມວັດສະດຸຕ່າງປະເທດ · Cloud generated]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[ບົດສະຫຼຸບສັງລວມຂໍ້ຄວາມຍາວ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"ການຮັບ Wi-Fi Direct ຖືກຍົກເລີກ ຫຼືລົ້ມເຫລວ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"ການຮັບ Wi-Fi Direct ລົ້ມເຫລວ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"ການສົ່ງ Wi-Fi Direct ລົ້ມເຫລວ:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(ປັບ​ທຽບ)"</string>
+    <string name="profile_calibration_inferred">"\u0020(ສະຫຼຸບໄດ້, ສາມາດປັບທຽບໄດ້)"</string>
+    <string name="profile_summary_full">"ຢືນຢັນ %1$s ບັນທຶກ; ວັດສະດຸທີ່ອັບໂຫລດ: %2$s; ຊ່ວງເວລາ: %3$s; ຄວາມມັກເດັ່ນ: %4$s%5$s; ຫຼັກສູດປະຖົມ: %6$s; ສາກຫຼັກ: %7$s."</string>
+    <string name="profile_material_evidence_full">"ນັບເອກະສານທີ່ອັບໂຫລດໂດຍແທັກພາສາໂດຍກົງ; ຈັດລະບຽບ %1$s / %2$s ໄຟລ໌; ໝວດໝູ່ທົ່ວໄປ: %3$s."</string>
+    <string name="profile_stats_full">"ຢືນຢັນແລ້ວ %1$s · ວັດສະດຸ %2$s"</string>
+    <string name="profile_skill_confirm_full">"ຮູບແບບທີ່ຮ້ອງຂໍໃຫ້ໂທຫາ \"%1$s\" (%2$s), ເຊິ່ງປະຕິບັດການຕົວຈິງຢູ່ໃນອຸປະກອນນີ້. ອະນຸຍາດໃຫ້ປະຕິບັດ?"</string>
+    <string name="profile_compact_header">"[ໂປຣໄຟລ໌ຜູ້ຮຽນ · ພາບຖ່າຍທ້ອງຖິ່ນ, ສະຖິຕິໃນອຸປະກອນ, ບໍ່ແມ່ນການສ້າງຄລາວ]\nບັນທຶກທີ່ຢືນຢັນແລ້ວ: %1$s / ເອກະສານທີ່ອັບໂຫລດ: %2$s; ຕົວຢ່າງພຽງພໍ: %3$s"</string>
+    <string name="profile_compact_weights">"ນ້ຳໜັກຂະໜາດ (ປັບຕາມຄຳຕິຊົມຂອງຜູ້ໃຊ້): %1$s"</string>
+    <string name="profile_compact_vark">"ຄວາມຕ້ອງການການຮຽນຮູ້: %1$s%2$s"</string>
+    <string name="profile_compact_course">"ຫຼັກສູດປະຖົມ: %1$s"</string>
+    <string name="profile_compact_scene">"ສາກການຮຽນ: %1$s (ແຜນການຕ້ອງແຍກຢູ່ໃນຫ້ອງຮຽນ / ຫຼັງຈາກຫ້ອງຮຽນ)"</string>
+    <string name="profile_compact_topics">"ຫົວຂໍ້ຍອດນິຍົມ: %1$s"</string>
+    <string name="profile_compact_weak">"ພື້ນທີ່ອ່ອນແອ: %1$s"</string>
+    <string name="profile_compact_study_time">"ເວລາສຶກສາຫຼັກ: %1$s"</string>
+    <string name="profile_compact_material">"ຄວາມຕ້ອງການວັດສະດຸ: %1$s"</string>
+    <string name="profile_compact_user_vark">"ການຕັ້ງຄ່າການປັບຕົວຜູ້ໃຊ້: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"ກູ້ຄືນ %1$s ບັນທຶກຈາກອຸປະກອນອື່ນ"</item>
+        <item quantity="one">"ກູ້ຄືນ %1$s ບັນທຶກຈາກອຸປະກອນອື່ນ"</item>
+        <item quantity="two">"ກູ້ຄືນ %1$s ບັນທຶກຈາກອຸປະກອນອື່ນ"</item>
+        <item quantity="few">"ກູ້ຄືນ %1$s ບັນທຶກຈາກອຸປະກອນອື່ນ"</item>
+        <item quantity="many">"ກູ້ຄືນ %1$s ບັນທຶກຈາກອຸປະກອນອື່ນ"</item>
+        <item quantity="other">"ກູ້ %1$s ບັນທຶກຈາກອຸປະກອນອື່ນ"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"ທ່ານມີ %1$s ບັດທົບທວນເພື່ອລວມ"</item>
+        <item quantity="one">"ທ່ານມີ %1$s ບັດທົບທວນເພື່ອລວມ"</item>
+        <item quantity="two">"ທ່ານມີ %1$s ບັດທົບທວນເພື່ອລວມ"</item>
+        <item quantity="few">"ທ່ານມີ %1$s ບັດທົບທວນເພື່ອລວມ"</item>
+        <item quantity="many">"ທ່ານມີ %1$s ບັດທົບທວນເພື່ອລວມ"</item>
+        <item quantity="other">"ທ່ານມີ %1$s ບັດທົບທວນເພື່ອລວມ"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"ໃນ %1$s ມື້"</item>
+        <item quantity="one">"ໃນ %1$s ມື້"</item>
+        <item quantity="two">"ໃນ %1$s ມື້"</item>
+        <item quantity="few">"ໃນ %1$s ມື້"</item>
+        <item quantity="many">"ໃນ %1$s ມື້"</item>
+        <item quantity="other">"ໃນ %1$s ມື້"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ຫ້ອງສະໝຸດ (%1$s ຊຸດ)"</item>
+        <item quantity="one">"ຫ້ອງສະໝຸດ (%1$s ຊຸດ)"</item>
+        <item quantity="two">"ຫ້ອງສະໝຸດ (%1$s ຊຸດ)"</item>
+        <item quantity="few">"ຫ້ອງສະໝຸດ (%1$s ຊຸດ)"</item>
+        <item quantity="many">"ຫ້ອງສະໝຸດ (%1$s ຊຸດ)"</item>
+        <item quantity="other">"ຫ້ອງສະໝຸດ (%1$s ຊຸດ)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"ເບິ່ງ %1$s ແຜນທີ່ມີຢູ່"</item>
+        <item quantity="one">"ເບິ່ງແຜນ %1$s ທີ່ມີຢູ່ແລ້ວ"</item>
+        <item quantity="two">"ເບິ່ງ %1$s ແຜນທີ່ມີຢູ່"</item>
+        <item quantity="few">"ເບິ່ງ %1$s ແຜນທີ່ມີຢູ່"</item>
+        <item quantity="many">"ເບິ່ງ %1$s ແຜນທີ່ມີຢູ່"</item>
+        <item quantity="other">"ເບິ່ງແຜນການ %1$s ທີ່ມີຢູ່ແລ້ວ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"ອ່ານເອກະສານ %1$s ທີ່ເພີ່ມໃນ 7 ມື້ທີ່ຜ່ານມາ; ເອົາບັນທຶກແລະເພີ່ມພວກມັນໃສ່ຫ້ອງສະຫມຸດ."</item>
+        <item quantity="one">"ອ່ານ %1$s ເອກະສານທີ່ເພີ່ມໃນ 7 ມື້ທີ່ຜ່ານມາ; ເອົາບັນທຶກແລະເພີ່ມມັນໃສ່ຫ້ອງສະຫມຸດ."</item>
+        <item quantity="two">"ອ່ານເອກະສານ %1$s ທີ່ເພີ່ມໃນ 7 ມື້ທີ່ຜ່ານມາ; ເອົາບັນທຶກແລະເພີ່ມພວກມັນໃສ່ຫ້ອງສະຫມຸດ."</item>
+        <item quantity="few">"ອ່ານເອກະສານ %1$s ສະບັບທີ່ເພີ່ມເຂົ້າມາໃນ 7 ມື້ທີ່ຜ່ານມາ; ເອົາບັນທຶກແລະເພີ່ມພວກມັນໃສ່ຫ້ອງສະຫມຸດ."</item>
+        <item quantity="many">"ອ່ານເອກະສານ %1$s ສະບັບທີ່ເພີ່ມໃນ 7 ມື້ທີ່ຜ່ານມາ; ເອົາບັນທຶກແລະເພີ່ມພວກມັນໃສ່ຫ້ອງສະຫມຸດ."</item>
+        <item quantity="other">"ອ່ານເອກະສານ %1$s ເພີ່ມເຕີມໃນ 7 ມື້ທີ່ຜ່ານມາ; ເອົາບັນທຶກແລະເພີ່ມພວກມັນໃສ່ຫ້ອງສະຫມຸດ."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"ຕື່ມ %1$s ບັດທົບທວນຄືນທີ່ກໍານົດໃນມື້ນີ້ໂດຍການຄ້າງຫ້ອງ, ການຈັດລໍາດັບຄວາມສໍາຄັນບັດແລະບັດໃຫມ່."</item>
+        <item quantity="one">"ຕື່ມບັດການທົບທວນ %1$s ບັດທີ່ກຳນົດໄວ້ໃນມື້ນີ້ໂດຍການຄ້າງຫ້ອງ, ການຈັດລຳດັບຄວາມສຳຄັນຂອງບັດຄົບກຳນົດ ແລະ ບັດໃໝ່."</item>
+        <item quantity="two">"ຕື່ມບັດການທົບທວນ %1$s ສະບັບທີ່ກໍານົດໃນມື້ນີ້ໂດຍການຄ້າງຫ້ອງ, ການຈັດລໍາດັບຄວາມສໍາຄັນຂອງບັດທີ່ກໍານົດແລະບັດໃຫມ່."</item>
+        <item quantity="few">"ຕື່ມບັດການທົບທວນ %1$s ສະບັບໃຫ້ສໍາເລັດໃນມື້ນີ້ໂດຍການຄ້າງຫ້ອງ, ການຈັດລໍາດັບຄວາມສໍາຄັນຂອງບັດຄົບກໍານົດ ແລະບັດໃຫມ່."</item>
+        <item quantity="many">"ສໍາເລັດບັດທົບທວນ %1$s ບັດທີ່ກໍານົດໃນມື້ນີ້ໂດຍການຄ້າງຫ້ອງ, ການຈັດລໍາດັບຄວາມສໍາຄັນບັດແລະບັດໃຫມ່."</item>
+        <item quantity="other">"ເຮັດສຳເລັດບັດທົບທວນ %1$s ບັດທີ່ກຳນົດໄວ້ໃນມື້ນີ້ໂດຍການຄ້າງຫ້ອງ, ການຈັດລຳດັບຄວາມສຳຄັນຂອງບັດຄົບກຳນົດ ແລະ ບັດໃໝ່."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ລາຍການ, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ລາຍການ, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ລາຍການ, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ລາຍການ, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ລາຍການ, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s ລາຍການ, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"ແກ້ໄຂ %1$s ເທື່ອ"</item>
+        <item quantity="one">"ແກ້ໄຂ %1$s ເທື່ອ"</item>
+        <item quantity="two">"ແກ້ໄຂ %1$s ເທື່ອ"</item>
+        <item quantity="few">"ແກ້ໄຂ %1$s ເທື່ອ"</item>
+        <item quantity="many">"ແກ້ໄຂ %1$s ຄັ້ງ"</item>
+        <item quantity="other">"ແກ້ໄຂ %1$s ເທື່ອ"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"ທັງໝົດ %1$s ກຸ່ມ"</item>
+        <item quantity="one">"ທັງໝົດ %1$s ກຸ່ມ"</item>
+        <item quantity="two">"ທັງໝົດ %1$s ກຸ່ມ"</item>
+        <item quantity="few">"ທັງໝົດ %1$s ກຸ່ມ"</item>
+        <item quantity="many">"ທັງໝົດ %1$s ກຸ່ມ"</item>
+        <item quantity="other">"ທັງໝົດ %1$s ກຸ່ມ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ບັນທຶກ"</item>
+        <item quantity="one">"%1$s · %2$s ບັນທຶກ"</item>
+        <item quantity="two">"%1$s · %2$s ບັນທຶກ"</item>
+        <item quantity="few">"%1$s · %2$s ບັນທຶກ"</item>
+        <item quantity="many">"%1$s · %2$s ບັນທຶກ"</item>
+        <item quantity="other">"%1$s · %2$s ບັນທຶກ"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; חומרים נוספים מעבר למגבלה מוזגו לקטגוריה זו"</string>
     <string name="materialorganize_and">"\"ו\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"קריאת ענן לארגון חומרים כבויה בהגדרות תכונות מפורטות"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"זוהו חומרים זרים %1$s (מזהה: %2$s). עיבוד במכשיר אינו יכול לתרגם, ולכן לא נוצר תרגום לסינית; מסופקים מילות מפתח במכשיר וסיכומים מושכים. אפשר את הענן עבור סיכומים ומינוח סיניים."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"זוהו %1$s חומרים זרים (מזהה: %2$s). עיבוד במכשיר אינו יכול לתרגם, ולכן לא נוצר תרגום; מסופקים מילות מפתח במכשיר וסיכומים מושכים. אפשר את הענן עבור סיכומים ומינוחים בשפה שלך."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"חורג מהמגבלה של 6 קטגוריות; מוזג לתוך \"חומרים אחרים\" על ידי אשכול במכשיר"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[סיכום חומר זר · נוצר בענן]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[סיכום חילוץ בטקסט ארוך ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"קבלת Wi-Fi Direct בוטלה או נכשלה:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"קבלת Wi-Fi Direct נכשלה:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"שליחת Wi-Fi ישירה נכשלה:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(מכויל)"</string>
+    <string name="profile_calibration_inferred">"\u0020(מסיק, ניתן לכיול)"</string>
+    <string name="profile_summary_full">"רשומות %1$s מאושרות; חומרים שהועלו: %2$s; הפעלות: %3$s; העדפה דומיננטית: %4$s%5$s; מסלול לימודים ראשוני: %6$s; סצנה ראשית: %7$s."</string>
+    <string name="profile_material_evidence_full">"סופר חומרים שהועלו לפי תג שפה ישירות; מאורגנים %1$s / %2$s קבצים; קטגוריות נפוצות: %3$s."</string>
+    <string name="profile_stats_full">"אושר %1$s · חומרים %2$s"</string>
+    <string name="profile_skill_confirm_full">"הדגם ביקש להתקשר ל\"%1$s\" (%2$s), שמבצע פעולות אמיתיות במכשיר זה. לאפשר ביצוע?"</string>
+    <string name="profile_compact_header">"[פרופיל לומד · תמונת מצב מקומית, נתונים סטטיסטיים במכשיר, לא שנוצרו בענן]\nרשומות מאושרות: %1$s / חומרים שהועלו: %2$s; מספיק דוגמה: %3$s"</string>
+    <string name="profile_compact_weights">"משקלי מימד (מותאם לפי משוב משתמשים): %1$s"</string>
+    <string name="profile_compact_vark">"העדפת למידה: %1$s%2$s"</string>
+    <string name="profile_compact_course">"מסלול לימודים ראשוני: %1$s"</string>
+    <string name="profile_compact_scene">"סצנת למידה: %1$s (על התוכניות להפריד בכיתה / לאחר השיעור)"</string>
+    <string name="profile_compact_topics">"נושאים מובילים: %1$s"</string>
+    <string name="profile_compact_weak">"אזורים חלשים: %1$s"</string>
+    <string name="profile_compact_study_time">"זמן לימוד ראשי: %1$s"</string>
+    <string name="profile_compact_material">"העדפת חומר: %1$s"</string>
+    <string name="profile_compact_user_vark">"העדפה מכוילת משתמש: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"שוחזר %1$s הערות ממכשיר אחר"</item>
+        <item quantity="one">"שוחזר הערה %1$s ממכשיר אחר"</item>
+        <item quantity="two">"שוחזרו %1$s הערות ממכשיר אחר"</item>
+        <item quantity="few">"שוחזרו %1$s הערות ממכשיר אחר"</item>
+        <item quantity="many">"שוחזר %1$s הערות ממכשיר אחר"</item>
+        <item quantity="other">"שוחזר %1$s הערות ממכשיר אחר"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"יש לך %1$s כרטיסי ביקורת לאחד"</item>
+        <item quantity="one">"יש לך %1$s כרטיס ביקורת לאיחוד"</item>
+        <item quantity="two">"יש לך %1$s כרטיסי ביקורת לאחד"</item>
+        <item quantity="few">"יש לך %1$s כרטיסי ביקורת לאחד"</item>
+        <item quantity="many">"יש לך %1$s כרטיסי ביקורת לאחד"</item>
+        <item quantity="other">"יש לך %1$s כרטיסי ביקורת לאחד"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"בעוד %1$s ימים"</item>
+        <item quantity="one">"תוך יום %1$s"</item>
+        <item quantity="two">"בעוד %1$s ימים"</item>
+        <item quantity="few">"תוך %1$s ימים"</item>
+        <item quantity="many">"בעוד %1$s ימים"</item>
+        <item quantity="other">"בעוד %1$s ימים"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ספרייה (%1$s סטים)"</item>
+        <item quantity="one">"ספרייה (%1$s סט)"</item>
+        <item quantity="two">"ספרייה (%1$s סטים)"</item>
+        <item quantity="few">"ספרייה (%1$s סטים)"</item>
+        <item quantity="many">"ספרייה (%1$s סטים)"</item>
+        <item quantity="other">"ספרייה (%1$s סטים)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"הצג %1$s תוכניות קיימות"</item>
+        <item quantity="one">"הצג תוכנית %1$s קיימת"</item>
+        <item quantity="two">"הצג %1$s תוכניות קיימות"</item>
+        <item quantity="few">"הצג %1$s תוכניות קיימות"</item>
+        <item quantity="many">"הצג %1$s תוכניות קיימות"</item>
+        <item quantity="other">"הצג %1$s תוכניות קיימות"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"קרא את %1$s החומרים שנוספו ב-7 הימים האחרונים; רשום הערות והוסף אותם לספרייה."</item>
+        <item quantity="one">"קרא את %1$s החומר שנוסף ב-7 הימים האחרונים; רשום הערות והוסף אותו לספרייה."</item>
+        <item quantity="two">"קרא את %1$s החומרים שנוספו ב-7 הימים האחרונים; רשום הערות והוסף אותם לספרייה."</item>
+        <item quantity="few">"קרא את %1$s החומרים שנוספו ב-7 הימים האחרונים; רשום הערות והוסף אותם לספרייה."</item>
+        <item quantity="many">"קרא את %1$s החומרים שנוספו ב-7 הימים האחרונים; רשום הערות והוסף אותם לספרייה."</item>
+        <item quantity="other">"קרא את %1$s החומרים שנוספו ב-7 הימים האחרונים; רשום הערות והוסף אותם לספרייה."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"השלם את %1$s כרטיסי הביקורת המועדפים היום על ידי חזרה מרווחת, מתן עדיפות לכרטיסי הגבלה וכרטיסים חדשים."</item>
+        <item quantity="one">"השלם את כרטיס הביקורת %1$s למועד היום על ידי חזרה מרווחת, מתן עדיפות לכרטיסי הגבלה וכרטיסים חדשים."</item>
+        <item quantity="two">"השלם את %1$s כרטיסי הביקורת המועדפים היום על ידי חזרה מרווחת, מתן עדיפות לכרטיסי הגבלה וכרטיסים חדשים."</item>
+        <item quantity="few">"השלם את %1$s כרטיסי הביקורת המועדפים היום על ידי חזרה מרווחת, מתן עדיפות לכרטיסי הגבלה וכרטיסים חדשים."</item>
+        <item quantity="many">"השלם את %1$s כרטיסי הביקורת המועדפים היום על ידי חזרה מרווחת, מתן עדיפות לכרטיסי הגבלה וכרטיסים חדשים."</item>
+        <item quantity="other">"השלם את %1$s כרטיסי הביקורת המועדפים היום על ידי חזרה מרווחת, מתן עדיפות לכרטיסי הגבלה וכרטיסים חדשים."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s פריטים, %3$s"</item>
+        <item quantity="one">"%1$s: פריט %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s פריטים, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s פריטים, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s פריטים, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s פריטים, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"תוקן %1$s פעמים"</item>
+        <item quantity="one">"זמן %1$s תוקן"</item>
+        <item quantity="two">"תוקן %1$s פעמים"</item>
+        <item quantity="few">"תוקן %1$s פעמים"</item>
+        <item quantity="many">"תוקן %1$s פעמים"</item>
+        <item quantity="other">"תוקן %1$s פעמים"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"סך הכל %1$s קבוצות"</item>
+        <item quantity="one">"סה\"כ %1$s קבוצה"</item>
+        <item quantity="two">"סה\"כ %1$s קבוצות"</item>
+        <item quantity="few">"סה\"כ %1$s קבוצות"</item>
+        <item quantity="many">"סך הכל %1$s קבוצות"</item>
+        <item quantity="other">"סך הכל %1$s קבוצות"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s הערות"</item>
+        <item quantity="one">"הערה %1$s · %2$s"</item>
+        <item quantity="two">"%1$s · %2$s הערות"</item>
+        <item quantity="few">"%1$s · %2$s הערות"</item>
+        <item quantity="many">"%1$s · %2$s הערות"</item>
+        <item quantity="other">"%1$s · %2$s הערות"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

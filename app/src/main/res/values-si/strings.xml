@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; සීමාව ඉක්මවා ඇති අතිරේක ද්රව්ය මෙම ප්රවර්ගයට ඒකාබද්ධ කරන ලදී"</string>
     <string name="materialorganize_and">"\"සහ\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"විස්තරාත්මක විශේෂාංග සැකසීම් තුළ ද්‍රව්‍ය සංවිධානය කිරීම සඳහා වලාකුළු ඇමතුම අක්‍රිය කර ඇත"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s විදේශීය ද්‍රව්‍ය හඳුනා ගන්නා ලදී (id: %2$s). උපාංගය මත සැකසීමට පරිවර්තනය කළ නොහැක, එබැවින් චීන පරිවර්තනයක් උත්පාදනය නොවීය; උපාංගයේ මූල පද සහ නිස්සාරණ සාරාංශ සපයනු ලැබේ. චීන සාරාංශ සහ පාරිභාෂිතය සඳහා වලාකුළු සබල කරන්න."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"විදේශීය ද්‍රව්‍ය %1$s හඳුනා ගන්නා ලදී (id: %2$s). උපාංගය මත සැකසීමට පරිවර්තනය කළ නොහැක, එබැවින් පරිවර්තනයක් උත්පාදනය නොවීය; උපාංගයේ මූල පද සහ නිස්සාරණ සාරාංශ සපයනු ලැබේ. ඔබේ භාෂාවෙන් සාරාංශ සහ පාරිභාෂිතය සඳහා වලාකුළ සබල කරන්න."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-කාණ්ඩ සීමාව ඉක්මවයි; උපාංග පොකුරු මගින් \"වෙනත් ද්‍රව්‍ය\" වෙත ඒකාබද්ධ කරන ලදී"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[විදේශීය ද්‍රව්‍ය සාරාංශය · වලාකුළු ජනනය කරන ලදී]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[දිගු-පෙළ උපුටා ගැනීමේ සාරාංශය ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi සෘජු ලැබීම අවලංගු කර හෝ අසාර්ථක විය:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi සෘජු ලැබීම අසාර්ථක විය:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi සෘජු යැවීම අසාර්ථක විය:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(ක්‍රමාංකනය කරන ලද)"</string>
+    <string name="profile_calibration_inferred">"\u0020(අනුමාන කළ, ක්‍රමාංකනය කළ හැකි)"</string>
+    <string name="profile_summary_full">"තහවුරු කළ %1$s වාර්තා; උඩුගත කළ ද්‍රව්‍ය: %2$s; සැසි: %3$s; ප්‍රමුඛ මනාපය: %4$s%5$s; මූලික අධ්‍යයන පාඨමාලාව: %6$s; ප්‍රධාන දර්ශනය: %7$s."</string>
+    <string name="profile_material_evidence_full">"භාෂා ටැගය මගින් උඩුගත කළ ද්‍රව්‍ය කෙලින්ම ගණන් කරයි; සංවිධිත %1$s / %2$s ගොනු; පොදු කාණ්ඩ: %3$s."</string>
+    <string name="profile_stats_full">"තහවුරු කර ඇත %1$s · ද්‍රව්‍ය %2$s"</string>
+    <string name="profile_skill_confirm_full">"මෙම උපාංගයේ සැබෑ මෙහෙයුම් සිදු කරන \"%1$s\" (%2$s) ඇමතීමට ආකෘතිය ඉල්ලා ඇත. ක්‍රියාත්මක කිරීමට ඉඩ දෙන්නද?"</string>
+    <string name="profile_compact_header">"[ඉගෙන ගන්නන්ගේ පැතිකඩ · දේශීය සැණරුව, උපාංගයේ සංඛ්‍යාලේඛන, වලාකුළු-උත්පාදිත නොවේ]\nතහවුරු කළ වාර්තා: %1$s / උඩුගත කළ ද්‍රව්‍ය: %2$s; නියැදිය ප්‍රමාණවත්: %3$s"</string>
+    <string name="profile_compact_weights">"මාන බර (පරිශීලක ප්‍රතිපෝෂණ අනුව සකස් කර ඇත): %1$s"</string>
+    <string name="profile_compact_vark">"ඉගෙනීමේ මනාපය: %1$s%2$s"</string>
+    <string name="profile_compact_course">"ප්‍රාථමික අධ්‍යයන පාඨමාලාව: %1$s"</string>
+    <string name="profile_compact_scene">"ඉගෙනීමේ දර්ශනය: %1$s (සැලසුම් පන්තියේදී / පන්තියෙන් පසු වෙන් විය යුතුය)"</string>
+    <string name="profile_compact_topics">"ඉහළ මාතෘකා: %1$s"</string>
+    <string name="profile_compact_weak">"දුර්වල ප්රදේශ: %1$s"</string>
+    <string name="profile_compact_study_time">"ප්‍රධාන අධ්‍යයන කාලය: %1$s"</string>
+    <string name="profile_compact_material">"ද්‍රව්‍ය මනාපය: %1$s"</string>
+    <string name="profile_compact_user_vark">"පරිශීලක-ක්‍රමාංකනය කළ මනාපය: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"වෙනත් උපාංගයකින් සටහන් %1$sක් ප්‍රතිසාධනය කරන ලදී"</item>
+        <item quantity="one">"වෙනත් උපාංගයකින් සටහන් %1$sක් ප්‍රතිසාධනය කරන ලදී"</item>
+        <item quantity="two">"වෙනත් උපාංගයකින් සටහන් %1$sක් ප්‍රතිසාධනය කරන ලදී"</item>
+        <item quantity="few">"වෙනත් උපාංගයකින් සටහන් %1$sක් ප්‍රතිසාධනය කරන ලදී"</item>
+        <item quantity="many">"වෙනත් උපාංගයකින් සටහන් %1$sක් ප්‍රතිසාධනය කරන ලදී"</item>
+        <item quantity="other">"වෙනත් උපාංගයකින් සටහන් %1$s ප්‍රතිසාධනය කරන ලදී"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"ඔබට ඒකාබද්ධ කිරීමට සමාලෝචන කාඩ්පත් %1$sක් ඇත"</item>
+        <item quantity="one">"ඔබට ඒකාබද්ධ කිරීමට සමාලෝචන කාඩ්පත් %1$sක් ඇත"</item>
+        <item quantity="two">"ඔබට ඒකාබද්ධ කිරීමට සමාලෝචන කාඩ්පත් %1$sක් ඇත"</item>
+        <item quantity="few">"ඔබට ඒකාබද්ධ කිරීමට සමාලෝචන කාඩ්පත් %1$sක් ඇත"</item>
+        <item quantity="many">"ඔබට ඒකාබද්ධ කිරීමට සමාලෝචන කාඩ්පත් %1$sක් ඇත"</item>
+        <item quantity="other">"ඔබට ඒකාබද්ධ කිරීමට සමාලෝචන කාඩ්පත් %1$s ක් ඇත"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"දින %1$s කින්"</item>
+        <item quantity="one">"දින %1$s කින්"</item>
+        <item quantity="two">"දින %1$s කින්"</item>
+        <item quantity="few">"දින %1$s කින්"</item>
+        <item quantity="many">"දින %1$s කින්"</item>
+        <item quantity="other">"දින %1$s කින්"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"පුස්තකාලය (කට්ටල %1$s)"</item>
+        <item quantity="one">"පුස්තකාලය (%1$s කට්ටලයක්)"</item>
+        <item quantity="two">"පුස්තකාලය (කට්ටල %1$s)"</item>
+        <item quantity="few">"පුස්තකාලය (කට්ටල %1$s)"</item>
+        <item quantity="many">"පුස්තකාලය (කට්ටල %1$s)"</item>
+        <item quantity="other">"පුස්තකාලය (කට්ටල %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"පවතින සැලසුම් %1$s බලන්න"</item>
+        <item quantity="one">"පවතින %1$s සැලැස්ම බලන්න"</item>
+        <item quantity="two">"පවතින සැලසුම් %1$s බලන්න"</item>
+        <item quantity="few">"පවතින සැලසුම් %1$s බලන්න"</item>
+        <item quantity="many">"පවතින සැලසුම් %1$s බලන්න"</item>
+        <item quantity="other">"පවතින සැලසුම් %1$s බලන්න"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"පසුගිය දින 7 තුළ එකතු කරන ලද ද්‍රව්‍ය %1$s කියවන්න; සටහන් ගෙන ඒවා පුස්තකාලයට එක් කරන්න."</item>
+        <item quantity="one">"පසුගිය දින 7 තුළ එකතු කරන ලද ද්රව්ය %1$s කියවන්න; සටහන් කර පුස්තකාලයට එක් කරන්න."</item>
+        <item quantity="two">"පසුගිය දින 7 තුළ එකතු කරන ලද ද්රව්ය %1$s කියවන්න; සටහන් ගෙන ඒවා පුස්තකාලයට එක් කරන්න."</item>
+        <item quantity="few">"පසුගිය දින 7 තුළ එකතු කරන ලද ද්රව්ය %1$s කියවන්න; සටහන් ගෙන ඒවා පුස්තකාලයට එක් කරන්න."</item>
+        <item quantity="many">"පසුගිය දින 7 තුළ එකතු කරන ලද ද්රව්ය %1$s කියවන්න; සටහන් ගෙන ඒවා පුස්තකාලයට එක් කරන්න."</item>
+        <item quantity="other">"පසුගිය දින 7 තුළ එකතු කරන ලද ද්රව්ය %1$s කියවන්න; සටහන් ගෙන ඒවා පුස්තකාලයට එක් කරන්න."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"අවකාශ පුනරාවර්තනය, නියමිත කාඩ්පත් සහ නව කාඩ්පත් සඳහා ප්‍රමුඛත්වය දෙමින් අද දින නියමිත සමාලෝචන කාඩ්පත් %1$s සම්පූර්ණ කරන්න."</item>
+        <item quantity="one">"නියමිත කාඩ්පත් සහ නව කාඩ්පත් සඳහා ප්‍රමුඛත්වය දෙමින්, පරතරය සහිත පුනරාවර්තනය මගින් අද දින නියමිත සමාලෝචන කාඩ්පත %1$s සම්පූර්ණ කරන්න."</item>
+        <item quantity="two">"අවකාශ පුනරාවර්තන, නියමිත කාඩ්පත් සහ නව කාඩ්පත් සඳහා ප්‍රමුඛත්වය දෙමින් අද නියමිත සමාලෝචන කාඩ්පත් %1$s සම්පූර්ණ කරන්න."</item>
+        <item quantity="few">"අද නියමිත සමාලෝචන කාඩ්පත් %1$s පරතරය පුනරාවර්තනය කිරීම, නියමිත කාඩ්පත් සහ නව කාඩ්පත් සඳහා ප්‍රමුඛත්වය දීමෙන් සම්පූර්ණ කරන්න."</item>
+        <item quantity="many">"අද නියමිත සමාලෝචන කාඩ්පත් %1$s පරතරය පුනරාවර්තනය කිරීම, නියමිත කාඩ්පත් සහ නව කාඩ්පත් සඳහා ප්‍රමුඛත්වය දීමෙන් සම්පූර්ණ කරන්න."</item>
+        <item quantity="other">"අද නියමිත සමාලෝචන කාඩ්පත් %1$s පරතරය පුනරාවර්තනය කිරීම, නියමිත කාඩ්පත් සහ නව කාඩ්පත් සඳහා ප්‍රමුඛත්වය දීම මගින් සම්පූර්ණ කරන්න."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s අයිතම, %3$s"</item>
+        <item quantity="one">"%1$s: අයිතම %2$sක්, %3$s"</item>
+        <item quantity="two">"%1$s: අයිතම %2$sක්, %3$s"</item>
+        <item quantity="few">"%1$s: අයිතම %2$sක්, %3$s"</item>
+        <item quantity="many">"%1$s: අයිතම %2$sක්, %3$s"</item>
+        <item quantity="other">"%1$s: අයිතම %2$sක්, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s වරක් නිවැරදි කර ඇත"</item>
+        <item quantity="one">"%1$s වරක් නිවැරදි කරන ලදී"</item>
+        <item quantity="two">"%1$s වතාවක් නිවැරදි කර ඇත"</item>
+        <item quantity="few">"%1$s වතාවක් නිවැරදි කර ඇත"</item>
+        <item quantity="many">"%1$s වතාවක් නිවැරදි කර ඇත"</item>
+        <item quantity="other">"%1$s වතාවක් නිවැරදි කර ඇත"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"මුළු කණ්ඩායම් %1$s යි"</item>
+        <item quantity="one">"මුළු %1$s කණ්ඩායම"</item>
+        <item quantity="two">"මුළු කණ්ඩායම් %1$sයි"</item>
+        <item quantity="few">"මුළු කණ්ඩායම් %1$sයි"</item>
+        <item quantity="many">"මුළු කණ්ඩායම් %1$s යි"</item>
+        <item quantity="other">"මුළු කණ්ඩායම් %1$s යි"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s සටහන්"</item>
+        <item quantity="one">"%1$s · %2$s සටහන්"</item>
+        <item quantity="two">"%1$s · සටහන් %2$sක්"</item>
+        <item quantity="few">"%1$s · සටහන් %2$sක්"</item>
+        <item quantity="many">"%1$s · සටහන් %2$sක්"</item>
+        <item quantity="other">"%1$s · සටහන් %2$sක්"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ლიმიტზე მეტი დამატებითი მასალები გაერთიანდა ამ კატეგორიაში"</string>
     <string name="materialorganize_and">"\"და\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Cloud ზარი მასალის ორგანიზებისთვის გამორთულია დეტალური ფუნქციების პარამეტრებში"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"აღმოჩენილია %1$s უცხო მასალა (ID: %2$s). მოწყობილობაზე დამუშავება ვერ ითარგმნება, ამიტომ ჩინური თარგმანი არ შეიქმნა; მოწოდებულია მოწყობილობაზე საკვანძო სიტყვები და ამომწურავი რეზიუმეები. ჩართეთ ღრუბელი ჩინური შეჯამებისა და ტერმინოლოგიისთვის."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"აღმოჩენილია %1$s უცხოური მასალა (id: %2$s). მოწყობილობაზე დამუშავება ვერ ითარგმნება, ამიტომ თარგმანი არ შეიქმნა; მოწოდებულია მოწყობილობაზე საკვანძო სიტყვები და ამომწურავი რეზიუმეები. ჩართეთ ღრუბელი შეჯამებისა და ტერმინოლოგიისთვის თქვენს ენაზე."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"აჭარბებს 6 კატეგორიის ლიმიტს; გაერთიანდა \"სხვა მასალებში\" მოწყობილობაზე კლასტერიზაციის გზით"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[უცხო მასალის შეჯამება · ღრუბელი შეიქმნა]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[გრძელი ტექსტის ამონაწერი რეზიუმე ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct-ის მიღება გაუქმდა ან ვერ მოხერხდა:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct-ის მიღება ვერ მოხერხდა:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct-ის გაგზავნა ვერ მოხერხდა:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(კალიბრირებული)"</string>
+    <string name="profile_calibration_inferred">"\u0020(დასკვნითი, დაკალიბრებადი)"</string>
+    <string name="profile_summary_full">"დადასტურებული %1$s ჩანაწერი; ატვირთული მასალები: %2$s; სესიები: %3$s; დომინანტური უპირატესობა: %4$s%5$s; სწავლის პირველადი კურსი: %6$s; მთავარი სცენა: %7$s."</string>
+    <string name="profile_material_evidence_full">"ითვლის ატვირთულ მასალებს პირდაპირ ენის ტეგის მიხედვით; ორგანიზებული %1$s / %2$s ფაილი; საერთო კატეგორიები: %3$s."</string>
+    <string name="profile_stats_full">"დადასტურებულია %1$s · მასალები %2$s"</string>
+    <string name="profile_skill_confirm_full">"მოდელმა მოითხოვა გამოძახება \"%1$s\" (%2$s), რომელიც ასრულებს რეალურ ოპერაციებს ამ მოწყობილობაზე. დაუშვათ აღსრულება?"</string>
+    <string name="profile_compact_header">"[მოსწავლის პროფილი · ლოკალური სნეპშოტი, მოწყობილობაზე სტატისტიკა, ღრუბელი არ არის გენერირებული]\nდადასტურებული ჩანაწერები: %1$s / ატვირთული მასალები: %2$s; ნიმუში საკმარისია: %3$s"</string>
+    <string name="profile_compact_weights">"განზომილების წონა (მორგებული მომხმარებლის გამოხმაურებით): %1$s"</string>
+    <string name="profile_compact_vark">"სწავლის უპირატესობა: %1$s%2$s"</string>
+    <string name="profile_compact_course">"სწავლის ძირითადი კურსი: %1$s"</string>
+    <string name="profile_compact_scene">"სასწავლო სცენა: %1$s (გეგმები უნდა განცალკევდეს კლასში / გაკვეთილის შემდეგ)"</string>
+    <string name="profile_compact_topics">"მთავარი თემები: %1$s"</string>
+    <string name="profile_compact_weak">"სუსტი ადგილები: %1$s"</string>
+    <string name="profile_compact_study_time">"ძირითადი სწავლის დრო: %1$s"</string>
+    <string name="profile_compact_material">"მასალის უპირატესობა: %1$s"</string>
+    <string name="profile_compact_user_vark">"მომხმარებლის მიერ დაკალიბრებული უპირატესობა: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"აღადგინა %1$s შენიშვნა სხვა მოწყობილობიდან"</item>
+        <item quantity="one">"აღადგინა %1$s ჩანიშვნა სხვა მოწყობილობიდან"</item>
+        <item quantity="two">"აღადგინა %1$s შენიშვნა სხვა მოწყობილობიდან"</item>
+        <item quantity="few">"აღადგინა %1$s შენიშვნა სხვა მოწყობილობიდან"</item>
+        <item quantity="many">"აღადგინა %1$s შენიშვნა სხვა მოწყობილობიდან"</item>
+        <item quantity="other">"აღადგინა %1$s ჩანიშვნა სხვა მოწყობილობიდან"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"თქვენ გაქვთ %1$s განხილვის ბარათი კონსოლიდაციისთვის"</item>
+        <item quantity="one">"თქვენ გაქვთ %1$s განხილვის ბარათი კონსოლიდაციისთვის"</item>
+        <item quantity="two">"თქვენ გაქვთ %1$s განხილვის ბარათი კონსოლიდაციისთვის"</item>
+        <item quantity="few">"თქვენ გაქვთ %1$s განხილვის ბარათი კონსოლიდაციისთვის"</item>
+        <item quantity="many">"თქვენ გაქვთ %1$s განხილვის ბარათი კონსოლიდაციისთვის"</item>
+        <item quantity="other">"თქვენ გაქვთ %1$s განხილვის ბარათი კონსოლიდაციისთვის"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s დღეში"</item>
+        <item quantity="one">"%1$s დღეში"</item>
+        <item quantity="two">"%1$s დღეში"</item>
+        <item quantity="few">"%1$s დღეში"</item>
+        <item quantity="many">"%1$s დღეში"</item>
+        <item quantity="other">"%1$s დღეში"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ბიბლიოთეკა (%1$s კომპლექტი)"</item>
+        <item quantity="one">"ბიბლიოთეკა (%1$s კომპლექტი)"</item>
+        <item quantity="two">"ბიბლიოთეკა (%1$s კომპლექტი)"</item>
+        <item quantity="few">"ბიბლიოთეკა (%1$s კომპლექტი)"</item>
+        <item quantity="many">"ბიბლიოთეკა (%1$s კომპლექტი)"</item>
+        <item quantity="other">"ბიბლიოთეკა (%1$s კომპლექტი)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"იხილეთ არსებული %1$s გეგმა"</item>
+        <item quantity="one">"იხილეთ არსებული %1$s გეგმა"</item>
+        <item quantity="two">"იხილეთ არსებული %1$s გეგმა"</item>
+        <item quantity="few">"იხილეთ არსებული %1$s გეგმა"</item>
+        <item quantity="many">"იხილეთ არსებული %1$s გეგმა"</item>
+        <item quantity="other">"იხილეთ არსებული %1$s გეგმა"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"წაიკითხეთ ბოლო 7 დღის განმავლობაში დამატებული %1$s მასალა; მიიღეთ ჩანაწერები და დაამატეთ ისინი ბიბლიოთეკაში."</item>
+        <item quantity="one">"წაიკითხეთ ბოლო 7 დღის განმავლობაში დამატებული %1$s მასალა; მიიღეთ ჩანაწერები და დაამატეთ იგი ბიბლიოთეკაში."</item>
+        <item quantity="two">"წაიკითხეთ ბოლო 7 დღის განმავლობაში დამატებული %1$s მასალა; მიიღეთ ჩანაწერები და დაამატეთ ისინი ბიბლიოთეკაში."</item>
+        <item quantity="few">"წაიკითხეთ ბოლო 7 დღის განმავლობაში დამატებული %1$s მასალა; მიიღეთ ჩანაწერები და დაამატეთ ისინი ბიბლიოთეკაში."</item>
+        <item quantity="many">"წაიკითხეთ ბოლო 7 დღის განმავლობაში დამატებული %1$s მასალა; მიიღეთ ჩანაწერები და დაამატეთ ისინი ბიბლიოთეკაში."</item>
+        <item quantity="other">"წაიკითხეთ ბოლო 7 დღის განმავლობაში დამატებული %1$s მასალა; მიიღეთ ჩანაწერები და დაამატეთ ისინი ბიბლიოთეკაში."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"შეავსეთ %1$s მიმოხილვის ბარათი, რომელიც დღეს უნდა გადაიხადოთ, ინტერვალით გამეორებით, პრიორიტეტულად მინიჭებული ვადაგადაცილებული ბარათები და ახალი ბარათები."</item>
+        <item quantity="one">"შეავსეთ %1$s მიმოხილვის ბარათი, რომელიც დღეს უნდა გადაიხადოთ, ინტერვალით გამეორებით, პრიორიტეტულად დააფიქსირეთ შესაბამისი ბარათები და ახალი ბარათები."</item>
+        <item quantity="two">"დაასრულეთ %1$s მიმოხილვის ბარათი, რომელიც დღეს უნდა გადაიხადოთ, ინტერვალით გამეორებით, პრიორიტეტულად დააფიქსირეთ შესაბამისი ბარათები და ახალი ბარათები."</item>
+        <item quantity="few">"შეავსეთ %1$s მიმოხილვის ბარათი, რომელიც დღეს უნდა გადაიხადოთ, ინტერვალით გამეორებით, პრიორიტეტულად დააფიქსირეთ შესაბამისი ბარათები და ახალი ბარათები."</item>
+        <item quantity="many">"შეავსეთ %1$s მიმოხილვის ბარათი, რომელიც დღეს უნდა გადაიხადოთ, ინტერვალით გამეორებით, პრიორიტეტულად მინიჭებული ვადაგადაცილებული ბარათები და ახალი ბარათები."</item>
+        <item quantity="other">"შეავსეთ %1$s მიმოხილვის ბარათი, რომელიც დღეს უნდა გადაიხადოთ, ინტერვალით გამეორებით, პრიორიტეტულად დააფიქსირეთ შესაბამისი ბარათები და ახალი ბარათები."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ელემენტი, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ელემენტი, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ელემენტი, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ელემენტი, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ელემენტი, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s ელემენტი, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"გასწორებულია %1$s-ჯერ"</item>
+        <item quantity="one">"გასწორდა %1$s ჯერ"</item>
+        <item quantity="two">"გასწორებულია %1$s-ჯერ"</item>
+        <item quantity="few">"გასწორებულია %1$s-ჯერ"</item>
+        <item quantity="many">"გასწორებულია %1$s ჯერ"</item>
+        <item quantity="other">"%1$s-ჯერ გასწორებულია"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"სულ %1$s ჯგუფი"</item>
+        <item quantity="one">"სულ %1$s ჯგუფი"</item>
+        <item quantity="two">"სულ %1$s ჯგუფი"</item>
+        <item quantity="few">"სულ %1$s ჯგუფი"</item>
+        <item quantity="many">"სულ %1$s ჯგუფი"</item>
+        <item quantity="other">"სულ %1$s ჯგუფი"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s შენიშვნა"</item>
+        <item quantity="one">"%1$s · %2$s შენიშვნა"</item>
+        <item quantity="two">"%1$s · %2$s შენიშვნა"</item>
+        <item quantity="few">"%1$s · %2$s შენიშვნა"</item>
+        <item quantity="many">"%1$s · %2$s შენიშვნა"</item>
+        <item quantity="other">"%1$s · %2$s შენიშვნა"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

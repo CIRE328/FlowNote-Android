@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ebintu ebirala ebisukka ekkomo byagattibwa mu kiti kino"</string>
     <string name="materialorganize_and">"\" ne \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Okuyita mu kire okutegeka ebintu kuzikiddwa mu Detailed Feature Settings"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ebintu ebizuuliddwa %1$s eby’ebweru (id: %2$s). Okukola ku kyuma tekusobola kuvvuunula, kale tewali nkyusa ya Luchina yakolebwa; ebigambo ebikulu ebiri ku kyuma n’ebifunze ebiggyamu biweereddwa. Ssobozesa ekire ku bufunze n\'ebigambo by\'Oluchina."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ebizuuliddwa %1$s ebintu eby\'ebweru (id: %2$s). Okukola ku kyuma tekusobola kuvvuunula, kale tewali kuvvuunula kwakolebwa; ebigambo ebikulu ebiri ku kyuma n’ebifunze ebiggyamu biweereddwa. Ssobozesa ekire ky\'ebifunze n\'ebigambo mu lulimi lwo."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Esukka ekkomo ly’ebiti 6; egattibwa mu \"Ebintu Ebirala\" nga bikuŋŋaanyizibwa ku kyuma"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Mu bufunze Ebintu eby’ebweru · Ekire ekikoleddwa]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Okuggyamu ebiwandiiko ebiwanvu mu bufunze ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct receive esaziddwamu oba eremereddwa:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Okufuna obutereevu kulemereddwa:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Okusindika obutereevu kulemereddwa:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Ekipimiddwa)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Ekiteeberezebwa, ekipima)"</string>
+    <string name="profile_summary_full">"Ebiwandiiko %1$s ebikakasibwa; ebikozesebwa ebiteekeddwa ku mukutu: %2$s; entuula: %3$s; okusinga okwettanira: %4$s%5$s; omusomo ogusookerwako ogw’okusoma: %6$s; ekifo ekikulu: %7$s."</string>
+    <string name="profile_material_evidence_full">"Abala ebintu ebiteekeddwa ku mukutu okusinziira ku lulimi tag butereevu; fayiro ezitegekeddwa %1$s / %2$s; ebika ebya bulijjo: %3$s."</string>
+    <string name="profile_stats_full">"Ebikakasibwa %1$s · Ebikozesebwa %2$s"</string>
+    <string name="profile_skill_confirm_full">"Omuze gwasabibwa okuyita \"%1$s\" (%2$s), ekola emirimu egy\'amazima ku kyuma kino. Kiriza okuttibwa?"</string>
+    <string name="profile_compact_header">"[Ebikwata ku muyizi · Ekifaananyi eky’omu kitundu, ebibalo ku kyuma, si bikoleddwa mu kire]\nEbiwandiiko ebikakasiddwa: %1$s / ebikozesebwa ebiteekeddwa ku mukutu: %2$s; sampuli emala: %3$s"</string>
+    <string name="profile_compact_weights">"Obuzito bw\'ebipimo (obutereezeddwa okusinziira ku biteeso by\'abakozesa): %1$s"</string>
+    <string name="profile_compact_vark">"Okwettanira okuyiga: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Omusomo ogusookerwako ogw\'okusoma: %1$s"</string>
+    <string name="profile_compact_scene">"Ekifo ky\'okuyiga: %1$s (enteekateeka zirina okwawukana Mu Kibiina / Oluvannyuma lw\'Ekibiina)"</string>
+    <string name="profile_compact_topics">"Emitwe emitwe: %1$s"</string>
+    <string name="profile_compact_weak">"Ebitundu ebinafu: %1$s"</string>
+    <string name="profile_compact_study_time">"Obudde obukulu obw\'okusoma: %1$s"</string>
+    <string name="profile_compact_material">"Ebintu ebisinga okwagala: %1$s"</string>
+    <string name="profile_compact_user_vark">"Okwagala okupimiddwa omukozesa: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Yazzaawo %1$s notes okuva ku kyuma ekirala"</item>
+        <item quantity="one">"Yakomezeddwawo %1$s note okuva ku kyuma ekirala"</item>
+        <item quantity="two">"Yazzaawo ebiwandiiko %1$s okuva ku kyuma ekirala"</item>
+        <item quantity="few">"Yazzaawo obuwandiike %1$s okuva ku kyuma ekirala"</item>
+        <item quantity="many">"Yazzaawo obuwandiike %1$s okuva ku kyuma ekirala"</item>
+        <item quantity="other">"Yazzaawo obuwandiike %1$s okuva ku kyuma ekirala"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Olina kaadi %1$s ez\'okukebera okugatta"</item>
+        <item quantity="one">"Olina review card %1$s gy\'olina okugatta"</item>
+        <item quantity="two">"Olina kaadi %1$s ez\'okukebera okugatta"</item>
+        <item quantity="few">"Olina kaadi %1$s ez\'okuddamu okwetegereza z\'olina okugatta"</item>
+        <item quantity="many">"Olina kaadi %1$s ez’okuddamu okwetegereza z’olina okugatta"</item>
+        <item quantity="other">"Olina kaadi z’okuddamu okwetegereza %1$s z’olina okugatta"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Mu nnaku %1$s"</item>
+        <item quantity="one">"Mu lunaku %1$s"</item>
+        <item quantity="two">"Mu nnaku %1$s"</item>
+        <item quantity="few">"Mu nnaku %1$s"</item>
+        <item quantity="many">"Mu nnaku %1$s"</item>
+        <item quantity="other">"Mu nnaku %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Etterekero ly’ebitabo (%1$s sets) ."</item>
+        <item quantity="one">"Etterekero ly’ebitabo (%1$s set) ."</item>
+        <item quantity="two">"Etterekero ly’ebitabo (%1$s sets) ."</item>
+        <item quantity="few">"Etterekero ly’ebitabo (%1$s sets) ."</item>
+        <item quantity="many">"Etterekero ly’ebitabo (seti %1$s)"</item>
+        <item quantity="other">"Etterekero ly’ebitabo (seti %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Laba enteekateeka %1$s eziriwo"</item>
+        <item quantity="one">"Laba enteekateeka %1$s eriwo"</item>
+        <item quantity="two">"Laba enteekateeka %1$s eziriwo"</item>
+        <item quantity="few">"Laba enteekateeka %1$s eziriwo"</item>
+        <item quantity="many">"Laba enteekateeka %1$s eziriwo"</item>
+        <item quantity="other">"Laba enteekateeka %1$s eziriwo"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Soma ebikozesebwa %1$s eby’ongerwako mu nnaku 7 eziyise; kwata ebiwandiiko obigatte mu tterekero ly’ebitabo."</item>
+        <item quantity="one">"Soma ebintu %1$s ebyogeddwako mu nnaku 7 eziyise; kwata ebiwandiiko obigatte mu tterekero ly’ebitabo."</item>
+        <item quantity="two">"Soma ebikozesebwa %1$s eby’ongerwako mu nnaku 7 ezisembyeyo; kwata ebiwandiiko obigatte mu tterekero ly’ebitabo."</item>
+        <item quantity="few">"Soma ebintu %1$s eby’ongerwako mu nnaku 7 eziyise; kwata ebiwandiiko obigatte mu tterekero ly’ebitabo."</item>
+        <item quantity="many">"Soma ebikozesebwa %1$s eby’ongerwako mu nnaku 7 eziyise; kwata ebiwandiiko obigatte mu tterekero ly’ebitabo."</item>
+        <item quantity="other">"Soma ebikozesebwa %1$s eby’ongerwako mu nnaku 7 eziyise; kwata ebiwandiiko obigatte mu tterekero ly’ebitabo."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Jjuzaamu kaadi %1$s ez’okuddamu okwekenneenya leero ng’oddiŋŋana mu bbanga, ng’okulembeza kaadi ezisaanidde ne kaadi empya."</item>
+        <item quantity="one">"Jjuzaamu kaadi %1$s ey’okuddamu okwetegereza leero ng’oddiŋŋana mu bbanga, ng’okulembeza kaadi ezisaanidde ne kaadi empya."</item>
+        <item quantity="two">"Jjuzaamu kaadi %1$s ez’okuddamu okwetegereza ezirina okuweebwa leero ng’oziddiŋŋana mu bbanga, ng’okulembeza kaadi ezisaanidde ne kaadi empya."</item>
+        <item quantity="few">"Jjuzaamu kaadi %1$s ez’okuddamu okwetegereza ezirina okuweebwa leero ng’oziddiŋŋana mu bbanga, ng’okulembeza kaadi ezisaanidde ne kaadi empya."</item>
+        <item quantity="many">"Jjuzaamu kaadi %1$s ez’okuddamu okwetegereza ezirina okuweebwa leero ng’oziddiŋŋana mu bbanga, ng’okulembeza kaadi ezirina okusasulwa ne kaadi empya."</item>
+        <item quantity="other">"Maliriza kaadi %1$s ez’okuddamu okwetegereza ezirina okusasulwa leero ng’oziddiŋŋana mu bbanga, ng’okulembeza kaadi ezirina okusasulwa ne kaadi empya."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ebintu, %3$s"</item>
+        <item quantity="one">"%1$s: Ekintu %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: Ebintu %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: Ebintu %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: Ebintu %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: Ebintu %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Etereezeddwa emirundi %1$s"</item>
+        <item quantity="one">"Yatereezeddwa omulundi %1$s"</item>
+        <item quantity="two">"Yatereezeddwa emirundi %1$s"</item>
+        <item quantity="few">"Yatereezeddwa emirundi %1$s"</item>
+        <item quantity="many">"Yatereezeddwa emirundi %1$s"</item>
+        <item quantity="other">"Yatereezeddwa emirundi %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Omugatte ebibinja %1$s"</item>
+        <item quantity="one">"Omugatte ekibinja %1$s"</item>
+        <item quantity="two">"Omugatte ebibinja %1$s"</item>
+        <item quantity="few">"Omugatte ebibinja %1$s"</item>
+        <item quantity="many">"Omugatte ebibinja %1$s"</item>
+        <item quantity="other">"Omugatte ebibinja %1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ebiwandiiko"</item>
+        <item quantity="one">"%1$s · %2$s ekiwandiiko"</item>
+        <item quantity="two">"%1$s · Ebiwandiiko %2$s"</item>
+        <item quantity="few">"%1$s · Ebiwandiiko %2$s"</item>
+        <item quantity="many">"%1$s · Ebiwandiiko %2$s"</item>
+        <item quantity="other">"%1$s · Ebiwandiiko %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

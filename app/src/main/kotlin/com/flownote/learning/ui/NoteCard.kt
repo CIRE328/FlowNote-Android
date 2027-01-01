@@ -67,6 +67,7 @@ import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.NoteSource
 import com.flownote.learning.model.VerifyState
 import com.flownote.learning.model.t
+import com.flownote.learning.model.tp
 
 @Composable
 fun NoteCard(
@@ -412,7 +413,7 @@ fun NoteCard(
             if (note.hasHistory()) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     Text(
-                        t(R.string.data_corrected) + " " + historyLines.size.toString() + " " + t(R.string.components_times),
+                        tp(R.plurals.plural_note_corrections, historyLines.size, historyLines.size.toString()),
                         style = MaterialTheme.typography.labelSmall,
                         color = c.success, modifier = Modifier.weight(1f)
                     )

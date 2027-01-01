@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; кызыгаардан ажа берген немелде материалдарны бо бөлүкче киирген"</string>
     <string name="materialorganize_and">"\" биле \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Материалдарны организастаарынга булут кыйгырыы Тодаргай ажылдаарының настройкаларында өжүрүп каан"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s даштыкы материалдарны илередип каан (id: %2$s). Хереглелде ажылдаашкын очулдуруп шыдавас, ынчангаш кыдат очулга тывылбаан; херекселде кол сөстер болгаш үндүрүг кысказы-биле бердинген. Кыдат дылдың кысказы-биле болгаш терминнер дээш булутту ажылдадыптыңар."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s даштыкы материалдарны илередип каан (id: %2$s). Хереглелде ажылдаашкын очулдуруп шыдавас, ынчангаш очулга тывылбаан; херекселде кол сөстер болгаш үндүрүг кысказы-биле бердинген. Бодуңарның дылыңарда түңнелдер болгаш терминнер дээш булутту ажылдадыптыңар."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"категорияның кызыгаарындан ажа бээр; херекселде кластерлээшкин дамчыштыр \"Өске материалдар\"-че каттыштырган"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Даштыкы материалдарның кысказы · Булут тывылган]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Узун бижиктиг кыска түңнел ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct хүлээп алыры соксаткан азы үрелген:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct хүлээп алыры үрелген:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct чорудуу үрелген:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Калибрлээн)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Түңнелдиг, деңнеп болур)"</string>
+    <string name="profile_summary_full">"Бадыткаан %1$s бижиктер; үндүрген материалдар: %2$s; сессиялар: %3$s; кол шилилге: %4$s%5$s; эге өөредилге курзу: %6$s; кол көргүзүг: %7$s."</string>
+    <string name="profile_material_evidence_full">"Чүдүрген материалдарны дыл демдектери-биле дорт санаар; организастаан %1$s / %2$s файлдар; ниити категориялар: %3$s."</string>
+    <string name="profile_stats_full">"Бадыткаан %1$s · Материалдар %2$s"</string>
+    <string name="profile_skill_confirm_full">"Модель бо херекселге шын ажылдарны кылып турар \"%1$s\" (%2$s) кыйгырарын дилээн. Күүселдезин чөпшээрээр бе?"</string>
+    <string name="profile_compact_header">"[Өөреникчиниң профили · Тус черниң чуруктары, херекселде статистика, булуттан эвес]\nБадыткаан бижиктер: %1$s / үндүрген материалдар: %2$s; четчир үлегер: %3$s"</string>
+    <string name="profile_compact_weights">"Хемчээлдерниң деңзилери (ажыглакчының харыызы-биле таарыштырган): %1$s"</string>
+    <string name="profile_compact_vark">"Өөредилгеге таарымчалыг: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Баштайгы өөредилге курзу: %1$s"</string>
+    <string name="profile_compact_scene">"Өөредилге сценазы: %1$s (планнар Кичээлде / Кичээл соонда аңгыланыр ужурлуг)"</string>
+    <string name="profile_compact_topics">"Кол темалар: %1$s"</string>
+    <string name="profile_compact_weak">"Кошкак черлер: %1$s"</string>
+    <string name="profile_compact_study_time">"Башкы өөренир үези: %1$s"</string>
+    <string name="profile_compact_material">"Материалдың таарымчалыг байдалы: %1$s"</string>
+    <string name="profile_compact_user_vark">"Хереглекчиниң шынзыдылгазы: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Өске херекселден %1$s демдеглелди эгидип алган"</item>
+        <item quantity="one">"Өске херекселден %1$s демдеглелди эгидип алган"</item>
+        <item quantity="two">"Өске херекселден %1$s демдеглелди эгидип алган"</item>
+        <item quantity="few">"Өске херекселден %1$s демдеглелди эгидип алган"</item>
+        <item quantity="many">"Өске херекселден %1$s демдеглелди эгидип алган"</item>
+        <item quantity="other">"Өске херекселден %1$s демдеглелди эгидип алган"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Силерниң каттыштырар %1$s хыналда карточкаңар бар"</item>
+        <item quantity="one">"Силерде %1$s хыналда карточка бар, ону быжыглаар силер"</item>
+        <item quantity="two">"Силерде %1$s хыналда карточка бар, ону каттыштырып алыр силер"</item>
+        <item quantity="few">"Силерде %1$s хыналда карточка бар, ону каттыштырып алыр силер"</item>
+        <item quantity="many">"Силерде %1$s хыналда карточкалар бар, оларны каттыштырып алыр силер"</item>
+        <item quantity="other">"Силерде %1$s хыналда карточкалар бар, оларны каттыштырып алыр силер"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s хонук иштинде"</item>
+        <item quantity="one">"%1$s хонук иштинде"</item>
+        <item quantity="two">"%1$s хонук болгаш"</item>
+        <item quantity="few">"%1$s хонук болгаш"</item>
+        <item quantity="many">"%1$s хонук иштинде"</item>
+        <item quantity="other">"%1$s хонук иштинде"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Библиотека (%1$s комплект)"</item>
+        <item quantity="one">"Библиотека (%1$s комплект)"</item>
+        <item quantity="two">"Библиотека (%1$s комплект)"</item>
+        <item quantity="few">"Библиотека (%1$s комплект)"</item>
+        <item quantity="many">"Библиотека (%1$s комплект)"</item>
+        <item quantity="other">"Библиотека (%1$s комплект)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Бар %1$s планнарны көрүңер"</item>
+        <item quantity="one">"Бар %1$s планны көрүңер"</item>
+        <item quantity="two">"Бар %1$s планны көрүңер"</item>
+        <item quantity="few">"Бар %1$s планны көрүңер"</item>
+        <item quantity="many">"Бар %1$s планны көрүңер"</item>
+        <item quantity="other">"Бар %1$s планнарны көрүңер"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Сөөлгү 7 хонук дургузунда немешкен %1$s материалды номчуур; демдеглелдерни кылып алгаш, библиотекаже киирер."</item>
+        <item quantity="one">"Сөөлгү 7 хонук дургузунда немешкен %1$s материалды номчуур; демдеглелдерни кылып алгаш, библиотекаже киирер."</item>
+        <item quantity="two">"Сөөлгү 7 хонук дургузунда немешкен %1$s материалды номчуур; демдеглелдерни кылып алгаш, библиотекаже киирер."</item>
+        <item quantity="few">"Сөөлгү 7 хонук дургузунда немешкен %1$s материалды номчуур; демдеглелдерни кылып алгаш, библиотекаже киирер."</item>
+        <item quantity="many">"Сөөлгү 7 хонук дургузунда немешкен %1$s материалды номчуур; демдеглелдерни кылып алгаш, библиотекаже киирер."</item>
+        <item quantity="other">"Сөөлгү 7 хонук дургузунда немешкен %1$s материалды номчуур; демдеглелдерни кылып алгаш, библиотекаже киирер."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Бөгүн дужаар ужурлуг %1$s хыналда карточкаларны аңгы-аңгы катаптаашкыннар-биле доозуптуңар, дужаар ужурлуг карточкаларны болгаш чаа карточкаларны мурнады шилип алыңар."</item>
+        <item quantity="one">"Бөгүн %1$s катаптаашкын карточказын катаптаашкын-биле доозуптуңар, төлээр ужурлуг карточкаларны болгаш чаа карточкаларны мурнады шилип алыңар."</item>
+        <item quantity="two">"Бөгүн дужаар ужурлуг %1$s хыналда карточкаларны аңгы-аңгы катаптаашкыннар-биле доозуптуңар, дужаар ужурлуг карточкаларны болгаш чаа карточкаларны мурнады шилип алыңар."</item>
+        <item quantity="few">"Бөгүн дужаар ужурлуг %1$s хыналда карточкаларны аңгы-аңгы катаптаашкыннар-биле доозуптуңар, дужаар ужурлуг карточкаларны болгаш чаа карточкаларны мурнады шилип алыңар."</item>
+        <item quantity="many">"Бо хүнде дужаар ужурлуг %1$s хыналда карточкаларны аңгы-аңгы катаптаашкыннар-биле доозуптуңар, дужаар ужурлуг карточкаларны болгаш чаа карточкаларны мурнады шилип алыңар."</item>
+        <item quantity="other">"Бо хүнде дужаар ужурлуг %1$s хыналда карточкаларны аңгы-аңгы катаптаашкыннар-биле доозуптуңар, дужаар ужурлуг карточкаларны болгаш чаа карточкаларны мурнады шилип алыңар."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s чүүлдер, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s чүүл, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s чүүл, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s чүүл, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s чүүлдер, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s чүүлдер, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s катап өскерткен"</item>
+        <item quantity="one">"%1$s үени эдип каан"</item>
+        <item quantity="two">"%1$s катап өскерткен"</item>
+        <item quantity="few">"%1$s катап эдип каан"</item>
+        <item quantity="many">"%1$s катап өскерткен"</item>
+        <item quantity="other">"%1$s катап эдип каан"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Ниитизи-биле %1$s бөлүк"</item>
+        <item quantity="one">"Ниитизи-биле %1$s бөлүк"</item>
+        <item quantity="two">"Ниитизи-биле %1$s бөлүк"</item>
+        <item quantity="few">"Ниитизи-биле %1$s бөлүк"</item>
+        <item quantity="many">"Ниитизи-биле %1$s бөлүк"</item>
+        <item quantity="other">"Ниитизи-биле %1$s бөлүк"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s демдеглелдер"</item>
+        <item quantity="one">"%1$s · %2$s демдеглел"</item>
+        <item quantity="two">"%1$s · %2$s демдеглел"</item>
+        <item quantity="few">"%1$s · %2$s демдеглел"</item>
+        <item quantity="many">"%1$s · %2$s демдеглелдер"</item>
+        <item quantity="other">"%1$s · %2$s демдеглелдер"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

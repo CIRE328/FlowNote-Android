@@ -31,16 +31,40 @@ object LanguageDirective {
         return locale.getDisplayName(Locale.ENGLISH).ifBlank { normalized }
     }
 
-    /** 翻译目标语言：按目标 tag 生成系统提示与用户提示（只输出译文本身）。 */
-    fun translationMessages(text: String, targetTagOrName: String): List<LLMMessage> {
-        val normalized = normalizeLanguage(targetTagOrName)
-        val targetName = if (normalized.isNotEmpty()) languageName(normalized) else targetTagOrName
+    /** 翻译：按目标 tag 自动识别源语言并生成系统提示与用户提示（只输出译文本身）。 */
+    fun translationMessages(text: String, targetTagOrName: String): List<LLMMessage> =
+        translationMessages(text, "", targetTagOrName)
+
+    /** 翻译：显式指定源语言与目标语言 tag，生成系统提示与用户提示（只输出译文本身）。 */
+    fun translationMessages(
+        text: String,
+        sourceTagOrName: String,
+        targetTagOrName: String
+    ): List<LLMMessage> {
+        val targetName = languageNameOrRaw(targetTagOrName)
+        val sourceName = languageNameOrRaw(sourceTagOrName)
+        val system = if (sourceName.isNotEmpty()) {
+            "You are a translation assistant. Translate from $sourceName into $targetName. " +
+                "Output only the translated text itself, without explanations, notes, the original text or quotes. " +
+                "Preserve the original formatting, paragraphs, lists, code and formulas."
+        } else {
+            "You are a translation assistant. Output only the translated text itself, " +
+                "without explanations, notes, the original text or quotes. " +
+                "Preserve the original formatting, paragraphs, lists, code and formulas."
+        }
+        val user = if (sourceName.isNotEmpty()) {
+            "Translate the following $sourceName content into $targetName:\n\n$text"
+        } else {
+            "Translate the following content into $targetName:\n\n$text"
+        }
         return listOf(
-            LLMMessage(
-                "system",
-                "You are a translation assistant. Output only the translated text itself, without explanations, notes, the original text or quotes."
-            ),
-            LLMMessage("user", "Translate the following content into $targetName:\n\n$text")
+            LLMMessage("system", system),
+            LLMMessage("user", user)
         )
+    }
+
+    private fun languageNameOrRaw(tagOrName: String): String {
+        val normalized = normalizeLanguage(tagOrName)
+        return if (normalized.isNotEmpty()) languageName(normalized) else tagOrName.trim()
     }
 }

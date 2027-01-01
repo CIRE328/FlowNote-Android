@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; limiti aşan əlavə materiallar bu kateqoriyaya birləşdirilib"</string>
     <string name="materialorganize_and">"\"və\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Materialın təşkili üçün bulud çağırışı Ətraflı Xüsusiyyət Parametrlərində söndürülüb"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s xarici materiallar aşkar edildi (id: %2$s). Cihazda emal tərcümə edə bilmir, ona görə də heç bir Çin tərcüməsi yaradılmadı; cihazda açar sözlər və çıxarış xülasələri təqdim olunur. Çin xülasələri və terminologiyası üçün buludu aktivləşdirin."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s xarici material aşkar edildi (id: %2$s). Cihazda emal tərcümə edə bilməz, ona görə də heç bir tərcümə yaradılmadı; cihazda açar sözlər və çıxarış xülasələri təqdim olunur. Öz dilinizdə xülasələr və terminologiya üçün buludu aktiv edin."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6 kateqoriyalı limiti aşır; cihazda qruplaşma yolu ilə \"Digər Materiallar\"a birləşdirildi"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Xarici Material Xülasə · Bulud yaradıldı]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Uzun mətnli Xülasə ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct qəbulu ləğv edildi və ya alınmadı:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct qəbulu alınmadı:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct göndərilmədi:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibrlənmiş)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Təxmin edilən, kalibrlənə bilən)"</string>
+    <string name="profile_summary_full">"Təsdiqlənmiş %1$s qeyd; yüklənmiş materiallar: %2$s; sessiyalar: %3$s; üstünlük təşkil edən üstünlük: %4$s%5$s; əsas təhsil kursu: %6$s; əsas səhnə: %7$s."</string>
+    <string name="profile_material_evidence_full">"Yüklənmiş materialları birbaşa dil etiketi ilə hesablayır; təşkil edilmiş %1$s / %2$s fayl; ümumi kateqoriyalar: %3$s."</string>
+    <string name="profile_stats_full">"Təsdiq edildi %1$s · Materiallar %2$s"</string>
+    <string name="profile_skill_confirm_full">"Model bu cihazda real əməliyyatları yerinə yetirən \"%1$s\" (%2$s) zəng etməyi tələb etdi. İcraya icazə verilsin?"</string>
+    <string name="profile_compact_header">"[Öyrənən Profili · Yerli snapşot, cihazda statistika, buludda yaradılmayıb]\nTəsdiq edilmiş qeydlər: %1$s / yüklənmiş materiallar: %2$s; kifayət qədər nümunə: %3$s"</string>
+    <string name="profile_compact_weights">"Ölçü çəkiləri (istifadəçi rəyi ilə tənzimlənir): %1$s"</string>
+    <string name="profile_compact_vark">"Öyrənmə üstünlükləri: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Əsas təhsil kursu: %1$s"</string>
+    <string name="profile_compact_scene">"Öyrənmə səhnəsi: %1$s (planlar Dərsdə / Dərsdən Sonra ayrılmalıdır)"</string>
+    <string name="profile_compact_topics">"Əsas mövzular: %1$s"</string>
+    <string name="profile_compact_weak">"Zəif sahələr: %1$s"</string>
+    <string name="profile_compact_study_time">"Əsas təhsil vaxtı: %1$s"</string>
+    <string name="profile_compact_material">"Material üstünlükləri: %1$s"</string>
+    <string name="profile_compact_user_vark">"İstifadəçi tərəfindən kalibrlənmiş üstünlük: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Başqa cihazdan %1$s qeyd bərpa edildi"</item>
+        <item quantity="one">"Başqa cihazdan %1$s qeyd bərpa edildi"</item>
+        <item quantity="two">"Başqa cihazdan %1$s qeyd bərpa edildi"</item>
+        <item quantity="few">"Başqa cihazdan %1$s qeyd bərpa edildi"</item>
+        <item quantity="many">"Başqa cihazdan %1$s qeydi bərpa etdi"</item>
+        <item quantity="other">"Başqa cihazdan %1$s qeyd bərpa edildi"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Birləşdirmək üçün %1$s baxış kartınız var"</item>
+        <item quantity="one">"Birləşdirmək üçün %1$s baxış kartınız var"</item>
+        <item quantity="two">"Birləşdirmək üçün %1$s baxış kartınız var"</item>
+        <item quantity="few">"Birləşdirmək üçün %1$s baxış kartınız var"</item>
+        <item quantity="many">"Birləşdirmək üçün %1$s baxış kartınız var"</item>
+        <item quantity="other">"Birləşdirmək üçün %1$s baxış kartınız var"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s gün ərzində"</item>
+        <item quantity="one">"%1$s gün ərzində"</item>
+        <item quantity="two">"%1$s gün ərzində"</item>
+        <item quantity="few">"%1$s gün ərzində"</item>
+        <item quantity="many">"%1$s gün ərzində"</item>
+        <item quantity="other">"%1$s gün ərzində"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Kitabxana (%1$s dəst)"</item>
+        <item quantity="one">"Kitabxana (%1$s dəst)"</item>
+        <item quantity="two">"Kitabxana (%1$s dəst)"</item>
+        <item quantity="few">"Kitabxana (%1$s dəst)"</item>
+        <item quantity="many">"Kitabxana (%1$s dəst)"</item>
+        <item quantity="other">"Kitabxana (%1$s dəst)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Mövcud %1$s plana baxın"</item>
+        <item quantity="one">"Mövcud %1$s plana baxın"</item>
+        <item quantity="two">"Mövcud %1$s plana baxın"</item>
+        <item quantity="few">"Mövcud %1$s plana baxın"</item>
+        <item quantity="many">"Mövcud %1$s plana baxın"</item>
+        <item quantity="other">"Mövcud %1$s plana baxın"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Son 7 gündə əlavə edilmiş %1$s materialı oxuyun; qeydlər aparın və onları kitabxanaya əlavə edin."</item>
+        <item quantity="one">"Son 7 gündə əlavə edilmiş %1$s materialı oxuyun; qeydlər aparın və kitabxanaya əlavə edin."</item>
+        <item quantity="two">"Son 7 gündə əlavə edilmiş %1$s materialı oxuyun; qeydlər aparın və onları kitabxanaya əlavə edin."</item>
+        <item quantity="few">"Son 7 gündə əlavə edilmiş %1$s materialı oxuyun; qeydlər aparın və onları kitabxanaya əlavə edin."</item>
+        <item quantity="many">"Son 7 gündə əlavə edilmiş %1$s materialı oxuyun; qeydlər aparın və onları kitabxanaya əlavə edin."</item>
+        <item quantity="other">"Son 7 gündə əlavə edilmiş %1$s materialı oxuyun; qeydlər aparın və onları kitabxanaya əlavə edin."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Bu gün ödənilməli olan %1$s nəzərdən keçirmə kartını aralıqlı təkrarlama ilə tamamlayın, lazım olan kartları və yeni kartları prioritetləşdirin."</item>
+        <item quantity="one">"Bu gün ödənilməli olan %1$s nəzərdən keçirmə kartını fasilələrlə təkrarlamaqla tamamlayın, lazım olan kartları və yeni kartları prioritetləşdirin."</item>
+        <item quantity="two">"Bu gün ödənilməli olan %1$s nəzərdən keçirmə kartını aralıqlı təkrarlama ilə tamamlayın, lazım olan kartları və yeni kartları prioritetləşdirin."</item>
+        <item quantity="few">"Bu gün ödənilməli olan %1$s nəzərdən keçirmə kartını aralıqlı təkrarlama ilə tamamlayın, lazım olan kartları və yeni kartları prioritetləşdirin."</item>
+        <item quantity="many">"Bu gün veriləcək %1$s nəzərdən keçirmə kartını aralıqlı təkrarlama ilə tamamlayın, lazım olan kartları və yeni kartları prioritetləşdirin."</item>
+        <item quantity="other">"Bu gün ödənilməli olan %1$s nəzərdən keçirmə kartını aralıqlı təkrarlama ilə tamamlayın, lazım olan kartları və yeni kartları prioritetləşdirin."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s element, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s dəfə düzəldilib"</item>
+        <item quantity="one">"%1$s dəfə düzəldilib"</item>
+        <item quantity="two">"%1$s dəfə düzəldilib"</item>
+        <item quantity="few">"%1$s dəfə düzəldilib"</item>
+        <item quantity="many">"%1$s dəfə düzəldilib"</item>
+        <item quantity="other">"%1$s dəfə düzəldilib"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Cəmi %1$s qrup"</item>
+        <item quantity="one">"Cəmi %1$s qrup"</item>
+        <item quantity="two">"Cəmi %1$s qrup"</item>
+        <item quantity="few">"Cəmi %1$s qrup"</item>
+        <item quantity="many">"Cəmi %1$s qrup"</item>
+        <item quantity="other">"Cəmi %1$s qrup"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s qeyd"</item>
+        <item quantity="one">"%1$s · %2$s qeyd"</item>
+        <item quantity="two">"%1$s · %2$s qeyd"</item>
+        <item quantity="few">"%1$s · %2$s qeyd"</item>
+        <item quantity="many">"%1$s · %2$s qeyd"</item>
+        <item quantity="other">"%1$s · %2$s qeyd"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

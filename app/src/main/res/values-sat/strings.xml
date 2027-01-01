@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ᱥᱤᱢᱟᱹ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱡᱤᱱᱤᱥ ᱠᱚ ᱱᱚᱣᱟ ᱛᱷᱚᱠ ᱨᱮ ᱢᱤᱞᱟᱹᱣ ᱞᱮᱱᱟ"</string>
     <string name="materialorganize_and">"\" ᱟᱨ \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"ᱯᱩᱥᱴᱟᱹᱣ ᱯᱷᱤᱪᱟᱨ ᱥᱮᱴᱤᱝ ᱨᱮ ᱡᱤᱱᱤᱥ ᱥᱟᱯᱲᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱠᱞᱟᱣᱰ ᱠᱚᱞ ᱵᱚᱱᱫᱚ ᱜᱮᱭᱟ"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"ᱵᱟᱰᱟᱭ ᱧᱟᱢ ᱟᱠᱟᱱᱟ %1$s ᱵᱤᱫᱮᱥ ᱡᱤᱱᱤᱥ (id: %2$s)᱾ ᱚᱱ-ᱰᱤᱵᱷᱟᱭᱤᱥ ᱯᱨᱚᱥᱮᱥᱤᱝ ᱛᱚᱨᱡᱚᱢᱟ ᱵᱟᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ, ᱚᱱᱟ ᱛᱮ ᱪᱟᱭᱱᱤᱡᱽ ᱛᱚᱨᱡᱚᱢᱟ ᱵᱟᱝ ᱥᱤᱨᱡᱟᱹᱣ ᱞᱮᱱᱟ; ᱚᱱ-ᱰᱤᱵᱷᱟᱭᱤᱥ ᱠᱤᱣᱟᱨᱰ ᱟᱨ ᱚᱰᱚᱠ ᱥᱟᱨᱠᱟᱛᱷᱟ ᱮᱢ ᱟᱠᱟᱱᱟ ᱾ ᱪᱟᱭᱱᱤᱡᱽ ᱥᱟᱨᱠᱟᱛᱷᱟ ᱟᱨ ᱯᱟᱹᱨᱥᱤ ᱵᱤᱨᱫᱟᱹ ᱞᱟᱹᱜᱤᱫ ᱨᱟᱦᱞᱟ ᱪᱟᱹᱞᱩᱭ ᱢᱮ᱾"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"ᱵᱟᱰᱟᱭ ᱧᱟᱢ ᱟᱠᱟᱱᱟ %1$s ᱵᱤᱫᱮᱥ ᱡᱤᱱᱤᱥ (id: %2$s)᱾ ᱚᱱ-ᱰᱤᱵᱷᱟᱭᱤᱥ ᱯᱨᱚᱥᱮᱥᱤᱝ ᱛᱚᱨᱡᱚ ᱵᱟᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ, ᱚᱱᱟ ᱛᱮ ᱪᱮᱫ ᱛᱚᱨᱡᱚ ᱵᱟᱝ ᱥᱤᱨᱡᱟᱹᱣ ᱞᱮᱱᱟ; ᱚᱱ-ᱰᱤᱵᱷᱟᱭᱤᱥ ᱠᱤᱣᱟᱨᱰ ᱟᱨ ᱚᱰᱚᱠ ᱥᱟᱨᱠᱟᱛᱷᱟ ᱮᱢ ᱟᱠᱟᱱᱟ ᱾ ᱟᱢᱟᱜ ᱯᱟᱹᱨᱥᱤ ᱨᱮ ᱥᱟᱨᱠᱟᱛᱷᱟ ᱟᱨ ᱥᱟᱵᱟᱫᱽ ᱞᱟᱹᱜᱤᱫ ᱨᱟᱦᱞᱟ ᱪᱟᱹᱞᱩᱭ ᱢᱮ ᱾"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-ᱜᱟᱛᱟᱠ ᱥᱤᱢᱟᱹ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ; ᱚᱱ-ᱰᱤᱵᱷᱟᱭᱤᱥ ᱠᱞᱟᱥᱴᱚᱨᱤᱝ ᱦᱚᱛᱮᱛᱮ \"ᱮᱴᱟᱜ ᱡᱤᱱᱤᱥ\" ᱨᱮ ᱢᱤᱞᱟᱹᱣ ᱟᱠᱟᱱᱟ"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[ᱵᱤᱫᱮᱥ ᱡᱤᱱᱤᱥ ᱥᱟᱨᱠᱟᱛᱷᱟ · ᱨᱤᱢᱤᱞ ᱥᱤᱨᱡᱟᱣ]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[ᱡᱮᱞᱮᱝ-ᱚᱞ ᱚᱰᱚᱠ ᱥᱟᱨᱠᱟᱛᱷᱟ ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"ᱣᱟᱭ-ᱯᱷᱟᱭ ᱥᱚᱡᱷᱮ ᱨᱤᱥᱤᱵᱷ ᱵᱚᱱᱫᱚ ᱮᱱᱟ ᱥᱮ ᱵᱟᱝ ᱦᱩᱭ ᱮᱱᱟ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"ᱣᱟᱭ-ᱯᱷᱟᱭ ᱥᱚᱡᱷᱮ ᱧᱟᱢ ᱵᱟᱝ ᱥᱟᱹᱛ ᱟᱠᱟᱱᱟ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"ᱣᱟᱭ-ᱯᱷᱟᱭ ᱥᱚᱡᱷᱮ ᱵᱷᱮᱡᱟ ᱵᱟᱝ ᱥᱟᱹᱛ ᱟᱠᱟᱱᱟ:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(ᱦᱤᱥᱟᱹᱵ ᱟᱠᱟᱱ)"</string>
+    <string name="profile_calibration_inferred">"\u0020(ᱩᱱᱩᱫᱩᱜ, ᱦᱟᱹᱴᱤᱧ ᱫᱟᱲᱮ)"</string>
+    <string name="profile_summary_full">"ᱴᱷᱟᱹᱣᱠᱟᱹ ᱟᱠᱟᱱ %1$s ᱨᱮᱠᱚᱨᱰ ᱠᱚ; ᱟᱯᱞᱳᱰ ᱠᱟᱱ ᱡᱤᱱᱤᱥ ᱠᱚ: %2$s; ᱫᱷᱚᱱ: %3$s; ᱰᱚᱢᱤᱱᱮᱱᱴ ᱯᱨᱮᱯᱷᱮᱨᱮᱱᱥ: %4$s%5$s; ᱯᱟᱲᱦᱟᱣ ᱨᱮᱭᱟᱜ ᱢᱩᱲᱩᱫ ᱯᱟᱲᱦᱟᱣ: %6$s; ᱢᱩᱬ ᱥᱤᱱ: %7$s᱾"</string>
+    <string name="profile_material_evidence_full">"ᱯᱟᱹᱨᱥᱤ ᱴᱮᱜᱽ ᱞᱮᱠᱟᱛᱮ ᱟᱯᱞᱳᱰ ᱠᱟᱱ ᱡᱤᱱᱤᱥ ᱠᱚ ᱥᱚᱡᱷᱮ ᱞᱮᱠᱷᱟᱭ ᱢᱮ; ᱥᱟᱯᱲᱟᱣ %1$s / %2$s ᱨᱮᱫ ᱠᱚ; ᱥᱟᱫᱷᱟᱨᱚᱱ ᱜᱟᱛᱟᱠ ᱠᱚ: %3$s᱾"</string>
+    <string name="profile_stats_full">"ᱴᱷᱟᱹᱣᱠᱟᱹ ᱟᱠᱟᱱᱟ %1$s · ᱡᱤᱱᱤᱥ ᱠᱚ %2$s"</string>
+    <string name="profile_skill_confirm_full">"ᱢᱚᱰᱮᱞ ᱫᱚ \"%1$s\" (%2$s) ᱦᱚᱦᱚ ᱞᱟᱹᱜᱤᱫ ᱮ ᱱᱮᱦᱚᱨ ᱟᱠᱟᱫᱟ, ᱚᱠᱟ ᱫᱚ ᱱᱚᱶᱟ ᱥᱟᱫᱷᱚᱱ ᱨᱮ ᱥᱟᱹᱨᱤ ᱚᱯᱟᱨᱮᱥᱚᱱ ᱠᱚ ᱠᱟᱹᱢᱤᱭᱟ᱾ ᱮᱠᱡᱤᱠᱭᱩᱥᱚᱱ ᱨᱮᱭᱟᱜ ᱪᱷᱟᱹᱲ ᱮᱢᱚᱜ ᱢᱮ?"</string>
+    <string name="profile_compact_header">"[ᱥᱮᱪᱮᱫᱤᱭᱟᱹ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ · ᱞᱚᱠᱟᱞ ᱥᱱᱮᱯᱥᱚᱴ, ᱚᱱ-ᱰᱤᱵᱷᱟᱭᱤᱥ ᱥᱴᱟᱴᱤᱥᱴᱤᱠ, ᱠᱞᱟᱣᱰ-ᱥᱤᱨᱡᱚᱱ ᱵᱟᱝ]\nᱯᱩᱥᱴᱟᱹᱣ ᱚᱞ: %1$s / ᱟᱯᱞᱳᱰ ᱡᱤᱱᱤᱥ: %2$s; ᱥᱮᱢᱯᱩᱞ ᱡᱚᱛᱷᱟᱛ: %3$s"</string>
+    <string name="profile_compact_weights">"ᱰᱟᱭᱢᱮᱱᱥᱚᱱ ᱚᱡᱚᱱ (ᱵᱮᱵᱷᱟᱨᱤᱭᱟᱹ ᱢᱚᱱᱚᱛ ᱦᱚᱛᱮᱛᱮ ᱵᱮᱵᱷᱟᱨ): %1$s"</string>
+    <string name="profile_compact_vark">"ᱪᱮᱫᱚᱜ ᱠᱩᱥᱤᱭᱟᱜ: %1$s%2$s"</string>
+    <string name="profile_compact_course">"ᱯᱟᱲᱦᱟᱣ ᱨᱮᱭᱟᱜ ᱢᱩᱲᱩᱫ ᱯᱟᱲᱦᱟᱣ: %1$s"</string>
+    <string name="profile_compact_scene">"ᱪᱮᱫᱚᱜ ᱥᱤᱱ: %1$s (ᱯᱚᱱᱛᱷᱟ ᱫᱚ ᱪᱟᱱᱟᱪ ᱨᱮ/ ᱪᱟᱱᱟᱪ ᱛᱟᱭᱚᱢ ᱵᱷᱮᱜᱟᱨ ᱦᱩᱭᱩᱜ ᱛᱟᱢᱟ)"</string>
+    <string name="profile_compact_topics">"ᱥᱤᱨᱟᱹ ᱥᱟᱛᱟᱢ ᱠᱚ: %1$s"</string>
+    <string name="profile_compact_weak">"ᱠᱚᱢᱡᱩᱨ ᱴᱚᱴᱷᱟ: %1$s"</string>
+    <string name="profile_compact_study_time">"ᱢᱩᱬ ᱯᱟᱲᱦᱟᱣ ᱚᱠᱛᱚ: %1$s"</string>
+    <string name="profile_compact_material">"ᱡᱤᱱᱤᱥ ᱠᱩᱥᱤᱭᱟᱜ: %1$s"</string>
+    <string name="profile_compact_user_vark">"ᱵᱮᱵᱷᱟᱨᱤᱭᱟᱹ-ᱦᱤᱥᱟᱹᱵ ᱠᱩᱥᱤ: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"ᱮᱴᱟᱜ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱠᱷᱚᱱ %1$s ᱱᱚᱴ ᱫᱚᱦᱚ ᱦᱩᱭ ᱮᱱᱟ"</item>
+        <item quantity="one">"ᱮᱴᱟᱜ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱠᱷᱚᱱ %1$s ᱱᱚᱴ ᱫᱚᱦᱚ ᱦᱩᱭ ᱮᱱᱟ"</item>
+        <item quantity="two">"ᱮᱴᱟᱜ ᱥᱟᱫᱷᱚᱱ ᱠᱷᱚᱱ ᱫᱚᱦᱲᱟ ᱧᱟᱢ ᱟᱠᱟᱱ %1$s ᱱᱚᱴ ᱠᱚ"</item>
+        <item quantity="few">"ᱮᱴᱟᱜ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱠᱷᱚᱱ %1$s ᱱᱚᱴ ᱫᱚᱦᱚ ᱦᱩᱭ ᱮᱱᱟ"</item>
+        <item quantity="many">"ᱮᱴᱟᱜ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱠᱷᱚᱱ %1$s ᱱᱚᱴ ᱫᱚᱦᱚ ᱦᱩᱭ ᱮᱱᱟ"</item>
+        <item quantity="other">"ᱮᱴᱟᱜ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱠᱷᱚᱱ %1$s ᱱᱚᱴ ᱫᱚᱦᱚ ᱦᱩᱭ ᱮᱱᱟ"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"ᱢᱤᱫᱴᱟᱝ ᱞᱟᱹᱜᱤᱫ ᱟᱢ ᱴᱷᱮᱱ %1$s ᱨᱤᱵᱷᱤᱭᱩ ᱠᱟᱨᱰ ᱢᱮᱱᱟᱜᱼᱟ"</item>
+        <item quantity="one">"ᱢᱤᱫᱴᱟᱝ ᱞᱟᱹᱜᱤᱫ ᱟᱢ ᱴᱷᱮᱱ %1$s ᱨᱤᱵᱷᱤᱭᱩ ᱠᱟᱨᱰ ᱢᱮᱱᱟᱜᱼᱟ"</item>
+        <item quantity="two">"ᱟᱢ ᱴᱷᱮᱱ %1$s ᱧᱮᱞ ᱠᱟᱨᱰ ᱠᱚ ᱢᱤᱫ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱱᱟᱜᱼᱟ"</item>
+        <item quantity="few">"ᱟᱢ ᱴᱷᱮᱱ %1$s ᱜᱚᱴᱟᱝ ᱧᱮᱞ ᱠᱟᱨᱰ ᱢᱤᱫ ᱛᱮ ᱫᱚᱦᱚ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱱᱟᱜᱼᱟ"</item>
+        <item quantity="many">"ᱟᱢ ᱴᱷᱮᱱ %1$s ᱜᱚᱴᱟᱝ ᱧᱮᱞ ᱠᱟᱨᱰ ᱢᱤᱫ ᱛᱮ ᱫᱚᱦᱚ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱱᱟᱜᱼᱟ"</item>
+        <item quantity="other">"ᱟᱢ ᱴᱷᱮᱱ %1$s ᱨᱤᱵᱷᱤᱭᱩ ᱠᱟᱨᱰ ᱢᱤᱫ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱱᱟᱜᱼᱟ"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s ᱢᱟᱦᱟᱸ ᱨᱮ"</item>
+        <item quantity="one">"%1$s ᱢᱟᱦᱟᱸ ᱨᱮ"</item>
+        <item quantity="two">"%1$s ᱢᱟᱦᱟᱸ ᱨᱮ"</item>
+        <item quantity="few">"%1$s ᱢᱟᱦᱟᱸ ᱨᱮ"</item>
+        <item quantity="many">"%1$s ᱢᱟᱦᱟᱸ ᱨᱮ"</item>
+        <item quantity="other">"%1$s ᱢᱟᱦᱟᱸ ᱨᱮ"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ᱞᱟᱭᱵᱨᱮᱨᱤ (%1$s ᱥᱮᱴ)"</item>
+        <item quantity="one">"ᱞᱟᱭᱵᱨᱮᱨᱤ (%1$s ᱥᱮᱴ)"</item>
+        <item quantity="two">"ᱞᱟᱭᱵᱨᱮᱨᱤ (%1$s ᱥᱮᱴ)"</item>
+        <item quantity="few">"ᱞᱟᱭᱵᱨᱮᱨᱤ (%1$s ᱥᱮᱴ)"</item>
+        <item quantity="many">"ᱞᱟᱭᱵᱨᱮᱨᱤ (%1$s ᱥᱮᱴ)"</item>
+        <item quantity="other">"ᱞᱟᱭᱵᱨᱮᱨᱤ (%1$s ᱥᱮᱴ)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"ᱢᱮᱱᱟᱜ %1$s ᱯᱞᱟᱱ ᱠᱚ ᱧᱮᱞ ᱢᱮ"</item>
+        <item quantity="one">"ᱢᱮᱱᱟᱜ %1$s ᱯᱞᱟᱱ ᱧᱮᱞ ᱢᱮ"</item>
+        <item quantity="two">"ᱢᱮᱱᱟᱜ %1$s ᱯᱞᱟᱱ ᱧᱮᱞ ᱢᱮ"</item>
+        <item quantity="few">"ᱢᱮᱱᱟᱜ %1$s ᱯᱞᱟᱱ ᱧᱮᱞ ᱢᱮ"</item>
+        <item quantity="many">"ᱢᱮᱱᱟᱜ %1$s ᱯᱞᱟᱱ ᱧᱮᱞ ᱢᱮ"</item>
+        <item quantity="other">"ᱢᱮᱱᱟᱜ %1$s ᱯᱞᱟᱱ ᱧᱮᱞ ᱢᱮ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"ᱪᱟᱞᱟᱣᱮᱱ 7 ᱢᱟᱦᱟᱸ ᱨᱮ ᱥᱮᱞᱮᱫ %1$s ᱡᱤᱱᱤᱥ ᱯᱟᱲᱦᱟᱣ ᱢᱮ; ᱱᱚᱴ ᱠᱚ ᱦᱟᱛᱟᱣ ᱢᱮ ᱟᱨ ᱞᱟᱭᱵᱨᱮᱨᱤ ᱨᱮ ᱥᱮᱞᱮᱫ ᱢᱮ ᱾"</item>
+        <item quantity="one">"ᱪᱟᱞᱟᱣᱮᱱ 7 ᱢᱟᱦᱟᱸ ᱨᱮ ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱ %1$s ᱡᱤᱱᱤᱥ ᱯᱟᱲᱦᱟᱣ ᱢᱮ; ᱱᱚᱴ ᱠᱚ ᱦᱟᱛᱟᱣ ᱢᱮ ᱟᱨ ᱱᱚᱣᱟ ᱞᱟᱭᱵᱨᱮᱨᱤ ᱨᱮ ᱥᱮᱞᱮᱫ ᱢᱮ ᱾"</item>
+        <item quantity="two">"ᱪᱟᱞᱟᱣᱮᱱ 7 ᱢᱟᱦᱟᱸ ᱨᱮ ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱ %1$s ᱡᱤᱱᱤᱥ ᱯᱟᱲᱦᱟᱣ ᱢᱮ; ᱱᱚᱴ ᱠᱚ ᱦᱟᱛᱟᱣ ᱢᱮ ᱟᱨ ᱞᱟᱭᱵᱨᱮᱨᱤ ᱨᱮ ᱥᱮᱞᱮᱫ ᱢᱮ ᱾"</item>
+        <item quantity="few">"ᱪᱟᱞᱟᱣᱮᱱ 7 ᱢᱟᱦᱟᱸ ᱨᱮ ᱥᱮᱞᱮᱫ %1$s ᱡᱤᱱᱤᱥ ᱯᱟᱲᱦᱟᱣ ᱢᱮ; ᱱᱚᱴ ᱠᱚ ᱦᱟᱛᱟᱣ ᱢᱮ ᱟᱨ ᱞᱟᱭᱵᱨᱮᱨᱤ ᱨᱮ ᱥᱮᱞᱮᱫ ᱢᱮ ᱾"</item>
+        <item quantity="many">"ᱪᱟᱞᱟᱣᱮᱱ 7 ᱢᱟᱦᱟᱸ ᱨᱮ ᱥᱮᱞᱮᱫ %1$s ᱡᱤᱱᱤᱥ ᱯᱟᱲᱦᱟᱣ ᱢᱮ; ᱱᱚᱴ ᱠᱚ ᱦᱟᱛᱟᱣ ᱢᱮ ᱟᱨ ᱞᱟᱭᱵᱨᱮᱨᱤ ᱨᱮ ᱥᱮᱞᱮᱫ ᱢᱮ ᱾"</item>
+        <item quantity="other">"ᱪᱟᱞᱟᱣᱮᱱ 7 ᱢᱟᱦᱟᱸ ᱨᱮ ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱ %1$s ᱡᱤᱱᱤᱥ ᱯᱟᱲᱦᱟᱣ ᱢᱮ; ᱱᱚᱴ ᱠᱚ ᱦᱟᱛᱟᱣ ᱢᱮ ᱟᱨ ᱞᱟᱭᱵᱨᱮᱨᱤ ᱨᱮ ᱥᱮᱞᱮᱫ ᱢᱮ ᱾"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"ᱛᱮᱦᱮᱧ ᱵᱟᱹᱠᱤ %1$s ᱧᱮᱞ ᱠᱟᱨᱰ ᱯᱩᱨᱟᱹᱣ ᱢᱮ ᱥᱯᱮᱥ ᱫᱚᱦᱲᱟ ᱛᱮ, ᱵᱟᱹᱠᱤ ᱠᱟᱨᱰ ᱟᱨ ᱱᱟᱶᱟ ᱠᱟᱨᱰ ᱨᱮ ᱯᱩᱭᱞᱩ ᱢᱮ ᱾"</item>
+        <item quantity="one">"ᱛᱮᱦᱮᱧ ᱵᱟᱹᱠᱤ %1$s ᱧᱮᱞ ᱠᱟᱨᱰ ᱯᱩᱨᱟᱹᱣ ᱢᱮ ᱥᱯᱮᱥ ᱫᱚᱦᱲᱟ ᱛᱮ, ᱵᱟᱹᱠᱤ ᱠᱟᱨᱰ ᱟᱨ ᱱᱟᱶᱟ ᱠᱟᱨᱰ ᱨᱮ ᱯᱩᱭᱞᱩ ᱢᱮ ᱾"</item>
+        <item quantity="two">"ᱛᱮᱦᱮᱧ ᱵᱟᱹᱠᱤ %1$s ᱧᱮᱞ ᱠᱟᱨᱰ ᱯᱩᱨᱟᱹᱣ ᱢᱮ ᱥᱯᱮᱥ ᱫᱚᱦᱲᱟ ᱛᱮ, ᱵᱟᱹᱠᱤ ᱠᱟᱨᱰ ᱟᱨ ᱱᱟᱶᱟ ᱠᱟᱨᱰ ᱨᱮ ᱯᱩᱭᱞᱩ ᱢᱮ ᱾"</item>
+        <item quantity="few">"ᱛᱮᱦᱮᱧ ᱵᱟᱹᱠᱤ %1$s ᱧᱮᱞ ᱠᱟᱨᱰ ᱯᱩᱨᱟᱹᱣ ᱢᱮ ᱥᱯᱮᱥ ᱫᱚᱦᱲᱟ ᱛᱮ, ᱵᱟᱹᱠᱤ ᱠᱟᱨᱰ ᱟᱨ ᱱᱟᱶᱟ ᱠᱟᱨᱰ ᱨᱮ ᱯᱩᱭᱞᱩ ᱢᱮ ᱾"</item>
+        <item quantity="many">"ᱛᱮᱦᱮᱧ ᱵᱟᱹᱠᱤ %1$s ᱜᱚᱴᱟᱝ ᱧᱮᱞ ᱠᱟᱨᱰ ᱯᱩᱨᱟᱹᱣ ᱢᱮ ᱥᱯᱮᱥ ᱫᱚᱦᱲᱟ ᱛᱮ, ᱵᱟᱹᱠᱤ ᱠᱟᱨᱰ ᱟᱨ ᱱᱟᱶᱟ ᱠᱟᱨᱰ ᱨᱮ ᱯᱩᱭᱞᱩ ᱢᱮ ᱾"</item>
+        <item quantity="other">"ᱛᱮᱦᱮᱧ ᱵᱟᱹᱠᱤ %1$s ᱧᱮᱞ ᱠᱟᱨᱰ ᱯᱩᱨᱟᱹᱣ ᱢᱮ ᱥᱯᱮᱥ ᱫᱚᱦᱲᱟ ᱛᱮ, ᱵᱟᱹᱠᱤ ᱠᱟᱨᱰ ᱟᱨ ᱱᱟᱶᱟ ᱠᱟᱨᱰ ᱨᱮ ᱯᱩᱭᱞᱩ ᱢᱮ ᱾"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ᱡᱤᱱᱤᱥ, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ᱡᱤᱱᱤᱥ, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ᱡᱤᱱᱤᱥ, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ᱡᱤᱱᱤᱥ, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ᱡᱤᱱᱤᱥ, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s ᱡᱤᱱᱤᱥ, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s ᱫᱷᱟᱣ ᱴᱷᱤᱠ ᱦᱩᱭ ᱟᱠᱟᱱᱟ"</item>
+        <item quantity="one">"%1$s ᱫᱷᱟᱣ ᱴᱷᱤᱠ ᱦᱩᱭᱮᱱᱟ"</item>
+        <item quantity="two">"%1$s ᱫᱷᱟᱣ ᱴᱷᱤᱠ ᱦᱩᱭ ᱟᱠᱟᱱᱟ"</item>
+        <item quantity="few">"%1$s ᱫᱷᱟᱣ ᱴᱷᱤᱠ ᱦᱩᱭ ᱟᱠᱟᱱᱟ"</item>
+        <item quantity="many">"%1$s ᱫᱷᱟᱣ ᱴᱷᱤᱠ ᱦᱩᱭ ᱟᱠᱟᱱᱟ"</item>
+        <item quantity="other">"%1$s ᱫᱷᱟᱣ ᱴᱷᱤᱠ ᱦᱩᱭ ᱟᱠᱟᱱᱟ"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"ᱢᱩᱴ %1$s ᱜᱟᱫᱮᱞ"</item>
+        <item quantity="one">"ᱢᱩᱴ %1$s ᱜᱟᱫᱮᱞ"</item>
+        <item quantity="two">"ᱢᱩᱴ %1$s ᱜᱟᱫᱮᱞ"</item>
+        <item quantity="few">"ᱢᱩᱴ %1$s ᱜᱟᱫᱮᱞ"</item>
+        <item quantity="many">"ᱢᱩᱴ %1$s ᱜᱟᱫᱮᱞ"</item>
+        <item quantity="other">"ᱢᱩᱴ %1$s ᱜᱟᱫᱮᱞ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ᱱᱳᱴᱥ"</item>
+        <item quantity="one">"%1$s · %2$s ᱱᱚᱴ"</item>
+        <item quantity="two">"%1$s · %2$s ᱱᱚᱴᱥ"</item>
+        <item quantity="few">"%1$s · %2$s ᱱᱚᱴᱥ"</item>
+        <item quantity="many">"%1$s · %2$s ᱱᱚᱴᱥ"</item>
+        <item quantity="other">"%1$s · %2$s ᱱᱚᱴᱥ"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

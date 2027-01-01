@@ -1,6 +1,7 @@
 package com.flownote.learning.ui.material
 
 import androidx.compose.runtime.Immutable
+import com.flownote.learning.model.LanguageOption
 import com.flownote.learning.model.MaterialItem
 import com.flownote.learning.model.OrganizeResult
 import com.flownote.learning.model.emptyOrganizeResult
@@ -24,7 +25,9 @@ data class MaterialUiState(
     /** 文件导入 / 解析进行中（对应原实现 libImportBusy）。 */
     val importing: Boolean = false,
     /** 手动新增保存中（对应原实现 adding）。 */
-    val adding: Boolean = false
+    val adding: Boolean = false,
+    /** 当前界面语言下的完整语言目录，供新增 / 编辑资料的语言下拉使用。 */
+    val languageOptions: List<LanguageOption> = emptyList()
 )
 
 /**

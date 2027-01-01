@@ -113,20 +113,29 @@ object MaterialOrganizeService {
     }
 
     private fun describeMaterials(materials: List<MaterialItem>): String = buildString {
+        val zh = LanguageDirective.useChineseBase()
         var i = 0
         for (m in materials) {
             i++
             if (i > 20) {
-                append("…（其余资料已省略以控制长度）\n")
+                append(if (zh) "…（其余资料已省略以控制长度）\n" else "…(remaining materials omitted to control length)\n")
                 break
             }
             val excerpt = if (m.content.length > 80) m.content.take(80) else m.content
             val lang = MaterialLang.label(m.lang)
-            append("- id=").append(m.id).append(" | 标题：").append(m.title)
-                .append(" | 课程：").append(if (m.course.isNotEmpty()) m.course else "未填")
-                .append(" | 场景：").append(if (m.scene == "after_class") "课下" else "课堂")
-                .append(" | 语言：").append(lang)
-                .append(" | 摘录：").append(excerpt).append("\n")
+            if (zh) {
+                append("- id=").append(m.id).append(" | 标题：").append(m.title)
+                    .append(" | 课程：").append(if (m.course.isNotEmpty()) m.course else "未填")
+                    .append(" | 场景：").append(if (m.scene == "after_class") "课下" else "课堂")
+                    .append(" | 语言：").append(lang)
+                    .append(" | 摘录：").append(excerpt).append("\n")
+            } else {
+                append("- id=").append(m.id).append(" | title: ").append(m.title)
+                    .append(" | course: ").append(if (m.course.isNotEmpty()) m.course else "not set")
+                    .append(" | scene: ").append(if (m.scene == "after_class") "after class" else "in class")
+                    .append(" | language: ").append(lang)
+                    .append(" | excerpt: ").append(excerpt).append("\n")
+            }
         }
     }
 
@@ -189,7 +198,7 @@ object MaterialOrganizeService {
         }
         val rawForeign = payload.array("foreign")
         if (rawForeign != null) {
-            val foreignAllowed = materials.filter { it.lang == MaterialLang.EN || it.lang == MaterialLang.OTHER }.map { it.id }.toSet()
+            val foreignAllowed = materials.filter { MaterialLang.isForeign(it.lang) }.map { it.id }.toSet()
             val seenForeign = HashSet<String>()
             for (f in rawForeign.objects()) {
                 if (foreignNotes.size >= 6) break
@@ -198,7 +207,7 @@ object MaterialOrganizeService {
                 if (!knownIds.contains(id) || id !in foreignAllowed || !seenForeign.add(id)) continue
                 val zh = f.stringStrictOrNull("zhSummary")?.trim() ?: ""
                 if (zh.isEmpty()) continue
-                var line = t(R.string.materialorganize_foreign_material_summary_cloud_generated) + id + "：" + (if (zh.length > 160) zh.take(160) else zh)
+                var line = t(R.string.materialorganize_foreign_material_summary_cloud_generated) + id + t(R.string.punct_colon) + (if (zh.length > 160) zh.take(160) else zh)
                 val rawTerms = f.array("terms")
                 if (rawTerms != null) {
                     val pairs = ArrayList<String>()
@@ -440,8 +449,9 @@ object MaterialOrganizeService {
                 suffix++
             }
             usedNames.add(name)
-            val kwJoin = docs[members[0]].keywords.joinToString("、")
-            var catReason = t(R.string.materialorganize_on_device_keyword_clustering_keywords) + (if (kwJoin.isNotEmpty()) kwJoin else t(R.string.edgeskill_none)) + "」"
+            val kwPrefix = t(R.string.materialorganize_on_device_keyword_clustering_keywords)
+            val kwJoin = docs[members[0]].keywords.joinToString(t(R.string.edgeskill_k641e74))
+            var catReason = kwPrefix + (if (kwJoin.isNotEmpty()) kwJoin else t(R.string.edgeskill_none)) + closingPunctuationFor(kwPrefix)
             catReason = if (members.size > 1) {
                 catReason + t(R.string.materialorganize_materials_in_cluster_with_tf_idf_cosine,
                     members.size.toString(), CLUSTER_COSINE.toString(), CLUSTER_JACCARD.toString()
@@ -509,15 +519,16 @@ object MaterialOrganizeService {
             val summary = extractiveSummary(d)
             if (summary.isNotEmpty()) {
                 val title = if (d.item.title.length > 16) d.item.title.take(16) + "…" else d.item.title
-                summaries.add(t(R.string.materialorganize_long_text_extractive_summary) + title + "】" + summary)
+                val sumPrefix = t(R.string.materialorganize_long_text_extractive_summary)
+                summaries.add(sumPrefix + title + closingPunctuationFor(sumPrefix) + summary)
             }
         }
 
-        val foreignIds = materials.filter { it.lang == MaterialLang.EN || it.lang == MaterialLang.OTHER }.map { it.id }
+        val foreignIds = materials.filter { MaterialLang.isForeign(it.lang) }.map { it.id }
         if (foreignIds.isNotEmpty()) {
             foreignNotes.add(
                 t(R.string.materialorganize_detected_foreign_materials_id_on_device,
-                    foreignIds.size.toString(), foreignIds.joinToString("、")
+                    foreignIds.size.toString(), foreignIds.joinToString(t(R.string.edgeskill_k641e74))
                 )
             )
         }

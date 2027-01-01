@@ -44,6 +44,7 @@ import com.flownote.learning.model.ProfileDimension
 import com.flownote.learning.model.ProfileEngine
 import com.flownote.learning.model.ProfileSlice
 import com.flownote.learning.model.t
+import com.flownote.learning.model.tp
 import com.flownote.learning.ui.CardBox
 import com.flownote.learning.ui.FlowButton
 import com.flownote.learning.ui.FlowDialog
@@ -151,7 +152,7 @@ private fun ProfileSummaryCard(
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text(t(R.string.profile_profile_summary), style = MaterialTheme.typography.labelSmall, color = c.primary, modifier = Modifier.weight(1f))
             Text(
-                t(R.string.profile_confirmed) + profile.confirmedNoteCount + t(R.string.profile_materials) + profile.materialCount,
+                t(R.string.profile_stats_full, profile.confirmedNoteCount.toString(), profile.materialCount.toString()),
                 style = MaterialTheme.typography.labelSmall, color = c.textHint
             )
         }
@@ -259,7 +260,13 @@ private fun ProfilePieCard(
                 ) {
                     Text(t(R.string.profile_source_details), style = MaterialTheme.typography.labelSmall, color = c.accent)
                     Text(
-                        slice.label + "：" + slice.count + t(R.string.profile_items) + (slice.ratio * 100).roundToLong() + "%",
+                        tp(
+                            R.plurals.plural_profile_slice,
+                            slice.count,
+                            slice.label,
+                            slice.count.toString(),
+                            (slice.ratio * 100).roundToLong().toString() + "%"
+                        ),
                         style = MaterialTheme.typography.bodySmall, color = c.text, modifier = Modifier.padding(top = 4.dp)
                     )
                     Text(t(R.string.profile_basis) + dim.evidence, style = MaterialTheme.typography.labelSmall, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp))
@@ -525,7 +532,7 @@ private fun ProfileDialogs(
         val skillName = combined.substringAfter("|")
         FlowDialog(
             title = t(R.string.profile_confirm_on_device_skill_execution),
-            message = t(R.string.profile_the_model_requested_to_call) + title + "」（" + skillName + t(R.string.profile_this_action_performs_real_operations),
+            message = t(R.string.profile_skill_confirm_full, title, skillName),
             confirmText = t(R.string.profile_allow),
             dismissText = t(R.string.profile_deny),
             onConfirm = { onAction(ProfileAction.ResolveSkillConfirm(true)) },

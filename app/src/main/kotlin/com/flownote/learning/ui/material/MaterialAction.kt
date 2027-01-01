@@ -25,7 +25,7 @@ sealed interface MaterialAction {
      * @param title 标题原文
      * @param content 正文原文
      * @param course 课程原文（留空则回落到当前会话课程）
-     * @param lang 语言分段选中值
+     * @param lang 资料语言的 BCP-47 tag（或历史兼容值 other）
      * @param scene 场景分段选中值
      */
     data class AddMaterial(
@@ -45,12 +45,13 @@ sealed interface MaterialAction {
     /** 保存单条资料的分类归属。 */
     data class SaveItemCategory(val itemId: String, val category: String) : MaterialAction
 
-    /** 保存编辑弹窗里的标题 / 正文 / 课程（已入库笔记镜像会同步回写笔记与确认库）。 */
+    /** 保存编辑弹窗里的标题 / 正文 / 课程 / 语言（已入库笔记镜像会同步回写笔记与确认库）。 */
     data class SaveMaterialEdit(
         val id: String,
         val title: String,
         val content: String,
-        val course: String
+        val course: String,
+        val lang: String
     ) : MaterialAction
 
     /**

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">";超出限制的其他材料已合并到此类别中"</string>
     <string name="materialorganize_and">"“ 和 ”"</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"在详细功能设置中关闭了对材料组织的云调用"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"检测到%1$s异物（id：%2$s）。设备端处理无法翻译，因此没有生成中文翻译；提供设备上的关键字和提取摘要。启用中文摘要和术语云。"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"检测到 %1$s 异物（id：%2$s）。设备上处理无法翻译，因此不会生成翻译；提供设备上的关键字和提取摘要。启用云以您的语言提供摘要和术语。"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"超过6类限制；通过设备上集群合并到“其他材料”中"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"【国外素材汇总·云生成】"</string>
     <string name="materialorganize_long_text_extractive_summary">"【长文摘录·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct 接收取消或失败：\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct 接收失败：\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi直连发送失败：\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020（已校准）"</string>
+    <string name="profile_calibration_inferred">"\u0020（推断，可校准）"</string>
+    <string name="profile_summary_full">"已确认 %1$s 条记录；上传材料：%2$s；会话：%3$s；主导偏好：%4$s%5$s；主要学习课程：%6$s；主场景：%7$s。"</string>
+    <string name="profile_material_evidence_full">"直接按语言标签统计上传的素材；组织的 %1$s / %2$s 文件；常见类别：%3$s。"</string>
+    <string name="profile_stats_full">"已确认 %1$s · 材料 %2$s"</string>
+    <string name="profile_skill_confirm_full">"模型请求调用“%1$s”(%2$s)，它在此设备上执行实际操作。允许执行吗？"</string>
+    <string name="profile_compact_header">"[学习者资料·本地快照，设备端统计数据，非云端生成]\n已确认记录：%1$s / 上传资料：%2$s；样本充足：%3$s"</string>
+    <string name="profile_compact_weights">"维度权重（根据用户反馈调整）：%1$s"</string>
+    <string name="profile_compact_vark">"学习偏好：%1$s%2$s"</string>
+    <string name="profile_compact_course">"主要学习课程：%1$s"</string>
+    <string name="profile_compact_scene">"学习场景：%1$s（计划必须分开课内/课后）"</string>
+    <string name="profile_compact_topics">"热门主题：%1$s"</string>
+    <string name="profile_compact_weak">"薄弱环节：%1$s"</string>
+    <string name="profile_compact_study_time">"主要学习时间：%1$s"</string>
+    <string name="profile_compact_material">"材质偏好：%1$s"</string>
+    <string name="profile_compact_user_vark">"用户校准的偏好：%1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">"："</string>
+    <string name="punct_paren_open">"（"</string>
+    <string name="punct_period">"。"</string>
+    <string name="punct_comma">"，"</string>
+    <string name="punct_paren_close">"）"</string>
+    <string name="doubtdiscovery_score_delta">"（+%1$s）"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"从另一台设备恢复了 %1$s 条笔记"</item>
+        <item quantity="one">"从另一台设备恢复了 %1$s 条笔记"</item>
+        <item quantity="two">"从另一台设备恢复了 %1$s 条笔记"</item>
+        <item quantity="few">"从另一台设备恢复了 %1$s 个笔记"</item>
+        <item quantity="many">"从另一台设备恢复了 %1$s 条笔记"</item>
+        <item quantity="other">"从另一台设备恢复了 %1$s 条笔记"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"您有 %1$s 张评论卡需要整合"</item>
+        <item quantity="one">"您有 %1$s 张评论卡需要巩固"</item>
+        <item quantity="two">"您有 %1$s 张评论卡需要巩固"</item>
+        <item quantity="few">"您有 %1$s 张评论卡需要巩固"</item>
+        <item quantity="many">"您有 %1$s 张复习卡需要巩固"</item>
+        <item quantity="other">"您有 %1$s 张评论卡需要巩固"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s 天后"</item>
+        <item quantity="one">"%1$s 天内"</item>
+        <item quantity="two">"%1$s天内"</item>
+        <item quantity="few">"%1$s天内"</item>
+        <item quantity="many">"%1$s天内"</item>
+        <item quantity="other">"%1$s天内"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"图书馆（%1$s套）"</item>
+        <item quantity="one">"图书馆（%1$s套）"</item>
+        <item quantity="two">"图书馆（%1$s套）"</item>
+        <item quantity="few">"图书馆（%1$s套）"</item>
+        <item quantity="many">"图书馆（%1$s套）"</item>
+        <item quantity="other">"图书馆（%1$s套）"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"查看现有 %1$s 个计划"</item>
+        <item quantity="one">"查看现有 %1$s 个计划"</item>
+        <item quantity="two">"查看现有 %1$s 个计划"</item>
+        <item quantity="few">"查看现有 %1$s 个计划"</item>
+        <item quantity="many">"查看现有 %1$s 个计划"</item>
+        <item quantity="other">"查看现有 %1$s 个计划"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"读取最近7天内添加的%1$s个材料；做笔记并将其添加到库中。"</item>
+        <item quantity="one">"阅读最近7天内添加的%1$s条材料；做笔记并将其添加到库中。"</item>
+        <item quantity="two">"阅读最近7天内添加的%1$s个材料；做笔记并将其添加到库中。"</item>
+        <item quantity="few">"阅读最近7天内添加的%1$s个材料；做笔记并将其添加到库中。"</item>
+        <item quantity="many">"阅读最近7天内添加的%1$s个材料；做笔记并将其添加到库中。"</item>
+        <item quantity="other">"阅读最近7天内添加的%1$s个材料；做笔记并将其添加到库中。"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"通过间隔重复完成今天到期的 %1$s 张复习卡，优先考虑到期卡和新卡。"</item>
+        <item quantity="one">"通过间隔重复完成今天到期的 %1$s 张复习卡，优先考虑到期卡和新卡。"</item>
+        <item quantity="two">"通过间隔重复完成今天到期的 %1$s 张复习卡，优先考虑到期卡和新卡。"</item>
+        <item quantity="few">"通过间隔重复完成今天到期的 %1$s 张复习卡，优先考虑到期卡和新卡。"</item>
+        <item quantity="many">"通过间隔重复完成今天到期的 %1$s 张复习卡，优先考虑到期卡和新卡。"</item>
+        <item quantity="other">"通过间隔重复完成今天到期的 %1$s 张复习卡，优先考虑到期卡和新卡。"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s：%2$s 项，%3$s"</item>
+        <item quantity="one">"%1$s：%2$s 项，%3$s"</item>
+        <item quantity="two">"%1$s：%2$s 项，%3$s"</item>
+        <item quantity="few">"%1$s：%2$s 项，%3$s"</item>
+        <item quantity="many">"%1$s：%2$s 项，%3$s"</item>
+        <item quantity="other">"%1$s：%2$s 项，%3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"修正%1$s次"</item>
+        <item quantity="one">"修正%1$s次"</item>
+        <item quantity="two">"已修正%1$s次"</item>
+        <item quantity="few">"已修正%1$s次"</item>
+        <item quantity="many">"已修正%1$s次"</item>
+        <item quantity="other">"修正%1$s次"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"共 %1$s 组"</item>
+        <item quantity="one">"共%1$s组"</item>
+        <item quantity="two">"共%1$s组"</item>
+        <item quantity="few">"共%1$s组"</item>
+        <item quantity="many">"共%1$s组"</item>
+        <item quantity="other">"共%1$s组"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s 注释"</item>
+        <item quantity="one">"%1$s · %2$s 个注释"</item>
+        <item quantity="two">"%1$s · %2$s 个注释"</item>
+        <item quantity="few">"%1$s · %2$s 个注释"</item>
+        <item quantity="many">"%1$s · %2$s 个注释"</item>
+        <item quantity="other">"%1$s · %2$s 个笔记"</item>
+    </plurals>
+    <string name="punct_quote_open">"「"</string>
+    <string name="punct_quote_close">"」"</string>
 </resources>

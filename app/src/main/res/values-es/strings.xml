@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; Los materiales adicionales que superan el límite se fusionaron en esta categoría."</string>
     <string name="materialorganize_and">"\" y \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"La llamada a la nube para la organización de materiales está desactivada en la configuración detallada de funciones"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Se detectaron %1$s materiales extraños (id: %2$s). El procesamiento en el dispositivo no puede traducir, por lo que no se generó ninguna traducción al chino; Se proporcionan palabras clave en el dispositivo y resúmenes extractivos. Habilite la nube para resúmenes y terminología chinos."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Se detectaron %1$s materiales extraños (id: %2$s). El procesamiento en el dispositivo no puede traducir, por lo que no se generó ninguna traducción; Se proporcionan palabras clave en el dispositivo y resúmenes extractivos. Habilite la nube para obtener resúmenes y terminología en su idioma."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Supera el límite de 6 categorías; fusionado en \"Otros materiales\" mediante agrupación en el dispositivo"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Resumen de material extraño · Generado en la nube]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Resumen extractivo de texto largo ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Recepción de Wi-Fi Direct cancelada o fallida:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Error en la recepción de Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Error en el envío de Wi-Fi Direct:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(calibrado)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Inferido, calibrable)"</string>
+    <string name="profile_summary_full">"%1$s registros confirmados; materiales cargados: %2$s; sesiones: %3$s; preferencia dominante: %4$s%5$s; curso de estudio primario: %6$s; escena principal: %7$s."</string>
+    <string name="profile_material_evidence_full">"Cuenta directamente los materiales cargados por etiqueta de idioma; archivos organizados %1$s/%2$s; categorías comunes: %3$s."</string>
+    <string name="profile_stats_full">"Confirmado %1$s · Materiales %2$s"</string>
+    <string name="profile_skill_confirm_full">"El modelo solicitó llamar a \"%1$s\" (%2$s), que realiza operaciones reales en este dispositivo. ¿Permitir la ejecución?"</string>
+    <string name="profile_compact_header">"[Perfil del alumno · Instantánea local, estadísticas en el dispositivo, no generadas en la nube]\nRegistros confirmados: %1$s/materiales cargados: %2$s; muestra suficiente: %3$s"</string>
+    <string name="profile_compact_weights">"Ponderaciones de dimensiones (ajustadas según los comentarios de los usuarios): %1$s"</string>
+    <string name="profile_compact_vark">"Preferencia de aprendizaje: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Curso de estudio primario: %1$s"</string>
+    <string name="profile_compact_scene">"Escena de aprendizaje: %1$s (los planes deben separarse En clase/Después de clase)"</string>
+    <string name="profile_compact_topics">"Temas principales: %1$s"</string>
+    <string name="profile_compact_weak">"Áreas débiles: %1$s"</string>
+    <string name="profile_compact_study_time">"Hora de estudio principal: %1$s"</string>
+    <string name="profile_compact_material">"Preferencia de material: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preferencia calibrada por el usuario: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Restauradas %1$s notas de otro dispositivo"</item>
+        <item quantity="one">"Restaurada %1$s nota desde otro dispositivo"</item>
+        <item quantity="two">"Restauradas %1$s notas desde otro dispositivo"</item>
+        <item quantity="few">"Restauradas %1$s notas desde otro dispositivo"</item>
+        <item quantity="many">"Restauradas %1$s notas desde otro dispositivo"</item>
+        <item quantity="other">"Restaurado %1$s notas desde otro dispositivo"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Tienes %1$s tarjetas de revisión para consolidar"</item>
+        <item quantity="one">"Tienes %1$s tarjeta de revisión para consolidar"</item>
+        <item quantity="two">"Tienes %1$s tarjetas de revisión para consolidar"</item>
+        <item quantity="few">"Tienes %1$s tarjetas de revisión para consolidar"</item>
+        <item quantity="many">"Tienes %1$s tarjetas de revisión para consolidar"</item>
+        <item quantity="other">"Tienes %1$s tarjetas de revisión para consolidar"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"en %1$s dias"</item>
+        <item quantity="one">"en %1$s dia"</item>
+        <item quantity="two">"en %1$s dias"</item>
+        <item quantity="few">"en %1$s dias"</item>
+        <item quantity="many">"en %1$s dias"</item>
+        <item quantity="other">"en %1$s dias"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Biblioteca (%1$s conjuntos)"</item>
+        <item quantity="one">"Biblioteca (%1$s juego)"</item>
+        <item quantity="two">"Biblioteca (%1$s juegos)"</item>
+        <item quantity="few">"Biblioteca (%1$s juegos)"</item>
+        <item quantity="many">"Biblioteca (%1$s juegos)"</item>
+        <item quantity="other">"Biblioteca (%1$s juegos)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Ver %1$s planes existentes"</item>
+        <item quantity="one">"Ver %1$s plan existente"</item>
+        <item quantity="two">"Ver %1$s planes existentes"</item>
+        <item quantity="few">"Ver %1$s planes existentes"</item>
+        <item quantity="many">"Ver %1$s planes existentes"</item>
+        <item quantity="other">"Ver %1$s planes existentes"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Lea los %1$s materiales agregados en los últimos 7 días; tomar notas y agregarlas a la biblioteca."</item>
+        <item quantity="one">"Lea el %1$s material agregado en los últimos 7 días; tomar notas y agregarlas a la biblioteca."</item>
+        <item quantity="two">"Lea los %1$s materiales agregados en los últimos 7 días; tomar notas y agregarlas a la biblioteca."</item>
+        <item quantity="few">"Lea los %1$s materiales agregados en los últimos 7 días; tomar notas y agregarlas a la biblioteca."</item>
+        <item quantity="many">"Lea los %1$s materiales agregados en los últimos 7 días; tomar notas y agregarlas a la biblioteca."</item>
+        <item quantity="other">"Lea los %1$s materiales agregados en los últimos 7 días; tomar notas y agregarlas a la biblioteca."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Completar las %1$s tarjetas de revisión vencidas hoy mediante repetición espaciada, priorizando las tarjetas vencidas y las tarjetas nuevas."</item>
+        <item quantity="one">"Complete la %1$s tarjeta de revisión que vence hoy mediante repetición espaciada, priorizando las tarjetas vencidas y las tarjetas nuevas."</item>
+        <item quantity="two">"Complete las %1$s tarjetas de revisión que vencen hoy mediante repetición espaciada, priorizando las tarjetas vencidas y las tarjetas nuevas."</item>
+        <item quantity="few">"Complete las %1$s tarjetas de revisión que vencen hoy mediante repetición espaciada, priorizando las tarjetas vencidas y las tarjetas nuevas."</item>
+        <item quantity="many">"Complete las %1$s tarjetas de revisión que vencen hoy mediante repetición espaciada, priorizando las tarjetas vencidas y las tarjetas nuevas."</item>
+        <item quantity="other">"Complete las %1$s tarjetas de revisión que vencen hoy mediante repetición espaciada, priorizando las tarjetas vencidas y las tarjetas nuevas."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s artículos, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s artículo, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s artículos, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s artículos, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s artículos, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s artículos, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Corregido %1$s veces"</item>
+        <item quantity="one">"Corregido %1$s vez"</item>
+        <item quantity="two">"Corregido %1$s veces"</item>
+        <item quantity="few">"Corregido %1$s veces"</item>
+        <item quantity="many">"Corregido %1$s veces"</item>
+        <item quantity="other">"Corregido %1$s veces"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Total %1$s grupos"</item>
+        <item quantity="one">"Total %1$s grupo"</item>
+        <item quantity="two">"Total %1$s grupos"</item>
+        <item quantity="few">"Total %1$s grupos"</item>
+        <item quantity="many">"Total %1$s grupos"</item>
+        <item quantity="other">"Total de %1$s grupos"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s notas"</item>
+        <item quantity="one">"%1$s · %2$s nota"</item>
+        <item quantity="two">"%1$s · %2$s notas"</item>
+        <item quantity="few">"%1$s · %2$s notas"</item>
+        <item quantity="many">"%1$s · %2$s notas"</item>
+        <item quantity="other">"%1$s · %2$s notas"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ከገደቡ በላይ የሆኑ ተጨማሪ ቁሳቁሶች ወደዚህ ምድብ ተቀላቅለዋል"</string>
     <string name="materialorganize_and">"\"እና\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"የቁስ ማደራጀት የደመና ጥሪ በዝርዝር የባህሪ ቅንብሮች ውስጥ ጠፍቷል"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"ተገኝቷል %1$s የውጭ ቁሶች (መታወቂያ፡ %2$s)። በመሣሪያ ላይ ማቀናበር ሊተረጎም አይችልም፣ ስለዚህ ምንም የቻይንኛ ትርጉም አልተፈጠረም። በመሣሪያ ላይ ያሉ ቁልፍ ቃላት እና የማጠቃለያ ማጠቃለያዎች ቀርበዋል። ደመናውን ለቻይንኛ ማጠቃለያ እና የቃላት አገባብ አንቃ።"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s የውጭ ቁሶች (መታወቂያ፡ %2$s) ተገኝተዋል። በመሣሪያ ላይ ማቀናበር መተርጎም አይቻልም፣ ስለዚህ ምንም ትርጉም አልተፈጠረም፤ በመሳሪያ ላይ ቁልፍ ቃላት እና ረቂቅ ማጠቃለያዎች ቀርበዋል. በቋንቋዎ ውስጥ ለማጠቃለያ እና የቃላት አጠቃቀሞች ደመናውን አንቃ።"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"ከ 6 ምድብ ገደብ አልፏል; በመሳሪያ ላይ ክላስተር በማድረግ ወደ \"ሌሎች ቁሶች\" ተዋህዷል"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[የውጭ ቁሳቁስ ማጠቃለያ · ደመና የተፈጠረ]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[የረጅም ጊዜ ጽሑፍ አጭር ማጠቃለያ ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"የWi-Fi ቀጥታ መቀበል ተሰርዟል ወይም አልተሳካም፡\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"የWi-Fi ቀጥታ መቀበል አልተሳካም፡\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"የWi-Fi ቀጥታ መላክ አልተሳካም፡\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(የተስተካከለ)"</string>
+    <string name="profile_calibration_inferred">"\u0020(የተገመተ፣ ሊስተካከል የሚችል)"</string>
+    <string name="profile_summary_full">"የተረጋገጡ %1$sመዝገቦች; የተሰቀሉ ቁሳቁሶች፡ %2$s; ክፍለ ጊዜዎች፡ %3$s; ዋና ምርጫ፡ %4$s%5$s; የመጀመሪያ ደረጃ ጥናት: %6$s; ዋና ትዕይንት፡ %7$s"</string>
+    <string name="profile_material_evidence_full">"በቀጥታ በቋንቋ መለያ የተጫኑ ቁሳቁሶችን ይቆጥራል; የተደራጁ %1$s / %2$s ፋይሎች; የተለመዱ ምድቦች፡ %3$s"</string>
+    <string name="profile_stats_full">"የተረጋገጠው %1$s · ቁሶች %2$s"</string>
+    <string name="profile_skill_confirm_full">"ሞዴሉ በዚህ መሳሪያ ላይ እውነተኛ ስራዎችን ለሚያከናውነው «%1$s» (%2$s) ለመደወል ጠይቋል። ማስፈጸም ይፈቀድ?"</string>
+    <string name="profile_compact_header">"[የተማሪ መገለጫ · የአካባቢ ቅጽበታዊ ገጽ እይታ፣ በመሣሪያ ላይ ያለ ስታቲስቲክስ፣ በደመና የተፈጠረ አይደለም]\nየተረጋገጡ መዝገቦች፡ %1$s / የተሰቀሉ ቁሶች፡ %2$s; በቂ ናሙና፡ %3$s"</string>
+    <string name="profile_compact_weights">"የክብደት ክብደት (በተጠቃሚ ግብረመልስ የተስተካከለ)፡ %1$s"</string>
+    <string name="profile_compact_vark">"የመማር ምርጫ፡ %1$s%2$s"</string>
+    <string name="profile_compact_course">"የመጀመሪያ ደረጃ ጥናት፡ %1$s"</string>
+    <string name="profile_compact_scene">"የመማሪያ ትዕይንት፡ %1$s (ዕቅዶች በክፍል / ከክፍል በኋላ መለያየት አለባቸው)"</string>
+    <string name="profile_compact_topics">"ዋና ርዕሰ ጉዳዮች፡ %1$s"</string>
+    <string name="profile_compact_weak">"ደካማ ቦታዎች፡ %1$s"</string>
+    <string name="profile_compact_study_time">"ዋና የጥናት ጊዜ፡ %1$s"</string>
+    <string name="profile_compact_material">"የቁሳቁስ ምርጫ፡ %1$s"</string>
+    <string name="profile_compact_user_vark">"በተጠቃሚ የተስተካከለ ምርጫ፡ %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"ከሌላ መሳሪያ %1$s ማስታወሻዎች ወደነበሩበት ተመልሰዋል።"</item>
+        <item quantity="one">"ከሌላ መሳሪያ %1$s ማስታወሻ ወደነበረበት ተመልሷል"</item>
+        <item quantity="two">"ከሌላ መሳሪያ %1$s ማስታወሻዎች ወደነበሩበት ተመልሰዋል።"</item>
+        <item quantity="few">"ከሌላ መሳሪያ %1$s ማስታወሻዎች ወደነበሩበት ተመልሰዋል።"</item>
+        <item quantity="many">"ከሌላ መሳሪያ %1$s ማስታወሻዎች ወደነበሩበት ተመልሰዋል።"</item>
+        <item quantity="other">"ከሌላ መሳሪያ %1$s ማስታወሻዎች ወደነበሩበት ተመልሰዋል።"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"ለማዋሃድ %1$s የግምገማ ካርዶች አለዎት"</item>
+        <item quantity="one">"ለማዋሃድ %1$s የግምገማ ካርድ አለዎት"</item>
+        <item quantity="two">"ለማዋሃድ %1$s የግምገማ ካርዶች አለዎት"</item>
+        <item quantity="few">"ለማዋሃድ %1$s የግምገማ ካርዶች አሉዎት"</item>
+        <item quantity="many">"ለማዋሃድ %1$s የግምገማ ካርዶች አለዎት"</item>
+        <item quantity="other">"ለማዋሃድ %1$s የግምገማ ካርዶች አለዎት"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"በ%1$s ቀናት ውስጥ"</item>
+        <item quantity="one">"በ %1$s ቀን ውስጥ"</item>
+        <item quantity="two">"በ %1$s ቀናት ውስጥ"</item>
+        <item quantity="few">"በ %1$s ቀናት ውስጥ"</item>
+        <item quantity="many">"በ %1$s ቀናት ውስጥ"</item>
+        <item quantity="other">"በ %1$s ቀናት ውስጥ"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ቤተ-መጽሐፍት (%1$s ስብስቦች)"</item>
+        <item quantity="one">"ቤተ-መጽሐፍት (%1$s ስብስብ)"</item>
+        <item quantity="two">"ቤተ-መጽሐፍት (%1$s ስብስቦች)"</item>
+        <item quantity="few">"ቤተ-መጽሐፍት (%1$s ስብስቦች)"</item>
+        <item quantity="many">"ቤተ-መጽሐፍት (%1$s ስብስቦች)"</item>
+        <item quantity="other">"ቤተ-መጽሐፍት (%1$s ስብስቦች)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"ያሉትን %1$s ዕቅዶች ይመልከቱ"</item>
+        <item quantity="one">"ያለውን %1$s እቅድ ይመልከቱ"</item>
+        <item quantity="two">"ያሉትን %1$s ዕቅዶች ይመልከቱ"</item>
+        <item quantity="few">"ያሉትን %1$s ዕቅዶች ይመልከቱ"</item>
+        <item quantity="many">"ያሉትን %1$s ዕቅዶች ይመልከቱ"</item>
+        <item quantity="other">"ያሉትን %1$s ዕቅዶች ይመልከቱ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"ባለፉት 7 ቀናት ውስጥ የተጨመሩትን %1$s ቁሳቁሶች ያንብቡ; ማስታወሻ ይያዙ እና ወደ ቤተ-መጽሐፍት ያክሏቸው።"</item>
+        <item quantity="one">"ባለፉት 7 ቀናት ውስጥ የተጨመረውን %1$s ቁሳቁስ ያንብቡ; ማስታወሻ ይያዙ እና ወደ ቤተ-መጽሐፍት ያክሉት።"</item>
+        <item quantity="two">"ባለፉት 7 ቀናት ውስጥ የተጨመሩትን %1$s ቁሳቁሶች ያንብቡ; ማስታወሻ ይያዙ እና ወደ ቤተ-መጽሐፍት ያክሏቸው።"</item>
+        <item quantity="few">"ባለፉት 7 ቀናት ውስጥ የተጨመሩትን %1$s ቁሳቁሶች ያንብቡ; ማስታወሻ ይያዙ እና ወደ ቤተ-መጽሐፍት ያክሏቸው።"</item>
+        <item quantity="many">"ባለፉት 7 ቀናት ውስጥ የተጨመሩትን %1$s ቁሳቁሶች ያንብቡ; ማስታወሻ ይያዙ እና ወደ ቤተ-መጽሐፍት ያክሏቸው።"</item>
+        <item quantity="other">"ባለፉት 7 ቀናት ውስጥ የተጨመሩትን %1$s ቁሳቁሶች ያንብቡ; ማስታወሻ ይያዙ እና ወደ ቤተ-መጽሐፍት ያክሏቸው።"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"ዛሬ የሚከፈሉትን %1$s የግምገማ ካርዶችን በክፍተት በመድገም ፣የክፍያ ካርዶችን እና አዳዲስ ካርዶችን በማስቀደም ያጠናቅቁ።"</item>
+        <item quantity="one">"ዛሬ የሚከፈለውን %1$s የግምገማ ካርድ ያጠናቅቁ በመድገም ፣የክፍያ ካርዶችን እና አዳዲስ ካርዶችን ቅድሚያ በመስጠት።"</item>
+        <item quantity="two">"ዛሬ የሚከፈሉትን %1$s የግምገማ ካርዶች በክፍተት በመድገም ፣የክፍያ ካርዶችን እና አዳዲስ ካርዶችን በማስቀደም ያጠናቅቁ።"</item>
+        <item quantity="few">"ዛሬ የሚከፈሉትን %1$s የግምገማ ካርዶች በክፍተት በመድገም ፣የክፍያ ካርዶችን እና አዳዲስ ካርዶችን በማስቀደም ያጠናቅቁ።"</item>
+        <item quantity="many">"ዛሬ የሚከፈሉትን %1$s የግምገማ ካርዶች በክፍተት በመድገም ፣የክፍያ ካርዶችን እና አዳዲስ ካርዶችን በማስቀደም ያጠናቅቁ።"</item>
+        <item quantity="other">"ዛሬ የሚከፈሉትን %1$s የግምገማ ካርዶችን በክፍተት በመድገም ፣የክፍያ ካርዶችን እና አዳዲስ ካርዶችን በማስቀደም ያጠናቅቁ።"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s፡ %2$s ንጥሎች፣ %3$s"</item>
+        <item quantity="one">"%1$s፡ %2$s ንጥል ነገር፣ %3$s"</item>
+        <item quantity="two">"%1$s፡ %2$s ንጥሎች፣ %3$s"</item>
+        <item quantity="few">"%1$s፡ %2$s ንጥሎች፣ %3$s"</item>
+        <item quantity="many">"%1$s፡ %2$s ንጥሎች፣ %3$s"</item>
+        <item quantity="other">"%1$s፡ %2$s ንጥሎች፣ %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s ጊዜ ተስተካክሏል።"</item>
+        <item quantity="one">"%1$s ጊዜ ተስተካክሏል።"</item>
+        <item quantity="two">"%1$s ጊዜ ተስተካክሏል"</item>
+        <item quantity="few">"%1$s ጊዜ ተስተካክሏል"</item>
+        <item quantity="many">"%1$s ጊዜ ተስተካክሏል።"</item>
+        <item quantity="other">"%1$s ጊዜ ተስተካክሏል"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"ጠቅላላ %1$s ቡድኖች"</item>
+        <item quantity="one">"አጠቃላይ %1$s ቡድን"</item>
+        <item quantity="two">"ጠቅላላ %1$s ቡድኖች"</item>
+        <item quantity="few">"ጠቅላላ %1$s ቡድኖች"</item>
+        <item quantity="many">"ጠቅላላ %1$s ቡድኖች"</item>
+        <item quantity="other">"ጠቅላላ %1$s ቡድኖች"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ማስታወሻዎች"</item>
+        <item quantity="one">"%1$s · %2$s ማስታወሻ"</item>
+        <item quantity="two">"%1$s · %2$s ማስታወሻዎች"</item>
+        <item quantity="few">"%1$s · %2$s ማስታወሻዎች"</item>
+        <item quantity="many">"%1$s · %2$s ማስታወሻዎች"</item>
+        <item quantity="other">"%1$s · %2$s ማስታወሻዎች"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

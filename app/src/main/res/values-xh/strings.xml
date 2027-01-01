@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; izixhobo ezongezelelweyo ngaphezu komda zadityaniswa kolu didi"</string>
     <string name="materialorganize_and">"\"kwaye\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Umnxeba wamafu wolungelelwaniso lwemathiriyeli ucinyiwe kwiiSetingi zophawu oluneenkcukacha"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ichongiwe %1$s imathiriyeli yangaphandle (id: %2$s). Uqhubekeko lwesixhobo alukwazi ukuguqulela, ngoko ke akukho nguqulelo yesiTshayina yenziweyo; Amagama angundoqo akwisixhobo kunye nezishwankathelo ezicatshulwayo zinikiwe. Yenza ilifu lisebenze kwizishwankathelo zesiTshayina kunye nesigama."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ichongiwe %1$s imathiriyeli yangaphandle (id: %2$s). Uqhubekeko olukwisixhobo alunakuguqulelwa, ngoko ke akukho nguqulelo yenziweyo; Amagama angundoqo akwisixhobo kunye nezishwankathelo ezicatshulwayo zinikiwe. Yenza ilifu likwazi ukwenza isishwankathelo nesigama kulwimi lwakho."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ugqithisa umda wodidi olu-6; kudityaniswe \"Ezinye Izixhobo\" ngokudibanisa kwisixhobo"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Isishwankathelo seMathiriyeli yaNgaphandle · Ilifu lenziwe]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[isiShwankathelo esiThandayo sombhalo omde ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Ukufumana okuthe ngqo kweWi-Fi kurhoxisiwe okanye kusilele:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Ukufumana ngokuthe ngqo kwe-Wi-Fi akuphumelelanga:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Ukuthumela ngokuthe ngqo kwi-Wi-Fi akuphumelelanga:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Ilinganisiwe)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Ibonisiwe, iyalinganiseka)"</string>
+    <string name="profile_summary_full">"Iirekhodi eziqinisekisiweyo %1$s; izinto ezilayishiwe: %2$s; iiseshini: %3$s; eyona nto iphambili: %4$s%5$s; ikhosi yesifundo sokuqala: %6$s; umboniso ophambili: %7$s."</string>
+    <string name="profile_material_evidence_full">"Ibala izinto ezilayishiweyo ngethegi yolwimi ngokuthe ngqo; zilungelelanisiwe %1$s / %2$s iifayile; iindidi eziqhelekileyo: %3$s."</string>
+    <string name="profile_stats_full">"Iqinisekisiwe %1$s · Izixhobo %2$s"</string>
+    <string name="profile_skill_confirm_full">"Imodeli eceliwe ukubiza \"%1$s\" (%2$s), eyenza imisebenzi yokwenyani kwesi sixhobo. Vumela ukwenziwa?"</string>
+    <string name="profile_compact_header">"[Inkangeleko yenkangeleko yoMfundi · Imifanekiso yasekuhlaleni, iinkcukacha-manani ezikwisixhobo, aziveli kwilifu]\nIirekhodi eziqinisekisiweyo: %1$s / imathiriyeli elayishiwe: %2$s; isampulu ngokwaneleyo: %3$s"</string>
+    <string name="profile_compact_weights">"Ubunzima bobungakanani (bulungiswa ngengxelo yomsebenzisi): %1$s"</string>
+    <string name="profile_compact_vark">"Ukhetho lokufunda: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Isifundo sokuqala: %1$s"</string>
+    <string name="profile_compact_scene">"Umboniso wokufunda: %1$s (izicwangciso mazihlukane kwiKlasi / Emva kweKlasi)"</string>
+    <string name="profile_compact_topics">"Izihloko eziphambili: %1$s"</string>
+    <string name="profile_compact_weak">"Iindawo ezibuthathaka: %1$s"</string>
+    <string name="profile_compact_study_time">"Elona xesha lokufunda: %1$s"</string>
+    <string name="profile_compact_material">"Izinto ezikhethwayo: %1$s"</string>
+    <string name="profile_compact_user_vark">"Ukhetho olulungelelanisiweyo lomsebenzisi: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Kubuyiselwe amanqaku e-%1$s kwesinye isixhobo"</item>
+        <item quantity="one">"Ibuyiselwe %1$s inqaku ukusuka kwesinye isixhobo"</item>
+        <item quantity="two">"Kubuyiselwe amanqaku ama-%1$s kwesinye isixhobo"</item>
+        <item quantity="few">"Kubuyiselwe amanqaku ama-%1$s kwesinye isixhobo"</item>
+        <item quantity="many">"Kubuyiselwe amanqaku ali-%1$s kwesinye isixhobo"</item>
+        <item quantity="other">"Kubuyiselwe amanqaku ali-%1$s kwesinye isixhobo"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Unamakhadi ophononongo ayi-%1$s ekufuneka uwahlanganise"</item>
+        <item quantity="one">"Unekhadi lophononongo eli-%1$s ekufuneka ulihlanganise"</item>
+        <item quantity="two">"Unamakhadi ophononongo ama-%1$s ekufuneka uwahlanganise"</item>
+        <item quantity="few">"Unamakhadi ophononongo ama-%1$s ekufuneka uwahlanganise"</item>
+        <item quantity="many">"Unamakhadi ophononongo ali-%1$s ekufuneka uwahlanganise"</item>
+        <item quantity="other">"Unamakhadi ophononongo ali-%1$s ekufuneka uwahlanganise"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Kwiintsuku ezi-%1$s"</item>
+        <item quantity="one">"Ngosuku olu-%1$s"</item>
+        <item quantity="two">"Kwiintsuku ezi-%1$s"</item>
+        <item quantity="few">"Kwiintsuku ezi-%1$s"</item>
+        <item quantity="many">"Kwiintsuku ezili-%1$s"</item>
+        <item quantity="other">"Kwiintsuku ezili-%1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Ithala leencwadi (%1$s iiseti)"</item>
+        <item quantity="one">"Ithala leencwadi (%1$s iseti)"</item>
+        <item quantity="two">"Ithala leencwadi (iiseti ezi-%1$s)"</item>
+        <item quantity="few">"Ithala leencwadi (iiseti ezi-%1$s)"</item>
+        <item quantity="many">"Ithala leencwadi (iiseti ezili-%1$s)"</item>
+        <item quantity="other">"Ithala leencwadi (iiseti ezili-%1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Jonga izicwangciso ezi-%1$s ezikhoyo"</item>
+        <item quantity="one">"Jonga isicwangciso esi-%1$s esele sikhona"</item>
+        <item quantity="two">"Jonga izicwangciso ezi-%1$s ezikhoyo"</item>
+        <item quantity="few">"Jonga izicwangciso ezi-%1$s ezikhoyo"</item>
+        <item quantity="many">"Jonga izicwangciso ezili-%1$s ezikhoyo"</item>
+        <item quantity="other">"Jonga izicwangciso ezili-%1$s ezikhoyo"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Funda izinto ezi-%1$s ezongeziweyo kwiintsuku ezi-7 zokugqibela; thatha amanqaku kwaye uwafake kwithala leencwadi."</item>
+        <item quantity="one">"Funda izinto ze-%1$s ezongeziweyo kwiintsuku ze-7 zokugqibela; thatha amanqaku kwaye wongeze kwithala leencwadi."</item>
+        <item quantity="two">"Funda izinto ezi-%1$s ezongeziweyo kwiintsuku ze-7 zokugqibela; thatha amanqaku kwaye uwafake kwithala leencwadi."</item>
+        <item quantity="few">"Funda izinto ezi-%1$s ezongeziweyo kwiintsuku ze-7 zokugqibela; thatha amanqaku kwaye uwafake kwithala leencwadi."</item>
+        <item quantity="many">"Funda izixhobo ze-%1$s ezongeziweyo kwiintsuku ze-7 zokugqibela; thatha amanqaku kwaye uwafake kwithala leencwadi."</item>
+        <item quantity="other">"Funda izixhobo ze-%1$s ezongeziweyo kwiintsuku ze-7 zokugqibela; thatha amanqaku kwaye uwafake kwithala leencwadi."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Gqibezela amakhadi ophononongo ayi-%1$s afuneka namhlanje ngokuphindaphinda, ukubeka phambili amakhadi afanelekileyo kunye namakhadi amatsha."</item>
+        <item quantity="one">"Gcwalisa ikhadi lokuphonononga eli-%1$s elifunekayo namhlanje ngokuphindaphinda indawo, ukubeka phambili amakhadi afanelekileyo kunye namakhadi amatsha."</item>
+        <item quantity="two">"Gqibezela amakhadi okuphonononga ama-%1$s namhlanje ngokuphindaphinda, ukubeka phambili amakhadi afanelekileyo kunye namakhadi amatsha."</item>
+        <item quantity="few">"Gqibezela amakhadi okuphonononga ama-%1$s afunekayo namhlanje ngokuphindaphinda, ukubeka phambili amakhadi afanelekileyo kunye namakhadi amatsha."</item>
+        <item quantity="many">"Gqibezela amakhadi okuphonononga ali-%1$s namhlanje ngokuphindaphinda, ukubeka phambili amakhadi afanelekileyo kunye namakhadi amatsha."</item>
+        <item quantity="other">"Gqibezela amakhadi ophononongo ali-%1$s namhlanje ngokuphindaphinda, ukubeka phambili amakhadi afanelekileyo kunye namakhadi amatsha."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s izinto, %3$s"</item>
+        <item quantity="one">"%1$s: into eyi-%2$s, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s izinto, %3$s"</item>
+        <item quantity="few">"%1$s: izinto ezi-%2$s, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s izinto, %3$s"</item>
+        <item quantity="other">"%1$s: izinto ezili-%2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Ilungiswe %1$s amaxesha"</item>
+        <item quantity="one">"Kulungiswe ixesha eli-%1$s"</item>
+        <item quantity="two">"Kulungiswe amaxesha ama-%1$s"</item>
+        <item quantity="few">"Kulungiswe amaxesha ama-%1$s"</item>
+        <item quantity="many">"Kulungiswe amaxesha ali-%1$s"</item>
+        <item quantity="other">"Kulungiswe amaxesha angama-%1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Iyonke amaqela ayi-%1$s"</item>
+        <item quantity="one">"Lilonke iqela eli-%1$s"</item>
+        <item quantity="two">"Amaqela ama-%1$s ewonke"</item>
+        <item quantity="few">"Amaqela ama-%1$s ewonke"</item>
+        <item quantity="many">"Amaqela ali-%1$s ewonke"</item>
+        <item quantity="other">"Ewonke amaqela ali-%1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s amanqaku"</item>
+        <item quantity="one">"%1$s · Inqaku eli-%2$s"</item>
+        <item quantity="two">"%1$s · %2$s amanqaku"</item>
+        <item quantity="few">"%1$s · %2$s amanqaku"</item>
+        <item quantity="many">"%1$s · %2$s amanqaku"</item>
+        <item quantity="other">"%1$s · %2$s amanqaku"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

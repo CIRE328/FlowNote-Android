@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; kromaj materialoj super la limo estis kunfanditaj en ĉi tiun kategorion"</string>
     <string name="materialorganize_and">"\" kaj \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Nuba voko por materiala organizado estas malŝaltita en Detalaj Trajtaj Agordoj"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Detektis %1$s fremdajn materialojn (id: %2$s). Sur-aparata pretigo ne povas tradukiĝi, do neniu ĉina traduko estis generita; sur-aparataj ŝlosilvortoj kaj ekstraktaj resumoj estas provizitaj. Ebligu la nubon por ĉinaj resumoj kaj terminologio."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Detektis %1$s fremdajn materialojn (id: %2$s). Sur-aparata pretigo ne povas tradukiĝi, do neniu traduko estis generita; sur-aparataj ŝlosilvortoj kaj ekstraktaj resumoj estas provizitaj. Ebligu la nubon por resumoj kaj terminologio en via lingvo."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Superas la 6-kategoria limo; kunfandita en \"Aliajn Materialojn\" per sur-aparata grupigo"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Resumo de Fremda Materialo · Nubo generita]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Longteksta Ekstrakta Resumo ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct ricevo nuligita aŭ malsukcesa:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Rekta ricevo malsukcesis:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Rekta sendo malsukcesis:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibrita)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Deduktita, kalibrebla)"</string>
+    <string name="profile_summary_full">"Konfirmitaj %1$s rekordoj; alŝutitaj materialoj: %2$s; kunsidoj: %3$s; domina prefero: %4$s%5$s; primara kurso: %6$s; ĉefsceno: %7$s."</string>
+    <string name="profile_material_evidence_full">"Nombras alŝutitajn materialojn per lingvo-etikedo rekte; organizitaj %1$s / %2$s dosieroj; oftaj kategorioj: %3$s."</string>
+    <string name="profile_stats_full">"Konfirmitaj %1$s · Materialoj %2$s"</string>
+    <string name="profile_skill_confirm_full">"La modelo petis voki \"%1$s\" (%2$s), kiu faras realajn operaciojn sur ĉi tiu aparato. Ĉu permesi ekzekuton?"</string>
+    <string name="profile_compact_header">"[Profilo de lernanto · Loka momentfoto, sur-aparato statistiko, ne nubo-generita]\nKonfirmitaj rekordoj: %1$s / alŝutitaj materialoj: %2$s; specimeno sufiĉa: %3$s"</string>
+    <string name="profile_compact_weights">"Dimensiaj pezoj (alĝustigitaj per uzantreagoj): %1$s"</string>
+    <string name="profile_compact_vark">"Lernprefero: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Ĉefa kurso: %1$s"</string>
+    <string name="profile_compact_scene">"Lernsceno: %1$s (planoj devas apartigi En Klaso / Post Klaso)"</string>
+    <string name="profile_compact_topics">"Ĉefaj temoj: %1$s"</string>
+    <string name="profile_compact_weak">"Malfortaj areoj: %1$s"</string>
+    <string name="profile_compact_study_time">"Ĉefa studtempo: %1$s"</string>
+    <string name="profile_compact_material">"Materiala prefero: %1$s"</string>
+    <string name="profile_compact_user_vark">"Uzant-kalibrita prefero: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Reestigis %1$s notojn de alia aparato"</item>
+        <item quantity="one">"Reestigis %1$s noton de alia aparato"</item>
+        <item quantity="two">"Reestigis %1$s notojn de alia aparato"</item>
+        <item quantity="few">"Restarigis %1$s notojn de alia aparato"</item>
+        <item quantity="many">"Reestigis %1$s notojn de alia aparato"</item>
+        <item quantity="other">"Reestigis %1$s notojn de alia aparato"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Vi havas %1$s reviziokartojn por firmigi"</item>
+        <item quantity="one">"Vi havas %1$s reviziokarton por firmigi"</item>
+        <item quantity="two">"Vi havas %1$s recenzajn kartojn por firmigi"</item>
+        <item quantity="few">"Vi havas %1$s recenzajn kartojn por solidigi"</item>
+        <item quantity="many">"Vi havas %1$s recenzajn kartojn por firmigi"</item>
+        <item quantity="other">"Vi havas %1$s recenzajn kartojn por firmigi"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"En %1$s tagoj"</item>
+        <item quantity="one">"En %1$s tago"</item>
+        <item quantity="two">"En %1$s tagoj"</item>
+        <item quantity="few">"En %1$s tagoj"</item>
+        <item quantity="many">"En %1$s tagoj"</item>
+        <item quantity="other">"En %1$s tagoj"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Biblioteko (%1$s aroj)"</item>
+        <item quantity="one">"Biblioteko (%1$s aro)"</item>
+        <item quantity="two">"Biblioteko (%1$s aroj)"</item>
+        <item quantity="few">"Biblioteko (%1$s aroj)"</item>
+        <item quantity="many">"Biblioteko (%1$s aroj)"</item>
+        <item quantity="other">"Biblioteko (%1$s aroj)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Rigardu ekzistantajn %1$s planojn"</item>
+        <item quantity="one">"Rigardu ekzistantan %1$s planon"</item>
+        <item quantity="two">"Rigardu ekzistantajn %1$s planojn"</item>
+        <item quantity="few">"Rigardu ekzistantajn %1$s planojn"</item>
+        <item quantity="many">"Rigardu ekzistantajn %1$s planojn"</item>
+        <item quantity="other">"Rigardu ekzistantajn %1$s planojn"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Legu la %1$s materialojn aldonitajn en la lastaj 7 tagoj; prenu notojn kaj aldonu ilin al la biblioteko."</item>
+        <item quantity="one">"Legu la %1$s materialon aldonitan en la lastaj 7 tagoj; prenu notojn kaj aldonu ĝin al la biblioteko."</item>
+        <item quantity="two">"Legu la %1$s materialojn aldonitajn en la lastaj 7 tagoj; prenu notojn kaj aldonu ilin al la biblioteko."</item>
+        <item quantity="few">"Legu la %1$s materialojn aldonitajn en la lastaj 7 tagoj; prenu notojn kaj aldonu ilin al la biblioteko."</item>
+        <item quantity="many">"Legu la %1$s materialojn aldonitajn en la lastaj 7 tagoj; prenu notojn kaj aldonu ilin al la biblioteko."</item>
+        <item quantity="other">"Legu la %1$s materialojn aldonitajn en la lastaj 7 tagoj; prenu notojn kaj aldonu ilin al la biblioteko."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Kompletigu la %1$s reviziajn kartojn antaŭfiksitajn hodiaŭ per interspacigita ripeto, prioritatante ŝuldajn kartojn kaj novajn kartojn."</item>
+        <item quantity="one">"Kompletigu la %1$s-revizian karton antaŭfiksitan hodiaŭ per interspacigita ripeto, prioritatante ŝuldajn kartojn kaj novajn kartojn."</item>
+        <item quantity="two">"Kompletigu la %1$s reviziajn kartojn antaŭfiksitajn hodiaŭ per interspacigita ripeto, prioritatante ŝuldajn kartojn kaj novajn kartojn."</item>
+        <item quantity="few">"Kompletigu la %1$s reviziajn kartojn antaŭfiksitajn hodiaŭ per interspacigita ripeto, prioritatante ŝuldajn kartojn kaj novajn kartojn."</item>
+        <item quantity="many">"Kompletigu la %1$s reviziajn kartojn antaŭfiksitajn hodiaŭ per interspacigita ripeto, prioritatante ŝuldajn kartojn kaj novajn kartojn."</item>
+        <item quantity="other">"Kompletigu la %1$s reviziajn kartojn antaŭfiksitajn hodiaŭ per interspacigita ripeto, prioritatante ŝuldajn kartojn kaj novajn kartojn."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s eroj, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ero, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s eroj, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s eroj, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s eroj, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s eroj, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Korektita %1$s fojojn"</item>
+        <item quantity="one">"Korektita %1$s fojon"</item>
+        <item quantity="two">"Korektita %1$s fojojn"</item>
+        <item quantity="few">"Korektita %1$s fojojn"</item>
+        <item quantity="many">"Korektita %1$s fojojn"</item>
+        <item quantity="other">"Korektita %1$s fojojn"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Entute %1$s grupoj"</item>
+        <item quantity="one">"Entute %1$s grupo"</item>
+        <item quantity="two">"Entute %1$s grupoj"</item>
+        <item quantity="few">"Entute %1$s grupoj"</item>
+        <item quantity="many">"Entute %1$s grupoj"</item>
+        <item quantity="other">"Entute %1$s grupoj"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s notoj"</item>
+        <item quantity="one">"%1$s · %2$s noto"</item>
+        <item quantity="two">"%1$s · %2$s notoj"</item>
+        <item quantity="few">"%1$s · %2$s notoj"</item>
+        <item quantity="many">"%1$s · %2$s notoj"</item>
+        <item quantity="other">"%1$s · %2$s notoj"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

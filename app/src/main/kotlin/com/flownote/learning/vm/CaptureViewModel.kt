@@ -9,7 +9,6 @@ import com.flownote.learning.di.AppContainer
 import com.flownote.learning.model.FlowLog
 import com.flownote.learning.model.I18nService
 import com.flownote.learning.model.LANG_EN
-import com.flownote.learning.model.LANG_ZH
 import com.flownote.learning.model.LLM_FEATURE_AUDIO_TRANSCRIBE
 import com.flownote.learning.model.LLM_FEATURE_CAPTURE_TRANSLATE
 import com.flownote.learning.model.LocaleCatalog
@@ -23,12 +22,12 @@ import com.flownote.learning.model.VoiceRecordingSession
 import com.flownote.learning.model.currentLanguage
 import com.flownote.learning.model.formatDateTime
 import com.flownote.learning.model.normalizeLanguage
+import com.flownote.learning.model.closingPunctuationFor
 import com.flownote.learning.model.t
 import com.flownote.learning.model.updateSession
 import com.flownote.learning.ui.capture.CaptureAction
 import com.flownote.learning.ui.capture.CaptureEvent
 import com.flownote.learning.ui.capture.CaptureUiState
-import com.flownote.learning.ui.capture.TranslateTargetOption
 import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -77,38 +76,49 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    /** 语言目录与采集后翻译目标语随界面语言变化刷新（显示名与选项文案走当前语言）。 */
+    /** 用户是否手动选过翻译目标语言；未选过时目标语言跟随当前界面语言。 */
+    private var translateTargetPinned = false
+
+    /** 上一次用于刷新语言目录的界面语言，用于识别界面语言切换。 */
+    private var lastUiLanguage: String? = null
+
+    /** 语言目录与采集后翻译源 / 目标语随界面语言变化刷新；界面语言切换后翻译方向重置为英语 → 当前显示语言。 */
     private fun refreshLocalizedOptions() {
         val options = I18nService.languageOptions()
-        val targets = buildTranslateTargets()
+        val translateOptions = options.map { it.copy(incomplete = false) }
+        val validTags = translateOptions.mapTo(HashSet()) { it.tag }
+        val uiLang = normalizeLanguage(currentLanguage()).ifEmpty { LANG_EN }
+        val uiLanguageChanged = lastUiLanguage != null && lastUiLanguage != uiLang
+        lastUiLanguage = uiLang
+        if (uiLanguageChanged) translateTargetPinned = false
         _captureUiState.update { state ->
-            val target = if (targets.any { it.tag == state.targetLang }) state.targetLang
-            else targets.firstOrNull()?.tag ?: LANG_EN
-            state.copy(voiceLanguageOptions = options, translateTargets = targets, targetLang = target)
-        }
-    }
-
-    private fun buildTranslateTargets(): List<TranslateTargetOption> {
-        val ui = currentLanguage()
-        if (ui == LANG_ZH) {
-            return listOf(
-                TranslateTargetOption(LANG_EN, t(R.string.capture_zh_en)),
-                TranslateTargetOption(LANG_ZH, t(R.string.capture_en_zh))
+            val source = if (uiLanguageChanged) {
+                LANG_EN.takeIf { it in validTags } ?: translateOptions.firstOrNull()?.tag ?: LANG_EN
+            } else {
+                normalizeLanguage(state.sourceLang)
+                    .takeIf { it in validTags }
+                    ?: LANG_EN.takeIf { it in validTags }
+                    ?: translateOptions.firstOrNull()?.tag
+                    ?: LANG_EN
+            }
+            val target = if (uiLanguageChanged || !translateTargetPinned) {
+                uiLang.takeIf { it in validTags }
+                    ?: translateOptions.firstOrNull()?.tag
+                    ?: LANG_EN
+            } else {
+                normalizeLanguage(state.targetLang)
+                    .takeIf { it in validTags }
+                    ?: uiLang.takeIf { it in validTags }
+                    ?: translateOptions.firstOrNull()?.tag
+                    ?: LANG_EN
+            }
+            state.copy(
+                voiceLanguageOptions = options,
+                translateLanguageOptions = translateOptions,
+                sourceLang = source,
+                targetLang = target
             )
         }
-        if (ui == LANG_EN) {
-            return listOf(
-                TranslateTargetOption(LANG_EN, t(R.string.capture_zh_en)),
-                TranslateTargetOption(LANG_ZH, t(R.string.capture_en_zh))
-            )
-        }
-        // 其它界面语言：第一项翻译成当前界面语言，第二项翻译成英语（保持两段控件形态不变）。
-        val locale = Locale.forLanguageTag(ui)
-        val nativeName = locale.getDisplayLanguage(locale).ifBlank { LocaleCatalog.displayName(ui, locale) }
-        return listOf(
-            TranslateTargetOption(ui, t(R.string.capture_translate_to_0, nativeName)),
-            TranslateTargetOption(LANG_EN, t(R.string.capture_translate_to_english))
-        )
     }
 
     /** 录音计时刷新任务：录音期间每 200ms 把已录时长写回 [recordElapsedMs]。 */
@@ -127,7 +137,13 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
             CaptureAction.StopVoice -> captureStopVoice()
             CaptureAction.ToggleVoicePause -> captureToggleVoicePause()
             is CaptureAction.SetTranslateEnabled -> _captureUiState.update { it.copy(translateEnabled = action.enabled) }
-            is CaptureAction.SetTargetLang -> _captureUiState.update { it.copy(targetLang = action.lang) }
+            is CaptureAction.SetSourceLang -> _captureUiState.update {
+                it.copy(sourceLang = normalizeLanguage(action.lang).ifEmpty { LANG_EN })
+            }
+            is CaptureAction.SetTargetLang -> {
+                translateTargetPinned = true
+                _captureUiState.update { it.copy(targetLang = normalizeLanguage(action.lang).ifEmpty { LANG_EN }) }
+            }
             is CaptureAction.SetImagePicking -> _captureUiState.update { it.copy(imagePicking = action.picking) }
             is CaptureAction.RecognizeImage -> captureRecognizeImage(action.uri)
             is CaptureAction.PickedImage -> capturePickedImage(action.context, action.uri)
@@ -192,6 +208,7 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
         note: NoteItem,
         targetSessionId: String,
         translateEnabled: Boolean,
+        sourceLang: String,
         targetLang: String,
         allowTranslate: Boolean = true
     ): Boolean {
@@ -207,36 +224,42 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
         if (allowTranslate && translateEnabled && finalized.source != NoteSource.TRANSLATION &&
             finalized.text.trim().isNotEmpty() && !finalized.placeholder
         ) {
-            viewModelScope.launch { captureTranslate(finalized.text, session.id, targetLang) }
+            viewModelScope.launch { captureTranslate(finalized.text, session.id, sourceLang, targetLang) }
         }
         return true
     }
 
-    /** 采集后自动翻译：成功时再生成一条译文笔记。targetTag 为目标语言 BCP-47 tag（不再按文案相等判断）。 */
-    private suspend fun captureTranslate(text: String, targetSessionId: String, targetTag: String) {
+    /** 采集后自动翻译：成功时再生成一条译文笔记。sourceTag / targetTag 为源与目标语言 BCP-47 tag。 */
+    private suspend fun captureTranslate(
+        text: String,
+        targetSessionId: String,
+        sourceTag: String,
+        targetTag: String
+    ) {
         val cancelKey = "capture-translate-" + System.currentTimeMillis()
+        val normalizedSource = normalizeLanguage(sourceTag).ifEmpty { LANG_EN }
         val normalizedTarget = normalizeLanguage(targetTag).ifEmpty { LANG_EN }
-        val targetOption = _captureUiState.value.translateTargets.firstOrNull { it.tag == normalizedTarget }
-        val langLabel = targetOption?.label ?: normalizedTarget
+        val sourceLabel = translateLanguageLabel(normalizedSource)
+        val targetLabel = translateLanguageLabel(normalizedTarget)
         try {
             val config = captureUseCases.loadLlmConfig()
             if (!captureUseCases.isLlmFeatureEnabled(config, captureUseCases.LLM_FEATURE_CAPTURE_TRANSLATE)) {
                 captureToast(t(R.string.capture_auto_translate_after_capture_is_off))
                 return
             }
-            val result = captureUseCases.translate(text, normalizedTarget, config, cancelKey)
+            val result = captureUseCases.translate(text, normalizedSource, normalizedTarget, config, cancelKey)
             if (result.ok && result.content.trim().isNotEmpty()) {
                 val note = NoteItem(
                     id = mediaUseCases.newId("trans-"),
                     text = result.content.trim(),
                     source = NoteSource.TRANSLATION,
-                    sourceRef = t(R.string.capture_cloud_translation) + langLabel,
+                    sourceRef = t(R.string.capture_cloud_translation) + sourceLabel + " → " + targetLabel,
                     timestamp = 0,
                     confidence = 0.7,
                     originalText = text,
                     verify = VerifyState.DOUBT
                 )
-                if (captureCommitNote(note, targetSessionId, false, normalizedTarget, allowTranslate = false)) {
+                if (captureCommitNote(note, targetSessionId, false, normalizedSource, normalizedTarget, allowTranslate = false)) {
                     captureToast(t(R.string.capture_translation_note_generated))
                 }
             } else if (!result.cancelled) {
@@ -245,6 +268,13 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
         } catch (e: Exception) {
             FlowLog.w("CaptureScreen", "swallowed exception", e)
         }
+    }
+
+    private fun translateLanguageLabel(tag: String): String {
+        val normalized = normalizeLanguage(tag).ifEmpty { LANG_EN }
+        val uiLocale = Locale.forLanguageTag(currentLanguage().ifEmpty { LANG_EN })
+        return LocaleCatalog.displayName(normalized, uiLocale)
+            .ifBlank { LocaleCatalog.nativeName(normalized).ifBlank { normalized } }
     }
 
     // ── 语音采集：实时转写 / 纯录音 ──────────────────────────────
@@ -387,7 +417,7 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
                 // 纯录音不自动翻译；后续在笔记页可播放、暂停，并按需点击「大模型转写」
                 val committed = captureCommitNote(
                     note, targetSessionId,
-                    _captureUiState.value.translateEnabled, _captureUiState.value.targetLang,
+                    _captureUiState.value.translateEnabled, _captureUiState.value.sourceLang, _captureUiState.value.targetLang,
                     allowTranslate = false
                 )
                 if (committed) {
@@ -425,7 +455,7 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
             )
             val committed = captureCommitNote(
                 note, targetSessionId,
-                _captureUiState.value.translateEnabled, _captureUiState.value.targetLang
+                _captureUiState.value.translateEnabled, _captureUiState.value.sourceLang, _captureUiState.value.targetLang
             )
             app.setVoiceText("")
             if (committed) captureToast(t(R.string.capture_speech_transcribed_and_added_to_notes))
@@ -527,7 +557,7 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
                 placeholder = !recognized
             )
             val state = _captureUiState.value
-            if (!captureCommitNote(note, targetSessionId, state.translateEnabled, state.targetLang)) {
+            if (!captureCommitNote(note, targetSessionId, state.translateEnabled, state.sourceLang, state.targetLang)) {
                 mediaUseCases.removeSandboxMedia(uri, filesDir)
                 return
             }
@@ -621,7 +651,7 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
                         mediaType = MediaType.DOCUMENT
                     )
                     val state = _captureUiState.value
-                    if (!captureCommitNote(note, targetSessionId, state.translateEnabled, state.targetLang)) {
+                    if (!captureCommitNote(note, targetSessionId, state.translateEnabled, state.sourceLang, state.targetLang)) {
                         mediaUseCases.removeSandboxFile(sandboxPath)
                         return@launch
                     }
@@ -696,7 +726,7 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
                     mediaType = if (isAudio) MediaType.AUDIO else MediaType.VIDEO
                 )
                 val probeState = _captureUiState.value
-                if (!captureCommitNote(note, targetSessionId, probeState.translateEnabled, probeState.targetLang)) {
+                if (!captureCommitNote(note, targetSessionId, probeState.translateEnabled, probeState.sourceLang, probeState.targetLang)) {
                     mediaUseCases.removeSandboxFile(sandboxPath)
                     captureToast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch
@@ -714,7 +744,10 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
                     else if (!captureUseCases.isLlmReady(config)) featureReason = t(R.string.doubtdiscovery_online_llm_is_not_configured_yet)
                     val hint = if (isAudio) {
                         t(R.string.capture_cloud_transcription) + featureReason + t(R.string.capture_using_on_device_offline_transcription) +
-                            (if (offlineReason.isNotEmpty()) t(R.string.capture_on_device_offline_transcription) + offlineReason + "）" else "")
+                            (if (offlineReason.isNotEmpty()) {
+                                val prefix = t(R.string.capture_on_device_offline_transcription)
+                                prefix + offlineReason + closingPunctuationFor(prefix)
+                            } else "")
                     } else {
                         t(R.string.capture_cloud_video_content_transcription) + featureReason + t(R.string.capture_media_info_only)
                     }
@@ -725,12 +758,16 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
                 if (cap.status == "unconfigured" || cap.status == "unsupported") {
                     captureMarkTranscribeClosed(cap.status)
                     val kindLabel = if (isAudio) t(R.string.capture_audio) else t(R.string.capture_video)
-                    val reason = if (cap.status == "unconfigured") {
-                        t(R.string.capture_cloud_llm_is_not_enabled_or_not_fully) + cap.detail + "）。"
+                    val reasonPrefix = if (cap.status == "unconfigured") {
+                        t(R.string.capture_cloud_llm_is_not_enabled_or_not_fully)
                     } else {
-                        t(R.string.capture_the_connected_llm_service_does_not) + cap.detail + "）。"
+                        t(R.string.capture_the_connected_llm_service_does_not)
                     }
-                    val localHint = if (offlineReason.isNotEmpty()) t(R.string.capture_on_device_offline_transcription_2) + offlineReason + "。" else ""
+                    val reason = reasonPrefix + cap.detail + closingPunctuationFor(reasonPrefix + cap.detail) + t(R.string.punct_period)
+                    val localHint = if (offlineReason.isNotEmpty()) {
+                        val prefix = t(R.string.capture_on_device_offline_transcription_2)
+                        prefix + offlineReason + closingPunctuationFor(prefix + offlineReason) + t(R.string.punct_period)
+                    } else ""
                     captureEventChannel.trySend(
                         CaptureEvent.InfoDialog(
                             t(R.string.capture_content_transcription_is_not_available_2),
@@ -765,7 +802,7 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
                         verify = VerifyState.DOUBT
                     )
                     val transState = _captureUiState.value
-                    if (captureCommitNote(transNote, targetSessionId, transState.translateEnabled, transState.targetLang)) {
+                    if (captureCommitNote(transNote, targetSessionId, transState.translateEnabled, transState.sourceLang, transState.targetLang)) {
                         captureToast(
                             (if (isAudio) t(R.string.capture_audio) else t(R.string.capture_video)) +
                                 t(R.string.capture_content_transcribed_and_added_to_notes)
@@ -857,7 +894,7 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
                 verify = VerifyState.DOUBT
             )
             val state = _captureUiState.value
-            if (!captureCommitNote(note, targetSessionId, state.translateEnabled, state.targetLang)) {
+            if (!captureCommitNote(note, targetSessionId, state.translateEnabled, state.sourceLang, state.targetLang)) {
                 captureToast(t(R.string.capture_operation_failed_please_try_again))
                 return@launch
             }
@@ -891,7 +928,7 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
                     mediaType = MediaType.IMAGE
                 )
                 val state = _captureUiState.value
-                if (!captureCommitNote(note, targetSessionId, state.translateEnabled, state.targetLang)) {
+                if (!captureCommitNote(note, targetSessionId, state.translateEnabled, state.sourceLang, state.targetLang)) {
                     mediaUseCases.removeSandboxMedia(uri, filesDir)
                     captureToast(t(R.string.capture_operation_failed_please_try_again))
                     return@launch

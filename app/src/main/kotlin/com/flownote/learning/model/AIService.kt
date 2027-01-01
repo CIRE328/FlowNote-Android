@@ -167,7 +167,7 @@ object AIService {
             val pos = blanked.indexOf(term, ignoreCase = true)
             if (pos >= 0) {
                 val end = (pos + term.length).coerceAtMost(blanked.length)
-                blanked = blanked.substring(0, pos) + "「____」" + blanked.substring(end)
+                blanked = blanked.substring(0, pos) + t(R.string.punct_quote_open) + "____" + t(R.string.punct_quote_close) + blanked.substring(end)
                 replaced++
                 if (replaced >= 2) break
             }

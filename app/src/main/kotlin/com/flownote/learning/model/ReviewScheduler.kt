@@ -230,6 +230,6 @@ object ReviewScheduler {
         if (hours <= 24) return t(R.string.review_in_0_hours, hours.toString())
         val days = (diff.toDouble() / DAY_MS).roundToLong()
             .coerceIn(1L, MAX_INTERVAL_DAYS.toLong())
-        return t(R.string.review_in_0_days, days.toString())
+        return tp(R.plurals.plural_review_in_days, days.toInt(), days.toString())
     }
 }

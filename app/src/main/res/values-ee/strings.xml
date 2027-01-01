@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; wotsɔ nu bubu siwo wu seɖoƒea ƒo ƒu ɖe hatsotso sia me"</string>
     <string name="materialorganize_and">"\" kple \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Wotsia alilikpo me yɔyɔ be woawɔ ɖoɖo ɖe nuawo ŋu le Detailed Feature Settings me"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Wokpɔ %1$s dutanuwo (id: %2$s). Dɔwɔwɔ le mɔ̃ dzi mate ŋu aɖe gbegɔme o, eyata womewɔ Chinagbe me gbegɔmeɖeɖe aɖeke o; wotsɔ nya vevi siwo le mɔ̃a dzi kple nya siwo woɖe tso eme ƒe kpukpuiwo na. Na alilikpoa nawɔ dɔ na Chinatɔwo ƒe kpukpuiwo kple nyagbɔgblɔwo."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Wokpɔ %1$s dutanuwo (id: %2$s). Dɔwɔwɔ le mɔ̃ dzi mate ŋu aɖe gbegɔme o, eyata womewɔ gbegɔmeɖeɖe aɖeke o; wotsɔ nya vevi siwo le mɔ̃a dzi kple nya siwo woɖe tso eme ƒe kpukpuiwo na. Na alilikpoa nawɔ dɔ hena kpukpuiwo kple nyagbɔgblɔwo le wò gbe me."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ewu hatsotso 6 ƒe seɖoƒea; wotsɔe ƒo ƒu ɖe \"Nu Bubuwo\" me to mɔ̃ dzi ƒe ƒuƒoƒo me"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Dutanuwo ƒe Kpuie · Alilikpo si wowɔ]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Nuŋɔŋlɔ didiwo ƒe kpukpui ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct xɔxɔ te fli ɖe eme alo do kpo nu:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct xɔxɔ do kpo nu:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct dɔdɔ do kpo nu:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Woɖɔe ɖo)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Wosusui, woateŋu adzidzee)"</string>
+    <string name="profile_summary_full">"%1$s nuŋlɔɖi siwo ŋu woɖo kpee; nusiwo woda ɖe Internet dzi: %2$s; ɣeyiɣiwo: %3$s; nusi ɖua dzi wu: %4$s%5$s; nusɔsrɔ̃ gbãtɔ: %6$s; nukpɔkpɔ vevitɔ: %7$s."</string>
+    <string name="profile_material_evidence_full">"Exlẽa nusiwo woda ɖe Internet dzi to gbegbɔgblɔ ƒe dzesi dzi tẽ; ɖoɖo %1$s / %2$s faɛlwo; hatsotso siwo bɔ: %3$s."</string>
+    <string name="profile_stats_full">"Woɖo kpe edzi %1$s · Nusiwo wotsɔ wɔe %2$s"</string>
+    <string name="profile_skill_confirm_full">"Kpɔɖeŋua bia be yeayɔ \"%1$s\" (%2$s), si wɔa dɔ ŋutɔŋutɔwo le mɔ̃ sia dzi. Ðe mɔ woawu amea?"</string>
+    <string name="profile_compact_header">"[Nusrɔ̃la ƒe Nyatakaka · Nutoa me ƒe nɔnɔmetata, akɔntabubu siwo le mɔ̃a dzi, menye esiwo wowɔ le alilikpo me o]\nNuŋlɔɖi siwo ŋu woɖo kpee: %1$s / nusiwo woda ɖe Internet dzi: %2$s; kpɔɖeŋu si sɔ gbɔ: %3$s"</string>
+    <string name="profile_compact_weights">"Dimension weights (wotrɔ asi le eŋu to zãla ƒe nyaŋuɖoɖo me): %1$s"</string>
+    <string name="profile_compact_vark">"Nusɔsrɔ̃ ƒe didi: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Nusɔsrɔ̃ ƒe nusɔsrɔ̃ gbãtɔ: %1$s"</string>
+    <string name="profile_compact_scene">"Nusɔsrɔ̃ ƒe nukpɔkpɔ: %1$s (ele be ɖoɖowo nama Le Klass Me / Le Klass Megbe)"</string>
+    <string name="profile_compact_topics">"Tanyawo: %1$s"</string>
+    <string name="profile_compact_weak">"Teƒe siwo gbɔdzɔ le: %1$s"</string>
+    <string name="profile_compact_study_time">"Nusɔsrɔ̃ɣi vevitɔ: %1$s"</string>
+    <string name="profile_compact_material">"Nusiwo nèdi: %1$s"</string>
+    <string name="profile_compact_user_vark">"Zãla ƒe didi si wodo kpɔ: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Wogbugbɔ %1$s nuŋlɔɖiwo tso mɔ̃ bubu dzi"</item>
+        <item quantity="one">"Wogbugbɔ nuŋlɔɖi %1$s tso mɔ̃ bubu dzi"</item>
+        <item quantity="two">"Wogbugbɔ nuŋlɔɖi %1$s tso mɔ̃ bubu dzi"</item>
+        <item quantity="few">"Wogbugbɔ nuŋlɔɖi %1$s tso mɔ̃ bubu dzi"</item>
+        <item quantity="many">"Wogbugbɔ nuŋlɔɖi %1$s tso mɔ̃ bubu dzi"</item>
+        <item quantity="other">"Wogbugbɔ ŋlɔ nuŋlɔɖi %1$s tso mɔ̃ bubu dzi"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"%1$s review cards le asiwò nàtsɔ aƒo ƒui"</item>
+        <item quantity="one">"%1$s review card le asiwò nàtsɔ aƒo ƒui"</item>
+        <item quantity="two">"Totoɖemegbalẽvi %1$s le asiwò nàtsɔ aƒo ƒui"</item>
+        <item quantity="few">"Totoɖemegbalẽvi %1$s le asiwò nàtsɔ aƒo ƒui"</item>
+        <item quantity="many">"Totoɖemegbalẽvi %1$s le asiwò nàtsɔ aƒo ƒui"</item>
+        <item quantity="other">"Totoɖemegbalẽvi %1$s le asiwò nàtsɔ aƒo ƒui"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Le ŋkeke %1$s me"</item>
+        <item quantity="one">"Le ŋkeke %1$s me"</item>
+        <item quantity="two">"Le ŋkeke %1$s me"</item>
+        <item quantity="few">"Le ŋkeke %1$s me"</item>
+        <item quantity="many">"Le ŋkeke %1$s me"</item>
+        <item quantity="other">"Le ŋkeke %1$s me"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Agbalẽdzraɖoƒe (%1$s sets) ."</item>
+        <item quantity="one">"Agbalẽdzraɖoƒe (%1$s set) ."</item>
+        <item quantity="two">"Agbalẽdzraɖoƒe (%1$s sets) ."</item>
+        <item quantity="few">"Agbalẽdzraɖoƒe (%1$s sets) ."</item>
+        <item quantity="many">"Agbalẽdzraɖoƒe (%1$s sets) ."</item>
+        <item quantity="other">"Agbalẽdzraɖoƒe (%1$s ƒe hatsotso) ."</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Kpɔ ɖoɖo %1$s siwo li xoxo"</item>
+        <item quantity="one">"Kpɔ ɖoɖo %1$s si li xoxo"</item>
+        <item quantity="two">"Kpɔ ɖoɖo %1$s siwo li xoxo"</item>
+        <item quantity="few">"Kpɔ ɖoɖo %1$s siwo li fifia"</item>
+        <item quantity="many">"Kpɔ ɖoɖo %1$s siwo li fifia"</item>
+        <item quantity="other">"Kpɔ ɖoɖo %1$s siwo li fifia"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Xlẽ nu %1$s siwo wotsɔ kpe ɖe eŋu le ŋkeke 7 mamlɛawo me; wɔ nuŋlɔɖiwo eye nàtsɔ wo akpe ɖe agbalẽdzraɖoƒea ŋu."</item>
+        <item quantity="one">"Xlẽ nya %1$s siwo wotsɔ kpe ɖe eŋu le ŋkeke 7 mamlɛawo me; wɔ nuŋlɔɖiwo eye nàtsɔe akpe ɖe agbalẽdzraɖoƒea ŋu."</item>
+        <item quantity="two">"Xlẽ nu %1$s siwo wotsɔ kpe ɖe eŋu le ŋkeke 7 mamlɛawo me; wɔ nuŋlɔɖiwo eye nàtsɔ wo akpe ɖe agbalẽdzraɖoƒea ŋu."</item>
+        <item quantity="few">"Xlẽ nu %1$s siwo wotsɔ kpe ɖe eŋu le ŋkeke 7 mamlɛawo me; wɔ nuŋlɔɖiwo eye nàtsɔ wo akpe ɖe agbalẽdzraɖoƒea ŋu."</item>
+        <item quantity="many">"Xlẽ nu %1$s siwo wotsɔ kpe ɖe eŋu le ŋkeke 7 mamlɛawo me; wɔ nuŋlɔɖiwo eye nàtsɔ wo akpe ɖe agbalẽdzraɖoƒea ŋu."</item>
+        <item quantity="other">"Xlẽ nu %1$s siwo wotsɔ kpe ɖe eŋu le ŋkeke 7 mamlɛawo me; wɔ nuŋlɔɖiwo eye nàtsɔ wo akpe ɖe agbalẽdzraɖoƒea ŋu."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Kpe numetotogbalẽvi %1$s siwo wòle be nàxe egbea ɖo to wo gbugbɔgagblɔ le dometsotsowo me, nàtsɔ agbalẽvi siwo wòle be nàxe kple agbalẽvi yeyewo aɖo nɔƒe gbãtɔ."</item>
+        <item quantity="one">"Kpe numetotogbalẽvi %1$s si wòle be nàna egbea ɖo to egbugbɔgagblɔ le dometsotsowo me, nàtsɔ agbalẽvi siwo wòle be nàxe kple agbalẽvi yeyewo aɖo nɔƒe gbãtɔ."</item>
+        <item quantity="two">"Kpe numetotogbalẽvi %1$s siwo wòle be nàxe egbea ɖo to wo gbugbɔgagblɔ le dometsotsowo me, nàtsɔ agbalẽvi siwo wòle be nàxe kple agbalẽvi yeyewo aɖo nɔƒe gbãtɔ."</item>
+        <item quantity="few">"Kpe numetotogbalẽvi %1$s siwo wòle be nàna egbea ɖo to wo gbugbɔgagblɔ le dometsotsowo me, nàtsɔ agbalẽvi siwo wòle be nàxe kple agbalẽvi yeyewo aɖo nɔƒe gbãtɔ."</item>
+        <item quantity="many">"Kpe numetotogbalẽvi %1$s siwo wòle be nàna egbea ɖo to wo gbugbɔgagblɔ le dometsotsowo me, nàtsɔ agbalẽvi siwo wòle be nàxe kple agbalẽvi yeyewo aɖo nɔƒe gbãtɔ."</item>
+        <item quantity="other">"Kpe numetotogbalẽvi %1$s siwo wòle be nàna egbea ɖo to wo gbugbɔgagblɔ le dometsotsowo me, nàtsɔ agbalẽvi siwo wòle be nàxe kple agbalẽvi yeyewo aɖo nɔƒe gbãtɔ."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s nusiwo, %3$s"</item>
+        <item quantity="one">"%1$s: nu %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: Nu %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: Nu %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: Nu %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: Nu %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Woɖɔe ɖo zi %1$s sɔŋ"</item>
+        <item quantity="one">"Woɖɔe ɖo zi %1$s sɔŋ"</item>
+        <item quantity="two">"Woɖɔe ɖo zi %1$s sɔŋ"</item>
+        <item quantity="few">"Woɖɔe ɖo zi %1$s sɔŋ"</item>
+        <item quantity="many">"Woɖɔe ɖo zi gbɔ zi %1$s sɔŋ"</item>
+        <item quantity="other">"Woɖɔe ɖo zi gbɔ zi %1$s sɔŋ"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Wo katã ƒe ƒuƒoƒo nye %1$s"</item>
+        <item quantity="one">"Wo katã ƒe ƒuƒoƒo nye ƒuƒoƒo %1$s"</item>
+        <item quantity="two">"Wo katã ƒe ƒuƒoƒo nye ƒuƒoƒo %1$s"</item>
+        <item quantity="few">"Wo katã ƒe ƒuƒoƒo nye ƒuƒoƒo %1$s"</item>
+        <item quantity="many">"Ƒuƒoƒo %1$s ye le wo katã me"</item>
+        <item quantity="other">"Ƒuƒoƒo %1$s ye le wo katã me"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s nuŋlɔɖiwo"</item>
+        <item quantity="one">"%1$s · %2$s nuŋlɔɖi"</item>
+        <item quantity="two">"%1$s · %2$s nuŋlɔɖiwo"</item>
+        <item quantity="few">"%1$s · %2$s nuŋlɔɖiwo"</item>
+        <item quantity="many">"%1$s · %2$s ƒe nuŋlɔɖiwo"</item>
+        <item quantity="other">"%1$s · %2$s ƒe nuŋlɔɖiwo"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; lassi materiálat badjel ráji ovttastuvvojedje dán kategoriijai"</string>
     <string name="materialorganize_and">"\" ja \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Cloud-čujuhus materiála organiseremii lea heaittihuvvon Dárkilis funkšuvdnaásahusain"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Fuomášuvvon %1$s olgoriikkalaš ávdnasat (id: %2$s). Fierpmádaga gieđahallan ii sáhte jorgaluvvot, nu ahte ii ráhkaduvvon kiinnálaš jorgalus; rusttegis čujuhusat ja ekstraktiiva čoahkkáigeasut leat fállun. Aktivere clouda kiinnálaš čoahkkáigeasuide ja terminologiijai."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Fuomášuvvon %1$s vieris ávdnasat (id: %2$s). Fierpmádaga gieđahallan ii sáhte jorgaluvvot, nu ahte ii ráhkaduvvon jorgaleapmi; rusttegis čujuhusat ja ekstraktiiva čoahkkáigeasut leat fállun. Ávžžuhit clouda čoahkkáigeasuide ja terminologiijai du gillii."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Badjel 6-kategoriija ráji; ovttastuvvon \"Eará materiálaide\" rusttegiid čohkkema bokte"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Olgoriikkalaš materiála čoahkkáigeassu · Cloud buvttaduvvon]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Long-text Extractive Summary ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct vuostáiváldin heaittihuvvui dahje ii lihkostuvvan:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct vuostáiváldin ii lihkostuvvan:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi njuolggo sáddejupmi ii lihkostuvvan:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibrejuvvon)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Čielggaduvvon, kalibrerejuvvon)"</string>
+    <string name="profile_summary_full">"Duođaštuvvon %1$s dieđut; lasihuvvon materiálat: %2$s; sešuvnnat: %3$s; váldomiellaguottut: %4$s%5$s; vuođđooahppu: %6$s; váldosceana: %7$s."</string>
+    <string name="profile_material_evidence_full">"Lohká lasihuvvon materiálaid njuolga giellamerkemiid mielde; organiserejuvvon %1$s / %2$s fiillat; dábálaš kategoriijat: %3$s."</string>
+    <string name="profile_stats_full">"Duođaštuvvon %1$s · Materiálat %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modealla bivddii gohččut \"%1$s\" (%2$s), mii čađaha duohta doaimmaid dán rusttegis. Dohkkehit ollašuhttima?"</string>
+    <string name="profile_compact_header">"[Oahppiprofiila · Báikkálaš čuovgagovva, fierpmádaga statistihkka, ii leat cloud-genererejuvvon]\nDuođaštuvvon dieđut: %1$s / lasihuvvon materiálat: %2$s; ovdamearka doarvái: %3$s"</string>
+    <string name="profile_compact_weights">"Dimenšuvdnadeaddu (heivehuvvon geavaheaddji máhcahaga mielde): %1$s"</string>
+    <string name="profile_compact_vark">"Oahppomielalašvuohta: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Váldooahppu: %1$s"</string>
+    <string name="profile_compact_scene">"Oahppanbáiki: %1$s (plánat galget leat sierra luohkás / maŋŋel luohká)"</string>
+    <string name="profile_compact_topics">"Váldofáttát: %1$s"</string>
+    <string name="profile_compact_weak">"Heajos guovllut: %1$s"</string>
+    <string name="profile_compact_study_time">"Váldooahppoáigi: %1$s"</string>
+    <string name="profile_compact_material">"Materiála ovdamunni: %1$s"</string>
+    <string name="profile_compact_user_vark">"Geavaheaddji-kalibrerejuvvon ovdamunni: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Máhcahuvvon %1$s mearkka eará rusttegis"</item>
+        <item quantity="one">"Ođasmahttojuvvon %1$s mearkkašupmi eará rusttegis"</item>
+        <item quantity="two">"Ođasmahttojuvvon %1$s notáhta nuppi rusttegis"</item>
+        <item quantity="few">"Ođasmahttojuvvon %1$s notáhta eará rusttegis"</item>
+        <item quantity="many">"Ođasmahttojuvvon %1$s notáhta nuppi rusttegis"</item>
+        <item quantity="other">"Máhcahuvvon %1$s mearkka eará rusttegis"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Dus leat %1$s dárkkistankoartta maid galggat čohkket"</item>
+        <item quantity="one">"Dus lea %1$s dárkkistankoarta maid galggat čohkket"</item>
+        <item quantity="two">"Dus leat %1$s dárkkistankoartta maid galggat čohkket"</item>
+        <item quantity="few">"Dus leat %1$s dárkkistankoartta maid galggat čohkket"</item>
+        <item quantity="many">"Dus leat %1$s dárkkistankoartta maid galggat čohkket"</item>
+        <item quantity="other">"Dus leat %1$s dárkkistankoartta maid galggat čohkket"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s beaivvis"</item>
+        <item quantity="one">"%1$s beaivvis"</item>
+        <item quantity="two">"%1$s beaivvis"</item>
+        <item quantity="few">"%1$s beaivvis"</item>
+        <item quantity="many">"%1$s beaivvis"</item>
+        <item quantity="other">"%1$s beaivvis"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Girjerádju (%1$s seahka)"</item>
+        <item quantity="one">"Girjerádju (%1$s seahka)"</item>
+        <item quantity="two">"Girjerádju (%1$s seahka)"</item>
+        <item quantity="few">"Girjerádju (%1$s seahka)"</item>
+        <item quantity="many">"Girjerádju (%1$s seahka)"</item>
+        <item quantity="other">"Girjerádju (%1$s seahka)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Geahča dálá %1$s plánaid"</item>
+        <item quantity="one">"Geahča dálá %1$s plána"</item>
+        <item quantity="two">"Geahča dálá %1$s plána"</item>
+        <item quantity="few">"Geahča dálá %1$s plána"</item>
+        <item quantity="many">"Geahča dálá %1$s plána"</item>
+        <item quantity="other">"Geahča dálá %1$s plána"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Loga %1$s materiála mat leat lasihuvvon maŋemus 7 beaivvi; váldde mearkkaid ja lasit daid girjerádjosii."</item>
+        <item quantity="one">"Loga %1$s materiála mii lea lasihuvvon maŋemus 7 beaivvi; váldde mearkkaid ja lasit daid girjerádjosii."</item>
+        <item quantity="two">"Loga %1$s materiála mat leat lasihuvvon maŋimuš 7 beaivvis; váldde mearkkaid ja lasit daid girjerádjosii."</item>
+        <item quantity="few">"Loga %1$s materiála mat leat lasihuvvon maŋimuš 7 beaivvis; váldde mearkkaid ja lasit daid girjerádjosii."</item>
+        <item quantity="many">"Loga %1$s materiála mat leat lasihuvvon maŋimuš 7 beaivvis; váldde mearkkaid ja lasit daid girjerádjosii."</item>
+        <item quantity="other">"Loga %1$s materiála mat leat lasihuvvon maŋimuš 7 beaivvis; váldde mearkkaid ja lasit daid girjerádjosii."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Deavdde %1$s dárkkistankoarttaid mat galget odne máksojuvvot gaskkaid gaskkas, vuoruhit máksojuvvon koarttaid ja ođđa koarttaid."</item>
+        <item quantity="one">"Deavdde %1$s dárkkistankoartta mii galgá odne máksojuvvot gaskkaid gaskkas, vuoruhit máksojuvvon koarttaid ja ođđa koarttaid."</item>
+        <item quantity="two">"Deavdde %1$s dárkkistankoartta mat galget odne máksojuvvot gaskkaid gaskkas, vuoruhit máksojuvvon koarttaid ja ođđa koarttaid."</item>
+        <item quantity="few">"Deavdde %1$s dárkkistankoartta mat galget odne máksojuvvot gaskkaid gaskkas, vuoruhit máksojuvvon koarttaid ja ođđa koarttaid."</item>
+        <item quantity="many">"Deavdde %1$s dárkkistankoartta mat galget odne máksojuvvot gaskkaid gaskkas, vuoruhit máksojuvvon koarttaid ja ođđa koarttaid."</item>
+        <item quantity="other">"Deavdde %1$s dárkkistankoartta mat galget odne máksojuvvot gaskkaid gaskkas, vuoruhit máksojuvvon koarttaid ja ođđa koarttaid."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ávdnasat, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ášši, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ášši, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ášši, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ášši, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s ášši, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Rievdaduvvon %1$s geardde"</item>
+        <item quantity="one">"Rievdaduvvon %1$s geardde"</item>
+        <item quantity="two">"Rievdaduvvon %1$s geardde"</item>
+        <item quantity="few">"Rievdaduvvon %1$s geardde"</item>
+        <item quantity="many">"Rievdaduvvon %1$s geardde"</item>
+        <item quantity="other">"Rievdaduvvon %1$s geardde"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Oktiibuot %1$s joavkku"</item>
+        <item quantity="one">"Oktiibuot %1$s joavku"</item>
+        <item quantity="two">"Oktiibuot %1$s joavkku"</item>
+        <item quantity="few">"Oktiibuot %1$s joavkku"</item>
+        <item quantity="many">"Oktiibuot %1$s joavkku"</item>
+        <item quantity="other">"Oktiibuot %1$s joavkku"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s mearkkašumit"</item>
+        <item quantity="one">"%1$s · %2$s mearkkašupmi"</item>
+        <item quantity="two">"%1$s · %2$s mearkkašumi"</item>
+        <item quantity="few">"%1$s · %2$s mearkka"</item>
+        <item quantity="many">"%1$s · %2$s mearkka"</item>
+        <item quantity="other">"%1$s · %2$s mearkka"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ካብቲ ደረት ንላዕሊ ዝኾኑ ተወሳኺ ንዋት ኣብዚ ምድብ ተዋሃሂዶም"</string>
     <string name="materialorganize_and">"\" እና \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"ንማተርያል ምውዳብ ዝኸውን ናይ ደበና ጻውዒት ኣብ ዝርዝር ባህርያት ቅጥዕታት ይጠፍእ እዩ።"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"ዝተረኸበ %1$s ናይ ወጻኢ ንብረት (id: %2$s)። ኣብ መሳርሒ ዝግበር መስርሕ ክትርጉም ስለዘይክእል ዝኾነ ናይ ቻይና ትርጉም ኣይተፈጥረን፤ ኣብ መሳርሒ ዝርከቡ ቁልፊ ቃላትን ምውጻእ ጽማቕን ይቐርቡ። ንጽማቕን ስነ-ቓላትን ቻይናውያን ደበና ኣኽእሎ።"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s ናይ ወጻኢ ንብረት ተረኺቡ (id: %2$s)። ኣብ መሳርሒ ዝግበር መስርሕ ክትርጉም ስለዘይክእል ዝኾነ ትርጉም ኣይተፈጥረን፤ ኣብ መሳርሒ ዝርከቡ ቁልፊ ቃላትን ምውጻእ ጽማቕን ይቐርቡ። ንጽማቕን ስነ-ቓላትን ብቋንቋኻ ደበና ኣኽእሎ።"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"ካብቲ ናይ 6 ምድብ ገደብ ንላዕሊ እንተኾይኑ፤ ኣብ መሳርሒ ብምእካብ ናብ \"ካልኦት ንዋት\" ተዋሃሂዱ"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[ጽማቕ ንብረት ወጻኢ · ካብ ደበና ዝፍጠር]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[ነዊሕ ጽሑፍ ዘለዎ ምውጻእ ጽማቝ ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"ዋይፋይ ቀጥታዊ ምቕባል ተሰሪዙ ወይ ፈሺሉ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"ዋይፋይ ቀጥታዊ ምቕባል ፈሺሉ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"ዋይፋይ ቀጥታዊ ምልኣኽ ኣይተዓወተን:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(ዝተዓቀነ)"</string>
+    <string name="profile_calibration_inferred">"\u0020(ዝግመት፣ ዝዕቀን)"</string>
+    <string name="profile_summary_full">"ዝተረጋገጹ %1$s መዛግብቲ፤ ዝተሰቐሉ ንዋት፡ %2$s፤ ክፍለ ግዜታት፡ %3$s፤ ዓብላሊ ምርጫ፡ %4$s%5$s፤ ቀዳማይ ደረጃ ትምህርቲ፡ %6$s፤ ቀንዲ ትርኢት፡ %7$s።"</string>
+    <string name="profile_material_evidence_full">"ዝተሰቐሉ ንዋት ብቋንቋ መለለዪ ብቐጥታ ይቖጽር፤ ዝተወደበ %1$s / %2$s ፋይላት፤ ልሙዳት ምድባት፡ %3$s።"</string>
+    <string name="profile_stats_full">"ዝተረጋገጸ %1$s · ንዋት %2$s"</string>
+    <string name="profile_skill_confirm_full">"እቲ ሞዴል \"%1$s\" (%2$s) ክጽውዕ ሓቲቱ፣ እዚ ድማ ኣብዚ መሳርሒ ሓቀኛ ስርሓት ይፍጽም። ምቕታል ምፍቃድ?"</string>
+    <string name="profile_compact_header">"[ፕሮፋይል ተማሃራይ · ናይ ከባቢ ቅጽበታዊ ስእሊ፣ ኣብ መሳርሒ ዘሎ ስታቲስቲክስ፣ ብደበና ዘይተፈጥረ]\nዝተረጋገጹ መዛግብቲ: %1$s / ዝተሰቐሉ ንዋት: %2$s; ናሙና እኹል: %3$s"</string>
+    <string name="profile_compact_weights">"ናይ መለክዒ ክብደት (ብናይ ተጠቃሚ ርእይቶ ዝተስተኻኸለ)፦ %1$s"</string>
+    <string name="profile_compact_vark">"ምርጫ ትምህርቲ፡ %1$s%2$s"</string>
+    <string name="profile_compact_course">"ቀዳማይ ደረጃ ትምህርቲ፡ %1$s"</string>
+    <string name="profile_compact_scene">"ናይ ትምህርቲ ትርኢት፡ %1$s (ውጥናት ኣብ ክፍሊ / ድሕሪ ክፍሊ ክፈላለዩ ኣለዎም)"</string>
+    <string name="profile_compact_topics">"ኣርእስታት ኣርእስታት፡ %1$s"</string>
+    <string name="profile_compact_weak">"ድኹማት ቦታታት፡ %1$s"</string>
+    <string name="profile_compact_study_time">"ቀንዲ ናይ መጽናዕቲ ግዜ፡ %1$s"</string>
+    <string name="profile_compact_material">"ምርጫ ንዋት፡ %1$s"</string>
+    <string name="profile_compact_user_vark">"ብተጠቃሚ ዝተዓቀነ ምርጫ: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"ካብ ካልእ መሳርሒ %1$s ኖት ተመሊሱ"</item>
+        <item quantity="one">"ካብ ካልእ መሳርሒ %1$s ኖት ተመሊሱ"</item>
+        <item quantity="two">"ካብ ካልእ መሳርሒ %1$s ኖት ተመሊሱ"</item>
+        <item quantity="few">"ካብ ካልእ መሳርሒ %1$s ኖት ተመሊሱ"</item>
+        <item quantity="many">"ካብ ካልእ መሳርሒ %1$s ኖት ተመሊሱ"</item>
+        <item quantity="other">"ካብ ካልእ መሳርሒ %1$s ኖት ተመሊሱ"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"%1$s ሪቪው ካርድታት ኣለዋኻ ክትጥርንፎ ዘለካ"</item>
+        <item quantity="one">"%1$s ሪቪው ካርድ ኣለካ ክትጥርንፎ ዘለካ"</item>
+        <item quantity="two">"ክትጥርንፎ ዘለካ %1$s ናይ ሪቪው ካርድታት ኣለካ"</item>
+        <item quantity="few">"ክትጥርንፎ ዘለካ %1$s ናይ ሪቪው ካርድታት ኣለካ"</item>
+        <item quantity="many">"ክትጥርንፎ ዘለካ %1$s ናይ ገምጋም ካርድታት ኣለካ"</item>
+        <item quantity="other">"ክትጥርንፎ ዘለካ %1$s ናይ ሪቪው ካርድታት ኣለካ"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"ኣብ %1$s መዓልቲ"</item>
+        <item quantity="one">"ኣብ %1$s መዓልቲ"</item>
+        <item quantity="two">"ኣብ ውሽጢ %1$s መዓልቲ"</item>
+        <item quantity="few">"ኣብ ውሽጢ %1$s መዓልቲ"</item>
+        <item quantity="many">"ኣብ ውሽጢ %1$s መዓልቲ"</item>
+        <item quantity="other">"ኣብ ውሽጢ %1$s መዓልቲ"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ቤተ መጻሕፍቲ (%1$s ስብስብ)"</item>
+        <item quantity="one">"ቤተ መጻሕፍቲ (%1$s ስብስብ)"</item>
+        <item quantity="two">"ቤተ መጻሕፍቲ (%1$s ስብስብ)"</item>
+        <item quantity="few">"ቤተ መጻሕፍቲ (%1$s ስብስብ)"</item>
+        <item quantity="many">"ቤተ መጻሕፍቲ (%1$s ስብስብ)"</item>
+        <item quantity="other">"ቤተ መጻሕፍቲ (%1$s ስብስብ)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"ዝጸንሑ %1$s ውጥናት ርአ"</item>
+        <item quantity="one">"ዝጸንሐ %1$s ትልሚ ርአ"</item>
+        <item quantity="two">"ዝጸንሑ %1$s ትልምታት ርአ"</item>
+        <item quantity="few">"ዝጸንሑ %1$s ትልምታት ርአ"</item>
+        <item quantity="many">"ዝጸንሑ %1$s ውጥናት ርአ"</item>
+        <item quantity="other">"ዝጸንሑ %1$s ውጥናት ርአ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"ኣብ ዝሓለፉ 7 መዓልታት ዝተወሰኹ %1$s ንዋት ኣንብብ፤ ማስታወሻታት ወሲድካ ናብ ቤተ-መጻሕፍቲ ምውሳኽ።"</item>
+        <item quantity="one">"ኣብ ዝሓለፉ 7 መዓልታት ዝተወሰኸ %1$s ንዋት ኣንብብ፤ ማስታወሻታት ወሲድካ ናብ ቤተ-መጻሕፍቲ ምውሳኽ።"</item>
+        <item quantity="two">"ኣብ ዝሓለፉ 7 መዓልታት ዝተወሰኹ %1$s ንዋት ኣንብብ፤ ማስታወሻታት ወሲድካ ናብ ቤተ-መጻሕፍቲ ምውሳኽ።"</item>
+        <item quantity="few">"ኣብ ዝሓለፉ 7 መዓልታት ዝተወሰኹ %1$s ንዋት ኣንብብ፤ ማስታወሻታት ወሲድካ ናብ ቤተ-መጻሕፍቲ ምውሳኽ።"</item>
+        <item quantity="many">"ኣብ ዝሓለፉ 7 መዓልታት ዝተወሰኹ %1$s ንዋት ኣንብብ፤ ማስታወሻታት ወሲድካ ናብ ቤተ-መጻሕፍቲ ምውሳኽ።"</item>
+        <item quantity="other">"ኣብ ዝሓለፉ 7 መዓልታት ዝተወሰኹ %1$s ንዋት ኣንብብ፤ ማስታወሻታት ወሲድካ ናብ ቤተ-መጻሕፍቲ ምውሳኽ።"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"ሎሚ ክውሃቡ ዘለዎም %1$s ናይ ገምጋም ካርድታት ብዝተፈላለየ ርሕቀት ብምድግጋም ምልኣዮም፣ ግቡእ ካርድታትን ሓደስቲ ካርድታትን ቀዳምነት ብምሃብ።"</item>
+        <item quantity="one">"ሎሚ ክውዳእ ዘለዎ %1$s ሪቪው ካርድ ብዝተፈላለየ ምድግጋም ምልኣዮ፣ ግቡእ ካርድታትን ሓደስቲ ካርድታትን ቀዳምነት ብምሃብ።"</item>
+        <item quantity="two">"ሎሚ ክውሃባ ዘለወን %1$s ናይ ክለሳ ካርድታት ብዝተፈላለየ ምድግጋም ምልኣየን፣ ግቡእ ካርድታትን ሓደስቲ ካርድታትን ቀዳምነት ብምሃብ።"</item>
+        <item quantity="few">"ሎሚ ክውሃባ ዘለወን %1$s ናይ ክለሳ ካርድታት ብዝተፈላለየ ርሕቀት ብምድግጋም ምልኣየን፣ ግቡእ ካርድታትን ሓደስቲ ካርድታትን ቀዳምነት ብምሃብ።"</item>
+        <item quantity="many">"ነተን ሎሚ ክውሃባ ዘለወን %1$s ናይ ገምጋም ካርድታት ብዝተፈላለየ ርሕቀት ብምድግጋም ምልኣየን፣ ግቡእ ካርድታትን ሓደስቲ ካርድታትን ቀዳምነት ብምሃብ።"</item>
+        <item quantity="other">"ሎሚ ክውሃቡ ዘለዎም %1$s ናይ ገምጋም ካርድታት ብዝተፈላለየ ርሕቀት ብምድግጋም ምልኣዮም፣ ግቡእ ካርድታትን ሓደስቲ ካርድታትን ቀዳምነት ብምሃብ።"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ነገራት, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ኣቕሓ፣ %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ነገራት፣ %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ነገራት፣ %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ነገራት፣ %3$s"</item>
+        <item quantity="other">"%1$s: %2$s ነገራት፣ %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s ግዜ ተኣሪሙ"</item>
+        <item quantity="one">"%1$s ግዜ ተኣሪሙ"</item>
+        <item quantity="two">"%1$s ግዜ ተኣሪሙ"</item>
+        <item quantity="few">"%1$s ግዜ ተኣሪሙ"</item>
+        <item quantity="many">"%1$s ግዜ ተኣሪሙ"</item>
+        <item quantity="other">"%1$s ግዜ ተኣሪሙ"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"ጠቕላላ %1$s ጉጅለታት"</item>
+        <item quantity="one">"ጠቕላላ %1$s ጉጅለ"</item>
+        <item quantity="two">"ብድምር %1$s ጉጅለታት"</item>
+        <item quantity="few">"ብድምር %1$s ጉጅለታት"</item>
+        <item quantity="many">"ብድምር %1$s ጉጅለታት"</item>
+        <item quantity="other">"ብድምር %1$s ጉጅለታት"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s መዘኻኸሪታት"</item>
+        <item quantity="one">"%1$s · %2$s መዘኻኸሪ"</item>
+        <item quantity="two">"%1$s · %2$s መዘኻኸሪታት"</item>
+        <item quantity="few">"%1$s · %2$s መዘኻኸሪታት"</item>
+        <item quantity="many">"%1$s · %2$s መዘኻኸሪታት"</item>
+        <item quantity="other">"%1$s · %2$s ኖት"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

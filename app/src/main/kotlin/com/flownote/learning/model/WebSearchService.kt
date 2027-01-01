@@ -113,8 +113,8 @@ object WebSearchService {
                 i++
                 val snippet = if (hit.snippet.length > 160) hit.snippet.take(160) else hit.snippet
                 append("[").append(i).append("] ").append(hit.title)
-                if (hit.url.isNotEmpty()) append("（").append(hit.url).append("）")
-                if (snippet.isNotEmpty()) append("：").append(snippet)
+                if (hit.url.isNotEmpty()) append(t(R.string.punct_paren_open)).append(hit.url).append(t(R.string.punct_paren_close))
+                if (snippet.isNotEmpty()) append(t(R.string.punct_colon)).append(snippet)
                 append("\n")
             }
         }
@@ -143,7 +143,7 @@ object WebSearchService {
             WebSearchTestResult(
                 true, latency,
                 (if (customEnabled && ep.isNotEmpty()) t(R.string.websearch_custom_endpoint_connected) else t(R.string.websearch_bing_rss_search_is_available)) +
-                    "（" + latency.toString() + t(R.string.websearch_ms_hits) + outcome.hits.size.toString() + t(R.string.websearch_items)
+                    t(R.string.punct_paren_open) + latency.toString() + t(R.string.websearch_ms_hits) + outcome.hits.size.toString() + t(R.string.websearch_items)
             )
         } else {
             WebSearchTestResult(false, latency, t(R.string.websearch_connection_failed) + outcome.reason)

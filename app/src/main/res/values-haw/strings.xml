@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ua hoʻohui ʻia nā mea ʻē aʻe ma luna o ka palena i kēia ʻāpana"</string>
     <string name="materialorganize_and">"\"a\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Hoʻopau ʻia ke kāhea ʻana o ke ao no ka hoʻonohonoho ʻana i nā mea ma nā ʻōkuhi hiʻohiʻona kikoʻī"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ua ʻike ʻia %1$s mau mea ʻē aʻe (id: %2$s). ʻAʻole hiki ke unuhi ʻia ma ka polokalamu, no laila ʻaʻole i hana ʻia ka unuhi Pākē; Hāʻawi ʻia nā huaʻōlelo ma ka polokalamu a me nā hōʻuluʻulu extractive. E hoʻā i ke ao no nā hōʻuluʻulu manaʻo a me nā huaʻōlelo Kina."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ua ʻike ʻia he %1$s mea haole (id: %2$s). ʻAʻole hiki ke unuhi ʻia ka hana ma ka polokalamu, no laila ʻaʻohe unuhi i hana ʻia; Hāʻawi ʻia nā huaʻōlelo ma ka hāmeʻa a me nā hōʻuluʻulu extractive. E hoʻā i ke ao no nā hōʻuluʻulu a me nā huaʻōlelo ma kāu ʻōlelo."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"ʻOi aku i ka palena 6-kākoʻo; hoʻohui ʻia i loko o \"Nā Mea ʻē aʻe\" e ka hui pū ʻana ma ka polokalamu"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Heluhelu Mea Haole · Hana ʻia ke ao]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Hoʻoʻuluʻulu manaʻo lōʻihi ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Ua kāpae ʻia ka loaʻa ʻana o ka Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"ʻAʻole i loaʻa iā Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Ua hāʻule ka hoʻouna Wi-Fi Direct:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Hoʻoponopono ʻia)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Hoʻoholo ʻia, hiki ke hoʻololi ʻia)"</string>
+    <string name="profile_summary_full">"Hoʻopaʻa ʻia nā moʻolelo %1$s; nā mea i hoʻoili ʻia: %2$s; nā kau: %3$s; makemake nui: %4$s%5$s; papa haʻawina mua: %6$s; kahua nui: %7$s."</string>
+    <string name="profile_material_evidence_full">"Helu pololei i nā mea i hoʻoili ʻia ma ka ʻōlelo; hoʻonohonoho %1$s / %2$s waihona; nā waeʻano maʻamau: %3$s."</string>
+    <string name="profile_stats_full">"Hoʻopaʻa ʻia %1$s · Mea Hana %2$s"</string>
+    <string name="profile_skill_confirm_full">"Ua noi ke kumu hoʻohālike e kāhea iā \"%1$s\" (%2$s), e hana ana i nā hana maoli ma kēia mea. ʻAe i ka hoʻokō?"</string>
+    <string name="profile_compact_header">"[Kōʻike aʻo · Paʻi kiʻi kūloko, ʻikepili ma ka polokalamu, ʻaʻole i hana ʻia i ke ao]\nNā moʻolelo i hoʻopaʻa ʻia: %1$s / mea i hoʻouka ʻia: %2$s; lawa ka laʻana: %3$s"</string>
+    <string name="profile_compact_weights">"Kaumaha ana (hoʻololi ʻia e ka manaʻo o ka mea hoʻohana): %1$s"</string>
+    <string name="profile_compact_vark">"Manaʻo aʻo: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Papa haʻawina mua: %1$s"</string>
+    <string name="profile_compact_scene">"Ke aʻo ʻana: %1$s (pono nā papa e hoʻokaʻawale i loko o ka papa / ma hope o ka papa)"</string>
+    <string name="profile_compact_topics">"Nā kumuhana kiʻekiʻe: %1$s"</string>
+    <string name="profile_compact_weak">"Nā wahi nāwaliwali: %1$s"</string>
+    <string name="profile_compact_study_time">"Ka manawa aʻo nui: %1$s"</string>
+    <string name="profile_compact_material">"Mea makemake: %1$s"</string>
+    <string name="profile_compact_user_vark">"Manaʻo i hoʻoponopono ʻia e ka mea hoʻohana: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Hoʻihoʻi hou ʻia %1$s memo mai kahi mea ʻē aʻe"</item>
+        <item quantity="one">"Hoʻihoʻi hou ʻia %1$s memo mai kahi mea ʻē aʻe"</item>
+        <item quantity="two">"Hoʻihoʻi hou ʻia %1$s memo mai kahi mea ʻē aʻe"</item>
+        <item quantity="few">"Hoʻihoʻi hou ʻia %1$s memo mai kahi mea ʻē aʻe"</item>
+        <item quantity="many">"Hoʻihoʻi hou ʻia nā memo %1$s mai kahi mea ʻē aʻe"</item>
+        <item quantity="other">"Hoʻihoʻi hou ʻia %1$s memo mai kahi mea ʻē aʻe"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Loaʻa iā ʻoe nā kāleka loiloi %1$s e hoʻohui"</item>
+        <item quantity="one">"Loaʻa iā ʻoe %1$s kāleka loiloi e hoʻohui"</item>
+        <item quantity="two">"Loaʻa iā ʻoe nā kāleka loiloi %1$s e hoʻohui"</item>
+        <item quantity="few">"Loaʻa iā ʻoe nā kāleka loiloi %1$s e hoʻohui"</item>
+        <item quantity="many">"Loaʻa iā ʻoe nā kāleka loiloi %1$s e hoʻohui"</item>
+        <item quantity="other">"Loaʻa iā ʻoe nā kāleka loiloi %1$s e hoʻohui"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"I loko o %1$s lā"</item>
+        <item quantity="one">"I ka lā %1$s"</item>
+        <item quantity="two">"I nā lā %1$s"</item>
+        <item quantity="few">"I nā lā %1$s"</item>
+        <item quantity="many">"I loko o %1$s lā"</item>
+        <item quantity="other">"I loko o %1$s lā"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Waihona waihona (%1$s pūʻulu)"</item>
+        <item quantity="one">"Hale Waihona Puke (%1$s set)"</item>
+        <item quantity="two">"Hale Waihona Puke (%1$s pūʻulu)"</item>
+        <item quantity="few">"Hale Waihona Puke (%1$s pūʻulu)"</item>
+        <item quantity="many">"Hale Waihona Puke (%1$s pūʻulu)"</item>
+        <item quantity="other">"Hale Waihona Puke (%1$s pūʻulu)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Nānā i nā papahana %1$s i loaʻa"</item>
+        <item quantity="one">"Nānā %1$s papahana i kēia manawa"</item>
+        <item quantity="two">"E nānā i nā papahana %1$s i loaʻa"</item>
+        <item quantity="few">"E nānā i nā papahana %1$s i loaʻa"</item>
+        <item quantity="many">"E nānā i nā papahana %1$s i loaʻa"</item>
+        <item quantity="other">"E nānā i nā papahana %1$s i loaʻa"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"E heluhelu i nā mea %1$s i hoʻohui ʻia i nā lā 7 i hala; e kākau i nā memo a hoʻohui iā lākou i ka waihona."</item>
+        <item quantity="one">"E heluhelu i ka mea %1$s i hoʻohui ʻia i nā lā 7 i hala; e kākau i nā memo a hoʻohui i ka waihona."</item>
+        <item quantity="two">"E heluhelu i nā mea %1$s i hoʻohui ʻia i nā lā 7 i hala; e kākau i nā memo a hoʻohui iā lākou i ka waihona."</item>
+        <item quantity="few">"E heluhelu i nā mea %1$s i hoʻohui ʻia i nā lā 7 i hala; e kākau i nā memo a hoʻohui iā lākou i ka waihona."</item>
+        <item quantity="many">"E heluhelu i nā mea %1$s i hoʻohui ʻia i nā lā 7 i hala; e kākau i nā memo a hoʻohui iā lākou i ka waihona."</item>
+        <item quantity="other">"E heluhelu i nā mea %1$s i hoʻohui ʻia i nā lā 7 i hala; e kākau i nā memo a hoʻohui iā lākou i ka waihona."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"E hoʻopiha i nā kāleka loiloi %1$s i kēia lā ma ka hoʻihoʻi hou ʻana, e hoʻomaka ana i nā kāleka pono a me nā kāleka hou."</item>
+        <item quantity="one">"E hoʻopiha i ke kāleka loiloi %1$s i kēia lā ma ka hoʻihoʻi hou ʻana, e hoʻomaka ana i nā kāleka pono a me nā kāleka hou."</item>
+        <item quantity="two">"E hoʻopiha i nā kāleka loiloi %1$s i kēia lā ma ka hoʻihoʻi hou ʻana, e hoʻomaka ana i nā kāleka pono a me nā kāleka hou."</item>
+        <item quantity="few">"E hoʻopiha i nā kāleka loiloi %1$s i kēia lā ma ka hoʻihoʻi hou ʻana, e hoʻomaka ana i nā kāleka pono a me nā kāleka hou."</item>
+        <item quantity="many">"E hoʻopiha i nā kāleka loiloi %1$s i kēia lā ma ka hoʻihoʻi hou ʻana, e hoʻomaka ana i nā kāleka pono a me nā kāleka hou."</item>
+        <item quantity="other">"E hoʻopiha i nā kāleka loiloi %1$s i kēia lā ma ka hoʻihoʻi hou ʻana, e hoʻomaka ana i nā kāleka pono a me nā kāleka hou."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s \'ikamu, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s mea, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s mau mea, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s mau mea, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s mau mea, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s mau mea, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Hooponopono %1$s manawa"</item>
+        <item quantity="one">"Hoʻoponopono %1$s manawa"</item>
+        <item quantity="two">"Hoʻoponopono %1$s manawa"</item>
+        <item quantity="few">"Hoʻoponopono %1$s manawa"</item>
+        <item quantity="many">"Hoʻoponopono %1$s manawa"</item>
+        <item quantity="other">"Hoʻoponopono %1$s manawa"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Huina %1$s hui"</item>
+        <item quantity="one">"Huina %1$s hui"</item>
+        <item quantity="two">"Huina %1$s hui"</item>
+        <item quantity="few">"Huina %1$s hui"</item>
+        <item quantity="many">"Huina %1$s hui"</item>
+        <item quantity="other">"Huina %1$s hui"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s memo"</item>
+        <item quantity="one">"%1$s · %2$s memo"</item>
+        <item quantity="two">"%1$s · %2$s memo"</item>
+        <item quantity="few">"%1$s · %2$s memo"</item>
+        <item quantity="many">"%1$s · %2$s memo"</item>
+        <item quantity="other">"%1$s · %2$s memo"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ibikoresho byinyongera kurenza imipaka byahujwe muriki cyiciro"</string>
     <string name="materialorganize_and">"\"na\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Igicu guhamagarira ibikoresho gutunganya bizimya muburyo burambuye Igenamiterere"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Byamenyekanye %1$s ibikoresho by\'amahanga (id: %2$s). Gutunganya ibikoresho ntibishobora guhindurwa, kubwibyo nta gishinwa cyakozwe; ku gikoresho-ijambo ryibanze nincamake zikururwa ziratangwa. Emera igicu kubincamake yubushinwa hamwe nijambo."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Byamenyekanye %1$s ibikoresho byo hanze (id: %2$s). Gutunganya ibikoresho ntibishobora guhindurwa, ntabwo rero byahinduwe; ku-bikoresho ijambo ryibanze hamwe nincamake ikuramo. Emera igicu cyincamake na terminologiya mururimi rwawe."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Kurenga ibyiciro 6; yahujwe muri \"Ibindi bikoresho\" ukoresheje ibikoresho"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Incamake y\'ibikoresho by\'amahanga · Igicu cyakozwe]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Incamake-Inyandiko ikuramo Incamake · \u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct yakira yahagaritswe cyangwa yananiwe: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct yakira byananiranye: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Kohereza Wi-Fi mu buryo butaziguye: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020 (Calibrated)"</string>
+    <string name="profile_calibration_inferred">"\u0020 (Byatanzwe, birashoboka)"</string>
+    <string name="profile_summary_full">"Byemejwe %1$s inyandiko; ibikoresho byoherejwe: %2$s; amasomo: %3$s; ibyifuzo byiganje: %4$s %5$s; amasomo y\'ibanze yo kwiga: %6$s; igice nyamukuru: %7$s."</string>
+    <string name="profile_material_evidence_full">"Kubara ibikoresho washyizwe kumurongo ukoresheje ururimi; yateguwe %1$s / %2$s dosiye; ibyiciro rusange: %3$s."</string>
+    <string name="profile_stats_full">"Byemejwe %1$s · Ibikoresho %2$s"</string>
+    <string name="profile_skill_confirm_full">"Icyitegererezo cyasabwe guhamagara \"%1$s\" (%2$s), ikora ibikorwa nyabyo kuri iki gikoresho. Emera kwicwa?"</string>
+    <string name="profile_compact_header">"[Umwirondoro w Abiga · Ifoto yaho, imibare yibikoresho, ntabwo yakozwe nigicu] \n Inyandiko zemejwe: %1$s / ibikoresho byoherejwe: %2$s; icyitegererezo gihagije: %3$s"</string>
+    <string name="profile_compact_weights">"Ibipimo by\'ibipimo (byahinduwe n\'ibitekerezo by\'abakoresha): %1$s"</string>
+    <string name="profile_compact_vark">"Ibyifuzo byo kwiga: %1$s %2$s"</string>
+    <string name="profile_compact_course">"Amasomo abanza yo kwiga: %1$s"</string>
+    <string name="profile_compact_scene">"Amashusho yo kwiga: %1$s (gahunda zigomba gutandukana Mwishuri / Nyuma yamasomo)"</string>
+    <string name="profile_compact_topics">"Ingingo zo hejuru: %1$s"</string>
+    <string name="profile_compact_weak">"Ahantu hakeye: %1$s"</string>
+    <string name="profile_compact_study_time">"Igihe nyamukuru cyo kwiga: %1$s"</string>
+    <string name="profile_compact_material">"Ibyifuzo byibikoresho: %1$s"</string>
+    <string name="profile_compact_user_vark">"Umukoresha-wahisemo: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Kugarura inoti %1$s mubindi bikoresho"</item>
+        <item quantity="one">"Kugarura inoti %1$s mubindi bikoresho"</item>
+        <item quantity="two">"Kugarura inoti %1$s ziva mubindi bikoresho"</item>
+        <item quantity="few">"Kugarura inoti %1$s ziva mubindi bikoresho"</item>
+        <item quantity="many">"Kugarura inoti %1$s ziva mubindi bikoresho"</item>
+        <item quantity="other">"Kugarura inoti %1$s ziva mubindi bikoresho"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Ufite amakarita %1$s yo gusuzuma kugirango uhuze"</item>
+        <item quantity="one">"Ufite ikarita %1$s yo gusuzuma kugirango uhuze"</item>
+        <item quantity="two">"Ufite amakarita %1$s yo gusuzuma kugirango uhuze"</item>
+        <item quantity="few">"Ufite amakarita %1$s yo gusuzuma kugirango uhuze"</item>
+        <item quantity="many">"Ufite amakarita %1$s yo gusuzuma kugirango uhuze"</item>
+        <item quantity="other">"Ufite amakarita %1$s yo gusuzuma kugirango uhuze"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Mu minsi %1$s"</item>
+        <item quantity="one">"Mu munsi %1$s"</item>
+        <item quantity="two">"Mu minsi %1$s"</item>
+        <item quantity="few">"Mu minsi %1$s"</item>
+        <item quantity="many">"Mu minsi %1$s"</item>
+        <item quantity="other">"Mu minsi %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Isomero (amaseti %1$s)"</item>
+        <item quantity="one">"Isomero (%1$s set)"</item>
+        <item quantity="two">"Isomero (amaseti %1$s)"</item>
+        <item quantity="few">"Isomero (amaseti %1$s)"</item>
+        <item quantity="many">"Isomero (amaseti %1$s)"</item>
+        <item quantity="other">"Isomero (amaseti %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Reba gahunda %1$s zihari"</item>
+        <item quantity="one">"Reba gahunda %1$s iriho"</item>
+        <item quantity="two">"Reba gahunda %1$s zihari"</item>
+        <item quantity="few">"Reba gahunda %1$s zihari"</item>
+        <item quantity="many">"Reba gahunda %1$s zihari"</item>
+        <item quantity="other">"Reba gahunda %1$s zihari"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Soma ibikoresho %1$s byongewe muminsi 7 ishize; fata ibisobanuro hanyuma ubyongere mubitabo."</item>
+        <item quantity="one">"Soma ibintu %1$s byongewe muminsi 7 ishize; fata inyandiko hanyuma uyongere mubitabo."</item>
+        <item quantity="two">"Soma ibikoresho %1$s byongewe muminsi 7 ishize; fata ibisobanuro hanyuma ubyongere mubitabo."</item>
+        <item quantity="few">"Soma ibikoresho %1$s byongewe muminsi 7 ishize; fata ibisobanuro hanyuma ubyongere mubitabo."</item>
+        <item quantity="many">"Soma ibikoresho %1$s byongewe muminsi 7 ishize; fata ibisobanuro hanyuma ubyongere mubitabo."</item>
+        <item quantity="other">"Soma ibikoresho %1$s byongewe muminsi 7 ishize; fata ibisobanuro hanyuma ubyongere mubitabo."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Uzuza amakarita %1$s yo gusubiramo ateganijwe uyumunsi kubisubiramo umwanya, shyira imbere amakarita akwiye hamwe namakarita mashya."</item>
+        <item quantity="one">"Uzuza ikarita %1$s yo gusubiramo igomba gutangwa uyumunsi kubisubiramo umwanya, shyira imbere amakarita yagenwe namakarita mashya."</item>
+        <item quantity="two">"Uzuza amakarita %1$s yo gusubiramo agomba gutangwa uyumunsi kubisubiramo umwanya, shyira imbere amakarita yagenwe namakarita mashya."</item>
+        <item quantity="few">"Uzuza amakarita %1$s yo gusuzuma ateganijwe uyumunsi kubisubiramo umwanya, shyira imbere amakarita akwiye hamwe namakarita mashya."</item>
+        <item quantity="many">"Uzuza amakarita %1$s yo gusubiramo agomba gutangwa uyumunsi gusubiramo umwanya, shyira imbere amakarita akwiye hamwe namakarita mashya."</item>
+        <item quantity="other">"Uzuza amakarita %1$s yo gusubiramo ateganijwe uyumunsi kubisubiramo umwanya, shyira imbere amakarita akwiye hamwe namakarita mashya."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ibintu, %3$s"</item>
+        <item quantity="one">"%1$s: ikintu %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: ibintu %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: ibintu %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: ibintu %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: ibintu %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Yakosowe inshuro %1$s"</item>
+        <item quantity="one">"Yakosowe inshuro %1$s"</item>
+        <item quantity="two">"Yakosowe inshuro %1$s"</item>
+        <item quantity="few">"Yakosowe inshuro %1$s"</item>
+        <item quantity="many">"Yakosowe inshuro %1$s"</item>
+        <item quantity="other">"Yakosowe inshuro %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Amatsinda %1$s yose"</item>
+        <item quantity="one">"Itsinda %1$s"</item>
+        <item quantity="two">"Amatsinda %1$s yose"</item>
+        <item quantity="few">"Amatsinda %1$s yose"</item>
+        <item quantity="many">"Amatsinda %1$s yose"</item>
+        <item quantity="other">"Amatsinda %1$s yose"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s inoti"</item>
+        <item quantity="one">"%1$s · %2$s inoti"</item>
+        <item quantity="two">"%1$s · inoti %2$s"</item>
+        <item quantity="few">"%1$s · inoti %2$s"</item>
+        <item quantity="many">"%1$s · Inyandiko %2$s"</item>
+        <item quantity="other">"%1$s · inoti %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

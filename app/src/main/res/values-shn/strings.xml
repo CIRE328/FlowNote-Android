@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"၊ ၶူဝ်းၶွင်ဢၼ်ၽိူမ်ႉသႂ်ႇလိူဝ် ဢၼ်မၵ်းမၼ်ႈဝႆႉၼၼ်ႉ လႆႈႁူမ်ႈၵၼ်ဝႆႉ ၼႂ်းသႅၼ်းၼႆႉ"</string>
     <string name="materialorganize_and">"\" လႄႈ \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"လွင်ႈႁွင်ႉ Cloud တွၼ်ႈတႃႇ လွင်ႈၸတ်းၵၢၼ်ၶူဝ်းၶွင်ၼၼ်ႉ လႆႈပိၵ်ႉဝႆႉ တီႈၼႂ်း လွင်ႈတမ်းဝၢင်း ၽိင်ႈယၢမ်ႈ ဢၼ်တႅတ်ႈၼႅတ်ႈ"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"ႁၼ်ၶူဝ်းၶွင်ၼွၵ်ႈမိူင်း %1$s (မၢႆၽၢင်: %2$s) ။ ၵၢၼ်ႁဵတ်းၵၢၼ် ၼႂ်းၶိူင်ႈၼၼ်ႉ ဢမ်ႇၸၢင်ႈပိၼ်ႇၽႃႇသႃႇလႆႈလႄႈ ဢမ်ႇလႆႈႁဵတ်းဢွၵ်ႇ ၽႃႇသႃႇၶႄႇ၊ ၶေႃႈၵႂၢမ်း ဢၼ်လမ်ႇလွင်ႈ ဢၼ်မီးၼႂ်းၶိူင်ႈ လႄႈ ၶေႃႈၼႄ ဢၼ်ထွၼ်ဢွၵ်ႇ ၸိူဝ်းၼႆႉ ပၼ်ဝႆႉ။ ပိုတ်ႇပၼ် Cloud တွၼ်ႈတႃႇ ၶေႃႈၼႄ လႄႈ ၶေႃႈၵႂၢမ်း ၶႄႇ။"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"ႁၼ်ၶူဝ်းၶွင်ၼွၵ်ႈမိူင်း %1$s (id: %2$s)။ ၵၢၼ်ႁဵတ်းၵၢၼ် ၼႂ်းၶိူင်ႈၼၼ်ႉ ဢမ်ႇၸၢင်ႈပိၼ်ႇၽႃႇသႃႇလႆႈလႄႈ ဢမ်ႇလႆႈႁဵတ်းဢွၵ်ႇ လွင်ႈပိၼ်ႇၽႃႇသႃႇ၊ ၶေႃႈၵႂၢမ်း ဢၼ်လမ်ႇလွင်ႈ ဢၼ်မီးၼႂ်းၶိူင်ႈ လႄႈ ၶေႃႈၼႄ ဢၼ်ထွၼ်ဢွၵ်ႇ ၸိူဝ်းၼႆႉ ပၼ်ဝႆႉ။ ပိုတ်ႇပၼ် Cloud တွၼ်ႈတႃႇ ၶေႃႈၼႄ လႄႈ ၶေႃႈၵႂၢမ်း ၼႂ်းၽႃႇသႃႇၸဝ်ႈၵဝ်ႇ။"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"ပူၼ်ႉလိူဝ် 6 သႅၼ်း၊ ဢဝ်မႃးႁူမ်ႈၵၼ်ပဵၼ် \"ၶူဝ်းၶွင်တၢင်ႇဢၼ်\" လူၺ်ႈလွင်ႈႁဵတ်းႁႂ်ႈပဵၼ်ၵွင် ၼိူဝ်ၶိူင်ႈ"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[ၶေႃႈၼႄၶူဝ်းၶွင်ၼွၵ်ႈမိူင်း · ႁဵတ်းဢွၵ်ႇ Cloud]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[လိၵ်ႈယၢဝ်း ၶေႃႈၼႄ ၶေႃႈၼႄ ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"ဝၢႆႇၾႆးၵမ်းသိုဝ်ႈ ႁပ်ႉလႆႈယႃႉပႅတ်ႈ ဢမ်ႇၼၼ် ဢမ်ႇပဵၼ်လႆႈ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"ဢမ်ႇႁပ်ႉလႆႈ Wi-Fi ၵမ်းသိုဝ်ႈ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"ဝၢႆႇၾႆး သူင်ႇၵမ်းသိုဝ်ႈ ဢမ်ႇပဵၼ်လႆႈ:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(လႆႈတႅၵ်ႈ)"</string>
+    <string name="profile_calibration_inferred">"\u0020(လႆႈတႅပ်းတတ်း၊ ၸၢင်ႈတႅၵ်ႈလႆႈ)"</string>
+    <string name="profile_summary_full">"မၢႆတွင်း %1$s ဢၼ်မၵ်းမၼ်ႈဝႆႉ၊ ၶူဝ်းၶွင်ဢၼ်ဢဝ်မႃးတၢင်ႇဝႆႉ : %2$s၊ ပၢင်ၵုမ်: %3$s၊ လွင်ႈဢၼ် ထုၵ်ႇၸႂ် ဢၼ်လမ်ႇလွင်ႈ : %4$s%5$s၊ ၵၢၼ်ႁဵၼ်းၸၼ်ႉငဝ်ႈ : %6$s၊ ငဝ်းတူင်ႉပိူင်လူင် : %7$s။"</string>
+    <string name="profile_material_evidence_full">"ၼပ်ႉၶူဝ်းၶွင်ဢၼ်တၢင်ႇဝႆႉ ၸွမ်းၼင်ႇ ၽႃႇသႃႇၵႂၢမ်းလၢတ်ႈ ၵမ်းသိုဝ်ႈ၊ ၸတ်းၵၢၼ် %1$s / %2$s ၾၢႆႇ၊ မဵဝ်းဢၼ်ၵႆႉပဵၼ်: %3$s။"</string>
+    <string name="profile_stats_full">"မၵ်းမၼ်ႈယဝ်ႉ %1$s · ၶူဝ်းၶွင် %2$s"</string>
+    <string name="profile_skill_confirm_full">"ပိူင်ၼၼ်ႉ ယွၼ်းႁွင်ႉ \"%1$s\" (%2$s) ဢၼ်ႁဵတ်းၵၢၼ် ဢၼ်တေႉတေႉ တီႈၼိူဝ်ၶိူင်ႈၼႆႉ။ ပၼ်ၶႂၢင်ႉပၼ်တၢမ်ႇတၢႆႁႃႉ?"</string>
+    <string name="profile_compact_header">"[ၶေႃႈမုၼ်းၽူႈလဵပ်ႈႁဵၼ်း · ၶႅပ်းႁၢင်ႈၼႂ်းပိုၼ်ႉတီႈ၊ သဵၼ်ႈမၢႆၼႂ်းၶိူင်ႈ၊ ဢမ်ႇၸႂ်ႈဢၼ်ႁဵတ်းဢွၵ်ႇမႃးၼႂ်းၶွမ်း]\nမၢႆတွင်းဢၼ်မၵ်းမၼ်ႈဝႆႉ: %1$s / ၶူဝ်းၶွင်ဢၼ်ဢဝ်မႃး: %2$s; တူဝ်ယၢင်ႇမၼ်းၵုမ်ႇထူၼ်ႈ: %3$s"</string>
+    <string name="profile_compact_weights">"ၼမ်ႉၼၵ်း တၢင်းယႂ်ႇ (မႄးၸွမ်း ၶေႃႈတွပ်ႇ ၽူႈၸႂ်ႉတိုဝ်း): %1$s"</string>
+    <string name="profile_compact_vark">"လွင်ႈလဵပ်ႈႁဵၼ်း: %1$s%2$s"</string>
+    <string name="profile_compact_course">"ၵၢၼ်ႁဵၼ်းၸၼ်ႉငဝ်ႈ: %1$s"</string>
+    <string name="profile_compact_scene">"ငဝ်းတူင်ႉၵၢၼ်ႁဵၼ်း : %1$s (ၽႅၼ်ၵၢၼ် တေလႆႈၽၢတ်ႇဢွၵ်ႇ ၼႂ်းႁွင်ႈႁဵၼ်း / ဝၢႆးႁွင်ႈႁဵၼ်း)"</string>
+    <string name="profile_compact_topics">"ႁူဝ်ၶေႃႈလမ်ႇလွင်ႈ: %1$s"</string>
+    <string name="profile_compact_weak">"ဢွင်ႈတီႈယူပ်ႈယွမ်း: %1$s"</string>
+    <string name="profile_compact_study_time">"ၶၢဝ်းယၢမ်းလဵပ်ႈႁဵၼ်းပိူင်လူင်: %1$s"</string>
+    <string name="profile_compact_material">"ၶူဝ်းၶွင်ဢၼ်ထုၵ်ႇၸႂ်: %1$s"</string>
+    <string name="profile_compact_user_vark">"လွင်ႈထုၵ်ႇၸႂ် ဢၼ်ၽူႈၸႂ်ႉတိုဝ်း တႅၵ်ႈဝႆႉ: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"ၶိုၼ်းဢဝ် %1$s ၶေႃႈမၢႆတွင်း တီႈၶိူင်ႈတၢင်ႇဢၼ်"</item>
+        <item quantity="one">"ၶိုၼ်းဢဝ်မႃးၶိုၼ်း %1$s note တီႈၶိူင်ႈတၢင်ႇဢၼ်"</item>
+        <item quantity="two">"ဢဝ်ၶိုၼ်း %1$s ၶေႃႈ တီႈၶိူင်ႈတၢင်ႇဢၼ်"</item>
+        <item quantity="few">"ဢဝ်ၶိုၼ်း %1$s ၶေႃႈ တီႈၶိူင်ႈတၢင်ႇဢၼ်"</item>
+        <item quantity="many">"ၶိုၼ်းဢဝ်ၶိုၼ်း %1$s ၶေႃႈ တီႈၶိူင်ႈတၢင်ႇဢၼ်"</item>
+        <item quantity="other">"ၶိုၼ်းဢဝ်ၶိုၼ်း %1$s ၶေႃႈ တီႈၼႂ်းၶိူင်ႈတၢင်ႇဢၼ်"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"ၸဝ်ႈၵဝ်ႇမီး %1$s ဝႂ်ထတ်းသၢင် တႃႇႁူမ်ႈႁွမ်း"</item>
+        <item quantity="one">"ၸဝ်ႈၵဝ်ႇမီးဝႂ်ထတ်းသၢင် %1$s ဢၼ် တႃႇတေႁူမ်ႈႁွမ်းၵၼ်"</item>
+        <item quantity="two">"ၸဝ်ႈၵဝ်ႇမီးဝႂ်ထတ်းသၢင် %1$s ဢၼ် တႃႇတေႁူမ်ႈႁွမ်းၵၼ်"</item>
+        <item quantity="few">"ၸဝ်ႈၵဝ်ႇမီးဝႂ်ထတ်းသၢင် %1$s ဢၼ် တႃႇတေႁူမ်ႈႁွမ်းၵၼ်"</item>
+        <item quantity="many">"ၸဝ်ႈၵဝ်ႇမီးဝႂ်ထတ်းသၢင် %1$s ဢၼ် တႃႇတေႁူမ်ႈႁွမ်းၵၼ်"</item>
+        <item quantity="other">"ၸဝ်ႈၵဝ်ႇမီးဝႂ်ထတ်းသၢင် %1$s ဢၼ် တႃႇတေႁူမ်ႈႁွမ်းၵၼ်"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"ၼႂ်းၶၢဝ်းတၢင်း %1$s ဝၼ်း"</item>
+        <item quantity="one">"ၼႂ်းၶၢဝ်းတၢင်း %1$s ဝၼ်း"</item>
+        <item quantity="two">"ၼႂ်းၶၢဝ်းတၢင်း %1$s ဝၼ်း"</item>
+        <item quantity="few">"ၼႂ်းၶၢဝ်းတၢင်း %1$s ဝၼ်း"</item>
+        <item quantity="many">"ၼႂ်းၶၢဝ်းတၢင်း %1$s ဝၼ်း"</item>
+        <item quantity="other">"ၼႂ်းၶၢဝ်းတၢင်း %1$s ဝၼ်း"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ႁူင်းတူၺ်းလိၵ်ႈ (%1$s ၸုမ်ႇ)"</item>
+        <item quantity="one">"ႁူင်းတူၺ်းလိၵ်ႈ (%1$s ၸုမ်ႇ)"</item>
+        <item quantity="two">"ႁူင်းတူၺ်းလိၵ်ႈ (%1$s ၸုမ်ႇ)"</item>
+        <item quantity="few">"ႁူင်းတူၺ်းလိၵ်ႈ (%1$s ၸုမ်ႇ)"</item>
+        <item quantity="many">"ႁူင်းတူၺ်းလိၵ်ႈ (%1$s ၸုမ်ႇ)"</item>
+        <item quantity="other">"ႁူင်းတူၺ်းလိၵ်ႈ (%1$s ၸုမ်ႇ)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"တူၺ်းၽႅၼ်ၵၢၼ် %1$s ဢၼ်မီးဝႆႉ"</item>
+        <item quantity="one">"တူၺ်းၽႅၼ်ၵၢၼ်ဢၼ်မီးဝႆႉ %1$s ဢၼ်"</item>
+        <item quantity="two">"တူၺ်းၽႅၼ်ၵၢၼ်ဢၼ်မီးဝႆႉ %1$s ဢၼ်"</item>
+        <item quantity="few">"တူၺ်းၽႅၼ်ၵၢၼ်ဢၼ်မီးဝႆႉ %1$s ဢၼ်"</item>
+        <item quantity="many">"တူၺ်းၽႅၼ်ၵၢၼ်ဢၼ်မီးဝႆႉ %1$s ဢၼ်"</item>
+        <item quantity="other">"တူၺ်းၽႅၼ်ၵၢၼ် %1$s ဢၼ်မီးဝႆႉ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"ဢၢၼ်ႇတူၺ်း ၶူဝ်းၶွင် %1$s ဢၼ်သႂ်ႇမႃး ၼႂ်းၶၢဝ်းတၢင်း 7 ဝၼ်း၊ ဢဝ်ၶေႃႈမၢႆတွင်းသေ သႂ်ႇၼႂ်းႁူင်းတူၺ်းလိၵ်ႈ။"</item>
+        <item quantity="one">"ဢၢၼ်ႇတူၺ်း ၶေႃႈမုၼ်း %1$s ဢၼ် ဢၼ်လႆႈသႂ်ႇမႃး ၼႂ်းၶၢဝ်းတၢင်း 7 ဝၼ်း၊ ဢဝ်ၶေႃႈမၢႆတွင်းသေ သႂ်ႇၼႂ်းႁူင်းတူၺ်းလိၵ်ႈ။"</item>
+        <item quantity="two">"ဢၢၼ်ႇတူၺ်း ၶူဝ်းၶွင် %1$s ဢၼ် ဢၼ်လႆႈသႂ်ႇမႃး ၼႂ်းၶၢဝ်းတၢင်း 7 ဝၼ်း၊ ဢဝ်ၶေႃႈမၢႆတွင်းသေ သႂ်ႇၼႂ်းႁူင်းတူၺ်းလိၵ်ႈ။"</item>
+        <item quantity="few">"ဢၢၼ်ႇတူၺ်း ၶူဝ်းၶွင် %1$s ဢၼ် ဢၼ်လႆႈသႂ်ႇမႃး ၼႂ်းၶၢဝ်းတၢင်း 7 ဝၼ်း၊ ဢဝ်ၶေႃႈမၢႆတွင်းသေ သႂ်ႇၼႂ်းႁူင်းတူၺ်းလိၵ်ႈ။"</item>
+        <item quantity="many">"ဢၢၼ်ႇတူၺ်း ၶူဝ်းၶွင် %1$s ဢၼ် ဢၼ်လႆႈသႂ်ႇထႅင်ႈ ၼႂ်းၶၢဝ်းတၢင်း 7 ဝၼ်း၊ ဢဝ်ၶေႃႈမၢႆတွင်းသေ သႂ်ႇၼႂ်းႁူင်းတူၺ်းလိၵ်ႈ။"</item>
+        <item quantity="other">"ဢၢၼ်ႇတူၺ်း ၶူဝ်းၶွင် %1$s ဢၼ် ဢၼ်လႆႈသႂ်ႇထႅင်ႈ ၼႂ်းၶၢဝ်းတၢင်း 7 ဝၼ်း၊ ဢဝ်ၶေႃႈမၢႆတွင်းသေ သႂ်ႇၼႂ်းႁူင်းတူၺ်းလိၵ်ႈ။"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"ႁဵတ်းႁႂ်ႈ %1$s ဝႂ်ထတ်းသၢင် ဢၼ်တေလႆႈႁဵတ်းမိူဝ်ႈၼႆႉ ယဝ်ႉတူဝ်ႈ လူၺ်ႈ လွင်ႈၶိုၼ်းႁဵတ်းၶိုၼ်း ဢၼ်မီးၵႄႈၵၢင် လွင်ႈဝႆႉၼၵ်းၼိူဝ် ဝႂ်ဢၼ်တေလႆႈႁဵတ်း လႄႈ ဝႂ်မႂ်ႇ။"</item>
+        <item quantity="one">"ႁဵတ်းႁႂ်ႈ ဝႂ်ထတ်းသၢင် %1$s ဢၼ် ဢၼ်တေလႆႈႁဵတ်း မိူဝ်ႈၼႆႉ ယဝ်ႉတူဝ်ႈ လူၺ်ႈ လွင်ႈၶိုၼ်းႁဵတ်းၶိုၼ်း ဢၼ်မီးၵႄႈၵၢင် လွင်ႈဝႆႉၼၵ်းၼိူဝ် ဝႂ်ဢၼ်တေလႆႈႁဵတ်း လႄႈ ဝႂ်မႂ်ႇ။"</item>
+        <item quantity="two">"ႁဵတ်းႁႂ်ႈ ဝႂ်ထတ်းသၢင် %1$s ဢၼ် ဢၼ်တေလႆႈႁဵတ်းမိူဝ်ႈၼႆႉ ယဝ်ႉတူဝ်ႈ လူၺ်ႈ လွင်ႈၶိုၼ်းႁဵတ်းၶိုၼ်း ဢၼ်မီးၵႄႈၵၢင် လွင်ႈဝႆႉၼၵ်းၼိူဝ် ဝႂ်ဢၼ်တေလႆႈႁဵတ်း လႄႈ ဝႂ်မႂ်ႇ။"</item>
+        <item quantity="few">"ႁဵတ်းႁႂ်ႈ %1$s ဝႂ်ထတ်းသၢင် ဢၼ်တေလႆႈႁဵတ်းမိူဝ်ႈၼႆႉ ယဝ်ႉတူဝ်ႈ လူၺ်ႈ လွင်ႈၶိုၼ်းႁဵတ်းၶိုၼ်း ဢၼ်မီးၵႄႈၵၢင် လွင်ႈဝႆႉၼၵ်းၼိူဝ် ဝႂ်ဢၼ်တေလႆႈႁဵတ်း လႄႈ ဝႂ်မႂ်ႇ။"</item>
+        <item quantity="many">"ႁဵတ်းႁႂ်ႈ ဝႂ်ထတ်းသၢင် %1$s ဢၼ် ဢၼ်တေလႆႈႁဵတ်း မိူဝ်ႈၼႆႉ ယဝ်ႉတူဝ်ႈ လူၺ်ႈ လွင်ႈၶိုၼ်းႁဵတ်းၶိုၼ်း ဢၼ်မီးၵႄႈၵၢင် လွင်ႈဝႆႉၼၵ်းၼိူဝ် ဝႂ်ဢၼ်တေလႆႈႁဵတ်း လႄႈ ဝႂ်မႂ်ႇ။"</item>
+        <item quantity="other">"ႁဵတ်းႁႂ်ႈ ဝႂ်ထတ်းသၢင် %1$s ဢၼ် ဢၼ်တေလႆႈႁဵတ်း မိူဝ်ႈၼႆႉ ယဝ်ႉတူဝ်ႈ လူၺ်ႈ လွင်ႈၶိုၼ်းႁဵတ်းၶိုၼ်း ဢၼ်မီးၵႄႈၵၢင် လွင်ႈဝႆႉၼၵ်းၼိူဝ် ဝႂ်ဢၼ်တေလႆႈႁဵတ်း လႄႈ ဝႂ်မႂ်ႇ။"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ၶူဝ်းၶွင်၊ %3$s"</item>
+        <item quantity="one">"%1$s: ၶူဝ်းၶွင် %2$s ဢၼ်၊ %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ဢၼ်၊ %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ဢၼ်၊ %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ဢၼ်၊ %3$s"</item>
+        <item quantity="other">"%1$s: ၶူဝ်းၶွင် %2$s ဢၼ်၊ %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"မူၼ်ႉမႄး %1$s ပွၵ်ႈ"</item>
+        <item quantity="one">"မူၼ်ႉမႄး %1$s ပွၵ်ႈ"</item>
+        <item quantity="two">"မူၼ်ႉမႄး %1$s ပွၵ်ႈ"</item>
+        <item quantity="few">"မူၼ်ႉမႄး %1$s ပွၵ်ႈ"</item>
+        <item quantity="many">"မူၼ်ႉမႄး %1$s ပွၵ်ႈ"</item>
+        <item quantity="other">"မူၼ်ႉမႄး %1$s ပွၵ်ႈ"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"ႁူမ်ႈ %1$s ၸုမ်း"</item>
+        <item quantity="one">"ႁူမ်ႈ %1$s ၸုမ်း"</item>
+        <item quantity="two">"ႁူမ်ႈ %1$s ၸုမ်း"</item>
+        <item quantity="few">"ႁူမ်ႈ %1$s ၸုမ်း"</item>
+        <item quantity="many">"ႁူမ်ႈ %1$s ၸုမ်း"</item>
+        <item quantity="other">"ႁူမ်ႈ %1$s ၸုမ်း"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ၶေႃႈမၢႆတွင်း"</item>
+        <item quantity="one">"%1$s · %2$s ၶေႃႈမၢႆတွင်း"</item>
+        <item quantity="two">"%1$s · %2$s ၶေႃႈမၢႆတွင်း"</item>
+        <item quantity="few">"%1$s · %2$s ၶေႃႈ"</item>
+        <item quantity="many">"%1$s · ၶေႃႈမၢႆတွင်း %2$s ၶေႃႈ"</item>
+        <item quantity="other">"%1$s · %2$s ၶေႃႈ"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

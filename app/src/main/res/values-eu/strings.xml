@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; mugatik gorako material osagarriak batu ziren kategoria honetan"</string>
     <string name="materialorganize_and">"\" eta \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Materiala antolatzeko hodeiko deia desaktibatuta dago Eginbideen ezarpen zehatzetan"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s material arrotzak detektatu dira (id: %2$s). Gailuan prozesatzeak ezin du itzuli, beraz, ez da txinerazko itzulpenik sortu; gailuko gako-hitzak eta laburpen laburpenak eskaintzen dira. Gaitu hodeia txinatar laburpenak eta terminologia egiteko."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s material arrotz detektatu dira (id: %2$s). Gailuan prozesatzeak ezin du itzuli, beraz, ez da itzulpenik sortu; gailuko gako-hitzak eta laburpen laburpenak eskaintzen dira. Gaitu hodeia zure hizkuntzan laburpenak eta terminologia egiteko."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6 kategoriako muga gainditzen du; \"Beste material batzuk\" bateratu dira gailuko clustering bidez"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Atzerriko materialaren laburpena · Hodeia sortu da]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Testu luzeko Erauzketa Laburpena ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct harrera bertan behera utzi da edo huts egin du:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Huts egin du Wi-Fi Direct jasotzeko: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Ezin izan da Wi-Fi Direct bidali: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibratua)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Ondorioztua, kalibratu daiteke)"</string>
+    <string name="profile_summary_full">"Berretsitako %1$s erregistro; igotako materialak: %2$s; saioak: %3$s; lehentasun nagusia: %4$s%5$s; lehen mailako ikasketak: %6$s; eszena nagusia: %7$s."</string>
+    <string name="profile_material_evidence_full">"Igotako materialak hizkuntza-etiketaren arabera zenbatzen ditu zuzenean; %1$s / %2$s fitxategi antolatuak; kategoria arruntak: %3$s."</string>
+    <string name="profile_stats_full">"Berretsitako %1$s · Materialak %2$s"</string>
+    <string name="profile_skill_confirm_full">"\"%1$s\" (%2$s) deitzeko eskatu den modeloak gailu honetan benetako eragiketak egiten ditu. Exekuzioa baimendu?"</string>
+    <string name="profile_compact_header">"[Ikaslearen profila · Tokiko argazkia, gailuko estatistikak, hodeian sortu gabea]\nBerretsitako erregistroak: %1$s / kargatutako materialak: %2$s; lagin nahikoa: %3$s"</string>
+    <string name="profile_compact_weights">"Dimentsio-pisuak (erabiltzaileen iritzien arabera egokituak): %1$s"</string>
+    <string name="profile_compact_vark">"Ikasteko hobespena: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Lehen mailako ikasketak: %1$s"</string>
+    <string name="profile_compact_scene">"Ikaskuntza-eszena: %1$s (planak bereizi behar dira Klasean / Klasean ondoren)"</string>
+    <string name="profile_compact_topics">"Gai nagusiak: %1$s"</string>
+    <string name="profile_compact_weak">"Arlo ahulak: %1$s"</string>
+    <string name="profile_compact_study_time">"Ikasketa ordu nagusia: %1$s"</string>
+    <string name="profile_compact_material">"Material hobespena: %1$s"</string>
+    <string name="profile_compact_user_vark">"Erabiltzaileak kalibatutako hobespena: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"%1$s ohar leheneratu dira beste gailu batetik"</item>
+        <item quantity="one">"Beste gailu batetik %1$s oharra leheneratu da"</item>
+        <item quantity="two">"Beste gailu batetik %1$s ohar leheneratu dira"</item>
+        <item quantity="few">"Beste gailu batetik %1$s ohar leheneratu dira"</item>
+        <item quantity="many">"Beste gailu batetik %1$s ohar leheneratu dira"</item>
+        <item quantity="other">"Beste gailu batetik %1$s ohar leheneratu dira"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"%1$s berrikuspen-txartel dituzu bateratzeko"</item>
+        <item quantity="one">"%1$s berrikuspen-txartel duzu finkatzeko"</item>
+        <item quantity="two">"%1$s berrikuspen-txartel dituzu bateratzeko"</item>
+        <item quantity="few">"%1$s berrikuspen-txartel dituzu bateratzeko"</item>
+        <item quantity="many">"%1$s berrikuspen-txartel dituzu bateratzeko"</item>
+        <item quantity="other">"%1$s berrikuspen-txartel dituzu finkatzeko"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s egun barru"</item>
+        <item quantity="one">"%1$s egunean"</item>
+        <item quantity="two">"%1$s egun barru"</item>
+        <item quantity="few">"%1$s egunetan"</item>
+        <item quantity="many">"%1$s egunetan"</item>
+        <item quantity="other">"%1$s egunetan"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Liburutegia (%1$s multzo)"</item>
+        <item quantity="one">"Liburutegia (%1$s multzo)"</item>
+        <item quantity="two">"Liburutegia (%1$s multzo)"</item>
+        <item quantity="few">"Liburutegia (%1$s multzo)"</item>
+        <item quantity="many">"Liburutegia (%1$s multzo)"</item>
+        <item quantity="other">"Liburutegia (%1$s multzo)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Ikusi dauden %1$s planak"</item>
+        <item quantity="one">"Ikusi lehendik dagoen %1$s plana"</item>
+        <item quantity="two">"Ikusi dauden %1$s planoak"</item>
+        <item quantity="few">"Ikusi dauden %1$s planak"</item>
+        <item quantity="many">"Ikusi dauden %1$s planak"</item>
+        <item quantity="other">"Ikusi dauden %1$s planak"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Irakurri azken 7 egunetan gehitutako %1$s materialak; oharrak hartu eta liburutegira gehitu."</item>
+        <item quantity="one">"Irakurri azken 7 egunetan gehitutako %1$s materiala; apunteak hartu eta liburutegira gehitu."</item>
+        <item quantity="two">"Irakurri azken 7 egunetan gehitutako %1$s materialak; oharrak hartu eta liburutegira gehitu."</item>
+        <item quantity="few">"Irakurri azken 7 egunetan gehitutako %1$s materialak; oharrak hartu eta liburutegira gehitu."</item>
+        <item quantity="many">"Irakurri azken 7 egunetan gehitutako %1$s materialak; oharrak hartu eta liburutegira gehitu."</item>
+        <item quantity="other">"Irakurri azken 7 egunetan gehitutako %1$s materialak; oharrak hartu eta liburutegira gehitu."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Osatu gaur egun behar diren %1$s berrikuspen-txartelak tartekatuz errepikatuz, lehenetsita dauden txartelak eta txartel berriak."</item>
+        <item quantity="one">"Osatu gaur egun behar den %1$s berrikuspen-txartela, tarteka errepikatuz, lehenetsi behar diren txartelak eta txartel berriak."</item>
+        <item quantity="two">"Osatu gaur egun behar diren %1$s berrikuspen-txartelak tartekatuz errepikapenarekin, lehenetsi behar diren txartelak eta txartel berriak."</item>
+        <item quantity="few">"Osatu gaur egun behar diren %1$s berrikuspen-txartelak tartekatuz errepikatuz, lehenetsi behar diren txartelak eta txartel berriak."</item>
+        <item quantity="many">"Osatu gaur egun behar diren %1$s berrikuspen-txartelak tartekatuz errepikatuz, lehenetsi behar diren txartelak eta txartel berriak."</item>
+        <item quantity="other">"Osatu gaur egun behar diren %1$s berrikuspen-txartelak tartekatuz errepikatuz, lehenetsi behar diren txartelak eta txartel berriak."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s elementu, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s elementu, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s elementu, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s elementu, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s elementu, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s elementu, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s aldiz zuzendu da"</item>
+        <item quantity="one">"%1$s aldiz zuzenduta"</item>
+        <item quantity="two">"%1$s aldiz zuzenduta"</item>
+        <item quantity="few">"%1$s aldiz zuzenduta"</item>
+        <item quantity="many">"%1$s aldiz zuzendu da"</item>
+        <item quantity="other">"%1$s aldiz zuzendua"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Guztira %1$s talde"</item>
+        <item quantity="one">"Guztira %1$s talde"</item>
+        <item quantity="two">"Guztira %1$s talde"</item>
+        <item quantity="few">"Guztira %1$s talde"</item>
+        <item quantity="many">"Guztira %1$s talde"</item>
+        <item quantity="other">"Guztira %1$s talde"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ohar"</item>
+        <item quantity="one">"%1$s · %2$s oharra"</item>
+        <item quantity="two">"%1$s · %2$s ohar"</item>
+        <item quantity="few">"%1$s · %2$s ohar"</item>
+        <item quantity="many">"%1$s · %2$s ohar"</item>
+        <item quantity="other">"%1$s · %2$s ohar"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

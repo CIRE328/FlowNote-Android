@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; дадатковыя матэрыялы, якія перавышаюць ліміт, былі аб\'яднаны ў гэту катэгорыю"</string>
     <string name="materialorganize_and">"\" і \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Воблачны выклік для арганізацыі матэрыялаў выключаны ў дэталёвых наладах функцый"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Выяўлена %1$s старонніх матэрыялаў (ідэнтыфікатар: %2$s). Апрацоўка на прыладзе не можа перакласці, таму пераклад на кітайскую мову створаны не быў; ключавыя словы на прыладзе і экстрактныя зводкі прадастаўляюцца. Уключыце воблака для рэзюмэ і тэрміналогіі на кітайскай мове."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Выяўлена %1$s старонніх матэрыялаў (ідэнтыфікатар: %2$s). Апрацоўка на прыладзе не можа перакласці, таму пераклад не быў створаны; ключавыя словы на прыладзе і экстрактыўныя зводкі прадастаўляюцца. Уключыце воблака для рэзюмэ і тэрміналогіі на вашай мове."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Перавышае ліміт 6-й катэгорыі; аб\'яднаны ў \"Іншыя матэрыялы\" шляхам кластарызацыі на прыладзе"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Зводка замежных матэрыялаў · Створана воблака]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Доўгае тэкставае рэзюмэ ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Прыём Wi-Fi Direct адменены або збой: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Збой атрымання Wi-Fi Direct: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Збой адпраўкі Wi-Fi Direct: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Калібраваны)"</string>
+    <string name="profile_calibration_inferred">"\u0020(вызначана, калібруецца)"</string>
+    <string name="profile_summary_full">"Пацверджана %1$s запісаў; загружаныя матэрыялы: %2$s; сеансы: %3$s; дамінуючая перавага: %4$s%5$s; пачатковы курс навучання: %6$s; галоўная сцэна: %7$s."</string>
+    <string name="profile_material_evidence_full">"Падлічвае загружаныя матэрыялы непасрэдна па моўных тэгах; арганізаваныя файлы %1$s / %2$s; агульныя катэгорыі: %3$s."</string>
+    <string name="profile_stats_full">"Пацверджана %1$s · Матэрыялы %2$s"</string>
+    <string name="profile_skill_confirm_full">"Мадэль запытала выклік \"%1$s\" (%2$s), які выконвае рэальныя аперацыі на гэтай прыладзе. Дазволіць выкананне?"</string>
+    <string name="profile_compact_header">"[Профіль навучэнца · Мясцовы здымак, статыстыка на прыладзе, не ствараецца ў воблаку]\nПацверджаныя запісы: %1$s / загружаныя матэрыялы: %2$s; дастатковы ўзор: %3$s"</string>
+    <string name="profile_compact_weights">"Вага вымярэнняў (скарэкціравана з улікам водгукаў карыстальнікаў): %1$s"</string>
+    <string name="profile_compact_vark">"Параметры навучання: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Пачатковы курс навучання: %1$s"</string>
+    <string name="profile_compact_scene">"Навучальная сцэна: %1$s (планы павінны падзяляцца ў класе / пасля заняткаў)"</string>
+    <string name="profile_compact_topics">"Топ тэм: %1$s"</string>
+    <string name="profile_compact_weak">"Слабыя месцы: %1$s"</string>
+    <string name="profile_compact_study_time">"Асноўны час навучання: %1$s"</string>
+    <string name="profile_compact_material">"Перавага матэрыялу: %1$s"</string>
+    <string name="profile_compact_user_vark">"Параметры, адкалібраваныя карыстальнікам: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Адноўлена %1$s нататак з іншай прылады"</item>
+        <item quantity="one">"Адноўлена %1$s нататка з іншай прылады"</item>
+        <item quantity="two">"Адноўлены %1$s нататкі з іншай прылады"</item>
+        <item quantity="few">"Адноўлены %1$s нататкі з іншай прылады"</item>
+        <item quantity="many">"Адноўлена %1$s нататак з іншай прылады"</item>
+        <item quantity="other">"Адноўлена %1$s нататак з іншай прылады"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"У вас ёсць %1$s аглядных картак для кансалідацыі"</item>
+        <item quantity="one">"У вас ёсць %1$s аглядная картка для кансалідацыі"</item>
+        <item quantity="two">"У вас ёсць %1$s аглядныя карты для аб\'яднання"</item>
+        <item quantity="few">"У вас ёсць %1$s аглядныя карткі для аб\'яднання"</item>
+        <item quantity="many">"У вас ёсць %1$s аглядных картак для аб\'яднання"</item>
+        <item quantity="other">"У вас ёсць %1$s аглядных картак для аб\'яднання"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Праз %1$s дзён"</item>
+        <item quantity="one">"Праз %1$s дзень"</item>
+        <item quantity="two">"Праз %1$s дні"</item>
+        <item quantity="few">"Праз %1$s дні"</item>
+        <item quantity="many">"Праз %1$s дзён"</item>
+        <item quantity="other">"Праз %1$s дзён"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Бібліятэка (%1$s набораў)"</item>
+        <item quantity="one">"Бібліятэка (%1$s набор)"</item>
+        <item quantity="two">"Бібліятэка (%1$s камплекты)"</item>
+        <item quantity="few">"Бібліятэка (%1$s камплекты)"</item>
+        <item quantity="many">"Бібліятэка (%1$s камплектаў)"</item>
+        <item quantity="other">"Бібліятэка (%1$s камплектаў)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Прагляд існуючых %1$s планаў"</item>
+        <item quantity="one">"Прагляд існуючага %1$s плана"</item>
+        <item quantity="two">"Прагляд існуючых %1$s планаў"</item>
+        <item quantity="few">"Праглядзіце %1$s існуючыя планы"</item>
+        <item quantity="many">"Прагляд існуючых %1$s планаў"</item>
+        <item quantity="other">"Прагляд існуючых %1$s планаў"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Прачытайце %1$s матэрыялаў, дададзеных за апошнія 7 дзён; рабіць нататкі і дадаваць іх у бібліятэку."</item>
+        <item quantity="one">"Прачытайце %1$s матэрыял, дададзены за апошнія 7 дзён; рабіць нататкі і дадаваць іх у бібліятэку."</item>
+        <item quantity="two">"Прачытайце %1$s матэрыялы, дададзеныя за апошнія 7 дзён; рабіць нататкі і дадаваць іх у бібліятэку."</item>
+        <item quantity="few">"Прачытайце %1$s матэрыялы, дададзеныя за апошнія 7 дзён; рабіць нататкі і дадаваць іх у бібліятэку."</item>
+        <item quantity="many">"Прачытайце %1$s матэрыялаў, дададзеных за апошнія 7 дзён; рабіць нататкі і дадаваць іх у бібліятэку."</item>
+        <item quantity="other">"Прачытайце %1$s матэрыялаў, дададзеных за апошнія 7 дзён; рабіць нататкі і дадаваць іх у бібліятэку."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Запоўніце %1$s картак для агляду, якія павінны адбыцца сёння, паўтарэннем з інтэрвалам, вызначаючы прыярытэты для належных карт і новых карт."</item>
+        <item quantity="one">"Запоўніце %1$s аглядную картку, якая павінна быць сёння, паўтарэннем з інтэрвалам, расстаўляючы прыярытэты належным карткам і новым карткам."</item>
+        <item quantity="two">"Запоўніце %1$s карткі агляду, якія павінны быць прадстаўлены сёння, паўтарэннем з інтэрвалам, вызначаючы прыярытэты належных карт і новых карт."</item>
+        <item quantity="few">"Запоўніце %1$s карткі агляду, якія павінны быць прадстаўлены сёння, паўтарэннем з інтэрвалам, вызначаючы прыярытэты належных карт і новых карт."</item>
+        <item quantity="many">"Запоўніце %1$s картак для агляду, якія павінны быць прапанаваны сёння, паўтарэннем з інтэрвалам, расстаўляючы прыярытэты для належных карт і новых карт."</item>
+        <item quantity="other">"Запоўніце %1$s аглядных картак, якія павінны быць прадстаўлены сёння, паўтарэннем з інтэрвалам, вызначаючы прыярытэты належных карт і новых карт."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s элементаў, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s элемент, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s элементы, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s элементы, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s элементаў, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s элементаў, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Выпраўлена %1$s разоў"</item>
+        <item quantity="one">"Выпраўлена %1$s раз"</item>
+        <item quantity="two">"Выпраўлена %1$s разы"</item>
+        <item quantity="few">"Выпраўлена %1$s разы"</item>
+        <item quantity="many">"Выпраўлена %1$s разоў"</item>
+        <item quantity="other">"Выпраўлена %1$s разоў"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Усяго %1$s груп"</item>
+        <item quantity="one">"Усяго %1$s група"</item>
+        <item quantity="two">"Усяго %1$s групы"</item>
+        <item quantity="few">"Усяго %1$s групы"</item>
+        <item quantity="many">"Усяго %1$s груп"</item>
+        <item quantity="other">"Усяго %1$s груп"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s нататкі"</item>
+        <item quantity="one">"%1$s · %2$s нататка"</item>
+        <item quantity="two">"%1$s · %2$s нататкі"</item>
+        <item quantity="few">"%1$s · %2$s нататкі"</item>
+        <item quantity="many">"%1$s · %2$s нататак"</item>
+        <item quantity="other">"%1$s · %2$s нататак"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

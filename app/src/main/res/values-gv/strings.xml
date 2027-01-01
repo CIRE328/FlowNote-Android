@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; v\'eh er ny choardail rish studeyryn elley erskyn y limmey \'sy rang-oardagh shoh"</string>
     <string name="materialorganize_and">"\" mercy \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Ta\'n ghriooch cloud son rheynn studeyrys currit magh ayns Soitçhyn Feature Mio"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s studeyryn coshee (id: %2$s) er nyn doshiaght. Cha nel y obbraghey er-instrument ry-aitt, shen-y-fa cha row aitt Chinese erbee er ny h-aitt; ta keywords on-device as gearreeyn ecstractive er nyn goyrt. Cur stiagh y cloud son gearreeyn as termyn-oaylleeaght Shinagh."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s studeyryn coshee er nyn doshiaght (id: %2$s). Cha nel y obbraghey er-instrument ry-aitt, shen-y-fa cha row aitt ry-gheddyn; t\'ad ry-gheddyn keywords on-device as gearreeyn ry-gheddyn. Cur stiagh y cloud son gearreeyn as termyn ayns dty chaglym."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ta\'n 6-category erskyn y threean; currit cooidjagh ayns \"Materialyn Elley\" liorish clusteraghey er-instrument"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Garraghey Materiaal Elley · Cloud y chruinnaghey]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Gearr-hashtaghyn ymmyrchagh ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Ta\'n Wi-Fi Direct er ny scughey ny er ny scughey:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Cha dod y Wi-Fi direct y gheddyn:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Cha dod y Wi-Fi cur stiagh: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Currit)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Currit, ry-chasley)"</string>
+    <string name="profile_summary_full">"Recordyn %1$s cadjin; studeyryn ry-hoi: %2$s; seaghyn: %3$s; roshtyn ard: %4$s%5$s; bun-choorse y scansh: %6$s; pryssoon: %7$s."</string>
+    <string name="profile_material_evidence_full">"Coontey studeyryn currit seose liorish taggyrt çhengey dy jeeragh; coadanyn %1$s / %2$s ry-eaddagh; rangyn coontit: %3$s."</string>
+    <string name="profile_stats_full">"Cadjin %1$s · Cooishyn %2$s"</string>
+    <string name="profile_skill_confirm_full">"Va\'n model er ny ghoaill er \"%1$s\" (%2$s), ta jannoo obbraghyn glan \'sy ghraih shoh. Lesh cur er-gerrey?"</string>
+    <string name="profile_compact_header">"[Profile y Learner · Snapshot \'sy valley, statistickyn \'sy ghraih, cha nee \'sy cloud]\nRecordyn cadjin: %1$s / studeyryn \'sy ghraih: %2$s; sampleyr dy liooar: %3$s"</string>
+    <string name="profile_compact_weights">"Poysanyn towse (reisht liorish aarloo y cleaysh): %1$s"</string>
+    <string name="profile_compact_vark">"Roish y ghra: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Bun-choorse y studeyrys: %1$s"</string>
+    <string name="profile_compact_scene">"Scene ymmyrkee: %1$s (feme dy vel ny plannyn scarrey \'sy Chlass / Erreish y Chlass)"</string>
+    <string name="profile_compact_topics">"Ard-ghooinney: %1$s"</string>
+    <string name="profile_compact_weak">"Ardyn lag: %1$s"</string>
+    <string name="profile_compact_study_time">"Pryssoonagh y studeyrys: %1$s"</string>
+    <string name="profile_compact_material">"Roish studeyrys: %1$s"</string>
+    <string name="profile_compact_user_vark">"Roshtyn currit da\'n uslit: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Restaure %1$s noteyn veih inneal elley"</item>
+        <item quantity="one">"Restaureit %1$s note veih inneal elley"</item>
+        <item quantity="two">"Noteyn %1$s er nyn rheynn veih urree elley"</item>
+        <item quantity="few">"Restaure %1$s noteyn veih inneal elley"</item>
+        <item quantity="many">"Restaure %1$s noteyn veih inneal elley"</item>
+        <item quantity="other">"Restaure %1$s noteyn veih inneal elley"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Ta %1$s caartyn ath-ghooie ayd dy choardail"</item>
+        <item quantity="one">"Ta %1$s caart ath-ghooie ayd dy choardail"</item>
+        <item quantity="two">"Ta %1$s caart ath-scrutaghey ayd dy choardail"</item>
+        <item quantity="few">"Ta %1$s caartyn ath-scrutaghey ayd dy choardail"</item>
+        <item quantity="many">"Ta %1$s caartyn ath-scrutaghey ayd dy choardail"</item>
+        <item quantity="other">"Ta %1$s caartyn ath-scrutaghey ayd dy choardail"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Ayns %1$s laa"</item>
+        <item quantity="one">"Ayns %1$s laa"</item>
+        <item quantity="two">"Ayns %1$s laa"</item>
+        <item quantity="few">"Ayns %1$s laa"</item>
+        <item quantity="many">"Ayns %1$s laa"</item>
+        <item quantity="other">"Ayns %1$s laa"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Leighlann (%1$s set)"</item>
+        <item quantity="one">"Leighlann (%1$s set)"</item>
+        <item quantity="two">"Leighlann (%1$s set)"</item>
+        <item quantity="few">"Leighlann (%1$s sets)"</item>
+        <item quantity="many">"Leighlann (%1$s sets)"</item>
+        <item quantity="other">"Leighlann (%1$s set)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Cur-my-ner %1$s plannyn t\'ayn"</item>
+        <item quantity="one">"Cur-my-ner %1$s plan ta ayn"</item>
+        <item quantity="two">"Cur-my-ner %1$s plannyn ta ayn"</item>
+        <item quantity="few">"Cur-my-ner %1$s plannyn t\'ayn"</item>
+        <item quantity="many">"Cur-my-ner %1$s plannyn t\'ayn"</item>
+        <item quantity="other">"Cur-my-ner %1$s plannyn t\'ayn"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Leigh ny %1$s studeyryn v\'er ny chur stiagh ayns ny 7 laa er-dy-henney; gow noteyn as cur ad stiagh \'sy leabharlann."</item>
+        <item quantity="one">"Lesh y %1$s studeyrys v\'er ny chur stiagh ayns ny 7 laa er-dy-henney; gow noteyn as cur eh stiagh \'sy leabharlann."</item>
+        <item quantity="two">"Leigh ny %1$s studeyryn v\'er ny chur stiagh ayns ny 7 laa er-dy-henney; gow noteyn as cur ad stiagh \'sy leabharlann."</item>
+        <item quantity="few">"Leigh ny %1$s studeyryn v’er ny chur stiagh ayns ny 7 laa er-dy-henney; gow noteyn as cur ad stiagh \'sy leabharlann."</item>
+        <item quantity="many">"Leigh ny %1$s studeyryn v’er ny chur stiagh ayns ny 7 laa er-dy-henney; gow noteyn as cur ad stiagh \'sy leabharlann."</item>
+        <item quantity="other">"Leigh ny %1$s studeyryn v’er ny chur stiagh ayns ny 7 laa er-dy-henney; gow noteyn as cur ad stiagh \'sy leabharlann."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Cur seose ny %1$s caartyn ath-scrutaghey ta ry-gheddyn annooish liorish ath-chlashtyn spaced, cur priority da caartyn ry-gheddyn as caartyn noa."</item>
+        <item quantity="one">"Cur seose y %1$s caart ath-scrutaghey ta ry-gheddyn annooiney liorish ath-chlashtyn spaced, cur priority da caartyn ry-gheddyn as caartyn noa."</item>
+        <item quantity="two">"Cur seose ny %1$s caartyn ath-scrutaghey ta ry-gheddyn annooiney liorish ath-chlashtyn spaced, cur priority da caartyn ry-gheddyn as caartyn noa."</item>
+        <item quantity="few">"Cur seose ny %1$s caartyn ath-scrutaghey ta ry-gheddyn annooish liorish ath-chlashtyn spaced, cur priority da caartyn ry-gheddyn as caartyn noa."</item>
+        <item quantity="many">"Cur seose ny %1$s caartyn ath-scrutaghey ta ry-gheddyn annooiney liorish ath-chlashtyn spaced, cur priority da caartyn ry-gheddyn as caartyn noa."</item>
+        <item quantity="other">"Cur seose ny %1$s caartyn ath-scrutaghey ta ry-yannoo y laa shoh liorish ath-chlashtyn spaced, cur priority da ny caartyn ry-hoi as ny caartyn noa."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s nheeghyn, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s nhee, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s nhee, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s nhee, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s nhee, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s nhee, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Corree %1$s keayrtyn"</item>
+        <item quantity="one">"Corree %1$s keayrt"</item>
+        <item quantity="two">"Corree %1$s keayrtyn"</item>
+        <item quantity="few">"Corree %1$s keayrtyn"</item>
+        <item quantity="many">"Corree %1$s keayrtyn"</item>
+        <item quantity="other">"Corree %1$s keayrtyn"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Bunnyn ooilley %1$s"</item>
+        <item quantity="one">"Bunnys ooilley %1$s"</item>
+        <item quantity="two">"Bunnyn ooilley %1$s"</item>
+        <item quantity="few">"Bunnyn ooilley %1$s"</item>
+        <item quantity="many">"Bunnyn ooilley %1$s"</item>
+        <item quantity="other">"%1$s bunneeyn ayns y chooid smoo"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ny noteyn"</item>
+        <item quantity="one">"%1$s · %2$s note"</item>
+        <item quantity="two">"%1$s · %2$s screeuyn"</item>
+        <item quantity="few">"%1$s · %2$s noteyn"</item>
+        <item quantity="many">"%1$s · %2$s screeuyn"</item>
+        <item quantity="other">"%1$s · %2$s screeuyn"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

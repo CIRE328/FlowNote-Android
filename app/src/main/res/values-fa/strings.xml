@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; مواد اضافی بیش از حد مجاز در این دسته ادغام شدند"</string>
     <string name="materialorganize_and">"\"و\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"تماس ابری برای سازماندهی مواد در تنظیمات ویژگی‌های تفصیلی غیرفعال است"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"شناسایی %1$s مواد خارجی (شناسه: %2$s). پردازش روی دستگاه نمی تواند ترجمه کند، بنابراین ترجمه چینی ایجاد نشد. کلمات کلیدی روی دستگاه و خلاصه های استخراجی ارائه شده است. ابر را برای خلاصه ها و اصطلاحات چینی فعال کنید."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s مواد خارجی (شناسه: %2$s) شناسایی شد. پردازش روی دستگاه نمی تواند ترجمه کند، بنابراین ترجمه ای ایجاد نشد. کلمات کلیدی روی دستگاه و خلاصه های استخراجی ارائه شده است. ابر را برای خلاصه و اصطلاحات به زبان خود فعال کنید."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"بیش از حد 6 دسته است. با خوشه‌بندی روی دستگاه در «مواد دیگر» ادغام شد"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[خلاصه مواد خارجی · ابر تولید شده]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[خلاصه استخراجی متن بلند ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"دریافت Wi-Fi Direct لغو یا ناموفق بود: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"دریافت Wi-Fi Direct ناموفق بود: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"ارسال Wi-Fi Direct انجام نشد: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(کالیبره شده)"</string>
+    <string name="profile_calibration_inferred">"\u0020(استنتاج، قابل کالیبره)"</string>
+    <string name="profile_summary_full">"%1$s رکورد تأیید شد. مطالب آپلود شده: %2$s; جلسات: %3$s; اولویت غالب: %4$s%5$s; دوره اولیه تحصیل: %6$s; صحنه اصلی: %7$s."</string>
+    <string name="profile_material_evidence_full">"مطالب آپلود شده را بر اساس برچسب زبان به طور مستقیم شمارش می کند. %1$s / %2$s فایل های سازماندهی شده؛ دسته های رایج: %3$s."</string>
+    <string name="profile_stats_full">"تأیید شد %1$s · مواد %2$s"</string>
+    <string name="profile_skill_confirm_full">"مدل درخواست کرده است که \"%1$s\" (%2$s) را که عملیات واقعی را روی این دستگاه انجام می‌دهد، فراخوانی کند. اجازه اعدام؟"</string>
+    <string name="profile_compact_header">"[Learner Profile · Local snapshot, on-device statistics, not cloud-generated]\nConfirmed records: %1$s / uploaded materials: %2$s; sample sufficient: %3$s"</string>
+    <string name="profile_compact_weights">"وزن ابعاد (تنظیم شده توسط بازخورد کاربر): %1$s"</string>
+    <string name="profile_compact_vark">"اولویت یادگیری: %1$s%2$s"</string>
+    <string name="profile_compact_course">"دوره ابتدایی تحصیل: %1$s"</string>
+    <string name="profile_compact_scene">"صحنه یادگیری: %1$s (طرح ها باید در کلاس / بعد از کلاس از هم جدا شوند)"</string>
+    <string name="profile_compact_topics">"موضوعات برتر: %1$s"</string>
+    <string name="profile_compact_weak">"مناطق ضعیف: %1$s"</string>
+    <string name="profile_compact_study_time">"زمان مطالعه اصلی: %1$s"</string>
+    <string name="profile_compact_material">"اولویت مواد: %1$s"</string>
+    <string name="profile_compact_user_vark">"اولویت کالیبره شده توسط کاربر: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"%1$s یادداشت را از دستگاه دیگری بازیابی کرد"</item>
+        <item quantity="one">"%1$s یادداشت از دستگاه دیگری بازیابی شد"</item>
+        <item quantity="two">"%1$s یادداشت را از دستگاه دیگری بازیابی کرد"</item>
+        <item quantity="few">"%1$s یادداشت را از دستگاه دیگری بازیابی کرد"</item>
+        <item quantity="many">"%1$s یادداشت را از دستگاه دیگری بازیابی کرد"</item>
+        <item quantity="other">"%1$s یادداشت را از دستگاه دیگری بازیابی کرد"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"شما %1$s کارت بررسی برای ادغام دارید"</item>
+        <item quantity="one">"شما %1$s کارت بررسی برای ادغام دارید"</item>
+        <item quantity="two">"شما %1$s کارت بررسی برای ادغام دارید"</item>
+        <item quantity="few">"شما %1$s کارت بررسی برای ادغام دارید"</item>
+        <item quantity="many">"شما %1$s کارت بررسی برای ادغام دارید"</item>
+        <item quantity="other">"شما %1$s کارت بررسی برای ادغام دارید"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"در %1$s روز"</item>
+        <item quantity="one">"در %1$s روز"</item>
+        <item quantity="two">"در %1$s روز"</item>
+        <item quantity="few">"در %1$s روز"</item>
+        <item quantity="many">"در %1$s روز"</item>
+        <item quantity="other">"در %1$s روز"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"کتابخانه (%1$s مجموعه)"</item>
+        <item quantity="one">"کتابخانه (%1$s مجموعه)"</item>
+        <item quantity="two">"کتابخانه (%1$s مجموعه)"</item>
+        <item quantity="few">"کتابخانه (%1$s مجموعه)"</item>
+        <item quantity="many">"کتابخانه (%1$s مجموعه)"</item>
+        <item quantity="other">"کتابخانه (%1$s مجموعه)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"مشاهده %1$s طرح موجود"</item>
+        <item quantity="one">"مشاهده %1$s طرح موجود"</item>
+        <item quantity="two">"مشاهده %1$s طرح موجود"</item>
+        <item quantity="few">"مشاهده %1$s طرح موجود"</item>
+        <item quantity="many">"مشاهده %1$s طرح موجود"</item>
+        <item quantity="other">"مشاهده %1$s طرح موجود"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"خواندن %1$s مطالب اضافه شده در 7 روز گذشته. یادداشت بردارید و به کتابخانه اضافه کنید."</item>
+        <item quantity="one">"%1$s مطلب اضافه شده در 7 روز گذشته را بخوانید. یادداشت بردارید و به کتابخانه اضافه کنید."</item>
+        <item quantity="two">"%1$s مطلب اضافه شده در 7 روز گذشته را بخوانید. یادداشت بردارید و به کتابخانه اضافه کنید."</item>
+        <item quantity="few">"%1$s مطلب اضافه شده در 7 روز گذشته را بخوانید. یادداشت بردارید و به کتابخانه اضافه کنید."</item>
+        <item quantity="many">"%1$s مطلب اضافه شده در 7 روز گذشته را بخوانید. یادداشت بردارید و به کتابخانه اضافه کنید."</item>
+        <item quantity="other">"%1$s مطلب اضافه شده در 7 روز گذشته را بخوانید. یادداشت بردارید و به کتابخانه اضافه کنید."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"کارت‌های بازبینی %1$s را که امروز سررسید می‌شوند، با تکرار فاصله، اولویت‌بندی کارت‌های سررسید و کارت‌های جدید تکمیل کنید."</item>
+        <item quantity="one">"%1$s کارت بازبینی را با تکرار فاصله، اولویت بندی کارت های سررسید و کارت های جدید تکمیل کنید."</item>
+        <item quantity="two">"%1$s کارت بازبینی را که باید امروز سررسید را با تکرار فاصله، اولویت بندی کارت های سررسید و کارت های جدید تکمیل کنید."</item>
+        <item quantity="few">"%1$s کارت بازبینی را که باید امروز سررسید را با تکرار فاصله، اولویت بندی کارت های سررسید و کارت های جدید تکمیل کنید."</item>
+        <item quantity="many">"%1$s کارت بازبینی را که امروز سررسید می‌شوند، با تکرار فاصله، اولویت‌بندی کارت‌های سررسید و کارت‌های جدید تکمیل کنید."</item>
+        <item quantity="other">"%1$s کارت بازبینی را که امروز سررسید می‌شوند، با تکرار فاصله، اولویت‌بندی کارت‌های سررسید و کارت‌های جدید تکمیل کنید."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s مورد، %3$s"</item>
+        <item quantity="one">"%1$s: %2$s مورد، %3$s"</item>
+        <item quantity="two">"%1$s: %2$s مورد، %3$s"</item>
+        <item quantity="few">"%1$s: %2$s مورد، %3$s"</item>
+        <item quantity="many">"%1$s: %2$s مورد، %3$s"</item>
+        <item quantity="other">"%1$s: %2$s مورد، %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s بار تصحیح شد"</item>
+        <item quantity="one">"%1$s بار اصلاح شد"</item>
+        <item quantity="two">"%1$s بار اصلاح شد"</item>
+        <item quantity="few">"%1$s بار اصلاح شد"</item>
+        <item quantity="many">"%1$s بار اصلاح شد"</item>
+        <item quantity="other">"%1$s بار اصلاح شد"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"مجموع %1$s گروه"</item>
+        <item quantity="one">"مجموع %1$s گروه"</item>
+        <item quantity="two">"مجموعا %1$s گروه"</item>
+        <item quantity="few">"مجموعا %1$s گروه"</item>
+        <item quantity="many">"در مجموع %1$s گروه"</item>
+        <item quantity="other">"در مجموع %1$s گروه"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s یادداشت"</item>
+        <item quantity="one">"%1$s · %2$s یادداشت"</item>
+        <item quantity="two">"%1$s · %2$s یادداشت"</item>
+        <item quantity="few">"%1$s · %2$s یادداشت"</item>
+        <item quantity="many">"%1$s · %2$s یادداشت"</item>
+        <item quantity="other">"%1$s · %2$s یادداشت"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

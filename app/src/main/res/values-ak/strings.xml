@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; wɔde nneɛma foforo a ɛboro anohyeto no so kaa saa kuw yi ho"</string>
     <string name="materialorganize_and">"\" ne \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Wɔadum mununkum frɛ a wɔde frɛ nneɛma nhyehyɛe wɔ Detailed Feature Settings mu"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Wɔahu %1$s amannɔne nneɛma (id: %2$s). On-device processing ntumi nkyerɛ ase, enti wɔanyɛ China nkyerɛase biara; wɔde on-device keywords ne extractive nsɛm a wɔaboaboa ano ama. Ma mununkum no nyɛ adwuma ma Chinafo nsɛm a wɔaboaboa ano ne nsɛmfua a wɔde di dwuma."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Wɔahu %1$s amannɔne nneɛma (id: %2$s). On-device processing ntumi nkyerɛ ase, enti wɔanyɛ nkyerɛase biara; wɔde on-device keywords ne extractive nsɛm a wɔaboaboa ano ama. Ma mununkum no nyɛ adwuma ma nsɛm a wɔaboaboa ano ne nsɛmfua a wɔde di dwuma wɔ wo kasa mu."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ɛboro anohyeto a ɛwɔ akuw 6 no so; wɔaka abom ayɛ no \"Nneɛma Afoforo\" denam on-device clustering so"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Amannɔne Nneɛma a Wɔaboaboa Ano · Cloud generated]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Nsɛm atenten a Wɔayiyi mu Nsɛm a Wɔaboaboa Ano ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct gye a wɔatwa mu anaasɛ entumi nyɛ yiye:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct gye no adi nkogu:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct send no adi nkogu:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Wɔahyɛ no den)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Wɔasusuw ho, wotumi kari pɛ)"</string>
+    <string name="profile_summary_full">"%1$s kyerɛwtohɔ ahorow a wɔagye atom; nneɛma a wɔde akɔ: %2$s; nhyiam ahorow: %3$s; nea wɔpɛ titiriw: %4$s%5$s; adesua titiriw: %6$s; adeyɛ titiriw: %7$s."</string>
+    <string name="profile_material_evidence_full">"Kan nneɛma a wɔde akɔ so denam kasa tag so tẽẽ; nhyehyɛe %1$s / %2$s fael ahorow; akuw a wɔtaa de di dwuma: %3$s."</string>
+    <string name="profile_stats_full">"Wɔahyɛ no den %1$s · Nneɛma %2$s"</string>
+    <string name="profile_skill_confirm_full">"Model no bisae sɛ wɔmfrɛ \"%1$s\" (%2$s), a ɛyɛ adwuma ankasa wɔ saa afiri yi so. Ma kwan ma wokum no?"</string>
+    <string name="profile_compact_header">"[Asuafoɔ Profile · Mpɔtam hɔ mfonini, akontabuo a ɛwɔ mfiri so, ɛnyɛ mununkum-ayɛ]\nNkyerɛwde a wɔasi so dua: %1$s / nneɛma a wɔde akɔ: %2$s; nhwɛsode a ɛdɔɔso: %3$s"</string>
+    <string name="profile_compact_weights">"Nsusuwii mu duru (wɔde nea ɔde di dwuma no nsɛm a ɔkae na ɛyɛ nsakrae): %1$s"</string>
+    <string name="profile_compact_vark">"Adesua a wopɛ: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Adesua titiriw: %1$s"</string>
+    <string name="profile_compact_scene">"Adesua tebea: %1$s (ɛsɛ sɛ nhyehyɛe ahorow no tetew mu Wɔ Adesua mu / Adesua akyi)"</string>
+    <string name="profile_compact_topics">"Nsɛmti a ɛwɔ asɛmti: %1$s"</string>
+    <string name="profile_compact_weak">"Mmeae a ɛyɛ mmerɛw: %1$s"</string>
+    <string name="profile_compact_study_time">"Adesua bere titiriw: %1$s"</string>
+    <string name="profile_compact_material">"Nneɛma a wɔpɛ: %1$s"</string>
+    <string name="profile_compact_user_vark">"Ɔdefoɔ-calibrated apɛdeɛ: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"San de %1$s nsɛm a wɔakyerɛw afi afiri foforo so aba"</item>
+        <item quantity="one">"Wɔasan de %1$s note afi afiri foforo so aba"</item>
+        <item quantity="two">"Wɔsan de nsɛm %1$s a wɔakyerɛw afi afiri foforo so aba"</item>
+        <item quantity="few">"Wɔasan de nsɛm %1$s a wɔakyerɛw afi afiri foforo so aba"</item>
+        <item quantity="many">"Wɔsan de nsɛm a wɔakyerɛw %1$s a efi mfiri foforo so bae"</item>
+        <item quantity="other">"Wɔsan de nsɛm a wɔakyerɛw %1$s a efi mfiri foforo so bae"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Wowɔ %1$s review cards a wobɛka abom"</item>
+        <item quantity="one">"Wowɔ review card %1$s a wode bɛka abom"</item>
+        <item quantity="two">"Wowɔ review cards %1$s a ɛsɛ sɛ woboaboa ano"</item>
+        <item quantity="few">"Wowɔ review cards %1$s a wobɛka abom"</item>
+        <item quantity="many">"Wowɔ nhwehwɛmu nkrataa %1$s a ɛsɛ sɛ woka bom"</item>
+        <item quantity="other">"Wowɔ nhwehwɛmu nkrataa %1$s a ɛsɛ sɛ woka bom"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Wɔ nnafua %1$s ​​mu"</item>
+        <item quantity="one">"Wɔ da %1$s mu"</item>
+        <item quantity="two">"Wɔ nnafua %1$s mu"</item>
+        <item quantity="few">"Wɔ nnafua %1$s mu"</item>
+        <item quantity="many">"Wɔ nnafua %1$s mu"</item>
+        <item quantity="other">"Wɔ nnafua %1$s mu"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Nhomakorabea (%1$s sets) ."</item>
+        <item quantity="one">"Nhomakorabea (%1$s set) ."</item>
+        <item quantity="two">"Nhomakorabea (%1$s sets) ."</item>
+        <item quantity="few">"Nhomakorabea (%1$s sets) ."</item>
+        <item quantity="many">"Nhomakorabea (%1$s sets) ."</item>
+        <item quantity="other">"Nhomakorabea (nhyehyɛe %1$s) ."</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Hwɛ nhyehyɛe %1$s a ɛwɔ hɔ dedaw"</item>
+        <item quantity="one">"Hwɛ nhyehyɛe %1$s a ɛwɔ hɔ dedaw"</item>
+        <item quantity="two">"Hwɛ nhyehyɛe %1$s a ɛwɔ hɔ dedaw"</item>
+        <item quantity="few">"Hwɛ nhyehyɛe %1$s a ɛwɔ hɔ dedaw"</item>
+        <item quantity="many">"Hwɛ nhyehyɛe ahorow %1$s a ɛwɔ hɔ dedaw no"</item>
+        <item quantity="other">"Hwɛ nhyehyɛe ahorow %1$s a ɛwɔ hɔ dedaw no"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Kenkan nneɛma %1$s a wɔde aka ho wɔ nnafua 7 a atwam no mu; kyerɛw nsɛm na fa ka nhomakorabea hɔ."</item>
+        <item quantity="one">"Kenkan nsɛm %1$s a wɔde aka ho wɔ nnafua 7 a atwam no mu; kyerɛw nsɛm na fa ka nhomakorabea no ho."</item>
+        <item quantity="two">"Kenkan nneɛma %1$s a wɔde aka ho wɔ nnafua 7 a atwam no mu; kyerɛw nsɛm na fa ka nhomakorabea hɔ."</item>
+        <item quantity="few">"Kenkan nneɛma %1$s a wɔde aka ho wɔ nnafua 7 a atwam no mu; kyerɛw nsɛm na fa ka nhomakorabea hɔ."</item>
+        <item quantity="many">"Kenkan nneɛma %1$s a wɔde aka ho wɔ nnafua 7 a atwam no mu; kyerɛw nsɛm na fa ka nhomakorabea hɔ."</item>
+        <item quantity="other">"Kenkan nneɛma %1$s a wɔde aka ho wɔ nnafua 7 a atwam no mu; kyerɛw nsɛm na fa ka nhomakorabea hɔ."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Wie %1$s nhwehwɛmu nkrataa a ɛsɛ sɛ wotua nnɛ no denam mpɛn pii a wobɛsan ayɛ no ntam kwan so, fa kaad a ɛsɛ sɛ wotua ne kaad foforo di kan."</item>
+        <item quantity="one">"Wie nhwehwɛmu kratasin %1$s a ɛsɛ sɛ wotua nnɛ no denam nsɛm a wobɛsan atĩ mu wɔ ntam kwan so, fa kaad a ɛsɛ sɛ wotua ne kaad foforo di kan."</item>
+        <item quantity="two">"Wie nhwehwɛmu nkrataa %1$s a ɛsɛ sɛ wotua nnɛ no denam mpɛn pii a wobɛsan ayɛ no ntam kwan so, fa kaad a ɛsɛ sɛ wotua ne nkrataa foforo di kan."</item>
+        <item quantity="few">"Wie nhwehwɛmu nkrataa %1$s a ɛsɛ sɛ wode ma nnɛ no denam nsɛm a wobɛsan atĩ mu wɔ ntam kwan so, fa kaad a ɛsɛ sɛ wotua ne nkrataa foforo di kan."</item>
+        <item quantity="many">"Wie nhwehwɛmu nkrataa %1$s a ɛsɛ sɛ wode ma nnɛ no denam nsɛm a wobɛsan atĩ mu wɔ ntam kwan so, na fa nkrataa a ɛsɛ sɛ wotua ne nkrataa foforo di kan."</item>
+        <item quantity="other">"Wie nhwehwɛmu nkrataa %1$s a ɛsɛ sɛ wode ma nnɛ no denam nsɛm a wobɛsan atĩ mu wɔ ntam kwan so, na fa nkrataa a ɛsɛ sɛ wotua ne nkrataa foforo di kan."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s nneɛma, %3$s"</item>
+        <item quantity="one">"%1$s: ade %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: nneɛma %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: nneɛma %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: nneɛma %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: Nneɛma %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Wɔateɛteɛ no mpɛn %1$s"</item>
+        <item quantity="one">"Wɔateɛteɛ no mpɛn %1$s"</item>
+        <item quantity="two">"Wɔateɛteɛ no mpɛn %1$s"</item>
+        <item quantity="few">"Wɔateɛteɛ no mpɛn %1$s"</item>
+        <item quantity="many">"Wɔateɛteɛ no mpɛn %1$s"</item>
+        <item quantity="other">"Wɔateɛteɛ no mpɛn %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Ne nyinaa yɛ akuw %1$s"</item>
+        <item quantity="one">"Ne nyinaa yɛ kuw %1$s"</item>
+        <item quantity="two">"Ne nyinaa yɛ akuw %1$s"</item>
+        <item quantity="few">"Ne nyinaa yɛ akuw %1$s"</item>
+        <item quantity="many">"Ne nyinaa yɛ akuw %1$s"</item>
+        <item quantity="other">"Sɛ wɔka ne nyinaa bom a, akuw %1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s nsɛm a wɔakyerɛw"</item>
+        <item quantity="one">"%1$s · %2$s nkyerɛwde"</item>
+        <item quantity="two">"%1$s · %2$s nsɛm a wɔakyerɛw"</item>
+        <item quantity="few">"%1$s · %2$s nsɛm a wɔakyerɛw"</item>
+        <item quantity="many">"%1$s · %2$s nsɛm a wɔakyerɛw"</item>
+        <item quantity="other">"%1$s · %2$s nsɛm a wɔakyerɛw"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; autri matiriali supra lu limiti foru junciuti nta sta catigurìa"</string>
     <string name="materialorganize_and">"\" e \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"La chiamata cloud pi l\'urganizzazzioni dû matiriali è disattivata nnê Impostazzioni dî funziunalità dittagghiati"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Rilivatu %1$s matiriali furasteri (id: %2$s). Lu prucessu nnô dispusitivu nun po tradùciri, quinni nun fu ginirata na traduzzioni cinisi; sunnu furniti paroli chiavi supra lu dispusitivu e riassunti estrattivi. Attiva lu cloud pî riassunti e tirminoluggìa cinisi."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Rilivatu %1$s matiriali furasteri (id: %2$s). Lu prucessu nnô dispusitivu nun po tradùciri, quinni nun fu ginirata nuḍḍa traduzzioni; sunnu furniti paroli chiavi supra lu dispusitivu e riassunti estrattivi. Attiva lu cloud pî riassunti e tirminoluggìa nnâ tò lingua."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Supira lu limiti di 6 catigurìi; junciutu nta \"Autri matiriali\" cû clustering nnô dispusitivu"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Riassuntu dû matiriali furasteru · Giniratu nnâ nuvola]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Riassuntu estrattivu di testu longu ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Ricivuta Wi-Fi diretta cancillata o fallita:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Ricivuta diretta Wi-Fi nun arriniscìu:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi l\'inviu direttu nun arriniscìu:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Calibratu)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Diduttu, calibbrabbili)"</string>
+    <string name="profile_summary_full">"Riggistrazzioni %1$s cunfirmati; matiriali carricati: %2$s; sissioni: %3$s; prifirenza duminanti: %4$s%5$s; cursu di studiu primariu: %6$s; scena principali: %7$s."</string>
+    <string name="profile_material_evidence_full">"Cunta direttamenti li matiriali caricati pi tag linguìsticu; file urganizzati %1$s / %2$s; catigurìi cumuni: %3$s."</string>
+    <string name="profile_stats_full">"Cunfirmatu %1$s · Matiriali %2$s"</string>
+    <string name="profile_skill_confirm_full">"Lu mudeḍḍu addumannau di chiamari \"%1$s\" (%2$s), ca fa upirazzioni riali ncapu a stu dispusitivu. Pirmèttiri l\'esicuzzioni?"</string>
+    <string name="profile_compact_header">"[Prufilu dû studenti · Istantanea lucali, statistichi nnô dispusitivu, nun ginirati dû cloud]\nRegistrazzioni cunfirmati: %1$s / matiriali caricati: %2$s; campioni sufficienti: %3$s"</string>
+    <string name="profile_compact_weights">"Pisi di diminzioni (aggiustati sicunnu li risposti di l\'utenti): %1$s"</string>
+    <string name="profile_compact_vark">"Prifirenza di apprinnimentu: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Cursu di studiu primariu: %1$s"</string>
+    <string name="profile_compact_scene">"Scena d\'apprendimentu: %1$s (li chiani s\'hannu a siparari Ntâ classi / Doppu la classi)"</string>
+    <string name="profile_compact_topics">"Principali temi: %1$s"</string>
+    <string name="profile_compact_weak">"Àri dèbbuli: %1$s"</string>
+    <string name="profile_compact_study_time">"Tempu principali di studiu: %1$s"</string>
+    <string name="profile_compact_material">"Prifirenza matiriali: %1$s"</string>
+    <string name="profile_compact_user_vark">"Prifirenza tarata di l\'utenti: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Ristabbiliti %1$s noti di n\'autru dispusitivu"</item>
+        <item quantity="one">"Ristabbilita %1$s nota di n\'autru dispusitivu"</item>
+        <item quantity="two">"Ristaurati %1$s noti di n\'autru dispusitivu"</item>
+        <item quantity="few">"Ristaurati %1$s noti di n\'autru dispusitivu"</item>
+        <item quantity="many">"Ristabbiliti %1$s noti di n\'autru dispusitivu"</item>
+        <item quantity="other">"Ristabbiliti %1$s noti di n\'autru dispusitivu"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Hai %1$s schedi di rivisioni pi cunsulidari"</item>
+        <item quantity="one">"Hai %1$s carta di rivisioni pi cunsulidari"</item>
+        <item quantity="two">"Hai %1$s schedi di rivisioni pi cunsulidari"</item>
+        <item quantity="few">"Hai %1$s schedi di rivisioni pi cunsulidari"</item>
+        <item quantity="many">"Hai %1$s schedi di rivisioni pi cunsulidari"</item>
+        <item quantity="other">"Hai %1$s schedi di rivisioni pi cunsulidari"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Nta %1$s jorna"</item>
+        <item quantity="one">"Nta %1$s jornu"</item>
+        <item quantity="two">"Tra %1$s jorna"</item>
+        <item quantity="few">"Tra %1$s jorna"</item>
+        <item quantity="many">"Nta %1$s jorna"</item>
+        <item quantity="other">"Nta %1$s jorna"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibbliuteca (%1$s nzemi)"</item>
+        <item quantity="one">"Bibbliuteca (%1$s set)"</item>
+        <item quantity="two">"Bibbliuteca (%1$s nzemi)"</item>
+        <item quantity="few">"Bibbliuteca (%1$s nzemi)"</item>
+        <item quantity="many">"Bibbliuteca (%1$s nzemi)"</item>
+        <item quantity="other">"Bibbliuteca (%1$s nzemi)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Visualizza chiani %1$s esistenti"</item>
+        <item quantity="one">"Visualizza %1$s chianu esistenti"</item>
+        <item quantity="two">"Visualizza %1$s chiani esistenti"</item>
+        <item quantity="few">"Visualizza li %1$s chiani esistenti"</item>
+        <item quantity="many">"Visualizza li %1$s chiani esistenti"</item>
+        <item quantity="other">"Visualizza li %1$s chiani esistenti"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Leggi li %1$s matiriali agghiunciuti nta l\'urtimi 7 jorna; pigghiari appunti e juncirili â bibbliuteca."</item>
+        <item quantity="one">"Leggi lu %1$s matiriali agghiuntu nta l\'urtimi 7 jorna; pigghiari appunti e juncirili â bibbliuteca."</item>
+        <item quantity="two">"Leggi li %1$s matiriali agghiunciuti nta l\'urtimi 7 jorna; pigghiari appunti e juncirili â bibbliuteca."</item>
+        <item quantity="few">"Leggi li %1$s matiriali agghiunciuti nta l\'urtimi 7 jorna; pigghiari appunti e juncirili â bibbliuteca."</item>
+        <item quantity="many">"Leggi li %1$s matiriali agghiunciuti nta l\'urtimi 7 jorna; pigghiari appunti e juncirili â bibbliuteca."</item>
+        <item quantity="other">"Leggi li %1$s matiriali agghiunciuti nta l\'urtimi 7 jorna; pigghiari appunti e juncirili â bibbliuteca."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Cumpleta li schedi di rivisioni %1$s dovuti oggi cu na ripitizzioni spazziata, dannu priurità ê schedi dovuti e ê novi schedi."</item>
+        <item quantity="one">"Cumpleta la %1$s carta di rivisioni dovuta oggi cu na ripitizzioni spazziata, dannu priurità ê carti dovuti e ê novi carti."</item>
+        <item quantity="two">"Cumpleta li %1$s schedi di rivisioni dovuti oggi cu na ripitizzioni spazziata, dannu priurità ê schedi dovuti e ê novi schedi."</item>
+        <item quantity="few">"Cumpleta li %1$s schedi di rivisioni dovuti oggi cu na ripitizzioni spazziata, dannu priurità ê schedi dovuti e ê novi schedi."</item>
+        <item quantity="many">"Cumpleta li %1$s schedi di rivisioni dovuti oggi cu na ripitizzioni spazziata, dannu priurità ê schedi dovuti e ê novi schedi."</item>
+        <item quantity="other">"Cumpleta li %1$s schedi di rivisioni dovuti oggi cu na ripitizzioni spazziata, dannu priurità ê schedi dovuti e ê novi schedi."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s artìculi, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s artìculu, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s artìculi, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s artìculi, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s artìculi, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s uggetti, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Curriggiutu %1$s voti"</item>
+        <item quantity="one">"Currettu %1$s vota"</item>
+        <item quantity="two">"Currettu %1$s voti"</item>
+        <item quantity="few">"Currettu %1$s voti"</item>
+        <item quantity="many">"Curriggiutu %1$s voti"</item>
+        <item quantity="other">"Curriggiutu %1$s voti"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Tutali di gruppi %1$s"</item>
+        <item quantity="one">"Tutali %1$s gruppu"</item>
+        <item quantity="two">"Tutali %1$s gruppi"</item>
+        <item quantity="few">"Tutali %1$s gruppi"</item>
+        <item quantity="many">"Tutali %1$s gruppi"</item>
+        <item quantity="other">"Tutali di %1$s gruppi"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s appunti"</item>
+        <item quantity="one">"%1$s · %2$s nota"</item>
+        <item quantity="two">"%1$s · %2$s appunti"</item>
+        <item quantity="few">"%1$s · %2$s appunti"</item>
+        <item quantity="many">"%1$s · %2$s appunti"</item>
+        <item quantity="other">"%1$s · %2$s appunti"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

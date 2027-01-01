@@ -49,12 +49,37 @@ def dump_locales() -> list[str]:
         return [line.strip() for line in out.stdout.splitlines() if line.strip()]
 
 
+def translated_bases() -> set[str]:
+    """只保留至少存在一份翻译资源目录的基础语言，避免系统应用语言列表出现纯英文回退项。"""
+    bases: set[str] = set()
+    res = ROOT / "app" / "src" / "main" / "res"
+    for d in sorted(res.glob("values-*")):
+        if not d.is_dir() or not (d / "strings.xml").is_file():
+            continue
+        suffix = d.name[len("values-"):]
+        if suffix.startswith("b+"):
+            tag = suffix[2:].replace("+", "-")
+        else:
+            parts = suffix.split("-")
+            out = [parts[0]]
+            for p in parts[1:]:
+                if p.startswith("r") and len(p) == 3:
+                    out.append(p[1:])
+                elif len(p) > 1:
+                    out.append(p)
+            tag = "-".join(out)
+        bases.add(tag.split("-")[0].lower())
+    return bases
+
+
 def main() -> int:
     try:
         tags = dump_locales()
     except Exception as exc:
         print(f"[gen_locales_config] 调用 java 失败（需要 JDK 11+）：{exc}")
         return 1
+    supported = translated_bases()
+    tags = [t for t in tags if t.split("-")[0].lower() in supported]
     root = ET.Element("locale-config", {"xmlns:android": "http://schemas.android.com/apk/res/android"})
     for tag in tags:
         ET.SubElement(root, "locale", {"android:name": tag})

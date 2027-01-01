@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; чектен ашкан кошумча материалдар бул категорияга бириктирилди"</string>
     <string name="materialorganize_and">"\"жана\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Материалды уюштуруу үчүн булуттагы чалуу деталдуу өзгөчөлүк жөндөөлөрүндө өчүрүлгөн"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s чет өлкөлүк материалдар табылган (id: %2$s). Түзмөктө иштетүү которо албайт, ошондуктан кытай тилине которулган жок; түзмөктөгү ачкыч сөздөр жана экстрактивдүү жыйынтыктар берилет. Кытайлык кыскача маалымат жана терминология үчүн булутту иштетүү."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s чет өлкөлүк материал табылган (id: %2$s). Түзмөктө иштетүү которо албайт, андыктан котормо түзүлгөн жок; түзмөктөгү ачкыч сөздөр жана экстрактивдүү жыйынтыктар берилет. Булутту өз тилиңизде жыйынтыктоо жана терминология үчүн иштетиңиз."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-категория чегинен ашат; түзмөктө кластерлөө жолу менен \"Башка материалдарга\" бириктирилген"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Чет элдик материалдын корутундусу · Булут түзүлгөн]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Узун текстти чыгаруунун корутундусу ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct алуу жокко чыгарылды же ишке ашкан жок:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct кабыл алынбай калды:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct жөнөтүлбөй калды:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Калибрленген)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Чыгынды, калибрлөөчү)"</string>
+    <string name="profile_summary_full">"Ырасталган %1$s жазуу; жүктөлгөн материалдар: %2$s; сеанстар: %3$s; басымдуу артыкчылык: %4$s%5$s; негизги окуу курсу: %6$s; негизги көрүнүш: %7$s."</string>
+    <string name="profile_material_evidence_full">"Жүктөлгөн материалдарды түздөн-түз тил теги боюнча санайт; уюшулган %1$s / %2$s файлдар; жалпы категориялар: %3$s."</string>
+    <string name="profile_stats_full">"Ырасталган %1$s · Материалдар %2$s"</string>
+    <string name="profile_skill_confirm_full">"Модель бул түзмөктө реалдуу операцияларды аткарган \"%1$s\" (%2$s) чакырууну суранды. Аткарууга уруксат берилсинби?"</string>
+    <string name="profile_compact_header">"[Үйренүүчүнүн профили · Жергиликтүү көз ирмемдик сүрөт, түзмөктөгү статистика, булутта түзүлбөйт]\nЫрасталган жазуулар: %1$s / жүктөлгөн материалдар: %2$s; үлгү жетиштүү: %3$s"</string>
+    <string name="profile_compact_weights">"Өлчөмдүн салмагы (колдонуучунун пикири боюнча туураланган): %1$s"</string>
+    <string name="profile_compact_vark">"Үйрөнүү артыкчылыктары: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Негизги окуу курсу: %1$s"</string>
+    <string name="profile_compact_scene">"Окуу көрүнүшү: %1$s (пландар Сабакта / Сабактан кийин өзүнчө болушу керек)"</string>
+    <string name="profile_compact_topics">"Мыкты темалар: %1$s"</string>
+    <string name="profile_compact_weak">"Алсыз жерлер: %1$s"</string>
+    <string name="profile_compact_study_time">"Негизги окуу убактысы: %1$s"</string>
+    <string name="profile_compact_material">"Материалдык артыкчылык: %1$s"</string>
+    <string name="profile_compact_user_vark">"Колдонуучу калибрленген артыкчылык: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Башка түзмөктөн %1$s эскертүү калыбына келтирилди"</item>
+        <item quantity="one">"Башка түзмөктөн %1$s эскертүү калыбына келтирилди"</item>
+        <item quantity="two">"Башка түзмөктөн %1$s эскертүү калыбына келтирилди"</item>
+        <item quantity="few">"Башка түзмөктөн %1$s эскертүү калыбына келтирилди"</item>
+        <item quantity="many">"Башка түзмөктөн %1$s эскертүү калыбына келтирилди"</item>
+        <item quantity="other">"Башка түзмөктөн %1$s жазуу калыбына келтирилди"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Сизде %1$s карап чыгуу картасы бар"</item>
+        <item quantity="one">"Сизде бириктире турган %1$s кароо картасы бар"</item>
+        <item quantity="two">"Сизде бириктире турган %1$s кароо картасы бар"</item>
+        <item quantity="few">"Сизде бириктире турган %1$s кароо картасы бар"</item>
+        <item quantity="many">"Сизде бириктире турган %1$s кароо картасы бар"</item>
+        <item quantity="other">"Сизде бириктире турган %1$s кароо картасы бар"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s күндө"</item>
+        <item quantity="one">"%1$s күндө"</item>
+        <item quantity="two">"%1$s күндө"</item>
+        <item quantity="few">"%1$s күндө"</item>
+        <item quantity="many">"%1$s күндө"</item>
+        <item quantity="other">"%1$s күндө"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Китепкана (%1$s топтом)"</item>
+        <item quantity="one">"Китепкана (%1$s комплект)"</item>
+        <item quantity="two">"Китепкана (%1$s комплект)"</item>
+        <item quantity="few">"Китепкана (%1$s комплект)"</item>
+        <item quantity="many">"Китепкана (%1$s комплект)"</item>
+        <item quantity="other">"Китепкана (%1$s комплект)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Учурдагы %1$s планды көрүү"</item>
+        <item quantity="one">"Учурдагы %1$s планды көрүү"</item>
+        <item quantity="two">"Учурдагы %1$s планды көрүү"</item>
+        <item quantity="few">"Учурдагы %1$s планды көрүү"</item>
+        <item quantity="many">"Учурдагы %1$s планды көрүү"</item>
+        <item quantity="other">"Учурдагы %1$s планды көрүү"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Акыркы 7 күндө кошулган %1$s материалды окуу; жазып алып, аларды китепканага кошуңуз."</item>
+        <item quantity="one">"Акыркы 7 күндө кошулган %1$s материалды окуу; жазып алып, китепканага кошуу."</item>
+        <item quantity="two">"Акыркы 7 күндө кошулган %1$s материалды окуу; жазып алып, аларды китепканага кошуңуз."</item>
+        <item quantity="few">"Акыркы 7 күндө кошулган %1$s материалды окуу; жазып алып, аларды китепканага кошуңуз."</item>
+        <item quantity="many">"Акыркы 7 күндө кошулган %1$s материалды окуу; жазып алып, аларды китепканага кошуңуз."</item>
+        <item quantity="other">"Акыркы 7 күндө кошулган %1$s материалды окуу; жазып алып, аларды китепканага кошуңуз."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Бүгүн бериле турган %1$s карап чыгуу карталарын интервал менен кайталап, төлөнүүчү карталарга жана жаңы карталарга артыкчылык бериңиз."</item>
+        <item quantity="one">"Төлөө турган карталарды жана жаңы карталарды биринчи орунга коюп, бир нече жолу кайталоо менен бүгүн төлөнүүчү %1$s кароо картасын толтуруңуз."</item>
+        <item quantity="two">"Бүгүн бериле турган %1$s кароо картасын бир-бирден кайталап, төлөнүүчү карталарды жана жаңы карталарды биринчи орунга коюу менен толтуруңуз."</item>
+        <item quantity="few">"Бүгүн бериле турган %1$s кароо картасын бир нече жолу кайталоо менен толтуруңуз, төлөнүүчү карталарга жана жаңы карталарга артыкчылык бериңиз."</item>
+        <item quantity="many">"Бүгүн бериле турган %1$s карап чыгуу картасын аралық кайталоо менен толтуруңуз, аларга артыкчылыктуу карталар жана жаңы карталар."</item>
+        <item quantity="other">"Бүгүн бериле турган %1$s кароо картасын бир нече жолу кайталоо менен толтуруңуз, аларга артыкчылыктуу карталар жана жаңы карталар."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s нерсе, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s нерсе, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s нерсе, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s нерсе, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s нерсе, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s нерсе, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s жолу оңдолду"</item>
+        <item quantity="one">"%1$s жолу оңдолду"</item>
+        <item quantity="two">"%1$s жолу оңдолгон"</item>
+        <item quantity="few">"%1$s жолу оңдолгон"</item>
+        <item quantity="many">"%1$s жолу оңдолгон"</item>
+        <item quantity="other">"%1$s жолу оңдолгон"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Бардыгы болуп %1$s топ"</item>
+        <item quantity="one">"Бардыгы %1$s топ"</item>
+        <item quantity="two">"Бардыгы болуп %1$s топ"</item>
+        <item quantity="few">"Бардыгы болуп %1$s топ"</item>
+        <item quantity="many">"Бардыгы болуп %1$s топ"</item>
+        <item quantity="other">"Бардыгы болуп %1$s топ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s эскертүүлөр"</item>
+        <item quantity="one">"%1$s · %2$s эскертүү"</item>
+        <item quantity="two">"%1$s · %2$s эскертүү"</item>
+        <item quantity="few">"%1$s · %2$s эскертүү"</item>
+        <item quantity="many">"%1$s · %2$s эскертүү"</item>
+        <item quantity="other">"%1$s · %2$s эскертүү"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

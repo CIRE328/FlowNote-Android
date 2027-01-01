@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ang mga karagdagang materyales na higit sa limitasyon ay pinagsama sa kategoryang ito"</string>
     <string name="materialorganize_and">"\"at\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Naka-off ang cloud call para sa pag-aayos ng materyal sa Mga Detalyadong Setting ng Feature"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Nakakita ng %1$s banyagang materyales (id: %2$s). Hindi maisasalin ang pagpoproseso sa device, kaya walang ginawang pagsasalin ng Chinese; ang mga keyword sa device at mga extractive na buod ay ibinigay. Paganahin ang cloud para sa mga buod at terminolohiya ng Chinese."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Nakakita ng %1$s mga dayuhang materyales (id: %2$s). Hindi makapag-translate ang pagpoproseso sa device, kaya walang nagawang pagsasalin; ang mga keyword sa device at mga extractive na buod ay ibinigay. Paganahin ang cloud para sa mga buod at terminolohiya sa iyong wika."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Lampas sa 6 na kategorya na limitasyon; pinagsama sa \"Iba Pang Materyal\" sa pamamagitan ng on-device clustering"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Buod ng Dayuhang Materyal · Nabuo ng Cloud]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Long-text Extractive Summary ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Kinansela o nabigo ang pagtanggap ng Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Nabigo ang pagtanggap ng Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Nabigo ang pagpapadala ng Wi-Fi Direct:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Naka-calibrate)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Ihinuha, na-calibrate)"</string>
+    <string name="profile_summary_full">"Mga nakumpirmang %1$s na tala; mga na-upload na materyales: %2$s; mga session: %3$s; nangingibabaw na kagustuhan: %4$s%5$s; pangunahing kurso ng pag-aaral: %6$s; pangunahing eksena: %7$s."</string>
+    <string name="profile_material_evidence_full">"Direktang binibilang ang mga na-upload na materyales sa pamamagitan ng tag ng wika; nakaayos %1$s / %2$s file; karaniwang mga kategorya: %3$s."</string>
+    <string name="profile_stats_full">"Nakumpirma %1$s · Mga Materyales %2$s"</string>
+    <string name="profile_skill_confirm_full">"Hiniling ng modelo na tawagan ang \"%1$s\" (%2$s), na gumaganap ng mga tunay na operasyon sa device na ito. Payagan ang pagpapatupad?"</string>
+    <string name="profile_compact_header">"[Learner Profile · Lokal na snapshot, mga istatistika sa device, hindi cloud-generated]\nMga nakumpirmang tala: %1$s / na-upload na mga materyales: %2$s; sapat na sample: %3$s"</string>
+    <string name="profile_compact_weights">"Mga timbang ng dimensyon (isinasaayos ng feedback ng user): %1$s"</string>
+    <string name="profile_compact_vark">"Kagustuhan sa pag-aaral: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Pangunahing kurso ng pag-aaral: %1$s"</string>
+    <string name="profile_compact_scene">"Eksena sa pag-aaral: %1$s (dapat magkahiwalay ang mga plano Sa Klase / Pagkatapos ng Klase)"</string>
+    <string name="profile_compact_topics">"Mga nangungunang paksa: %1$s"</string>
+    <string name="profile_compact_weak">"Mga mahihinang lugar: %1$s"</string>
+    <string name="profile_compact_study_time">"Pangunahing oras ng pag-aaral: %1$s"</string>
+    <string name="profile_compact_material">"Kagustuhan sa materyal: %1$s"</string>
+    <string name="profile_compact_user_vark">"Kagustuhan ng user-calibrated: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Na-restore ang %1$s tala mula sa ibang device"</item>
+        <item quantity="one">"Na-restore ang %1$s tala mula sa isa pang device"</item>
+        <item quantity="two">"Na-restore ang %1$s tala mula sa isa pang device"</item>
+        <item quantity="few">"Na-restore ang %1$s tala mula sa isa pang device"</item>
+        <item quantity="many">"Na-restore ang %1$s tala mula sa isa pang device"</item>
+        <item quantity="other">"Na-restore ang %1$s tala mula sa isa pang device"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Mayroon kang %1$s review card upang pagsama-samahin"</item>
+        <item quantity="one">"Mayroon kang %1$s review card upang pagsama-samahin"</item>
+        <item quantity="two">"Mayroon kang %1$s review card upang pagsama-samahin"</item>
+        <item quantity="few">"Mayroon kang %1$s review card upang pagsama-samahin"</item>
+        <item quantity="many">"Mayroon kang %1$s review card upang pagsama-samahin"</item>
+        <item quantity="other">"Mayroon kang %1$s review card upang pagsama-samahin"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Sa %1$s araw"</item>
+        <item quantity="one">"Sa %1$s araw"</item>
+        <item quantity="two">"Sa loob ng %1$s araw"</item>
+        <item quantity="few">"Sa loob ng %1$s araw"</item>
+        <item quantity="many">"Sa loob ng %1$s araw"</item>
+        <item quantity="other">"Sa %1$s araw"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Library (%1$s set)"</item>
+        <item quantity="one">"Library (%1$s set)"</item>
+        <item quantity="two">"Library (%1$s set)"</item>
+        <item quantity="few">"Library (%1$s set)"</item>
+        <item quantity="many">"Library (%1$s set)"</item>
+        <item quantity="other">"Library (%1$s set)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Tingnan ang umiiral na %1$s mga plano"</item>
+        <item quantity="one">"Tingnan ang kasalukuyang %1$s plano"</item>
+        <item quantity="two">"Tingnan ang umiiral na %1$s plano"</item>
+        <item quantity="few">"Tingnan ang umiiral na %1$s mga plano"</item>
+        <item quantity="many">"Tingnan ang umiiral na %1$s mga plano"</item>
+        <item quantity="other">"Tingnan ang umiiral na %1$s mga plano"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Basahin ang %1$s materyales na idinagdag sa huling 7 araw; kumuha ng mga tala at idagdag ang mga ito sa aklatan."</item>
+        <item quantity="one">"Basahin ang %1$s materyal na idinagdag sa huling 7 araw; kumuha ng mga tala at idagdag ito sa aklatan."</item>
+        <item quantity="two">"Basahin ang %1$s materyales na idinagdag sa huling 7 araw; kumuha ng mga tala at idagdag ang mga ito sa aklatan."</item>
+        <item quantity="few">"Basahin ang %1$s materyal na idinagdag sa huling 7 araw; kumuha ng mga tala at idagdag ang mga ito sa aklatan."</item>
+        <item quantity="many">"Basahin ang %1$s materyales na idinagdag sa huling 7 araw; kumuha ng mga tala at idagdag ang mga ito sa aklatan."</item>
+        <item quantity="other">"Basahin ang %1$s materyales na idinagdag sa huling 7 araw; kumuha ng mga tala at idagdag ang mga ito sa aklatan."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Kumpletuhin ang %1$s review card na dapat bayaran ngayon sa pamamagitan ng spaced repetition, pagbibigay-priyoridad sa due card at mga bagong card."</item>
+        <item quantity="one">"Kumpletuhin ang %1$s review card na dapat bayaran ngayon sa pamamagitan ng spaced repetition, pagbibigay-priyoridad sa mga due card at mga bagong card."</item>
+        <item quantity="two">"Kumpletuhin ang %1$s review card na dapat bayaran ngayon sa pamamagitan ng spaced repetition, pagbibigay-priyoridad sa due card at mga bagong card."</item>
+        <item quantity="few">"Kumpletuhin ang %1$s review card na dapat bayaran ngayon sa pamamagitan ng spaced repetition, pagbibigay-priyoridad sa due card at mga bagong card."</item>
+        <item quantity="many">"Kumpletuhin ang %1$s review card na dapat bayaran ngayon sa pamamagitan ng spaced repetition, pag-prioritize ng due card at mga bagong card."</item>
+        <item quantity="other">"Kumpletuhin ang %1$s review card na dapat bayaran ngayon sa pamamagitan ng spaced repetition, pagbibigay-priyoridad sa mga due card at mga bagong card."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s aytem, ​​%3$s"</item>
+        <item quantity="one">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s aytem, ​​%3$s"</item>
+        <item quantity="other">"%1$s: %2$s item, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Nawastong %1$s beses"</item>
+        <item quantity="one">"Naayos ng %1$s beses"</item>
+        <item quantity="two">"Naayos ng %1$s beses"</item>
+        <item quantity="few">"Itinama nang %1$s beses"</item>
+        <item quantity="many">"Naiwasto ng %1$s beses"</item>
+        <item quantity="other">"Naitama ng %1$s beses"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Kabuuang %1$s pangkat"</item>
+        <item quantity="one">"Kabuuang %1$s pangkat"</item>
+        <item quantity="two">"Kabuuang %1$s pangkat"</item>
+        <item quantity="few">"Kabuuang %1$s pangkat"</item>
+        <item quantity="many">"Kabuuang %1$s grupo"</item>
+        <item quantity="other">"Kabuuang %1$s grupo"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s mga tala"</item>
+        <item quantity="one">"%1$s · %2$s tala"</item>
+        <item quantity="two">"%1$s · %2$s tala"</item>
+        <item quantity="few">"%1$s · %2$s tala"</item>
+        <item quantity="many">"%1$s · %2$s tala"</item>
+        <item quantity="other">"%1$s · %2$s tala"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; chaidh stuthan a bharrachd thairis air a’ chrìoch a chur còmhla san roinn seo"</string>
     <string name="materialorganize_and">"\"agus\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Tha gairm Cloud airson eagrachadh stuthan air a chuir dheth ann an Roghainnean Feart Mionaideach"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Air a dhearbhadh %1$s stuthan cèin (id: %2$s). Chan urrainn giollachd air-inneal eadar-theangachadh, agus mar sin cha deach eadar-theangachadh Sìneach a chruthachadh; tha prìomh fhaclan air-inneal agus geàrr-chunntasan às-tharraing air an toirt seachad. Dèan comas air an sgòth airson geàrr-chunntasan agus briathrachas Sìonach."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Chaidh %1$s stuthan cèin a lorg (id: %2$s). Chan urrainn giollachd air-inneal eadar-theangachadh, agus mar sin cha deach eadar-theangachadh a chruthachadh; tha prìomh fhaclan air-inneal agus geàrr-chunntasan às-tharraing air an toirt seachad. Dèan comas air an sgòth airson geàrr-chunntasan agus briathrachas nad chànan."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"A’ dol thairis air a’ chrìoch 6-roinne; air a chur còmhla ri “Stuthan Eile” le bhith a’ cruinneachadh air-inneal"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Geàrr-chunntas Stuth Cèin · Cloud air a chruthachadh]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Geàrr-chunntas goirid teacsa fada · \u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Faigh Wi-Fi Direct air a chuir dheth no air fàiligeadh: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Dh’fhàillig faighinn Wi-Fi Direct: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Dh’ fhàillig cur Wi-Fi Direct: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Calibrated)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Air a cho-dhùnadh, so-ruigsinneach)"</string>
+    <string name="profile_summary_full">"%1$s clàr dearbhte; stuthan air an luchdachadh suas: %2$s; seiseanan: %3$s; prìomh roghainn: %4$s%5$s; cùrsa bun-sgoile: %6$s; prìomh shealladh: %7$s."</string>
+    <string name="profile_material_evidence_full">"A’ cunntadh stuthan a chaidh a luchdachadh suas le tag cànain gu dìreach; eagraichte %1$s / %2$s faidhlichean; roinnean cumanta: %3$s."</string>
+    <string name="profile_stats_full">"Air a dhearbhadh %1$s · Stuthan %2$s"</string>
+    <string name="profile_skill_confirm_full">"Dh\'iarr am modail \"%1$s\" (%2$s) a ghairm, a nì fìor obraichean air an uidheam seo. Ceadaich gu bàs?"</string>
+    <string name="profile_compact_header">"[Pròifil an Luchd-ionnsachaidh · Dealbh ionadail, staitistig air-inneal, nach eil air a chruthachadh le sgòthan]\nClàran dearbhte: %1$s / stuthan air an luchdachadh suas: %2$s; sampall gu leòr: %3$s"</string>
+    <string name="profile_compact_weights">"Meudan cuideaman (air atharrachadh a rèir fios air ais bhon neach-cleachdaidh): %1$s"</string>
+    <string name="profile_compact_vark">"Roghainn ionnsachaidh: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Prìomh chùrsa sgrùdaidh: %1$s"</string>
+    <string name="profile_compact_scene">"Sealladh ionnsachaidh: %1$s (feumaidh planaichean dealachadh sa chlas / às dèidh clas)"</string>
+    <string name="profile_compact_topics">"Cuspairean as fheàrr: %1$s"</string>
+    <string name="profile_compact_weak">"Raointean lag: %1$s"</string>
+    <string name="profile_compact_study_time">"Prìomh ùine sgrùdaidh: %1$s"</string>
+    <string name="profile_compact_material">"Roghainn stuth: %1$s"</string>
+    <string name="profile_compact_user_vark">"Roghainn calibraichte leis a’ chleachdaiche: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Air ath-nuadhachadh %1$s notaichean bho inneal eile"</item>
+        <item quantity="one">"Chaidh nota %1$s ath-nuadhachadh bho inneal eile"</item>
+        <item quantity="two">"Ath-nuadhachadh %1$s nòta bho inneal eile"</item>
+        <item quantity="few">"Ath-nuadhachadh %1$s notaichean bho inneal eile"</item>
+        <item quantity="many">"Ath-nuadhachadh %1$s notaichean bho inneal eile"</item>
+        <item quantity="other">"Ath-nuadhachadh %1$s nota bho inneal eile"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Tha %1$s cairtean ath-bhreithneachaidh agad airson a dhaingneachadh"</item>
+        <item quantity="one">"Tha %1$s chairt ath-bhreithneachaidh agad airson a dhaingneachadh"</item>
+        <item quantity="two">"Tha %1$s chairt ath-bhreithneachaidh agad airson a dhaingneachadh"</item>
+        <item quantity="few">"Tha %1$s cairtean ath-bhreithneachaidh agad airson a dhaingneachadh"</item>
+        <item quantity="many">"Tha %1$s cairt ath-bhreithneachaidh agad airson a dhaingneachadh"</item>
+        <item quantity="other">"Tha %1$s cairt ath-bhreithneachaidh agad airson a dhaingneachadh"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Ann an %1$s latha"</item>
+        <item quantity="one">"Ann an %1$s latha"</item>
+        <item quantity="two">"Ann an %1$s latha"</item>
+        <item quantity="few">"Ann an %1$s latha"</item>
+        <item quantity="many">"Ann an %1$s latha"</item>
+        <item quantity="other">"Ann an %1$s latha"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Leabharlann (%1$s sheata)"</item>
+        <item quantity="one">"Leabharlann (%1$s seata)"</item>
+        <item quantity="two">"Leabharlann (%1$s sheata)"</item>
+        <item quantity="few">"Leabharlann (%1$s seataichean)"</item>
+        <item quantity="many">"Leabharlann (%1$s seataichean)"</item>
+        <item quantity="other">"Leabharlann (%1$s seata)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Thoir sùil air na %1$s planaichean a th’ ann"</item>
+        <item quantity="one">"Thoir sùil air %1$s plana a th’ ann"</item>
+        <item quantity="two">"Thoir sùil air %1$s phlana a th’ ann"</item>
+        <item quantity="few">"Thoir sùil air na %1$s planaichean a th’ ann"</item>
+        <item quantity="many">"Thoir sùil air na %1$s planaichean a th’ ann"</item>
+        <item quantity="other">"Thoir sùil air na %1$s plana a th’ ann mar-thà"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Leugh na %1$s stuthan a chaidh a chur ris anns na 7 latha mu dheireadh; gabh notaichean agus cuir ris an leabharlann iad."</item>
+        <item quantity="one">"Leugh an %1$s stuth a chaidh a chur ris anns na 7 latha mu dheireadh; gabh notaichean agus cuir ris an leabharlann e."</item>
+        <item quantity="two">"Leugh an %1$s stuth a chaidh a chur ris anns na 7 latha mu dheireadh; gabh notaichean agus cuir ris an leabharlann iad."</item>
+        <item quantity="few">"Leugh na %1$s stuthan a chaidh a chur ris anns na 7 latha mu dheireadh; gabh notaichean agus cuir ris an leabharlann iad."</item>
+        <item quantity="many">"Leugh na %1$s stuthan a chaidh a chur ris anns na 7 latha a dh’ fhalbh; gabh notaichean agus cuir ris an leabharlann iad."</item>
+        <item quantity="other">"Leugh na %1$s stuth a chaidh a chur ris anns na 7 latha a dh’ fhalbh; gabh notaichean agus cuir ris an leabharlann iad."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Cuir crìoch air na %1$s cairtean ath-bhreithneachaidh a tha ri thighinn an-diugh le ath-aithris farsaing, a’ toirt prìomhachas do chairtean iomchaidh agus cairtean ùra."</item>
+        <item quantity="one">"Cuir crìoch air a’ chairt ath-bhreithneachaidh %1$s a tha ri phàigheadh ​​​​an-diugh le ath-aithris farsaing, a’ toirt prìomhachas do chairtean iomchaidh agus cairtean ùra."</item>
+        <item quantity="two">"Cuir crìoch air an %1$s chairt ath-bhreithneachaidh a tha ri thighinn an-diugh le ath-aithris farsaing, a’ toirt prìomhachas do chairtean iomchaidh agus cairtean ùra."</item>
+        <item quantity="few">"Cuir crìoch air na %1$s cairtean ath-bhreithneachaidh a tha ri thighinn an-diugh le ath-aithris farsaing, a’ toirt prìomhachas do chairtean iomchaidh agus cairtean ùra."</item>
+        <item quantity="many">"Cuir crìoch air na %1$s cairtean ath-bhreithneachaidh a tha ri thighinn an-diugh le ath-aithris farsaing, a’ toirt prìomhachas do chairtean iomchaidh agus cairtean ùra."</item>
+        <item quantity="other">"Cuir crìoch air na %1$s cairt ath-bhreithneachaidh a tha ri thighinn an-diugh le ath-aithris farsaing, a’ toirt prìomhachas do chairtean iomchaidh agus cairtean ùra."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s nithean, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s nì, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s rud, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s nithean, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s nithean, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s rud, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Ceartachadh %1$s tursan"</item>
+        <item quantity="one">"Ceartachadh %1$s uair"</item>
+        <item quantity="two">"Ceartachadh %1$s uair"</item>
+        <item quantity="few">"Air a cheartachadh %1$s tursan"</item>
+        <item quantity="many">"Ceartachadh %1$s uair"</item>
+        <item quantity="other">"Ceartachadh %1$s uair"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Gu h-iomlan %1$s buidhnean"</item>
+        <item quantity="one">"Gu h-iomlan %1$s buidheann"</item>
+        <item quantity="two">"Gu h-iomlan %1$s bhuidheann"</item>
+        <item quantity="few">"Gu h-iomlan %1$s buidhnean"</item>
+        <item quantity="many">"Uile gu lèir %1$s buidhnean"</item>
+        <item quantity="other">"Uile gu lèir %1$s buidhnean"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s nòtaichean"</item>
+        <item quantity="one">"%1$s · %2$s nota"</item>
+        <item quantity="two">"%1$s · %2$s nota"</item>
+        <item quantity="few">"%1$s · %2$s notaichean"</item>
+        <item quantity="many">"%1$s · %2$s nòta"</item>
+        <item quantity="other">"%1$s · %2$s nòta"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ƙarin kayan fiye da iyaka an haɗa su cikin wannan rukunin"</string>
     <string name="materialorganize_and">"\"kuma\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Kiran gajimare don tsara kayan yana kashe a cikin Cikakkun Bayanan Saituna"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"An gano %1$s kayan waje (id: %2$s). Sarrafa kan na\'ura ba zai iya fassarawa ba, don haka ba a samar da fassarar Sinanci ba; Ana ba da mahimman kalmomin kan na\'urar da taƙaitaccen taƙaitaccen bayani. Kunna gajimare don taƙaitaccen bayani na Sinanci."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"An gano %1$s kayan waje (id: %2$s). Sarrafa kan na\'urar ba zai iya fassarawa ba, don haka ba a samar da fassarar ba; Ana ba da mahimman kalmomin kan na\'urar da taƙaitaccen taƙaitaccen bayani. Kunna gajimare don taƙaitawa da kalmomi a cikin harshenku."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ya wuce iyakar nau\'i 6; haɗe zuwa \"Sauran Kayayyakin\" ta hanyar haɗa kayan aiki"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Taƙaitaccen Abubuwan Kasashen Waje · An Samar da Cloud]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Takaitaccen Bayani Mai Dogon Rubutu · \u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"An soke karɓar karɓar kai tsaye ta Wi-Fi ko ta gaza: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"An kasa karɓar karɓar kai tsaye na Wi-Fi: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"An kasa aika Wi-Fi kai tsaye: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020 (An daidaita shi)"</string>
+    <string name="profile_calibration_inferred">"\u0020 (An ƙirƙira, ana iya daidaitawa)"</string>
+    <string name="profile_summary_full">"An tabbatar da rikodin %1$s; kayan da aka ɗora: %2$s; zaman: %3$s; fifikon fifiko: %4$s%5$s; karatun farko: %6$s; babban fage: %7$s."</string>
+    <string name="profile_material_evidence_full">"Yana ƙididdige kayan da aka ɗorawa ta alamar harshe kai tsaye; fayiloli %1$s / %2$s da aka shirya; rukunan gama gari: %3$s."</string>
+    <string name="profile_stats_full">"Tabbatar da %1$s · Kayayyaki %2$s"</string>
+    <string name="profile_skill_confirm_full">"Samfurin ya bukaci a kira \"%1$s\" (%2$s), wanda ke yin ayyuka na gaske akan wannan na\'urar. Bada izinin kisa?"</string>
+    <string name="profile_compact_header">"[Bayanan Koyo · Hoto na gida, kididdigar kan na\'ura, ba gajimare ba ne aka samar]\nTabbatattun bayanai: %1$s / abubuwan da aka ɗorawa: %2$s; samfurin isa: %3$s"</string>
+    <string name="profile_compact_weights">"Ma\'aunin nauyi (daidaita ta hanyar amsawar mai amfani): %1$s"</string>
+    <string name="profile_compact_vark">"Zaɓin koyo: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Babban darasi: %1$s"</string>
+    <string name="profile_compact_scene">"Yanayin koyo: %1$s (shiri dole ne ya rabu A cikin Aji / Bayan Aji)"</string>
+    <string name="profile_compact_topics">"Manyan batutuwa: %1$s"</string>
+    <string name="profile_compact_weak">"Yankuna masu rauni: %1$s"</string>
+    <string name="profile_compact_study_time">"Babban lokacin karatu: %1$s"</string>
+    <string name="profile_compact_material">"Abin da ake so: %1$s"</string>
+    <string name="profile_compact_user_vark">"Zaɓin da aka daidaita mai amfani: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"An dawo da bayanin kula %1$s daga wata na\'ura"</item>
+        <item quantity="one">"An dawo da bayanin kula %1$s daga wata na\'ura"</item>
+        <item quantity="two">"An dawo da bayanin kula guda %1$s daga wata na\'ura"</item>
+        <item quantity="few">"An dawo da bayanin kula guda %1$s daga wata na\'ura"</item>
+        <item quantity="many">"An dawo da bayanin kula guda %1$s daga wata na\'ura"</item>
+        <item quantity="other">"An dawo da bayanin kula %1$s daga wata na\'ura"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Kuna da katunan bita %1$s don ƙarfafawa"</item>
+        <item quantity="one">"Kuna da katin dubawa %1$s don ƙarfafawa"</item>
+        <item quantity="two">"Kuna da katunan bita guda %1$s don ƙarfafawa"</item>
+        <item quantity="few">"Kuna da katunan bita guda %1$s don ƙarfafawa"</item>
+        <item quantity="many">"Kuna da katunan bita guda %1$s don ƙarfafawa"</item>
+        <item quantity="other">"Kuna da katunan bita %1$s don ƙarfafawa"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"A cikin kwanaki %1$s"</item>
+        <item quantity="one">"A cikin kwana %1$s"</item>
+        <item quantity="two">"A cikin kwanaki %1$s"</item>
+        <item quantity="few">"A cikin kwanaki %1$s"</item>
+        <item quantity="many">"A cikin kwanaki %1$s"</item>
+        <item quantity="other">"A cikin kwanaki %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Laburare (%1$s sets)"</item>
+        <item quantity="one">"Laburare (saiti %1$s)"</item>
+        <item quantity="two">"Laburare (saiti %1$s)"</item>
+        <item quantity="few">"Laburare (saiti %1$s)"</item>
+        <item quantity="many">"Laburare (saiti %1$s)"</item>
+        <item quantity="other">"Laburare (saiti %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Duba tsare-tsaren %1$s masu wanzuwa"</item>
+        <item quantity="one">"Duba tsari %1$s da ke akwai"</item>
+        <item quantity="two">"Duba tsare-tsare %1$s masu wanzuwa"</item>
+        <item quantity="few">"Duba tsare-tsare %1$s masu wanzuwa"</item>
+        <item quantity="many">"Duba tsare-tsare %1$s masu wanzuwa"</item>
+        <item quantity="other">"Duba tsare-tsaren %1$s da ke akwai"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Karanta kayan %1$s da aka ƙara a cikin kwanakin 7 na ƙarshe; ɗauki bayanin kula kuma ƙara su zuwa ɗakin karatu."</item>
+        <item quantity="one">"Karanta kayan %1$s da aka ƙara a cikin kwanakin 7 na ƙarshe; ɗauki bayanin kula kuma ƙara shi zuwa ɗakin karatu."</item>
+        <item quantity="two">"Karanta kayan %1$s da aka ƙara a cikin kwanakin 7 na ƙarshe; ɗauki bayanin kula kuma ƙara su zuwa ɗakin karatu."</item>
+        <item quantity="few">"Karanta kayan %1$s da aka ƙara a cikin kwanaki 7 na ƙarshe; ɗauki bayanin kula kuma ƙara su zuwa ɗakin karatu."</item>
+        <item quantity="many">"Karanta kayan %1$s da aka ƙara a cikin kwanakin 7 na ƙarshe; ɗauki bayanin kula kuma ƙara su zuwa ɗakin karatu."</item>
+        <item quantity="other">"Karanta kayan %1$s da aka ƙara a cikin kwanaki 7 na ƙarshe; ɗauki bayanin kula kuma ƙara su zuwa ɗakin karatu."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Kammala katunan bita na %1$s da za a yi yau ta hanyar maimaituwa sarari, ba da fifiko ga katunan da sababbi."</item>
+        <item quantity="one">"Kammala katin bita guda %1$s da ya kamata a yau ta hanyar maimaituwa sarari, ba da fifiko ga katunan da sababbi."</item>
+        <item quantity="two">"Kammala katunan bita guda %1$s da za a yi yau ta hanyar maimaituwa sarari, ba da fifiko ga katunan da sababbi."</item>
+        <item quantity="few">"Kammala katunan bita guda %1$s da za a yi yau ta hanyar maimaituwa sarari, ba da fifiko ga katunan da sababbi."</item>
+        <item quantity="many">"Kammala katunan bita guda %1$s da za a yi yau ta hanyar maimaituwa sarari, ba da fifiko ga katunan da sababbi."</item>
+        <item quantity="other">"Kammala katunan bita guda %1$s da za a yi yau ta hanyar maimaituwa sarari, ba da fifiko ga katunan da sababbi."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s abubuwa, %3$s"</item>
+        <item quantity="one">"%1$s: abu %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: abubuwa %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: abubuwa %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: abubuwa %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: abubuwa %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"An gyara sau %1$s"</item>
+        <item quantity="one">"An gyara sau %1$s"</item>
+        <item quantity="two">"An gyara sau %1$s"</item>
+        <item quantity="few">"An gyara sau %1$s"</item>
+        <item quantity="many">"An gyara sau %1$s"</item>
+        <item quantity="other">"An gyara sau %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Jimlar ƙungiyoyin %1$s"</item>
+        <item quantity="one">"Jimlar rukuni %1$s"</item>
+        <item quantity="two">"Jimlar ƙungiyoyi %1$s"</item>
+        <item quantity="few">"Jimlar ƙungiyoyi %1$s"</item>
+        <item quantity="many">"Jimlar ƙungiyoyi %1$s"</item>
+        <item quantity="other">"Jimlar ƙungiyoyi %1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s bayanin kula"</item>
+        <item quantity="one">"%1$s · %2$s bayanin kula"</item>
+        <item quantity="two">"%1$s · %2$s bayanin kula"</item>
+        <item quantity="few">"%1$s · rubutu guda %2$s"</item>
+        <item quantity="many">"%1$s · bayanin kula guda %2$s"</item>
+        <item quantity="other">"%1$s · rubutu %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

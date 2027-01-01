@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; materialet shtesë mbi kufirin u bashkuan në këtë kategori"</string>
     <string name="materialorganize_and">"\"dhe\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Thirrja në renë kompjuterike për organizimin e materialit është çaktivizuar te \"Cilësimet e Detajuara të Veçorisë\"."</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"U zbuluan materiale të huaja %1$s (id: %2$s). Përpunimi në pajisje nuk mund të përkthehet, kështu që nuk u krijua asnjë përkthim kinez; Ofrohen fjalë kyçe në pajisje dhe përmbledhje nxjerrëse. Aktivizo renë kompjuterike për përmbledhjet dhe terminologjinë kineze."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"U zbuluan %1$s materiale të huaja (id: %2$s). Përpunimi në pajisje nuk mund të përkthehet, kështu që nuk u krijua asnjë përkthim; Ofrohen fjalë kyçe në pajisje dhe përmbledhje nxjerrëse. Aktivizoni renë kompjuterike për përmbledhje dhe terminologji në gjuhën tuaj."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Tejkalon kufirin e 6 kategorive; u bashkua në \"Materialet e tjera\" nga grupimi në pajisje"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Përmbledhje e materialeve të huaja · Reja e krijuar]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Përmbledhje ekstraktive me tekst të gjatë ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Marrja e Wi-Fi Direct u anulua ose dështoi:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Marrja e Wi-Fi Direct dështoi:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Dërgimi i Wi-Fi Direct dështoi:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(I kalibruar)"</string>
+    <string name="profile_calibration_inferred">"\u0020(E supozuar, e kalibruar)"</string>
+    <string name="profile_summary_full">"%1$s regjistrime të konfirmuara; materialet e ngarkuara: %2$s; sesionet: %3$s; preferenca dominuese: %4$s%5$s; kursi parësor i studimit: %6$s; skena kryesore: %7$s."</string>
+    <string name="profile_material_evidence_full">"Numëron materialet e ngarkuara drejtpërdrejt sipas etiketës së gjuhës; të organizuar %1$s / %2$s skedarë; kategoritë e zakonshme: %3$s."</string>
+    <string name="profile_stats_full">"Konfirmuar %1$s · Materialet %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modeli kërkoi të telefononte \"%1$s\" (%2$s), i cili kryen operacione reale në këtë pajisje. Të lejohet ekzekutimi?"</string>
+    <string name="profile_compact_header">"[Profili i nxënësit · Foto lokale, statistika në pajisje, jo e krijuar nga reja kompjuterike]\nRegjistrimet e konfirmuara: %1$s / materialet e ngarkuara: %2$s; mostra e mjaftueshme: %3$s"</string>
+    <string name="profile_compact_weights">"Peshat e dimensioneve (rregulluar nga komentet e përdoruesit): %1$s"</string>
+    <string name="profile_compact_vark">"Preferenca e të mësuarit: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Kursi kryesor i studimit: %1$s"</string>
+    <string name="profile_compact_scene">"Skena mësimore: %1$s (planet duhet të ndahen në klasë / pas klasës)"</string>
+    <string name="profile_compact_topics">"Temat kryesore: %1$s"</string>
+    <string name="profile_compact_weak">"Zonat e dobëta: %1$s"</string>
+    <string name="profile_compact_study_time">"Koha kryesore e studimit: %1$s"</string>
+    <string name="profile_compact_material">"Preferenca materiale: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preferenca e kalibruar nga përdoruesi: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"U rivendosën %1$s shënime nga një pajisje tjetër"</item>
+        <item quantity="one">"U restaurua %1$s shënim nga një pajisje tjetër"</item>
+        <item quantity="two">"Restauro %1$s shënime nga një pajisje tjetër"</item>
+        <item quantity="few">"Restauro %1$s shënime nga një pajisje tjetër"</item>
+        <item quantity="many">"Restauroi %1$s shënime nga një pajisje tjetër"</item>
+        <item quantity="other">"Restauroi %1$s shënime nga një pajisje tjetër"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Ju keni %1$s karta vlerësimi për të konsoliduar"</item>
+        <item quantity="one">"Ju keni %1$s kartë vlerësimi për të konsoliduar"</item>
+        <item quantity="two">"Ju keni %1$s karta vlerësimi për të konsoliduar"</item>
+        <item quantity="few">"Ju keni %1$s karta vlerësimi për të konsoliduar"</item>
+        <item quantity="many">"Ju keni %1$s karta vlerësimi për të konsoliduar"</item>
+        <item quantity="other">"Ju keni %1$s karta rishikimi për t\'i konsoliduar"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Në %1$s ditë"</item>
+        <item quantity="one">"Në %1$s ditë"</item>
+        <item quantity="two">"Në %1$s ditë"</item>
+        <item quantity="few">"Në %1$s ditë"</item>
+        <item quantity="many">"Në %1$s ditë"</item>
+        <item quantity="other">"Në %1$s ditë"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Biblioteka (%1$s grupe)"</item>
+        <item quantity="one">"Biblioteka (%1$s grup)"</item>
+        <item quantity="two">"Biblioteka (%1$s grupe)"</item>
+        <item quantity="few">"Biblioteka (%1$s grupe)"</item>
+        <item quantity="many">"Biblioteka (%1$s grupe)"</item>
+        <item quantity="other">"Biblioteka (%1$s grupe)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Shikoni %1$s planet ekzistuese"</item>
+        <item quantity="one">"Shikoni %1$s plan ekzistues"</item>
+        <item quantity="two">"Shikoni %1$s planet ekzistuese"</item>
+        <item quantity="few">"Shikoni %1$s planet ekzistuese"</item>
+        <item quantity="many">"Shikoni %1$s planet ekzistuese"</item>
+        <item quantity="other">"Shikoni %1$s planet ekzistuese"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Lexoni %1$s materialet e shtuara në 7 ditët e fundit; merrni shënime dhe shtoni ato në bibliotekë."</item>
+        <item quantity="one">"Lexoni %1$s material të shtuar në 7 ditët e fundit; merrni shënime dhe shtoni në bibliotekë."</item>
+        <item quantity="two">"Lexoni %1$s materialet e shtuara në 7 ditët e fundit; merrni shënime dhe shtoni ato në bibliotekë."</item>
+        <item quantity="few">"Lexoni %1$s materialet e shtuara në 7 ditët e fundit; merrni shënime dhe shtoni ato në bibliotekë."</item>
+        <item quantity="many">"Lexoni %1$s materialet e shtuara në 7 ditët e fundit; merrni shënime dhe shtoni ato në bibliotekë."</item>
+        <item quantity="other">"Lexoni %1$s materialet e shtuara në 7 ditët e fundit; merrni shënime dhe shtoni ato në bibliotekë."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Plotësoni %1$s letrat e rishikimit që duhet të caktohen sot duke përsëritur në distancë, duke i dhënë përparësi kartave të duhura dhe kartave të reja."</item>
+        <item quantity="one">"Plotësoni %1$s kartën e rishikimit që duhet të mbarojë sot duke përsëritur në distancë, duke i dhënë përparësi kartave të duhura dhe kartave të reja."</item>
+        <item quantity="two">"Plotësoni %1$s kartat e rishikimit që duhet të caktohen sot duke përsëritur në distancë, duke i dhënë përparësi kartave të duhura dhe kartave të reja."</item>
+        <item quantity="few">"Plotësoni %1$s kartat e rishikimit që duhet të caktohen sot duke përsëritur në distancë, duke i dhënë përparësi kartave të duhura dhe kartave të reja."</item>
+        <item quantity="many">"Plotësoni %1$s kartat e rishikimit që duhet të caktohen sot me përsëritje të ndarë, duke i dhënë përparësi kartave të duhura dhe kartave të reja."</item>
+        <item quantity="other">"Plotësoni %1$s kartat e rishikimit që duhet të caktohen sot me përsëritje të ndarë, duke i dhënë përparësi kartave të duhura dhe kartave të reja."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s artikuj, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s artikull, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s artikuj, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s artikuj, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s artikuj, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s artikuj, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Korrigjuar %1$s herë"</item>
+        <item quantity="one">"Korrigjuar %1$s herë"</item>
+        <item quantity="two">"Korrigjuar %1$s herë"</item>
+        <item quantity="few">"Korrigjuar %1$s herë"</item>
+        <item quantity="many">"Korrigjuar %1$s herë"</item>
+        <item quantity="other">"Korrigjuar %1$s herë"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Gjithsej %1$s grupe"</item>
+        <item quantity="one">"Gjithsej %1$s grup"</item>
+        <item quantity="two">"Gjithsej %1$s grupe"</item>
+        <item quantity="few">"Gjithsej %1$s grupe"</item>
+        <item quantity="many">"Gjithsej %1$s grupe"</item>
+        <item quantity="other">"Gjithsej %1$s grupe"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s shënime"</item>
+        <item quantity="one">"%1$s · %2$s shënim"</item>
+        <item quantity="two">"%1$s · %2$s shënime"</item>
+        <item quantity="few">"%1$s · %2$s shënime"</item>
+        <item quantity="many">"%1$s · %2$s shënime"</item>
+        <item quantity="other">"%1$s · %2$s shënime"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

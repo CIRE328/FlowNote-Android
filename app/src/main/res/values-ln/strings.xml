@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; biloko mosusu oyo eleki ndelo esangisamaki na kati ya etuluku yango"</string>
     <string name="materialorganize_and">"\" mpe \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Libenga ya lipata mpo na kobongisa makambo ekangami na Paramètres ya makambo ya sikisiki"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ba détecté %1$s biloko ya bapaya (id: %2$s). Traitement na appareil ekoki kobongola te, yango wana libongoli moko te ya Chinois esalemaki; maloba ya ntina oyo ezali na dispositif mpe ba résumés ya extractive epesami. Activer cloud pona ba résumés ya Chinois na terminologie."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ezwami %1$s biloko ya bapaya (id: %2$s). Traitement na appareil ekoki kobongola te, yango wana libongoli moko te esalemaki; maloba ya ntina oyo ezali na dispositif mpe ba résumés ya extractive epesami. Activer cloud mpo na ba résumés mpe terminologie na monoko na yo."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Eleki ndelo ya biteni 6; esangisami na \"Matériaux mosusu\" na nzela ya clustering na dispositif"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Bokuse ya biloko ya bapaya · Lipata esalemi]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Bokuse ya kobimisa makomi milai ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct receive elongolami to elongi te:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Boyambi ya Wi-Fi direct elongi te:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Kotinda directe elongi te:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Ezali na calibré)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Ekanisami, ekoki kozala calibré)"</string>
+    <string name="profile_summary_full">"Ba enregistrements %1$s oyo endimami; biloko oyo batye na Internet: %2$s; ba sessions: %3$s; bolingi ya bokonzi: %4$s%5$s; cours ya liboso ya boyekoli: %6$s; scène principal: %7$s."</string>
+    <string name="profile_material_evidence_full">"Atangaka biloko oyo etiemaki na nzela ya tag ya monoko mbala moko; ba fichiers oyo ebongisami %1$s / %2$s; biteni oyo bato mingi basalelaka: %3$s."</string>
+    <string name="profile_stats_full">"Endimisami %1$s · Biloko ya kosalela %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modèle esengaki kobenga \"%1$s\" (%2$s), oyo esalaka misala ya solo na dispositif oyo. Kopesa nzela na kobomama?"</string>
+    <string name="profile_compact_header">"[Profil ya moyekoli · Elilingi ya esika, ba statistiques na dispositif, oyo esalemi na lipata te]\nBa enregistrements oyo endimami: %1$s / biloko oyo etie: %2$s; échantillon ekoki: %3$s"</string>
+    <string name="profile_compact_weights">"Kilo ya bonene (ebongisami na makanisi ya mosaleli): %1$s"</string>
+    <string name="profile_compact_vark">"Bolingi ya boyekoli: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Cours ya liboso ya boyekoli: %1$s"</string>
+    <string name="profile_compact_scene">"Scène ya apprentissage: %1$s (ba plans esengeli ekabwana Na Classe / Après Classe)"</string>
+    <string name="profile_compact_topics">"Masolo ya ntina: %1$s"</string>
+    <string name="profile_compact_weak">"Bitando ya bolembu: %1$s"</string>
+    <string name="profile_compact_study_time">"Ntango ya boyekoli ya ntina: %1$s"</string>
+    <string name="profile_compact_material">"Bolingi ya biloko: %1$s"</string>
+    <string name="profile_compact_user_vark">"Bolingi oyo esalemi na mosaleli: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Ezongisami %1$s banote uta na aparɛyi mosusu"</item>
+        <item quantity="one">"Ezongisami %1$s note uta na aparɛyi mosusu"</item>
+        <item quantity="two">"Retourné %1$s notes à partir ya appareil mosusu"</item>
+        <item quantity="few">"Azongisaki %1$s banote uta na aparɛyi mosusu"</item>
+        <item quantity="many">"Bazongisaki banɔti %1$s oyo eutaki na aparɛyi mosusu"</item>
+        <item quantity="other">"Bazongisaki banɔti %1$s oyo eutaki na aparɛyi mosusu"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Ozali na %1$s cartes ya revue ya ko consolider"</item>
+        <item quantity="one">"Oza na %1$s carte de revue ya ko consolider"</item>
+        <item quantity="two">"Oza na %1$s cartes ya revue ya ko consolider"</item>
+        <item quantity="few">"Oza na %1$s cartes ya revue ya ko consolider"</item>
+        <item quantity="many">"Ozali na ba cartes ya revue %1$s ya ko consolider"</item>
+        <item quantity="other">"Ozali na ba cartes ya revue %1$s ya ko consolider"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Na mikolo %1$s"</item>
+        <item quantity="one">"Na mokolo ya %1$s"</item>
+        <item quantity="two">"Na mikolo %1$s"</item>
+        <item quantity="few">"Na mikolo %1$s"</item>
+        <item quantity="many">"Na mikolo %1$s"</item>
+        <item quantity="other">"Na mikolo %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibliotɛkɛ (%1$s ensembles) ."</item>
+        <item quantity="one">"Bibliotɛkɛ (%1$s ensemble) ."</item>
+        <item quantity="two">"Bibliotɛkɛ (%1$s ensembles) ."</item>
+        <item quantity="few">"Bibliotɛkɛ (%1$s ensembles) ."</item>
+        <item quantity="many">"Bibliotɛkɛ (%1$s ensembles) ."</item>
+        <item quantity="other">"Bibliotɛkɛ (%1$s ensembles)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Tala ba plans %1$s oyo ezali"</item>
+        <item quantity="one">"Tala plan %1$s oyo ezali"</item>
+        <item quantity="two">"Tala ba plans %1$s oyo ezali"</item>
+        <item quantity="few">"Tala ba plans %1$s oyo ezali"</item>
+        <item quantity="many">"Tala ba plans %1$s oyo ezali"</item>
+        <item quantity="other">"Tala ba plans %1$s oyo ezali"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Tanga biloko %1$s oyo ebakisami na mikolo 7 oyo eleki; kozwa banɔti mpe kobakisa yango na bibliotɛkɛ."</item>
+        <item quantity="one">"Tanga matériel %1$s oyo ebakisami na mikolo 7 oyo eleki; kozwa banɔti mpe kobakisa yango na bibliotɛkɛ."</item>
+        <item quantity="two">"Tanga biloko %1$s oyo ebakisami na mikolo 7 oyo eleki; kozwa banɔti mpe kobakisa yango na bibliotɛkɛ."</item>
+        <item quantity="few">"Tanga biloko %1$s oyo ebakisami na mikolo 7 oyo eleki; kozwa banɔti mpe kobakisa yango na bibliotɛkɛ."</item>
+        <item quantity="many">"Tanga biloko %1$s oyo ebakisami na mikolo 7 oyo eleki; kozwa banɔti mpe kobakisa yango na bibliotɛkɛ."</item>
+        <item quantity="other">"Tanga biloko %1$s oyo ebakisami na mikolo 7 oyo eleki; kozwa banɔti mpe kobakisa yango na bibliotɛkɛ."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Silisa ba cartes ya revue %1$s oyo esengeli kofutama lelo na bozongeli ya espace, ko prioritiser ba cartes oyo esengeli kofutama mpe ba cartes ya sika."</item>
+        <item quantity="one">"Silisa carte ya revue %1$s oyo esengeli kofutama lelo na bozongeli ya espace, ko prioritiser ba cartes oyo esengeli kofutama mpe ba cartes ya sika."</item>
+        <item quantity="two">"Silisa ba cartes %1$s ya revue oyo esengeli kofutama lelo na bozongeli ya espace, ko prioritiser ba cartes oyo esengeli kofutama mpe ba cartes ya sika."</item>
+        <item quantity="few">"Silisa ba cartes %1$s ya revue oyo esengeli kofutama lelo na répétition ya espacement, ko prioritiser ba cartes oyo esengeli kofutama mpe ba cartes ya sika."</item>
+        <item quantity="many">"Silisa ba cartes %1$s ya revue oyo esengeli kofutama lelo na bozongeli ya espace, ko prioritiser ba cartes oyo esengeli kofutama mpe ba cartes ya sika."</item>
+        <item quantity="other">"Silisa ba cartes %1$s ya revue oyo esengeli kofutama lelo na bozongeli ya espace, ko prioritiser ba cartes oyo esengeli kofutama mpe ba cartes ya sika."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s biloko, %3$s"</item>
+        <item quantity="one">"%1$s: eloko %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: Biloko %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: Biloko %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: Biloko %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: Biloko %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Corrigé mbala %1$s"</item>
+        <item quantity="one">"Corrigé mbala %1$s"</item>
+        <item quantity="two">"Corrigé mbala %1$s"</item>
+        <item quantity="few">"Corrigé mbala %1$s"</item>
+        <item quantity="many">"Corrigé mbala %1$s"</item>
+        <item quantity="other">"Corrigé mbala %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Total %1$s groupes"</item>
+        <item quantity="one">"Total %1$s groupe"</item>
+        <item quantity="two">"Total %1$s groupes"</item>
+        <item quantity="few">"Total %1$s groupes"</item>
+        <item quantity="many">"Total %1$s groupes"</item>
+        <item quantity="other">"Total %1$s groupes"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s banote"</item>
+        <item quantity="one">"%1$s · %2$s note"</item>
+        <item quantity="two">"%1$s · %2$s banote"</item>
+        <item quantity="few">"%1$s · %2$s banote"</item>
+        <item quantity="many">"%1$s · %2$s banote"</item>
+        <item quantity="other">"%1$s · %2$s ya banote"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; didirisiwa tse dingwe tse di fetang selekanyo di ne tsa kopanngwa mo setlhopheng seno"</string>
     <string name="materialorganize_and">"\" le \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Pitso ya kwa marung ya go rulaganya didirisiwa e timilwe mo Diseting tsa Ditiriso tse di Tletseng"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Go lemogilwe %1$s didirisiwa tsa kwa ntle (id: %2$s). Go dira mo sedirisweng ga go kgone go ranola, ka jalo ga go a tlhagisiwa thanolo epe ya Se-China; mafoko a botlhokwa a mo sedirisweng le ditshobokanyo tsa go ntsha di neetswe. Kgontsha leru la ditshobokanyo le mareo a Setšhaena."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Go lemogilwe %1$s didirisiwa tsa kwa ntle (id: %2$s). Go dira mo sedirisweng ga go kgone go ranola, ka jalo ga go a tlhagisiwa thanolo epe; mafoko a botlhokwa a mo sedirisweng le ditshobokanyo tsa go ntsha di neetswe. Kgontsha leru la ditshobokanyo le mareo ka puo ya gago."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"E feta tekanyetso ya ditlhopha di le 6; e kopantswe go nna \"Didirisiwa tse dingwe\" ka go di kopanya mo sedirisweng"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Tshobokanyo ya Didirisiwa tsa Dinaga di Sele · E tlhagisitswe mo marung]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Tshobokanyo ya Mokwalo o moleele ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Kamogelo ya Wi-Fi e e tlhamaletseng e khansetswe kgotsa e paletswe:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Go amogela Wi-Fi ka tlhamalalo go paletswe:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Go romela ka tlhamalalo ga Wi-Fi go paletswe:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(E lekanyeditswe)"</string>
+    <string name="profile_calibration_inferred">"\u0020(E tlhomamisitswe, e ka lekanyediwa)"</string>
+    <string name="profile_summary_full">"Direkoto tse di netefaditsweng tsa %1$s; didirisiwa tse di laisitsweng: %2$s; dithulaganyo: %3$s; kgetho e e laolang: %4$s%5$s; khoso ya motheo ya thuto: %6$s; pono e kgolo: %7$s."</string>
+    <string name="profile_material_evidence_full">"E bala didirisiwa tse di laisitsweng ka theke ya puo ka tlhamalalo; difaele tse di rulagantsweng %1$s / %2$s; ditlhopha tse di tlwaelegileng: %3$s."</string>
+    <string name="profile_stats_full">"E netefaditswe %1$s · Didirisiwa %2$s"</string>
+    <string name="profile_skill_confirm_full">"Mofuta o kopile go bitsa \"%1$s\" (%2$s), e e dirang ditiro tsa mmatota mo sedirisweng seno. Letla go bolawa?"</string>
+    <string name="profile_compact_header">"[Porofaele ya Moithuti · Setshwantsho sa selegae, dipalopalo tsa mo sedirisweng, e seng tse di tlhamilweng mo marung]\nDirekoto tse di netefaditsweng: %1$s / didirisiwa tse di laisitsweng: %2$s; sampole e lekane: %3$s"</string>
+    <string name="profile_compact_weights">"Bokete jwa tekanyo (bo fetotswe go ya ka pegelo ya modirisi): %1$s"</string>
+    <string name="profile_compact_vark">"Kgetho ya go ithuta: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Khoso ya motheo ya thuto: %1$s"</string>
+    <string name="profile_compact_scene">"Tiragalo ya go ithuta: %1$s (dithulaganyo di tshwanetse go kgaogana Mo Phaposing / Morago ga Phaposi)"</string>
+    <string name="profile_compact_topics">"Ditlhogo tse di kwa godimo: %1$s"</string>
+    <string name="profile_compact_weak">"Mafelo a a bokoa: %1$s"</string>
+    <string name="profile_compact_study_time">"Nako ya konokono ya thuto: %1$s"</string>
+    <string name="profile_compact_material">"Didirisiwa tse o di ratang: %1$s"</string>
+    <string name="profile_compact_user_vark">"Tlhopho e e tlhomamisitsweng ke modirisi: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Go buseditswe dintlha di le %1$s go tswa mo sedirisweng se sengwe"</item>
+        <item quantity="one">"Go buseditswe ntlha e le %1$s go tswa mo sedirisweng se sengwe"</item>
+        <item quantity="two">"Go buseditswe dintlha di le %1$s go tswa mo sedirisweng se sengwe"</item>
+        <item quantity="few">"Go buseditswe dintlha di le %1$s go tswa mo sedirisweng se sengwe"</item>
+        <item quantity="many">"Go buseditswe dintlha di le %1$s go tswa mo sedirisweng se sengwe"</item>
+        <item quantity="other">"Go buseditswe dintlha di le %1$s go tswa mo sedirisweng se sengwe"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"O na le dikarata di le %1$s tsa tshekatsheko tse o tshwanetseng go di kopanya"</item>
+        <item quantity="one">"O na le karata e le %1$s ya tshekatsheko e o tshwanetseng go e kopanya"</item>
+        <item quantity="two">"O na le dikarata di le %1$s tsa tshekatsheko tse o tshwanetseng go di kopanya"</item>
+        <item quantity="few">"O na le dikarata di le %1$s tsa tshekatsheko tse o tshwanetseng go di kopanya"</item>
+        <item quantity="many">"O na le dikarata di le %1$s tsa tshekatsheko tse o tshwanetseng go di kopanya"</item>
+        <item quantity="other">"O na le dikarata tsa tshekatsheko di le %1$s tse o tshwanetseng go di kopanya"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Mo malatsing a le %1$s"</item>
+        <item quantity="one">"Mo letsatsing le le %1$s"</item>
+        <item quantity="two">"Mo malatsing a le %1$s"</item>
+        <item quantity="few">"Mo malatsing a le %1$s"</item>
+        <item quantity="many">"Mo malatsing a le %1$s"</item>
+        <item quantity="other">"Mo malatsing a le %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Laeborari (disete di le %1$s)"</item>
+        <item quantity="one">"Laeborari (sete e le %1$s)"</item>
+        <item quantity="two">"Laeborari (disete di le %1$s)"</item>
+        <item quantity="few">"Laeborari (disete di le %1$s)"</item>
+        <item quantity="many">"Laeborari (disete di le %1$s)"</item>
+        <item quantity="other">"Laeborari (disete di le %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Leba dithulaganyo tse di leng teng tsa %1$s"</item>
+        <item quantity="one">"Leba polane e le %1$s e e leng teng"</item>
+        <item quantity="two">"Leba dipolane tse %1$s tse di leng teng"</item>
+        <item quantity="few">"Leba dipolane tse %1$s tse di leng teng"</item>
+        <item quantity="many">"Leba dipolane di le %1$s tse di leng teng"</item>
+        <item quantity="other">"Leba dipolane di le %1$s tse di leng teng"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Buisa didirisiwa di le %1$s tse di okeditsweng mo malatsing a le 7 a a fetileng; kwala dintlha mme o di tsenye mo laeboraring."</item>
+        <item quantity="one">"Buisa tshedimosetso e le %1$s e e okeditsweng mo malatsing a le 7 a a fetileng; kwala dintlha mme o di tsenye mo laeboraring."</item>
+        <item quantity="two">"Buisa didiriswa tse %1$s tse di okeditsweng mo malatsing a le 7 a a fetileng; kwala dintlha mme o di tsenye mo laeboraring."</item>
+        <item quantity="few">"Buisa didiriswa tse %1$s tse di okeditsweng mo malatsing a le 7 a a fetileng; kwala dintlha mme o di tsenye mo laeboraring."</item>
+        <item quantity="many">"Buisa didiriswa di le %1$s tse di okeditsweng mo malatsing a le 7 a a fetileng; kwala dintlha mme o di tsenye mo laeboraring."</item>
+        <item quantity="other">"Buisa didiriswa di le %1$s tse di okeditsweng mo malatsing a le 7 a a fetileng; kwala dintlha mme o di tsenye mo laeboraring."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Feleletsa dikarata tsa tshekatsheko tsa %1$s tse di tshwanetseng go duelwa gompieno ka go di boeletsa ka sekgala, o beye dikarata tse di tshwanetseng go duelwa kwa pele le dikarata tse dišwa."</item>
+        <item quantity="one">"Feleletsa karata e le %1$s ya tshekatsheko e e tshwanetseng go duelwa gompieno ka go e boeletsa ka sekgala, o beye dikarata tse di tshwanetseng go duelwa kwa pele le dikarata tse dišwa."</item>
+        <item quantity="two">"Feleletsa dikarata tse %1$s tsa tshekatsheko tse di tshwanetseng go duelwa gompieno ka go di boeletsa ka sekgala, o beye dikarata tse di tshwanetseng go duelwa kwa pele le dikarata tse dišwa."</item>
+        <item quantity="few">"Feleletsa dikarata tse %1$s tsa tshekatsheko tse di tshwanetseng go duelwa gompieno ka go di boeletsa ka sekgala, o beye dikarata tse di tshwanetseng go duelwa kwa pele le dikarata tse dišwa."</item>
+        <item quantity="many">"Feleletsa dikarata di le %1$s tsa tshekatsheko tse di tshwanetseng go duelwa gompieno ka go di boeletsa ka sekgala, o beye dikarata tse di tshwanetseng go duelwa kwa pele le dikarata tse dišwa."</item>
+        <item quantity="other">"Feleletsa dikarata tsa tshekatsheko di le %1$s tse di tshwanetseng go duelwa gompieno ka go boeletsa ka sekgala, o beye dikarata tse di tshwanetseng go duelwa le dikarata tse dišwa kwa pele."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: Dilwana tsa %2$s, %3$s"</item>
+        <item quantity="one">"%1$s: Ntlha e le %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: Dilwana di le %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: Dilwana di le %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: Dilwana di le %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: Dilwana di le %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"E baakantswe makgetlo a le %1$s"</item>
+        <item quantity="one">"Nako e e baakantsweng %1$s"</item>
+        <item quantity="two">"E baakantswe makgetlo a le %1$s"</item>
+        <item quantity="few">"E baakantswe makgetlo a le %1$s"</item>
+        <item quantity="many">"E baakantswe makgetlo a le %1$s"</item>
+        <item quantity="other">"E baakantswe makgetlo a le %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Palogotlhe ya ditlhopha di le %1$s"</item>
+        <item quantity="one">"Palogotlhe ya setlhopha se le %1$s"</item>
+        <item quantity="two">"Palogotlhe ya ditlhopha di le %1$s"</item>
+        <item quantity="few">"Palogotlhe ya ditlhopha di le %1$s"</item>
+        <item quantity="many">"Palogotlhe ya ditlhopha di le %1$s"</item>
+        <item quantity="other">"Palogotlhe ya ditlhopha di le %1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s dintlha"</item>
+        <item quantity="one">"%1$s · Ntlha e le %2$s"</item>
+        <item quantity="two">"%1$s · Dintlha di le %2$s"</item>
+        <item quantity="few">"%1$s · Dintlha di le %2$s"</item>
+        <item quantity="many">"%1$s · Dintlha di le %2$s"</item>
+        <item quantity="other">"%1$s · Dintlha di le %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

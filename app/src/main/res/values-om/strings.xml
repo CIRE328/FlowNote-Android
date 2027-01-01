@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; meeshaaleen dabalataa daangaa ol ta’an gosa kana keessatti walitti makamaniiru"</string>
     <string name="materialorganize_and">"\" fi \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Waamichi duumessaa qindeessuuf meeshaa Sajoo Amala Bal\'aa keessatti cufama"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Meeshaalee biyya alaa %1$s kan argaman (id: %2$s). Adeemsi meeshaa irratti hiikuu waan hin dandeenyeef hiikni Chaayinaa tokkollee hin uumamne; jechoota ijoo meeshaa irratti fi gabaabduun baafannaa ni kennama. Cuunfaa fi jechoota Chaayinaatif duumessa dandeessisi."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Meeshaalee biyya alaa %1$s adda baafame (id: %2$s). Adeemsi meeshaa irratti hiikuu hin danda\'u, kanaaf hiikni tokkollee hin uumamne; jechoota ijoo meeshaa irratti fi gabaabduun baafannaa ni kennama. Cuunfaa fi jechoota afaan keetiin duumessa dandeessisi."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Daangaa gosoota 6 ni caala; meeshaa irratti tuuta\'uun gara \"Meeshaalee Biroo\"tti walitti makame"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Cuunfaa Meeshaalee Biyya Alaa · Cloud generated]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Cuunfaa Barreeffama dheeraa Baafannaa ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Kallatti fudhachuun haqame ykn hin milkoofne:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Kallatti fudhachuun hin milkoofne:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Kallattiin erguun hin milkoofne:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Safarame) ."</string>
+    <string name="profile_calibration_inferred">"\u0020(Inferred, kan safaramuu danda\'u)"</string>
+    <string name="profile_summary_full">"Galmeewwan %1$s mirkanaa\'an; meeshaalee olkaa\'aman: %2$s; walgahii: %3$s; filannoo olaantummaa qabu: %4$s%5$s; koorsii qo’annoo jalqabaa: %6$s; mul\'ata ijoo: %7$s."</string>
+    <string name="profile_material_evidence_full">"Meeshaalee olkaa’aman kallattiin mallattoo afaaniin ni lakkaa’a; gurmaa\'e %1$s / %2$s faayilii; gosoota waliigalaa: %3$s."</string>
+    <string name="profile_stats_full">"Mirkanaa\'e %1$s · Meeshaalee %2$s"</string>
+    <string name="profile_skill_confirm_full">"Moodeelli \"%1$s\" (%2$s) akka waamu gaafate, kunis hojiiwwan dhugaa meeshaa kana irratti raawwata. Ajjeechaa hayyamuu?"</string>
+    <string name="profile_compact_header">"[Proofaayilii Barataa · Suuraa naannoo, istaatiksii meeshaa irratti, duumessa-uumame miti]\nGalmeewwan mirkanaa\'an: %1$s / meeshaalee olkaa\'aman: %2$s; sample gahaa: %3$s"</string>
+    <string name="profile_compact_weights">"Ulfaatina dimenshinii (yaada fayyadamaatiin sirreeffame): %1$s"</string>
+    <string name="profile_compact_vark">"Filannoo barumsaa: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Koorsii qo’annoo sadarkaa tokkoffaa: %1$s"</string>
+    <string name="profile_compact_scene">"Mul\'ata barumsaa: %1$s (karoorri Daree Keessatti / Kutaa Booda addaan ba\'uu qaba)"</string>
+    <string name="profile_compact_topics">"Mata dureewwan mata duree: %1$s"</string>
+    <string name="profile_compact_weak">"Bakkeewwan dadhaboo: %1$s"</string>
+    <string name="profile_compact_study_time">"Yeroo qo\'annoo ijoo: %1$s"</string>
+    <string name="profile_compact_material">"Filannoo meeshaa: %1$s"</string>
+    <string name="profile_compact_user_vark">"Filannoo fayyadamaan safarame: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Meeshaa biraa irraa yaadannoo %1$s deebise"</item>
+        <item quantity="one">"Meeshaa biraa irraa yaadannoo %1$s deebifame"</item>
+        <item quantity="two">"Meeshaa biraa irraa yaadannoo %1$s deebise"</item>
+        <item quantity="few">"Meeshaa biraa irraa yaadannoo %1$s deebise"</item>
+        <item quantity="many">"Meeshaa biraa irraa yaadannoo %1$s deebise"</item>
+        <item quantity="other">"Meeshaa biraa irraa yaadannoo %1$s deebise"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Kaardii gamaaggamaa %1$s walitti makuuf qabda"</item>
+        <item quantity="one">"Kaardii gamaaggamaa %1$s walitti makuuf qabda"</item>
+        <item quantity="two">"Kaardii gamaaggamaa %1$s walitti makuuf qabda"</item>
+        <item quantity="few">"Kaardii gamaaggamaa %1$s walitti makuuf qabda"</item>
+        <item quantity="many">"Kaardii gamaaggamaa %1$s walitti makuuf qabda"</item>
+        <item quantity="other">"Kaardii gamaaggamaa %1$s walitti makuuf qabda"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Guyyaa %1$s keessatti"</item>
+        <item quantity="one">"Guyyaa %1$s keessatti"</item>
+        <item quantity="two">"Guyyaa %1$s keessatti"</item>
+        <item quantity="few">"Guyyaa %1$s keessatti"</item>
+        <item quantity="many">"Guyyaa %1$s keessatti"</item>
+        <item quantity="other">"Guyyaa %1$s keessatti"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Mana Kitaabaa (%1$s tuuta) ."</item>
+        <item quantity="one">"Mana Kitaabaa (%1$s tuuta) ."</item>
+        <item quantity="two">"Mana Kitaabaa (%1$s tuuta) ."</item>
+        <item quantity="few">"Mana Kitaabaa (%1$s tuuta) ."</item>
+        <item quantity="many">"Mana Kitaabaa (tuuta %1$s) ."</item>
+        <item quantity="other">"Mana Kitaabaa (tuuta %1$s) ."</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Karoora %1$s jiran ilaali"</item>
+        <item quantity="one">"Karoora %1$s jiru ilaali"</item>
+        <item quantity="two">"Karoora %1$s jiran ilaali"</item>
+        <item quantity="few">"Karoora %1$s jiran ilaali"</item>
+        <item quantity="many">"Karoora %1$s jiran ilaali"</item>
+        <item quantity="other">"Karoora %1$s jiran ilaali"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Meeshaalee %1$s guyyoota 7 darban keessatti dabalaman dubbisi; yaadannoo fudhachuun mana kitaabaatti dabaluu."</item>
+        <item quantity="one">"Meeshaalee %1$s guyyoota 7 darban keessatti dabalaman dubbisaa; yaadannoo fudhachuun mana kitaabaatti dabaluu."</item>
+        <item quantity="two">"Meeshaalee %1$s guyyoota 7 darban keessatti dabalaman dubbisaa; yaadannoo fudhachuun mana kitaabaatti dabaluu."</item>
+        <item quantity="few">"Meeshaalee %1$s guyyoota 7 darban keessatti dabalaman dubbisaa; yaadannoo fudhachuun mana kitaabaatti dabaluu."</item>
+        <item quantity="many">"Meeshaalee %1$s guyyoota 7 darban keessatti dabalaman dubbisaa; yaadannoo fudhachuun mana kitaabaatti dabaluu."</item>
+        <item quantity="other">"Meeshaalee %1$s guyyoota 7 darban keessatti dabalaman dubbisaa; yaadannoo fudhachuun mana kitaabaatti dabaluu."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Kaardii gamaaggamaa %1$s har’a kaffalamuu qabu irra deddeebi’uudhaan, kaardii yeroon kaffalamuu fi kaardii haaraa dursa kennuudhaan xumuri."</item>
+        <item quantity="one">"Kaardii gamaaggamaa %1$s har’a kaffalamuu qabu irra deddeebi’uudhaan, kaardii yeroon kaffalamuu fi kaardii haaraa dursa kennuudhaan xumuri."</item>
+        <item quantity="two">"Kaardii gamaaggamaa %1$s har’a kaffalamuu qabu irra deddeebi’uudhaan, kaardii yeroon kaffalamuu fi kaardii haaraa dursa kennuudhaan xumuri."</item>
+        <item quantity="few">"Kaardii gamaaggamaa %1$s har’a kaffalamuu qabu irra deddeebi’uudhaan, kaardii yeroon kaffalamuu fi kaardii haaraa dursa kennuudhaan xumuri."</item>
+        <item quantity="many">"Kaardii gamaaggamaa %1$s har’a kennamuu qaban irra deddeebi’uudhaan, kaardii yeroon isaa ga’ee fi kaardii haaraa dursa kennuudhaan xumuri."</item>
+        <item quantity="other">"Kaardii gamaaggamaa %1$s har’a kaffalamuu qabu irra deddeebi’uudhaan, kaardii yeroon isaa ga’ee fi kaardii haaraa dursa kennuudhaan xumuri."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s wantoota, %3$s"</item>
+        <item quantity="one">"%1$s: Wanti %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: Wantoota %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: wantoota %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: wantoota %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: Wantoota %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Yeroo %1$s sirreeffame"</item>
+        <item quantity="one">"Yeroo %1$s sirreeffame"</item>
+        <item quantity="two">"Yeroo %1$s sirreeffame"</item>
+        <item quantity="few">"Yeroo %1$s sirreeffame"</item>
+        <item quantity="many">"Yeroo %1$s sirreeffame"</item>
+        <item quantity="other">"Yeroo %1$s sirreeffame"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Walumaagalatti garee %1$s"</item>
+        <item quantity="one">"Walumaagalatti garee %1$s"</item>
+        <item quantity="two">"Walumaagalatti garee %1$s"</item>
+        <item quantity="few">"Walumaagalatti garee %1$s"</item>
+        <item quantity="many">"Walumaagalatti garee %1$s"</item>
+        <item quantity="other">"Walumaagalatti garee %1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s yaadannoowwan"</item>
+        <item quantity="one">"%1$s · Yaadannoo %2$s"</item>
+        <item quantity="two">"%1$s · Yaadannoo %2$s"</item>
+        <item quantity="few">"%1$s · Yaadannoo %2$s"</item>
+        <item quantity="many">"%1$s · Yaadannoo %2$s"</item>
+        <item quantity="other">"%1$s · Yaadannoo %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

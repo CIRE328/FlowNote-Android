@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; limitdan oshgan qo\'shimcha materiallar ushbu turkumga birlashtirildi"</string>
     <string name="materialorganize_and">"\"va\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Batafsil funksiya sozlamalarida materialni tartibga solish uchun bulutli qo‘ng‘iroq o‘chirilgan"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s xorijiy materiallar aniqlandi (id: %2$s). Qurilmada ishlov berishni tarjima qila olmaydi, shuning uchun xitoycha tarjima yaratilmagan; qurilmadagi kalit so\'zlar va ekstraktiv xulosalar taqdim etiladi. Xitoy xulosalari va terminologiyasi uchun bulutni yoqing."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s ta xorijiy material aniqlandi (id: %2$s). Qurilmada ishlov berishni tarjima qila olmaydi, shuning uchun tarjima yaratilmadi; qurilmadagi kalit so\'zlar va ekstraktiv xulosalar taqdim etiladi. O\'z tilingizda xulosalar va atamalar uchun bulutni yoqing."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-toifali chegaradan oshib ketadi; qurilmadagi klasterlash orqali \"Boshqa materiallar\" ga birlashtirildi"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Xorijiy materiallar haqida xulosa · Bulut yaratilgan]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Uzoq matnli xulosa ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct qabuli bekor qilindi yoki amalga oshmadi:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct qabul qilinmadi: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct yuborilmadi: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibrlangan)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Xulosa qilingan, kalibrlash mumkin)"</string>
+    <string name="profile_summary_full">"Tasdiqlangan %1$s yozuv; yuklangan materiallar: %2$s; seanslar: %3$s; ustun afzallik: %4$s%5$s; asosiy o\'quv kursi: %6$s; asosiy sahna: %7$s."</string>
+    <string name="profile_material_evidence_full">"Yuklangan materiallarni to\'g\'ridan-to\'g\'ri til yorlig\'i bo\'yicha hisoblaydi; tartiblangan %1$s / %2$s fayllar; umumiy toifalar: %3$s."</string>
+    <string name="profile_stats_full">"Tasdiqlangan %1$s · Materiallar %2$s"</string>
+    <string name="profile_skill_confirm_full">"Model ushbu qurilmada haqiqiy operatsiyalarni bajaradigan \"%1$s\" (%2$s) ga qo\'ng\'iroq qilishni so\'radi. Bajarishga ruxsat berilsinmi?"</string>
+    <string name="profile_compact_header">"[Oʻquvchi profili · Mahalliy surat, qurilmadagi statistika, bulutda yaratilmagan]\nTasdiqlangan yozuvlar: %1$s / yuklangan materiallar: %2$s; namuna yetarli: %3$s"</string>
+    <string name="profile_compact_weights">"O\'lchov og\'irliklari (foydalanuvchi fikriga ko\'ra sozlangan): %1$s"</string>
+    <string name="profile_compact_vark">"Oʻrganish afzalligi: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Asosiy oʻquv kursi: %1$s"</string>
+    <string name="profile_compact_scene">"Oʻquv sahnasi: %1$s (rejalar darsda / darsdan keyin alohida boʻlishi kerak)"</string>
+    <string name="profile_compact_topics">"Eng sara mavzular: %1$s"</string>
+    <string name="profile_compact_weak">"Zaif joylar: %1$s"</string>
+    <string name="profile_compact_study_time">"Asosiy oʻqish vaqti: %1$s"</string>
+    <string name="profile_compact_material">"Moddiy afzallik: %1$s"</string>
+    <string name="profile_compact_user_vark">"Foydalanuvchi tomonidan sozlangan afzallik: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Boshqa qurilmadan %1$s ta qayd tiklandi"</item>
+        <item quantity="one">"%1$s ta qayd boshqa qurilmadan tiklandi"</item>
+        <item quantity="two">"Boshqa qurilmadan %1$s ta qayd tiklandi"</item>
+        <item quantity="few">"Boshqa qurilmadan %1$s ta qayd tiklandi"</item>
+        <item quantity="many">"Boshqa qurilmadan %1$s ta qayd tiklandi"</item>
+        <item quantity="other">"Boshqa qurilmadan %1$s ta qayd tiklandi"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Sizda birlashtirish uchun %1$s ta koʻrib chiqish kartasi bor"</item>
+        <item quantity="one">"Sizda birlashtirish uchun %1$s ta koʻrib chiqish kartasi bor"</item>
+        <item quantity="two">"Sizda birlashtirish uchun %1$s ta sharh kartasi bor"</item>
+        <item quantity="few">"Sizda birlashtirish uchun %1$s ta koʻrib chiqish kartasi bor"</item>
+        <item quantity="many">"Sizda birlashtirish uchun %1$s ta koʻrib chiqish kartasi bor"</item>
+        <item quantity="other">"Sizda birlashtirish uchun %1$s ta koʻrib chiqish kartalari bor"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s kun ichida"</item>
+        <item quantity="one">"%1$s kunda"</item>
+        <item quantity="two">"%1$s kun ichida"</item>
+        <item quantity="few">"%1$s kun ichida"</item>
+        <item quantity="many">"%1$s kun ichida"</item>
+        <item quantity="other">"%1$s kun ichida"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Kutubxona (%1$s to\'plam)"</item>
+        <item quantity="one">"Kutubxona (%1$s to\'plam)"</item>
+        <item quantity="two">"Kutubxona (%1$s to\'plam)"</item>
+        <item quantity="few">"Kutubxona (%1$s to\'plam)"</item>
+        <item quantity="many">"Kutubxona (%1$s to\'plam)"</item>
+        <item quantity="other">"Kutubxona (%1$s to\'plam)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Mavjud %1$s ta rejani ko\'ring"</item>
+        <item quantity="one">"Mavjud %1$s ta rejani ko‘rish"</item>
+        <item quantity="two">"Mavjud %1$s ta rejani ko\'ring"</item>
+        <item quantity="few">"Mavjud %1$s ta rejani ko\'ring"</item>
+        <item quantity="many">"Mavjud %1$s ta rejani ko\'ring"</item>
+        <item quantity="other">"Mavjud %1$s ta rejani ko\'ring"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Oxirgi 7 kun ichida qo\'shilgan %1$s ta materialni o\'qing; qaydlar oling va ularni kutubxonaga qo\'shing."</item>
+        <item quantity="one">"Oxirgi 7 kun ichida qo\'shilgan %1$s ta materialni o\'qing; qaydlar oling va uni kutubxonaga qo\'shing."</item>
+        <item quantity="two">"Oxirgi 7 kun ichida qo\'shilgan %1$s ta materialni o\'qing; qaydlar oling va ularni kutubxonaga qo\'shing."</item>
+        <item quantity="few">"Oxirgi 7 kun ichida qo\'shilgan %1$s ta materialni o\'qing; qaydlar oling va ularni kutubxonaga qo\'shing."</item>
+        <item quantity="many">"Oxirgi 7 kun ichida qo\'shilgan %1$s ta materialni o\'qing; qaydlar oling va ularni kutubxonaga qo\'shing."</item>
+        <item quantity="other">"Oxirgi 7 kun ichida qo\'shilgan %1$s ta materialni o\'qing; qaydlar oling va ularni kutubxonaga qo\'shing."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Bugun to\'lanishi kerak bo\'lgan %1$s ta ko\'rib chiqish kartalarini intervalgacha takrorlash orqali to\'ldiring, to\'lov kartalari va yangi kartalarni birinchi o\'ringa qo\'ying."</item>
+        <item quantity="one">"Bugun toʻlanishi kerak boʻlgan %1$s ta koʻrib chiqish kartasini vaqti-vaqti bilan takrorlash orqali toʻldiring, toʻlov kartalari va yangi kartalarga ustunlik bering."</item>
+        <item quantity="two">"Bugun to\'lanishi kerak bo\'lgan %1$s ta ko\'rib chiqish kartasini intervallarni takrorlash orqali to\'ldiring, to\'lov kartalari va yangi kartalarni birinchi o\'ringa qo\'ying."</item>
+        <item quantity="few">"Bugun to\'lanishi kerak bo\'lgan %1$s ta ko\'rib chiqish kartasini intervalgacha takrorlash orqali to\'ldiring, to\'lov kartalari va yangi kartalarni birinchi o\'ringa qo\'ying."</item>
+        <item quantity="many">"Bugun to\'lanishi kerak bo\'lgan %1$s ta ko\'rib chiqish kartasini intervalgacha takrorlash orqali to\'ldiring, to\'lov kartalari va yangi kartalarga ustunlik bering."</item>
+        <item quantity="other">"Bugun to\'lanishi kerak bo\'lgan %1$s ta ko\'rib chiqish kartalarini intervalgacha takrorlash orqali to\'ldiring, to\'lov kartalari va yangi kartalarga ustunlik bering."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ta element, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ta element, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ta element, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ta element, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ta element, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s ta element, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s marta tuzatildi"</item>
+        <item quantity="one">"%1$s marta tuzatildi"</item>
+        <item quantity="two">"%1$s marta tuzatildi"</item>
+        <item quantity="few">"%1$s marta tuzatildi"</item>
+        <item quantity="many">"%1$s marta tuzatilgan"</item>
+        <item quantity="other">"%1$s marta tuzatilgan"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Jami %1$s ta guruh"</item>
+        <item quantity="one">"Jami %1$s guruh"</item>
+        <item quantity="two">"Jami %1$s ta guruh"</item>
+        <item quantity="few">"Jami %1$s ta guruh"</item>
+        <item quantity="many">"Jami %1$s ta guruh"</item>
+        <item quantity="other">"Jami %1$s ta guruh"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s qayd"</item>
+        <item quantity="one">"%1$s · %2$s ta qayd"</item>
+        <item quantity="two">"%1$s · %2$s ta qayd"</item>
+        <item quantity="few">"%1$s · %2$s ta qayd"</item>
+        <item quantity="many">"%1$s · %2$s ta qayd"</item>
+        <item quantity="other">"%1$s · %2$s ta qayd"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

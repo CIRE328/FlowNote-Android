@@ -30,18 +30,29 @@ object NotificationService {
     private fun ensureChannel(context: Context): Boolean {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return false
         val existing = manager.getNotificationChannel(CHANNEL_ID)
-        if (existing == null) {
-            val channel = NotificationChannel(
-                CHANNEL_ID, t(R.string.notification_review_reminders), NotificationManager.IMPORTANCE_DEFAULT
-            ).apply {
-                description = t(R.string.notification_flownote_relay_style_ai_learning_flow)
-            }
-            manager.createNotificationChannel(channel)
-        } else if (existing.importance == NotificationManager.IMPORTANCE_NONE) {
+        val importance = existing?.importance ?: NotificationManager.IMPORTANCE_DEFAULT
+        // 每次进入/切换语言都重新写入名称与描述，确保系统通知设置里的渠道文案跟随当前语言刷新。
+        val channel = NotificationChannel(
+            CHANNEL_ID, t(R.string.notification_review_reminders), importance
+        ).apply {
+            description = t(R.string.notification_flownote_relay_style_ai_learning_flow)
+        }
+        manager.createNotificationChannel(channel)
+        if (existing != null && existing.importance == NotificationManager.IMPORTANCE_NONE) {
             // 用户手动禁用了该渠道，notify() 不会抛异常，必须主动返回失败。
             return false
         }
         return true
+    }
+
+    /** 语言切换或系统应用语言变化后刷新所有常驻通知渠道的本地化名称与描述。 */
+    fun syncChannels(context: Context) {
+        try {
+            ensureChannel(context)
+        } catch (e: Exception) {
+            FlowLog.w("NotificationService", "syncChannels failed", e)
+        }
+        VoiceCaptureService.refreshChannel(context)
     }
 
     @SuppressLint("MissingPermission")
@@ -60,7 +71,7 @@ object NotificationService {
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_launcher_foreground)
                 .setContentTitle(t(R.string.notification_review_reminders))
-                .setContentText(t(R.string.notification_you_have_0_review_cards_to_consolidate, count.toString()))
+                .setContentText(tp(R.plurals.plural_review_cards_notification, count, count.toString()))
                 .setSubText(t(R.string.notification_flownote_relay_style_ai_learning_flow))
                 .setAutoCancel(true)
                 .setContentIntent(pending)

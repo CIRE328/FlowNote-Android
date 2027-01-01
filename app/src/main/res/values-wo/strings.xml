@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; yeneen mbir yu weesu àpp bi boole nañu leen ci kategori bii"</string>
     <string name="materialorganize_and">"\" ak \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Wootu cloud ngir dajale mbir yi dafa fay ci Jekkal Man-man yu leer"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Gis nañu %1$s ay mbir yu bawoo feneen (id: %2$s). Liggéeyukaay bi ci aparey bi mënul tekki, moo tax defaru ñu benn tekki ci làkku chinois; baatu-caabi yi ci aparey bi ak ay resumé yuñ jëlee ci aparey bi. Aktiwise cloud ngir resumé ak terminoloji ci làkku chinois."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Gis nañu %1$s ay mbir yu bawoo feneen (id: %2$s). Liggéeyu aparey bi mënul tekki, moo tax tekki wuñu ko; baatu-caabi yi am ci aparey bi ak ay resumé yuñ jëlee ci aparey bi. Aktiwise cloud bi ngir ay resumé ak ay terminologie ci sa làkk."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Lu weesu 6 kategori yiñ tëral; boole ci \"Yeneen Materiaal\" ci clustering ci aparey bi"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Résumé de matériel étrangère · Cloud généré]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Résumé bu gudd ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi direct jot nañu ko fomm wala deful:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi direct bi mënul:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Yonnee Wi-Fi ci saasi mënul:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibre)"</string>
+    <string name="profile_calibration_inferred">"\u0020(ñu jël ko, mën nañu ko kalibre)"</string>
+    <string name="profile_summary_full">"%1$s dokimaa yuñ firndeel; jumtukaay yiñ yebbi: %2$s; sesioŋ yi: %3$s; taamu bu ëpp solo: %4$s%5$s; njàngale bu njëkk: %6$s; seen bu mag: %7$s."</string>
+    <string name="profile_material_evidence_full">"Dafay lim mbir yiñ yebbi ci etiketu làkk wi ci saasi; fichier yiñ defar %1$s / %2$s; kategori yiñ gëna xam: %3$s."</string>
+    <string name="profile_stats_full">"firndeel nañu ko %1$s · Mbir yi %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modèle bi dafa laaj ñu woo \"%1$s\" (%2$s), mooy def liggéey dëgg ci aparey bii. May ñu ray ko?"</string>
+    <string name="profile_compact_header">"[Profil jàngat bi · Nataalu dëkk bi, lim yi ci aparey bi, defaru ñu ci cloud]\nDone yuñ firndeel: %1$s / mbir yiñ yebbi: %2$s; misaal bi doyna: %3$s"</string>
+    <string name="profile_compact_weights">"Dimension poids yi (ñu ko méngale ak xalaatu jëfandikukat bi): %1$s"</string>
+    <string name="profile_compact_vark">"Taamu jàng: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Njang moomu njëkk: %1$s"</string>
+    <string name="profile_compact_scene">"Scene jàng: %1$s (plan yi dañu wara tàqaloo ci biir klaas bi / ginaaw klaas bi)"</string>
+    <string name="profile_compact_topics">"Topp yu mag yi: %1$s"</string>
+    <string name="profile_compact_weak">"Barab yu néew doole yi: %1$s"</string>
+    <string name="profile_compact_study_time">"Jamonoy jàngat bu mag: %1$s"</string>
+    <string name="profile_compact_material">"Taamu jumtukaay: %1$s"</string>
+    <string name="profile_compact_user_vark">"Taamub jëfandikukat bi: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Delloosi %1$s note ci beneen aparey"</item>
+        <item quantity="one">"Delloosi %1$s note ci beneen aparey"</item>
+        <item quantity="two">"Delloosi %1$s note ci beneen aparey"</item>
+        <item quantity="few">"Delloosi %1$s note ci beneen aparey"</item>
+        <item quantity="many">"Delloosi %1$s note ci beneen aparey"</item>
+        <item quantity="other">"Delloosi %1$s note ci beneen aparey"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Am nga %1$s kàrtu xoolaat yoo wara boole"</item>
+        <item quantity="one">"Am nga %1$s kàrtu xoolaat ngir boole"</item>
+        <item quantity="two">"Am nga %1$s kàrtu xoolaat ngir boole"</item>
+        <item quantity="few">"Am nga %1$s kàrtu xoolaat yoo wara boole"</item>
+        <item quantity="many">"Am nga %1$s kàrtu xoolaat yoo wara boole"</item>
+        <item quantity="other">"Am nga %1$s kàrtu xoolaat yoo wara boole"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"ci %1$s fan"</item>
+        <item quantity="one">"Ci %1$s bis"</item>
+        <item quantity="two">"ci %1$s fan"</item>
+        <item quantity="few">"Ci %1$s fan"</item>
+        <item quantity="many">"Ci %1$s fan"</item>
+        <item quantity="other">"Ci %1$s fan"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibliothèque (%1$s ensembles)"</item>
+        <item quantity="one">"Bibliothèque (%1$s ensemble)"</item>
+        <item quantity="two">"Bibliothèque (%1$s ensembles)"</item>
+        <item quantity="few">"Bibliothèque (%1$s ensembles)"</item>
+        <item quantity="many">"Bibliothèque (%1$s ensembles)"</item>
+        <item quantity="other">"Bibliothèque (%1$s ensembles)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Xoolal %1$s pexe yi fi nekk"</item>
+        <item quantity="one">"Xoolal pexe %1$s bi fi nekk"</item>
+        <item quantity="two">"Xoolal pexe %1$s yi fi nekk"</item>
+        <item quantity="few">"Xoolal pexe %1$s yi fi nekk"</item>
+        <item quantity="many">"Xoolal %1$s pexe yi fi nekk"</item>
+        <item quantity="other">"Xoolal %1$s pexe yu fi nekk"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Lis %1$s mbir yiñ yokk ci 7 fan yii weesu; binndal ay note nga boole leen ci bibliotek bi."</item>
+        <item quantity="one">"Lis %1$s mbir miñ yokk ci 7 fan yii weesu; binndal nga boole ko ci bibliotek bi."</item>
+        <item quantity="two">"Lis %1$s mbir yiñ yokk ci 7 fan yii weesu; binndal ay note nga boole leen ci bibliotek bi."</item>
+        <item quantity="few">"Lis %1$s mbir yiñ yokk ci 7 fan yii weesu; binndal ay note nga boole leen ci bibliotek bi."</item>
+        <item quantity="many">"Lis %1$s mbir yiñ yokk ci 7 fan yii weesu; binndal ay note nga boole leen ci bibliotek bi."</item>
+        <item quantity="other">"Lis %1$s mbir yiñ yokk ci 7 fan yii weesu; binndal ay note nga boole leen ci bibliotek bi."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Tamal %1$s kàrtu xoolaat yi nga wara joxe tay ci baamtu yu am diggante, nga njëkka tànn kàrt yi nga wara joxe ak kàrt yu bees yi."</item>
+        <item quantity="one">"Bindal %1$s kàrtu xoolaat bi tay ci baamtu yu am diggante, nga tànn kàrt yi nga wara njëkka am ak kàrt yu bees yi."</item>
+        <item quantity="two">"Tamal %1$s kàrtu xoolaat yi nga wara baamtu tay, nga tànn kàrt yi nga wara njëkka am ak kàrt yu bees yi."</item>
+        <item quantity="few">"Tamal %1$s kàrtu xoolaat yi nga wara baamtu tay, nga tànn kàrt yi nga wara njëkka am ak kàrt yu bees yi."</item>
+        <item quantity="many">"Tamal %1$s kàrtu xoolaat yi nga wara joxe tay ci baamtu yu am diggante, nga njëkka tànn kàrt yi nga wara joxe ak kàrt yu bees yi."</item>
+        <item quantity="other">"Tamal %1$s kàrtu xoolaat yi nga wara joxe tay ci baamtu yu am diggante, nga njëkka tànn kàrt yi nga wara joxe ak kàrt yu bees yi."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ay mbir, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s mbir, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s mbir, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s mbir, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s mbir, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s mbir, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s yoon lañu ko saafara"</item>
+        <item quantity="one">"saa %1$s biñ jubbanti"</item>
+        <item quantity="two">"%1$s yoon lañu ko saafara"</item>
+        <item quantity="few">"%1$s yoon lañu ko saafara"</item>
+        <item quantity="many">"%1$s yoon lañu ko saafara"</item>
+        <item quantity="other">"Jubbanti nañu ko %1$s yoon"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Tolluwaayu %1$s kuréel yi"</item>
+        <item quantity="one">"Tolluwaayu %1$s mbooloo mi"</item>
+        <item quantity="two">"Tolluwaayu %1$s kuréel yi"</item>
+        <item quantity="few">"Tolluwaayu %1$s kuréel yi"</item>
+        <item quantity="many">"Tolluwaayu %1$s kuréel yi"</item>
+        <item quantity="other">"%1$s kuréel"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ay leeral"</item>
+        <item quantity="one">"%1$s · %2$s leeral"</item>
+        <item quantity="two">"%1$s · %2$s leeral"</item>
+        <item quantity="few">"%1$s · %2$s leeral"</item>
+        <item quantity="many">"%1$s · %2$s leeral"</item>
+        <item quantity="other">"%1$s · %2$s leeral"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

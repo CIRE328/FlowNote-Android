@@ -27,6 +27,7 @@ import com.flownote.learning.model.MaterialItem
 import com.flownote.learning.model.MaterialLang
 import com.flownote.learning.model.MaterialStore
 import com.flownote.learning.model.ProfileDim
+import com.flownote.learning.model.PromptDimensionKeywords
 import com.flownote.learning.model.SessionStore
 import com.flownote.learning.model.StudyGoal
 import com.flownote.learning.model.StudyPlan
@@ -53,6 +54,7 @@ import com.flownote.learning.model.HapticService
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VerifyState
 import com.flownote.learning.model.WebSearchService
+import com.flownote.learning.model.closingPunctuationFor
 import com.flownote.learning.model.formatElapsedMinutes
 import com.flownote.learning.model.parseJsonObject
 import com.flownote.learning.model.t
@@ -839,7 +841,7 @@ class TestSuiteTest {
         assertFalse(calibratedVark.inferred)
         assertTrue(calibratedVark.evidence.contains(t(R.string.profile_auditory_a)))
         assertTrue(calibrated.summary.contains(t(R.string.profile_visual_v)))
-        assertTrue(calibrated.compact.contains("User-calibrated preference") || calibrated.compact.contains(t(R.string.profile_user_calibrated_preference)))
+        assertTrue(calibrated.compact.contains(t(R.string.profile_compact_user_vark, t(R.string.profile_visual_v))))
         assertTrue(calibrated.compact.contains(t(R.string.profile_visual_v)))
 
         // 恢复到默认推断来源：清除校准但保留反馈权重，恢复原始统计结果。
@@ -852,6 +854,26 @@ class TestSuiteTest {
         assertTrue(restoredVark.inferred)
         assertEquals(1.1, restoredVark.weight, 0.0001)
         assertEquals(1, restored.feedback[ProfileDim.VARK])
+    }
+
+    @Test
+    fun test30_i18nPunctuationFollowsResourceAndLocalizedDimensionKeywords() {
+        assertEquals(")", closingPunctuationFor("Existing sessions ("))
+        assertEquals("）", closingPunctuationFor("已有会话（"))
+        assertEquals("」", closingPunctuationFor("关键词「"))
+        assertEquals("\"", closingPunctuationFor("keywords \""))
+        assertEquals("“", closingPunctuationFor("Schlüsselwörter „"))
+        assertEquals("]", closingPunctuationFor("[Summary · "))
+
+        val jaKeywords = PromptDimensionKeywords.forTag("ja")
+        assertTrue(jaKeywords.isNotEmpty())
+        assertTrue(jaKeywords[ProfileDim.TIME].orEmpty().isNotEmpty())
+        val question = jaKeywords.getValue(ProfileDim.TIME).first()
+        I18nService.setTestLanguage("ja-JP")
+        val picked = PromptBuilder.pickDimensions(question, makePromptProfile())
+        assertTrue(picked.contains(ProfileDim.TIME))
+        assertTrue(picked.size < ProfileDim.all().size)
+        assertEquals(jaKeywords, PromptDimensionKeywords.forTag("ja-JP"))
     }
 
     @Test

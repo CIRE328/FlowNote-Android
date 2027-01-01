@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; limiidi ületavad lisamaterjalid liideti sellesse kategooriasse"</string>
     <string name="materialorganize_and">"\" ja \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Pilvekõne materjalide korraldamiseks on jaotises Üksikasjalikud funktsioonid välja lülitatud"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Tuvastati %1$s võõrmaterjali (id: %2$s). Seadmesisene töötlemine ei saa tõlkida, seega ei loodud hiinakeelset tõlget; pakutakse seadmes olevaid märksõnu ja väljavõttelisi kokkuvõtteid. Lubage pilv hiinakeelsete kokkuvõtete ja terminoloogia jaoks."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Tuvastati %1$s võõrmaterjali (id: %2$s). Seadmesisene töötlemine ei saa tõlkida, seega tõlget ei loodud; pakutakse seadmes olevaid märksõnu ja väljavõttelisi kokkuvõtteid. Lubage pilv omakeelsete kokkuvõtete ja terminoloogia jaoks."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ületab 6-kategooria piiri; ühendati seadmesisese klastrite abil jaotisesse \"Muud materjalid\"."</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Võõrmaterjalide kokkuvõte · Pilv loodud]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Pikateksti väljavõtteline kokkuvõte ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Directi vastuvõtt tühistati või ebaõnnestus:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Directi vastuvõtt ebaõnnestus:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Directi saatmine ebaõnnestus:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibreeritud)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Juldatav, kalibreeritav)"</string>
+    <string name="profile_summary_full">"Kinnitatud %1$s kirjet; üles laaditud materjalid: %2$s; seansid: %3$s; domineeriv eelistus: %4$s%5$s; põhiõppekursus: %6$s; põhistseen: %7$s."</string>
+    <string name="profile_material_evidence_full">"Loendab üles laaditud materjalid otse keelesildi järgi; organiseeritud %1$s / %2$s faili; levinud kategooriad: %3$s."</string>
+    <string name="profile_stats_full">"Kinnitatud %1$s · Materjalid %2$s"</string>
+    <string name="profile_skill_confirm_full">"Mudel taotles kõnet \"%1$s\" (%2$s), mis teeb selles seadmes tegelikke toiminguid. Kas lubada täitmine?"</string>
+    <string name="profile_compact_header">"[Õppija profiil · Kohalik hetktõmmis, seadmesisene statistika, mitte pilves genereeritud]\nKinnitatud kirjed: %1$s / üleslaaditud materjalid: %2$s; näidis piisav: %3$s"</string>
+    <string name="profile_compact_weights">"Mõõtmete kaalud (kohandatud kasutaja tagasiside alusel): %1$s"</string>
+    <string name="profile_compact_vark">"Õppeeelistus: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Põhiõppekursus: %1$s"</string>
+    <string name="profile_compact_scene">"Õppimisstseen: %1$s (plaanid peavad olema tunnis ja pärast tunde eraldatud)"</string>
+    <string name="profile_compact_topics">"Populaarseimad teemad: %1$s"</string>
+    <string name="profile_compact_weak">"Nõrgad alad: %1$s"</string>
+    <string name="profile_compact_study_time">"Põhiline õppeaeg: %1$s"</string>
+    <string name="profile_compact_material">"Materjali eelistus: %1$s"</string>
+    <string name="profile_compact_user_vark">"Kasutaja kalibreeritud eelistus: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Teisest seadmest taastati %1$s märget"</item>
+        <item quantity="one">"Teisest seadmest taastati %1$s märge"</item>
+        <item quantity="two">"Teisest seadmest taastati %1$s märget"</item>
+        <item quantity="few">"Taastatud %1$s märget teisest seadmest"</item>
+        <item quantity="many">"Taastatud %1$s märget teisest seadmest"</item>
+        <item quantity="other">"%1$s märget taastati teisest seadmest"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Teil on koondamiseks %1$s arvustuskaarti"</item>
+        <item quantity="one">"Teil on koondamiseks %1$s arvustuse kaart"</item>
+        <item quantity="two">"Teil on konsolideerimiseks %1$s arvustuskaarti"</item>
+        <item quantity="few">"Teil on konsolideerimiseks %1$s arvustuskaarti"</item>
+        <item quantity="many">"Teil on koondamiseks %1$s arvustuskaarti"</item>
+        <item quantity="other">"Teil on koondamiseks %1$s arvustuskaarti"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s päeva pärast"</item>
+        <item quantity="one">"%1$s päevaga"</item>
+        <item quantity="two">"%1$s päeva pärast"</item>
+        <item quantity="few">"%1$s päeva pärast"</item>
+        <item quantity="many">"%1$s päeva pärast"</item>
+        <item quantity="other">"%1$s päeva pärast"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Teek (%1$s komplekti)"</item>
+        <item quantity="one">"Teek (%1$s komplekt)"</item>
+        <item quantity="two">"Raamatukogu (%1$s komplekti)"</item>
+        <item quantity="few">"Raamatukogu (%1$s komplekti)"</item>
+        <item quantity="many">"Raamatukogu (%1$s komplekti)"</item>
+        <item quantity="other">"Raamatukogu (%1$s komplekti)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Vaadake olemasolevaid %1$s plaani"</item>
+        <item quantity="one">"Vaadake olemasolevat %1$s plaani"</item>
+        <item quantity="two">"Vaadake olemasolevat %1$s plaani"</item>
+        <item quantity="few">"Vaadake olemasolevat %1$s plaani"</item>
+        <item quantity="many">"Vaadake olemasolevat %1$s plaani"</item>
+        <item quantity="other">"Vaadake olemasolevaid %1$s plaani"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Lugege viimase 7 päeva jooksul lisatud %1$s materjali; tehke märkmeid ja lisage need teeki."</item>
+        <item quantity="one">"Lugege %1$s viimase 7 päeva jooksul lisatud materjali; tehke märkmeid ja lisage see teeki."</item>
+        <item quantity="two">"Lugege viimase 7 päeva jooksul lisatud %1$s materjali; tehke märkmeid ja lisage need teeki."</item>
+        <item quantity="few">"Lugege viimase 7 päeva jooksul lisatud %1$s materjali; tehke märkmeid ja lisage need teeki."</item>
+        <item quantity="many">"Lugege viimase 7 päeva jooksul lisatud %1$s materjali; tehke märkmeid ja lisage need teeki."</item>
+        <item quantity="other">"Lugege viimase 7 päeva jooksul lisatud %1$s materjali; tehke märkmeid ja lisage need teeki."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Täitke %1$s arvustuskaarti, mis tuleb täna välja anda, vahedega kordamise teel, eelistades tähtaegseid kaarte ja uusi kaarte."</item>
+        <item quantity="one">"Täitke täna esitatav %1$s arvustuse kaart vahedega kordamise teel, eelistades tähtaegseid kaarte ja uusi kaarte."</item>
+        <item quantity="two">"Täitke %1$s ülevaatuse kaarti, mis tuleb täna välja anda, vahedega korrates, eelistades tähtaegu ja uusi kaarte."</item>
+        <item quantity="few">"Täitke %1$s ülevaatuskaardid, mille tähtaeg on täna, vahedega kordamise teel, tähtsustades tähtaegu ja uusi kaarte."</item>
+        <item quantity="many">"Täitke täna väljastatavad %1$s arvustuskaarti vahedega kordamise teel, eelistades tähtaegseid kaarte ja uusi kaarte."</item>
+        <item quantity="other">"Täitke täna väljastatavad %1$s arvustuskaarti vahedega kordamise teel, eelistades tähtaegseid kaarte ja uusi kaarte."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s üksust, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s üksus, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s üksust, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s üksust, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s üksust, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s üksust, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Parandatud %1$s korda"</item>
+        <item quantity="one">"%1$s kord parandatud"</item>
+        <item quantity="two">"%1$s korda parandatud"</item>
+        <item quantity="few">"%1$s korda parandatud"</item>
+        <item quantity="many">"%1$s korda parandatud"</item>
+        <item quantity="other">"%1$s korda parandatud"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Kokku %1$s rühma"</item>
+        <item quantity="one">"Kokku %1$s grupp"</item>
+        <item quantity="two">"Kokku %1$s rühma"</item>
+        <item quantity="few">"Kokku %1$s rühma"</item>
+        <item quantity="many">"Kokku %1$s rühma"</item>
+        <item quantity="other">"Kokku %1$s rühma"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s märkmeid"</item>
+        <item quantity="one">"%1$s · %2$s märkus"</item>
+        <item quantity="two">"%1$s · %2$s märkust"</item>
+        <item quantity="few">"%1$s · %2$s märget"</item>
+        <item quantity="many">"%1$s · %2$s märget"</item>
+        <item quantity="other">"%1$s · %2$s märget"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; a limitet meghaladó további anyagokat vontak be ebbe a kategóriába"</string>
     <string name="materialorganize_and">"\"és\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Felhőhívás az anyagok rendszerezéséhez ki van kapcsolva a Részletes szolgáltatásbeállításokban"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s idegen anyagot észleltünk (azonosító: %2$s). Az eszközön történő feldolgozás nem tud lefordítani, ezért nem jött létre kínai fordítás; az eszközön található kulcsszavak és kivonatoló összefoglalók. Engedélyezze a felhőt a kínai összefoglalók és terminológia számára."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s idegen anyagot észlelt (azonosító: %2$s). Az eszközön történő feldolgozás nem tud lefordítani, ezért nem jött létre fordítás; az eszközön található kulcsszavak és kivonatoló összefoglalók. Engedélyezze a felhőt az összefoglalók és a terminológia megjelenítéséhez az Ön nyelvén."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Túllépi a 6 kategóriás határt; eszközön belüli fürtözéssel egyesült az „Egyéb anyagok”-ba"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Külföldi anyagok összefoglalója · Felhő generált]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Hosszú szövegű kivonatoló összefoglaló ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"A Wi-Fi Direct vétel megszakadt vagy meghiúsult:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct fogadás sikertelen:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct küldés sikertelen:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(kalibrált)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Kikövetkeztetett, kalibrálható)"</string>
+    <string name="profile_summary_full">"Megerősített %1$s rekord; feltöltött anyagok: %2$s; munkamenetek: %3$s; domináns preferencia: %4$s%5$s; alapfokú tanulmányok: %6$s; főjelenet: %7$s."</string>
+    <string name="profile_material_evidence_full">"A feltöltött anyagokat közvetlenül nyelvi címke szerint számolja; rendezett %1$s / %2$s fájl; gyakori kategóriák: %3$s."</string>
+    <string name="profile_stats_full">"Megerősítve %1$s · Anyagok %2$s"</string>
+    <string name="profile_skill_confirm_full">"A modell „%1$s” (%2$s) hívását kérte, amely valós műveleteket hajt végre ezen az eszközön. Engedélyezi a végrehajtást?"</string>
+    <string name="profile_compact_header">"[Tanulói profil · Helyi pillanatkép, az eszközön lévő statisztikák, nem felhő által generált]\nMegerősített rekordok: %1$s / feltöltött anyagok: %2$s; elegendő minta: %3$s"</string>
+    <string name="profile_compact_weights">"Méretek súlyai ​​(felhasználói visszajelzések alapján módosítva): %1$s"</string>
+    <string name="profile_compact_vark">"Tanulási preferencia: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Alapfokú képzés: %1$s"</string>
+    <string name="profile_compact_scene">"Tanulási jelenet: %1$s (a terveknek külön kell lenniük az osztályban/óra után)"</string>
+    <string name="profile_compact_topics">"Legnépszerűbb témák: %1$s"</string>
+    <string name="profile_compact_weak">"Gyenge területek: %1$s"</string>
+    <string name="profile_compact_study_time">"Fő tanulási idő: %1$s"</string>
+    <string name="profile_compact_material">"Anyagpreferencia: %1$s"</string>
+    <string name="profile_compact_user_vark">"Felhasználó által kalibrált beállítás: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"%1$s jegyzet visszaállítva egy másik eszközről"</item>
+        <item quantity="one">"%1$s jegyzet visszaállítva egy másik eszközről"</item>
+        <item quantity="two">"%1$s jegyzet visszaállított egy másik eszközről"</item>
+        <item quantity="few">"%1$s jegyzet visszaállított egy másik eszközről"</item>
+        <item quantity="many">"%1$s jegyzet visszaállított egy másik eszközről"</item>
+        <item quantity="other">"%1$s jegyzet visszaállított egy másik eszközről"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"%1$s összevonandó értékelési kártyája van"</item>
+        <item quantity="one">"%1$s összevonandó véleménykártya áll rendelkezésére"</item>
+        <item quantity="two">"%1$s összefoglaló kártya áll rendelkezésére"</item>
+        <item quantity="few">"%1$s véleményezési kártyát kell összevonni"</item>
+        <item quantity="many">"%1$s értékelési kártyát kell összevonni"</item>
+        <item quantity="other">"%1$s összefoglaló kártya áll rendelkezésére"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s nap múlva"</item>
+        <item quantity="one">"%1$s nap alatt"</item>
+        <item quantity="two">"%1$s nap alatt"</item>
+        <item quantity="few">"%1$s nap alatt"</item>
+        <item quantity="many">"%1$s nap múlva"</item>
+        <item quantity="other">"%1$s nap alatt"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Könyvtár (%1$s készlet)"</item>
+        <item quantity="one">"Könyvtár (%1$s készlet)"</item>
+        <item quantity="two">"Könyvtár (%1$s készlet)"</item>
+        <item quantity="few">"Könyvtár (%1$s készlet)"</item>
+        <item quantity="many">"Könyvtár (%1$s készlet)"</item>
+        <item quantity="other">"Könyvtár (%1$s készlet)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Meglévő %1$s terv megtekintése"</item>
+        <item quantity="one">"Meglévő %1$s terv megtekintése"</item>
+        <item quantity="two">"Meglévő %1$s terv megtekintése"</item>
+        <item quantity="few">"Meglévő %1$s terv megtekintése"</item>
+        <item quantity="many">"Meglévő %1$s terv megtekintése"</item>
+        <item quantity="other">"Meglévő %1$s terv megtekintése"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Olvassa el az elmúlt 7 napban hozzáadott %1$s anyagot; jegyzetelj és add hozzá a könyvtárhoz."</item>
+        <item quantity="one">"Olvassa el az elmúlt 7 napban hozzáadott %1$s anyagot; jegyzetelj és add hozzá a könyvtárhoz."</item>
+        <item quantity="two">"Olvassa el az elmúlt 7 napban hozzáadott %1$s anyagot; jegyzetelj és add hozzá a könyvtárhoz."</item>
+        <item quantity="few">"Olvassa el az elmúlt 7 napban hozzáadott %1$s anyagot; jegyzetelj és add hozzá a könyvtárhoz."</item>
+        <item quantity="many">"Olvassa el az elmúlt 7 napban hozzáadott %1$s anyagot; jegyzetelj és add hozzá a könyvtárhoz."</item>
+        <item quantity="other">"Olvassa el az elmúlt 7 napban hozzáadott %1$s anyagot; jegyzetelj és add hozzá a könyvtárhoz."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Töltsd ki a ma esedékes %1$s értékelési kártyát szóközök szerinti ismétléssel, priorizálva az esedékes kártyákat és az új kártyákat."</item>
+        <item quantity="one">"Töltsd ki a ma esedékes %1$s áttekintési kártyát szóközök szerinti ismétléssel, priorizálva az esedékes kártyákat és az új kártyákat."</item>
+        <item quantity="two">"Töltsd ki a ma esedékes %1$s értékelési kártyát szóközök szerinti ismétléssel, priorizálva az esedékes kártyákat és az új kártyákat."</item>
+        <item quantity="few">"Töltsd ki a ma esedékes %1$s értékelési kártyát szóközök szerinti ismétléssel, priorizálva az esedékes kártyákat és az új kártyákat."</item>
+        <item quantity="many">"Töltsd ki a ma esedékes %1$s áttekintési kártyát szóközök szerinti ismétléssel, priorizálva az esedékes kártyákat és az új kártyákat."</item>
+        <item quantity="other">"Töltsd ki a ma esedékes %1$s áttekintési kártyát időközönkénti ismétléssel, priorizálva az esedékes kártyákat és az új kártyákat."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s elem, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s elem, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s elem, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s elem, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s elem, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s elem, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s-szor javítva"</item>
+        <item quantity="one">"%1$s alkalommal javítva"</item>
+        <item quantity="two">"%1$sx javítva"</item>
+        <item quantity="few">"%1$s-szor javítva"</item>
+        <item quantity="many">"%1$s-szer javítva"</item>
+        <item quantity="other">"%1$s-szor javítva"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Összesen %1$s csoport"</item>
+        <item quantity="one">"Összesen %1$s csoport"</item>
+        <item quantity="two">"Összesen %1$s csoport"</item>
+        <item quantity="few">"Összesen %1$s csoport"</item>
+        <item quantity="many">"Összesen %1$s csoport"</item>
+        <item quantity="other">"Összesen %1$s csoport"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s jegyzet"</item>
+        <item quantity="one">"%1$s · %2$s megjegyzés"</item>
+        <item quantity="two">"%1$s · %2$s jegyzet"</item>
+        <item quantity="few">"%1$s · %2$s jegyzet"</item>
+        <item quantity="many">"%1$s · %2$s jegyzet"</item>
+        <item quantity="other">"%1$s · %2$s jegyzet"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

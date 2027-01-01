@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; bann materyel adisyonel ki finn depas limit finn zwenn dan sa kategori-la"</string>
     <string name="materialorganize_and">"\" e \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Lapel cloud pou organizasion materyel finn dezaktive dan Paramet Fonksion Detaye"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Finn detekte %1$s bann materyel etranze (id: %2$s). Transformasion lor laparey pa kapav tradir, alor okenn tradiksion sinwa pa finn zenere; bann mo-kle lor laparey ek bann rezime extraktif finn done. Aktiv cloud-la pou bann rezime ek terminolozi sinwa."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Finn detekte %1$s bann materyel etranze (id: %2$s). Transformasion lor laparey pa kapav tradir, alor okenn tradiksion pa finn zenere; bann mo-kle lor laparey ek bann rezime extraktif finn done. Aktiv cloud pou bann rezime ek terminolozi dan ou langaz."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Depas limit 6 kategori; finn zwenn dan \"Lezot Materyel\" par groupman lor laparey"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Rezime Materyel Etranze · Finn zenere dan niaz]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Long-text Extractive Summary ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Resesion Wi-Fi Direct finn anile ou fel:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Resesion Wi-Fi Direct finn fel:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct send finn fel:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibre)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Infer, calibrab)"</string>
+    <string name="profile_summary_full">"Finn konfirm bann rezis %1$s; materyel ki finn upload: %2$s; sesion: %3$s; preferans dominan: %4$s%5$s; kour letid primer: %6$s; senn prinsipal: %7$s."</string>
+    <string name="profile_material_evidence_full">"Kont bann materyel ki finn upload par tag langaz direkteman; finn organiz bann fisie %1$s / %2$s; kategori komin: %3$s."</string>
+    <string name="profile_stats_full">"Konfirme %1$s · Materyel %2$s"</string>
+    <string name="profile_skill_confirm_full">"Model-la finn demande pou apel \"%1$s\" (%2$s), ki fer bann operasion reel lor sa laparey-la. Permet exekision?"</string>
+    <string name="profile_compact_header">"[Learner Profile · Local snapshot, on-device statistics, not cloud-generated]\nBann rezis konfirme: %1$s / bann materyel ki finn uploade: %2$s; lexanp sifizan: %3$s"</string>
+    <string name="profile_compact_weights">"Pwa dimansion (aziste par fidbak itilizater): %1$s"</string>
+    <string name="profile_compact_vark">"Preferans pou aprann: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Kour letid primer: %1$s"</string>
+    <string name="profile_compact_scene">"Senn laprantisaz: %1$s (bann plan bizin separe Dan klas / Apre klas)"</string>
+    <string name="profile_compact_topics">"Bann size prinsipal: %1$s"</string>
+    <string name="profile_compact_weak">"Bann rezion feb: %1$s"</string>
+    <string name="profile_compact_study_time">"Ler letid prinsipal: %1$s"</string>
+    <string name="profile_compact_material">"Preferans materyel: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preferans ki finn kalibre par itilizater: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Finn restor %1$s not depi enn lot laparey"</item>
+        <item quantity="one">"Finn restor %1$s not depi enn lot laparey"</item>
+        <item quantity="two">"Finn restor %1$s not depi enn lot laparey"</item>
+        <item quantity="few">"Finn restor %1$s not depi enn lot laparey"</item>
+        <item quantity="many">"Finn restor %1$s not depi enn lot laparey"</item>
+        <item quantity="other">"Finn restor %1$s not depi enn lot laparey"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Ou ena %1$s kart revizion pou konsolide"</item>
+        <item quantity="one">"Ou ena %1$s kart revizion pou konsolide"</item>
+        <item quantity="two">"Ou ena %1$s kart revizion pou konsolide"</item>
+        <item quantity="few">"Ou ena %1$s kart revizion pou konsolide"</item>
+        <item quantity="many">"Ou ena %1$s kart revizion pou konsolide"</item>
+        <item quantity="other">"Ou ena %1$s kart revizion pou konsolide"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Dan %1$s zour"</item>
+        <item quantity="one">"Dan %1$s zour"</item>
+        <item quantity="two">"Dan %1$s zour"</item>
+        <item quantity="few">"Dan %1$s zour"</item>
+        <item quantity="many">"Dan %1$s zour"</item>
+        <item quantity="other">"Dan %1$s zour"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibliotek (%1$s seri)"</item>
+        <item quantity="one">"Bibliotek (%1$s seri)"</item>
+        <item quantity="two">"Bibliotek (%1$s seri)"</item>
+        <item quantity="few">"Bibliotek (%1$s seri)"</item>
+        <item quantity="many">"Bibliotek (%1$s seri)"</item>
+        <item quantity="other">"Bibliotek (%1$s seri)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Get %1$s plan ki deza existe"</item>
+        <item quantity="one">"Get %1$s plan ki deza existe"</item>
+        <item quantity="two">"Get %1$s plan ki deza existe"</item>
+        <item quantity="few">"Get %1$s plan ki deza existe"</item>
+        <item quantity="many">"Get %1$s plan ki deza existe"</item>
+        <item quantity="other">"Get %1$s plan ki deza existe"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Lir %1$s materyel ki finn azoute dan dernie 7 zour; pran bann not ek azout zot dan bibliotek."</item>
+        <item quantity="one">"Lir %1$s materyel ki finn azoute dan dernie 7 zour; pran bann not ek azout li dan bibliotek."</item>
+        <item quantity="two">"Lir %1$s materyel ki finn azoute dan dernie 7 zour; pran bann not ek azout zot dan bibliotek."</item>
+        <item quantity="few">"Lir %1$s materyel ki finn azoute dan dernie 7 zour; pran bann not ek azout zot dan bibliotek."</item>
+        <item quantity="many">"Lir %1$s materyel ki finn azoute dan dernie 7 zour; pran bann not ek azout zot dan bibliotek."</item>
+        <item quantity="other">"Lir %1$s materyel ki finn azoute dan dernie 7 zour; pran bann not ek azout zot dan bibliotek."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Konplet %1$s kart revizion ki bizin fer zordi par repetision espase, priyoritiz bann kart ki bizin fer ek bann nouvo kart."</item>
+        <item quantity="one">"Konplet %1$s kart revizion ki bizin fer zordi par repetision espase, priyoritiz bann kart ki bizin fer ek bann nouvo kart."</item>
+        <item quantity="two">"Konplet %1$s kart revizion ki bizin fer zordi par repetision espase, priyoritiz bann kart ki bizin fer ek bann nouvo kart."</item>
+        <item quantity="few">"Konplet %1$s kart revizion ki bizin fer zordi par repetision espase, priyoritiz bann kart ki bizin fer ek bann nouvo kart."</item>
+        <item quantity="many">"Konplet %1$s kart revizion ki bizin fer zordi par repetision espase, priyoritiz bann kart ki bizin fer ek bann nouvo kart."</item>
+        <item quantity="other">"Konplet %1$s kart revizion ki bizin fer zordi par repetision espase, priyoritiz bann kart ki bizin fer ek bann nouvo kart."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s item, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Finn korize %1$s fwa"</item>
+        <item quantity="one">"Finn korize %1$s fwa"</item>
+        <item quantity="two">"Finn korize %1$s fwa"</item>
+        <item quantity="few">"Finn korize %1$s fwa"</item>
+        <item quantity="many">"Finn korize %1$s fwa"</item>
+        <item quantity="other">"Finn korize %1$s fwa"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Total %1$s group"</item>
+        <item quantity="one">"Total %1$s group"</item>
+        <item quantity="two">"Antou %1$s group"</item>
+        <item quantity="few">"Antou %1$s group"</item>
+        <item quantity="many">"Antou %1$s group"</item>
+        <item quantity="other">"Antou %1$s group"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s not"</item>
+        <item quantity="one">"%1$s · %2$s not"</item>
+        <item quantity="two">"%1$s · %2$s not"</item>
+        <item quantity="few">"%1$s · %2$s not"</item>
+        <item quantity="many">"%1$s · %2$s not"</item>
+        <item quantity="other">"%1$s · %2$s not"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

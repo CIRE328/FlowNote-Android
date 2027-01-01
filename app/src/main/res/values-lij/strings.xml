@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; di atri mateiæ sorve o limite son stæti missi insemme inte sta categoria"</string>
     <string name="materialorganize_and">"\" e \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"L\'appello cloud pe l\'organizzaçion do materiale o l\'é desconnectou inte Impostaçioin de fonçionalitæ dettaggiæ"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Descoverto %1$s mateiæ estranei (id: %2$s). L\'elaboraçion in sciô dispoxitivo a no peu tradue, donca no l\'é stæto generou nisciuña traduçion cineise; son fornie de paròlle ciave in sciô dispoxitivo e de scintexi estrattive. Attiva a nuvia pe-e scintexi e a terminologia cineixi."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Matëiæ estranei %1$s relevæ (id: %2$s). L\'elaboraçion in sciô dispoxitivo a no peu tradue, donca no l\'é stæto generou nisciuña traduçion; son fornie de paròlle ciave in sciô dispoxitivo e de scintexi estrattive. Attiva a nuvia pe-e scintexi e a terminologia inta vòstra lengua."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"O passa o limite de 6 categorie; fuso inte \"Atri materiali\" pe mezo do clustering in sciô dispoxitivo"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Summo do materiale estranxeo · Generou da nuvia]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Contento estrattivo de testo longo ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Reçeçion diretta Wi-Fi a l\'é stæta annullâ ò falliâ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Reçeçion diretta Wi-Fi a l\'é fallia:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Invio diretto Wi-Fi o l\'é fallio:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Calibrou)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Deduto, tarabile)"</string>
+    <string name="profile_summary_full">"Registri %1$s confermæ; materiali carregæ: %2$s; seçioin: %3$s; preferensa dominante: %4$s%5$s; corso primmäio de studdio: %6$s; scena prinçipâ: %7$s."</string>
+    <string name="profile_material_evidence_full">"Conta direttamente i mateiæ carregæ pe tag de lengua; organizzæ %1$s / %2$s file; categorie commun: %3$s."</string>
+    <string name="profile_stats_full">"Confermou %1$s · Matëiæ %2$s"</string>
+    <string name="profile_skill_confirm_full">"O modello o l’à domandou de ciammâ \"%1$s\" (%2$s), ch’o l’exeguisce de operaçioin reale in sce sto dispoxitivo. Permette l\'execuçion?"</string>
+    <string name="profile_compact_header">"[Profilo de l\'apprendente · Istantanea locale, statistiche in sciô dispoxitivo, no generou da-o cloud]\nRegistri confermæ: %1$s / mateiæ carregæ: %2$s; campion assæ: %3$s"</string>
+    <string name="profile_compact_weights">"Peise de dimenscioin (regolæ da-i feedback de l\'utente): %1$s"</string>
+    <string name="profile_compact_vark">"Preferensa d\'imprendimento: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Corso de studdio primmäio: %1$s"</string>
+    <string name="profile_compact_scene">"Scena d\'apprendimento: %1$s (i progetti devan ëse separæ In Classe / Dòppo Classe)"</string>
+    <string name="profile_compact_topics">"Argomenti ciù importanti: %1$s"</string>
+    <string name="profile_compact_weak">"Aree debole: %1$s"</string>
+    <string name="profile_compact_study_time">"Tempo de studio prinçipâ: %1$s"</string>
+    <string name="profile_compact_material">"Preferensa do materiale: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preferensa calibrâ da l\'utente: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Restaurou %1$s nòtte da un atro dispoxitivo"</item>
+        <item quantity="one">"Restaurou %1$s nòtta da un atro dispoxitivo"</item>
+        <item quantity="two">"Restaurou %1$s nòtte da un atro dispoxitivo"</item>
+        <item quantity="few">"Restaurou %1$s nòtte da un atro dispoxitivo"</item>
+        <item quantity="many">"Restaurou %1$s nòtte da un atro dispoxitivo"</item>
+        <item quantity="other">"Restaurou %1$s nòtte da un atro dispoxitivo"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"O l\'à %1$s schede de revixon da consolidâ"</item>
+        <item quantity="one">"O l\'à %1$s scheda de revixon da consolidâ"</item>
+        <item quantity="two">"O l\'à %1$s schede de revixon da consolidâ"</item>
+        <item quantity="few">"O l\'à %1$s carte de revixon da consolidâ"</item>
+        <item quantity="many">"O l\'à %1$s carte de revixon da consolidâ"</item>
+        <item quantity="other">"O l\'à %1$s carte de revixon da consolidâ"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Inte %1$s giorni"</item>
+        <item quantity="one">"Inte %1$s giorno"</item>
+        <item quantity="two">"In %1$s giorni"</item>
+        <item quantity="few">"In %1$s giorni"</item>
+        <item quantity="many">"Inte %1$s giorni"</item>
+        <item quantity="other">"Inte %1$s giorni"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Biblioteca (%1$s insemmi)"</item>
+        <item quantity="one">"Biblioteca (%1$s set)"</item>
+        <item quantity="two">"Biblioteca (%1$s insemmi)"</item>
+        <item quantity="few">"Biblioteca (%1$s insemmi)"</item>
+        <item quantity="many">"Biblioteca (%1$s insemmi)"</item>
+        <item quantity="other">"Biblioteca (%1$s set)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Visualizzâ i progetti %1$s existenti"</item>
+        <item quantity="one">"Visualizzâ %1$s progetto existente"</item>
+        <item quantity="two">"Vedde %1$s progetti existenti"</item>
+        <item quantity="few">"Vedde %1$s progetti existenti"</item>
+        <item quantity="many">"Vedde i %1$s progetti existenti"</item>
+        <item quantity="other">"Vedde i %1$s progetti existenti"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Leze i %1$s mateiæ azzonti inti urtimi 7 giorni; piggiâ di apponti e azzonzeli a-a biblioteca."</item>
+        <item quantity="one">"Leze o %1$s materiale azzonto inti urtimi 7 giorni; piggiâ di apponti e azzonzelo a-a biblioteca."</item>
+        <item quantity="two">"Leze i %1$s mateiæ azzonti inti urtimi 7 giorni; piggiâ di apponti e azzonzeli a-a biblioteca."</item>
+        <item quantity="few">"Leze i %1$s mateiæ azzonti inti urtimi 7 giorni; piggiâ di apponti e azzonzeli a-a biblioteca."</item>
+        <item quantity="many">"Leze i %1$s mateiæ azzonti inti urtimi 7 giorni; piggiâ di apponti e azzonzeli a-a biblioteca."</item>
+        <item quantity="other">"Leze i %1$s mateiæ azzonti inti urtimi 7 giorni; piggiâ di apponti e azzonzeli a-a biblioteca."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Completa e %1$s schede de revixon dovue ancheu con unna repetiçion à distansa, con dâ prioritæ a-e schede dovue e a-e neuve schede."</item>
+        <item quantity="one">"Completa a %1$s scheda de revixon dovua ancheu con unna repetiçion à distansa, con dâ prioritæ a-e schede dovue e a-e neuve schede."</item>
+        <item quantity="two">"Completa e %1$s schede de revixon dovue ancheu con unna repetiçion à distansa, con dâ prioritæ a-e schede dovue e a-e neuve schede."</item>
+        <item quantity="few">"Completa e %1$s schede de revixon dovue ancheu con unna repetiçion à distansa, con dâ prioritæ a-e schede dovue e a-e neuve schede."</item>
+        <item quantity="many">"Completa e %1$s schede de revixon dovue ancheu con unna repetiçion à distansa, con dâ prioritæ a-e schede dovue e a-e neuve schede."</item>
+        <item quantity="other">"Completa e %1$s schede de revixon dovue ancheu con unna repetiçion à distansa, con dâ prioritæ a-e schede dovue e a-e neuve schede."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s elementi, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s articolo, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s articoli, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s elementi, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s articoli, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s articoli, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Corretto %1$s vòtte"</item>
+        <item quantity="one">"Corretto %1$s vòtta"</item>
+        <item quantity="two">"Corretto %1$s vòtte"</item>
+        <item quantity="few">"Corretto %1$s vòtte"</item>
+        <item quantity="many">"Corretto %1$s vòtte"</item>
+        <item quantity="other">"Corretto %1$s vòtte"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Insemme %1$s gruppi"</item>
+        <item quantity="one">"Insemme %1$s gruppo"</item>
+        <item quantity="two">"Insemme %1$s gruppi"</item>
+        <item quantity="few">"Insemme %1$s gruppi"</item>
+        <item quantity="many">"Insemme %1$s gruppi"</item>
+        <item quantity="other">"Insemme %1$s gruppi"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s nòtte"</item>
+        <item quantity="one">"%1$s · %2$s nòtta"</item>
+        <item quantity="two">"%1$s · %2$s nòtte"</item>
+        <item quantity="few">"%1$s · %2$s nòtte"</item>
+        <item quantity="many">"%1$s · %2$s nòtte"</item>
+        <item quantity="other">"%1$s · %2$s nòtte"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

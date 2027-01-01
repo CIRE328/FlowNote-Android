@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ekstra materyje powyżyj limitu były połōnczōne w tyj kategoryji"</string>
     <string name="materialorganize_and">"\" i \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Powołanie w chmurze do ôrganizowanio materyje je wyłōnczōne w Ustawiyniach Szczegōłowych funkcyji"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Wykryto %1$s cudzych materyji (id: %2$s). Przetworzanie na maszinie niy może przekłodać, bezto niy bōł wygynerowany chiński przekłod; Dostarczōne sōm słowa kluczowe na maszinie i ekstrakcyjne podsumowania. Włōncz ôbłok dlo chińskich podsumowań i terminologije."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Wykryte %1$s cudze materyje (id: %2$s). Przetworzanie na maszinie niy może przekłodać, bezto niy bōł wygynerowany przekłod; Dostarczōne sōm słowa kluczowe na maszinie i ekstrakcyjne podsumowania. Włōncz chmur do podsumowanio i terminologije we swojij godce."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Przekroczo granica 6 kategoryje; łōnczōne z \"Inksze Materyje\" bez klastrowanie na maszinie"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Podsumowanie materyje zagranicznyj · Wygynerowane w ôbłokach]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Dugi tekstowy Podsumowanie ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Przijyńcie Wi-Fi bezpostrzednie pociepniynte abo niy udało sie:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Bezpostrzednie ôdbiyranie Wi-Fi niy udało sie:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Bezpostrzednie wysyłanie Wi-Fi niy udało sie:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Skalibrowane)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Wnioskowane, kalibrowalne)"</string>
+    <string name="profile_summary_full">"Potwierdzōne zopisy %1$s; przesyłane materyje: %2$s; sesje: %3$s; dōminujōnco preferyncyjo: %4$s%5$s; głōwny kurs sztudyjōw: %6$s; głōwno scyna: %7$s."</string>
+    <string name="profile_material_evidence_full">"Rachuje przesyłane materyje bezpostrzednio podle jynzykowego tagu; ôrganizowane pliki %1$s / %2$s; spōlne kategoryje: %3$s."</string>
+    <string name="profile_stats_full">"Potwierdzōne %1$s · Materyje %2$s"</string>
+    <string name="profile_skill_confirm_full">"Model wymogoł wywoływanio \"%1$s\" (%2$s), co wykōnuje rzeczywiste ôperacyje na tym maszinie. Przizwolać na wykōnanie?"</string>
+    <string name="profile_compact_header">"[Profil Ucznia · Lokalny migaw, statystyki na maszinie, niy wygynerowane w chmurze]\nPotwierdzōne zopisy: %1$s / przesyłane materyje: %2$s; stykajōnco prōbka: %3$s"</string>
+    <string name="profile_compact_weights">"Wogi wymiarōw (przipasowane bez ôdpowiedzi używoczy): %1$s"</string>
+    <string name="profile_compact_vark">"Preferyncyjo uczynio sie: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Głōwny kurs sztudyjōw: %1$s"</string>
+    <string name="profile_compact_scene">"Scyna uczynio sie: %1$s (plany muszōm być ôddzielōne W klasze / Po klasze)"</string>
+    <string name="profile_compact_topics">"Głōwne tymaty: %1$s"</string>
+    <string name="profile_compact_weak">"Słabe ôbszary: %1$s"</string>
+    <string name="profile_compact_study_time">"Głōwny czas sztudyjōw: %1$s"</string>
+    <string name="profile_compact_material">"Preferyncyjo materyje: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preferyncyjo skalibrowano ôd używocza: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Prziwrōcōne %1$s notatkōw z inkszyj masziny"</item>
+        <item quantity="one">"Prziwrōcōno %1$s nota z inkszyj masziny"</item>
+        <item quantity="two">"Prziwrōcōne %1$s notatki z inkszyj masziny"</item>
+        <item quantity="few">"Prziwrōcōne %1$s notatki z inkszyj masziny"</item>
+        <item quantity="many">"Prziwrōcōno %1$s notatkōw z inkszyj masziny"</item>
+        <item quantity="other">"Prziwrōcōno %1$s notatkōw z inkszyj masziny"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Masz %1$s kartōw recynzyje do kōnsolidacyje"</item>
+        <item quantity="one">"Masz %1$s karta recynzyje do kōnsolidacyje"</item>
+        <item quantity="two">"Mosz %1$s karty recynzyje do zjednoczynio"</item>
+        <item quantity="few">"Mosz %1$s karty recynzyje do kōnsolidacyje"</item>
+        <item quantity="many">"Możesz %1$s kartōw recynzyje do kōnsolidacyje"</item>
+        <item quantity="other">"Mosz %1$s kartōw recynzyje do kōnsolidacyje"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Za %1$s dni"</item>
+        <item quantity="one">"Za %1$s dziyń"</item>
+        <item quantity="two">"Za %1$s dni"</item>
+        <item quantity="few">"Za %1$s dni"</item>
+        <item quantity="many">"Za %1$s dni"</item>
+        <item quantity="other">"Za %1$s dni"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibliōtyka (%1$s zestawōw)"</item>
+        <item quantity="one">"Bibliōtyka (%1$s zestow)"</item>
+        <item quantity="two">"Bibliōtyka (%1$s zestawy)"</item>
+        <item quantity="few">"Bibliōtyka (%1$s zestawy)"</item>
+        <item quantity="many">"Bibliōtyka (%1$s zestawōw)"</item>
+        <item quantity="other">"Bibliōtyka (%1$s zestawōw)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Pokaż istniyjōnce plany %1$s"</item>
+        <item quantity="one">"Pokaż istniyjōncy %1$s plan"</item>
+        <item quantity="two">"Pokaż istniyjōnce %1$s plany"</item>
+        <item quantity="few">"Pokaż istniyjōnce %1$s plany"</item>
+        <item quantity="many">"Pokaż istniyjōnce %1$s planōw"</item>
+        <item quantity="other">"Pokaż istniyjōnce %1$s planōw"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Przeczytaj %1$s materyji przidanych w ôstatnich 7 dniach; robić zopiski i przidać je do bibliotyki."</item>
+        <item quantity="one">"Przeczytaj %1$s materyjo przidano w ôstatnich 7 dniach; robić zopiski i przidać je do bibliotyki."</item>
+        <item quantity="two">"Przeczytaj %1$s materyje przidane w ôstatnich 7 dniach; robić zopiski i przidać je do bibliotyki."</item>
+        <item quantity="few">"Przeczytaj %1$s materyje przidane w ôstatnich 7 dniach; robić zopiski i przidać je do bibliotyki."</item>
+        <item quantity="many">"Przeczytaj %1$s materyji przidanych w ôstatnich 7 dniach; robić zopiski i przidać je do bibliotyki."</item>
+        <item quantity="other">"Przeczytaj %1$s materyji przidanych w ôstatnich 7 dniach; robić zopiski i przidać je do bibliotyki."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Wykōnaj dzisiej %1$s kartōw recynzyjnych bez powtorzanie z ôdstympami, priorytetujōnc karty należne i nowe karty."</item>
+        <item quantity="one">"Wykōnaj %1$s karta recynzyje, kero je dzisiej, bez powtorzanie z ôdstympami, przi priorytetowaniu kartōw i nowych kartōw."</item>
+        <item quantity="two">"Wykōnaj %1$s karty recynzyje, kere majōm być dzisiej, bez powtorzanie z ôdstympami, przi priorytetowaniu kartōw i nowych kartōw."</item>
+        <item quantity="few">"Wykōnaj %1$s karty recynzyjne, kere majōm być dzisiej, bez powtorzanie z ôdstympami, przi priorytetowaniu kartōw i nowych kartōw."</item>
+        <item quantity="many">"Wykōnaj dzisiej %1$s kartōw recynzyje bez ôdstympne powtorzanie, przi priorytetowaniu kartōw i nowych kartōw."</item>
+        <item quantity="other">"Wykōnaj dzisiej %1$s kartōw recynzyjnych bez ôdstympne powtorzanie, priorytetujōnc karty należne i nowe karty."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: przedmioty %2$s, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s przedmiot, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s elymynta, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s elymynta, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s elymyntōw, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s elymyntōw, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Sprawiōne %1$s razy"</item>
+        <item quantity="one">"Sprawiōne %1$s raz"</item>
+        <item quantity="two">"Sprawiōne %1$s razy"</item>
+        <item quantity="few">"Sprawiōne %1$s razy"</item>
+        <item quantity="many">"Sprawiōne %1$s razy"</item>
+        <item quantity="other">"Sprawiōne %1$s razy"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Razem %1$s grup"</item>
+        <item quantity="one">"Razem %1$s grupa"</item>
+        <item quantity="two">"Razem %1$s grupy"</item>
+        <item quantity="few">"Razym %1$s grupy"</item>
+        <item quantity="many">"Razem %1$s grup"</item>
+        <item quantity="other">"Razem %1$s grup"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s notatki"</item>
+        <item quantity="one">"%1$s · %2$s nota"</item>
+        <item quantity="two">"%1$s · %2$s notatki"</item>
+        <item quantity="few">"%1$s · %2$s notatki"</item>
+        <item quantity="many">"%1$s · %2$s notatkōw"</item>
+        <item quantity="other">"%1$s · %2$s zopiskōw"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

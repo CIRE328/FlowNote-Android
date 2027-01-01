@@ -20,6 +20,7 @@ import com.flownote.learning.domain.SessionUseCases
 import com.flownote.learning.model.FlowLog
 import com.flownote.learning.model.I18nService
 import com.flownote.learning.model.LANG_FOLLOW_SYSTEM
+import com.flownote.learning.model.NotificationService
 import com.flownote.learning.model.NfcRelayChannel
 import com.flownote.learning.model.RelayChannel
 import com.flownote.learning.model.RelayLogItem
@@ -32,6 +33,7 @@ import com.flownote.learning.model.VoiceRecordingSession
 import com.flownote.learning.model.currentLanguagePreference
 import com.flownote.learning.model.normalizeLanguage
 import com.flownote.learning.model.t
+import com.flownote.learning.model.tp
 import com.flownote.learning.widget.ReviewWidgetProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -337,12 +339,14 @@ class AppState(private val application: Application) {
         // 只同步界面语言偏好，不重置语音转写语言（两者已解耦）。
         _language.value = normalizeLanguage(lang)
         _effectiveLanguage.value = I18nService.currentLanguage()
+        NotificationService.syncChannels(application)
     }
 
     /** 系统「应用语言」设置变化后，把 I18nService 的最新偏好同步给各屏订阅者。 */
     fun syncLanguageFromI18n() {
         _language.value = currentLanguagePreference()
         _effectiveLanguage.value = I18nService.currentLanguage()
+        NotificationService.syncChannels(application)
     }
 
     fun updateThemeMode(mode: String) {
@@ -763,8 +767,9 @@ class AppState(private val application: Application) {
                 if (relayUseCases.hasSession(merged, pkg.sessionId)) updateActiveId(pkg.sessionId)
                 if (pkg.scrollOffset > 0) applyPendingScroll(pkg.scrollOffset.toInt())
                 updateContinueDevice(t(R.string.app_continued_on_0, localName))
+                val restoredNoteCount = restored.sumOf { it.notes.size }
                 updateRelayStatus(
-                    if (synced) t(R.string.app_restored_0_notes_from_another_device, restored.sumOf { it.notes.size }.toString())
+                    if (synced) tp(R.plurals.plural_notes_restored, restoredNoteCount, restoredNoteCount.toString())
                     else t(R.string.app_notes_restored_but_syncing_the_confirmed)
                 )
                 refreshReviewWidget()

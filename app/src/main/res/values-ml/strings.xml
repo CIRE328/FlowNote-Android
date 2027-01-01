@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; പരിധിക്ക് മുകളിലുള്ള അധിക സാമഗ്രികൾ ഈ വിഭാഗത്തിലേക്ക് ലയിപ്പിച്ചു"</string>
     <string name="materialorganize_and">"\"ഒപ്പം\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"വിശദമായ ഫീച്ചർ ക്രമീകരണങ്ങളിൽ മെറ്റീരിയൽ ഓർഗനൈസിംഗിനുള്ള ക്ലൗഡ് കോൾ ഓഫാക്കിയിരിക്കുന്നു"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s വിദേശ സാമഗ്രികൾ കണ്ടെത്തി (ഐഡി: %2$s). ഉപകരണത്തിലെ പ്രോസസ്സിംഗിന് വിവർത്തനം ചെയ്യാൻ കഴിയില്ല, അതിനാൽ ചൈനീസ് വിവർത്തനം സൃഷ്ടിച്ചില്ല; ഉപകരണത്തിലെ കീവേഡുകളും എക്‌സ്‌ട്രാക്റ്റീവ് സംഗ്രഹങ്ങളും നൽകിയിട്ടുണ്ട്. ചൈനീസ് സംഗ്രഹങ്ങൾക്കും പദാവലികൾക്കും ക്ലൗഡ് പ്രവർത്തനക്ഷമമാക്കുക."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s വിദേശ വസ്തുക്കൾ കണ്ടെത്തി (ഐഡി: %2$s). ഉപകരണത്തിലെ പ്രോസസ്സിംഗിന് വിവർത്തനം ചെയ്യാൻ കഴിയില്ല, അതിനാൽ വിവർത്തനമൊന്നും സൃഷ്ടിച്ചില്ല; ഉപകരണത്തിലെ കീവേഡുകളും എക്‌സ്‌ട്രാക്റ്റീവ് സംഗ്രഹങ്ങളും നൽകിയിട്ടുണ്ട്. നിങ്ങളുടെ ഭാഷയിൽ സംഗ്രഹങ്ങൾക്കും പദങ്ങൾക്കുമായി ക്ലൗഡ് പ്രവർത്തനക്ഷമമാക്കുക."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-വിഭാഗ പരിധി കവിയുന്നു; ഉപകരണത്തിലെ ക്ലസ്റ്ററിംഗ് വഴി \"മറ്റ് മെറ്റീരിയലുകളിലേക്ക്\" ലയിപ്പിച്ചു"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[വിദേശ വസ്തുക്കളുടെ സംഗ്രഹം · ക്ലൗഡ് സൃഷ്ടിച്ചത്]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[ദീർഘ-വാചകം എക്സ്ട്രാക്റ്റീവ് സംഗ്രഹം ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi ഡയറക്ട് സ്വീകരിക്കുന്നത് റദ്ദാക്കി അല്ലെങ്കിൽ പരാജയപ്പെട്ടു:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"വൈഫൈ ഡയറക്ട് സ്വീകരിക്കുന്നത് പരാജയപ്പെട്ടു:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"വൈഫൈ ഡയറക്ട് അയയ്‌ക്കൽ പരാജയപ്പെട്ടു:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(കാലിബ്രേറ്റ് ചെയ്‌തത്)"</string>
+    <string name="profile_calibration_inferred">"\u0020(അനുമാനിച്ച, കാലിബ്രേറ്റ് ചെയ്യാവുന്ന)"</string>
+    <string name="profile_summary_full">"സ്ഥിരീകരിച്ച %1$s രേഖകൾ; അപ്‌ലോഡ് ചെയ്ത മെറ്റീരിയലുകൾ: %2$s; സെഷനുകൾ: %3$s; പ്രബലമായ മുൻഗണന: %4$s%5$s; പ്രാഥമിക പഠന കോഴ്സ്: %6$s; പ്രധാന രംഗം: %7$s."</string>
+    <string name="profile_material_evidence_full">"ഭാഷ ടാഗ് വഴി നേരിട്ട് അപ്‌ലോഡ് ചെയ്ത മെറ്റീരിയലുകൾ കണക്കാക്കുന്നു; സംഘടിപ്പിച്ച %1$s / %2$s ഫയലുകൾ; പൊതുവായ വിഭാഗങ്ങൾ: %3$s."</string>
+    <string name="profile_stats_full">"സ്ഥിരീകരിച്ചു %1$s · മെറ്റീരിയലുകൾ %2$s"</string>
+    <string name="profile_skill_confirm_full">"ഈ ഉപകരണത്തിൽ യഥാർത്ഥ പ്രവർത്തനങ്ങൾ നടത്തുന്ന \"%1$s\" (%2$s) എന്ന് വിളിക്കാൻ മോഡൽ അഭ്യർത്ഥിച്ചു. വധശിക്ഷ അനുവദിക്കണോ?"</string>
+    <string name="profile_compact_header">"[പഠിതാവിൻ്റെ പ്രൊഫൈൽ · പ്രാദേശിക സ്‌നാപ്പ്‌ഷോട്ട്, ഉപകരണത്തിലെ സ്ഥിതിവിവരക്കണക്കുകൾ, ക്ലൗഡ് സൃഷ്‌ടിച്ചതല്ല]\nസ്ഥിരീകരിച്ച രേഖകൾ: %1$s / അപ്‌ലോഡ് ചെയ്‌ത മെറ്റീരിയലുകൾ: %2$s; സാമ്പിൾ മതി: %3$s"</string>
+    <string name="profile_compact_weights">"അളവുകളുടെ ഭാരം (ഉപയോക്തൃ ഫീഡ്‌ബാക്ക് അനുസരിച്ച് ക്രമീകരിച്ചത്): %1$s"</string>
+    <string name="profile_compact_vark">"പഠന മുൻഗണന: %1$s%2$s"</string>
+    <string name="profile_compact_course">"പ്രാഥമിക പഠന കോഴ്സ്: %1$s"</string>
+    <string name="profile_compact_scene">"പഠന രംഗം: %1$s (ക്ലാസിൽ / ക്ലാസ്സിന് ശേഷം പ്ലാനുകൾ വേർതിരിക്കേണ്ടതാണ്)"</string>
+    <string name="profile_compact_topics">"പ്രധാന വിഷയങ്ങൾ: %1$s"</string>
+    <string name="profile_compact_weak">"ദുർബലമായ പ്രദേശങ്ങൾ: %1$s"</string>
+    <string name="profile_compact_study_time">"പ്രധാന പഠന സമയം: %1$s"</string>
+    <string name="profile_compact_material">"മെറ്റീരിയൽ മുൻഗണന: %1$s"</string>
+    <string name="profile_compact_user_vark">"ഉപയോക്താവ് കാലിബ്രേറ്റ് ചെയ്‌ത മുൻഗണന: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"മറ്റൊരു ഉപകരണത്തിൽ നിന്ന് %1$s കുറിപ്പുകൾ പുനഃസ്ഥാപിച്ചു"</item>
+        <item quantity="one">"മറ്റൊരു ഉപകരണത്തിൽ നിന്ന് %1$s കുറിപ്പ് പുനഃസ്ഥാപിച്ചു"</item>
+        <item quantity="two">"മറ്റൊരു ഉപകരണത്തിൽ നിന്ന് %1$s കുറിപ്പുകൾ പുനഃസ്ഥാപിച്ചു"</item>
+        <item quantity="few">"മറ്റൊരു ഉപകരണത്തിൽ നിന്ന് %1$s കുറിപ്പുകൾ പുനഃസ്ഥാപിച്ചു"</item>
+        <item quantity="many">"മറ്റൊരു ഉപകരണത്തിൽ നിന്ന് %1$s കുറിപ്പുകൾ പുനഃസ്ഥാപിച്ചു"</item>
+        <item quantity="other">"മറ്റൊരു ഉപകരണത്തിൽ നിന്ന് %1$s നോട്ടുകൾ പുനഃസ്ഥാപിച്ചു"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"നിങ്ങൾക്ക് ഏകീകരിക്കാൻ %1$s അവലോകന കാർഡുകൾ ഉണ്ട്"</item>
+        <item quantity="one">"ഏകീകരിക്കാൻ നിങ്ങൾക്ക് %1$s അവലോകന കാർഡ് ഉണ്ട്"</item>
+        <item quantity="two">"നിങ്ങൾക്ക് ഏകീകരിക്കാൻ %1$s അവലോകന കാർഡുകളുണ്ട്"</item>
+        <item quantity="few">"നിങ്ങൾക്ക് ഏകീകരിക്കാൻ %1$s അവലോകന കാർഡുകൾ ഉണ്ട്"</item>
+        <item quantity="many">"നിങ്ങൾക്ക് ഏകീകരിക്കാൻ %1$s അവലോകന കാർഡുകൾ ഉണ്ട്"</item>
+        <item quantity="other">"നിങ്ങൾക്ക് ഏകീകരിക്കാൻ %1$s അവലോകന കാർഡുകൾ ഉണ്ട്"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s ദിവസത്തിനുള്ളിൽ"</item>
+        <item quantity="one">"%1$s ദിവസത്തിനുള്ളിൽ"</item>
+        <item quantity="two">"%1$s ദിവസത്തിനുള്ളിൽ"</item>
+        <item quantity="few">"%1$s ദിവസത്തിനുള്ളിൽ"</item>
+        <item quantity="many">"%1$s ദിവസത്തിനുള്ളിൽ"</item>
+        <item quantity="other">"%1$s ദിവസത്തിനുള്ളിൽ"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ലൈബ്രറി (%1$s സെറ്റുകൾ)"</item>
+        <item quantity="one">"ലൈബ്രറി (%1$s സെറ്റ്)"</item>
+        <item quantity="two">"ലൈബ്രറി (%1$s സെറ്റ്)"</item>
+        <item quantity="few">"ലൈബ്രറി (%1$s സെറ്റുകൾ)"</item>
+        <item quantity="many">"ലൈബ്രറി (%1$s സെറ്റുകൾ)"</item>
+        <item quantity="other">"ലൈബ്രറി (%1$s സെറ്റുകൾ)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"നിലവിലുള്ള %1$s പ്ലാനുകൾ കാണുക"</item>
+        <item quantity="one">"നിലവിലുള്ള %1$s പ്ലാൻ കാണുക"</item>
+        <item quantity="two">"നിലവിലുള്ള %1$s പ്ലാനുകൾ കാണുക"</item>
+        <item quantity="few">"നിലവിലുള്ള %1$s പ്ലാനുകൾ കാണുക"</item>
+        <item quantity="many">"നിലവിലുള്ള %1$s പ്ലാനുകൾ കാണുക"</item>
+        <item quantity="other">"നിലവിലുള്ള %1$s പ്ലാനുകൾ കാണുക"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"കഴിഞ്ഞ 7 ദിവസങ്ങളിൽ ചേർത്ത %1$s മെറ്റീരിയലുകൾ വായിക്കുക; കുറിപ്പുകൾ എടുത്ത് ലൈബ്രറിയിൽ ചേർക്കുക."</item>
+        <item quantity="one">"കഴിഞ്ഞ 7 ദിവസങ്ങളിൽ ചേർത്ത %1$s മെറ്റീരിയൽ വായിക്കുക; കുറിപ്പുകൾ എടുത്ത് ലൈബ്രറിയിൽ ചേർക്കുക."</item>
+        <item quantity="two">"കഴിഞ്ഞ 7 ദിവസങ്ങളിൽ ചേർത്ത %1$s മെറ്റീരിയലുകൾ വായിക്കുക; കുറിപ്പുകൾ എടുത്ത് ലൈബ്രറിയിൽ ചേർക്കുക."</item>
+        <item quantity="few">"കഴിഞ്ഞ 7 ദിവസങ്ങളിൽ ചേർത്ത %1$s മെറ്റീരിയലുകൾ വായിക്കുക; കുറിപ്പുകൾ എടുത്ത് ലൈബ്രറിയിൽ ചേർക്കുക."</item>
+        <item quantity="many">"കഴിഞ്ഞ 7 ദിവസങ്ങളിൽ ചേർത്ത %1$s മെറ്റീരിയലുകൾ വായിക്കുക; കുറിപ്പുകൾ എടുത്ത് ലൈബ്രറിയിൽ ചേർക്കുക."</item>
+        <item quantity="other">"കഴിഞ്ഞ 7 ദിവസങ്ങളിൽ ചേർത്ത %1$s മെറ്റീരിയലുകൾ വായിക്കുക; കുറിപ്പുകൾ എടുത്ത് ലൈബ്രറിയിൽ ചേർക്കുക."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"സ്‌പെയ്‌സ് ചെയ്‌ത ആവർത്തനത്തിലൂടെയും നിശ്ചിത കാർഡുകൾക്കും പുതിയ കാർഡുകൾക്കും മുൻഗണന നൽകിക്കൊണ്ട് ഇന്ന് നൽകേണ്ട %1$s അവലോകന കാർഡുകൾ പൂർത്തിയാക്കുക."</item>
+        <item quantity="one">"സ്‌പെയ്‌സ് ചെയ്‌ത ആവർത്തനത്തിലൂടെയും നിശ്ചിത കാർഡുകൾക്കും പുതിയ കാർഡുകൾക്കും മുൻഗണന നൽകിക്കൊണ്ട് ഇന്ന് നൽകേണ്ട %1$s അവലോകന കാർഡ് പൂർത്തിയാക്കുക."</item>
+        <item quantity="two">"സ്‌പെയ്‌സ് ചെയ്‌ത ആവർത്തനത്തിലൂടെയും നിശ്ചിത കാർഡുകൾക്കും പുതിയ കാർഡുകൾക്കും മുൻഗണന നൽകിക്കൊണ്ട് ഇന്നത്തെ %1$s അവലോകന കാർഡുകൾ പൂർത്തിയാക്കുക."</item>
+        <item quantity="few">"സ്‌പെയ്‌സ് ചെയ്‌ത ആവർത്തനത്തിലൂടെയും, നിശ്ചിത കാർഡുകൾക്കും പുതിയ കാർഡുകൾക്കും മുൻഗണന നൽകിക്കൊണ്ടും ഇന്ന് നൽകേണ്ട %1$s അവലോകന കാർഡുകൾ പൂർത്തിയാക്കുക."</item>
+        <item quantity="many">"സ്‌പെയ്‌സ് ചെയ്‌ത ആവർത്തനത്തിലൂടെയും നിശ്ചിത കാർഡുകൾക്കും പുതിയ കാർഡുകൾക്കും മുൻഗണന നൽകിക്കൊണ്ട് ഇന്ന് നൽകേണ്ട %1$s അവലോകന കാർഡുകൾ പൂർത്തിയാക്കുക."</item>
+        <item quantity="other">"സ്‌പെയ്‌സ്ഡ് ആവർത്തനത്തിലൂടെയും നിശ്ചിത കാർഡുകൾക്കും പുതിയ കാർഡുകൾക്കും മുൻഗണന നൽകിക്കൊണ്ട് ഇന്ന് നൽകേണ്ട %1$s അവലോകന കാർഡുകൾ പൂർത്തിയാക്കുക."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ഇനങ്ങൾ, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ഇനം, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ഇനങ്ങൾ, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ഇനങ്ങൾ, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ഇനങ്ങൾ, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s ഇനങ്ങൾ, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s തവണ ശരിയാക്കി"</item>
+        <item quantity="one">"%1$s തവണ ശരിയാക്കി"</item>
+        <item quantity="two">"%1$s തവണ ശരിയാക്കി"</item>
+        <item quantity="few">"%1$s തവണ ശരിയാക്കി"</item>
+        <item quantity="many">"%1$s തവണ തിരുത്തി"</item>
+        <item quantity="other">"%1$s തവണ തിരുത്തി"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"ആകെ %1$s ഗ്രൂപ്പുകൾ"</item>
+        <item quantity="one">"ആകെ %1$s ഗ്രൂപ്പ്"</item>
+        <item quantity="two">"ആകെ %1$s ഗ്രൂപ്പുകൾ"</item>
+        <item quantity="few">"ആകെ %1$s ഗ്രൂപ്പുകൾ"</item>
+        <item quantity="many">"ആകെ %1$s ഗ്രൂപ്പുകൾ"</item>
+        <item quantity="other">"ആകെ %1$s ഗ്രൂപ്പുകൾ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s കുറിപ്പുകൾ"</item>
+        <item quantity="one">"%1$s · %2$s കുറിപ്പ്"</item>
+        <item quantity="two">"%1$s · %2$s കുറിപ്പുകൾ"</item>
+        <item quantity="few">"%1$s · %2$s കുറിപ്പുകൾ"</item>
+        <item quantity="many">"%1$s · %2$s കുറിപ്പുകൾ"</item>
+        <item quantity="other">"%1$s · %2$s കുറിപ്പുകൾ"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

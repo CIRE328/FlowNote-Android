@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; afikun ohun elo lori iye to a dapọ si yi ẹka"</string>
     <string name="materialorganize_and">"\"ati\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Ipe awọsanma fun siseto ohun elo ti wa ni pipa ni Awọn Eto Ẹya Ẹya"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ti ṣe awari %1$s awọn ohun elo ajeji (id: %2$s). Ṣiṣẹ lori ẹrọ ko le tumọ, nitorinaa ko ṣe ipilẹṣẹ itumọ Kannada; Awọn koko-ọrọ ẹrọ lori ẹrọ ati awọn akopọ jade ni a pese. Mu awọsanma ṣiṣẹ fun awọn akopọ Kannada ati awọn ọrọ-ọrọ."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ti ṣe awari %1$s awọn ohun elo ajeji (id: %2$s). Ṣiṣẹ lori ẹrọ ko le tumọ, nitorinaa ko ṣe ipilẹṣẹ itumọ; Awọn koko-ọrọ ẹrọ lori ẹrọ ati awọn akopọ jade ni a pese. Mu awọsanma ṣiṣẹ fun awọn akopọ ati awọn ọrọ-ọrọ ni ede rẹ."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"O kọja opin-ẹka 6; dapọ si \"Awọn ohun elo miiran\" nipasẹ iṣajọpọ ẹrọ"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Akopọ Ohun elo ajeji · Awọsanma ti ipilẹṣẹ]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Lakotan Apejuwe Ọrọ Gigun ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Gbigba Taara Wi-Fi ti fagile tabi kuna: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Gbigba Taara Wi-Fi kuna: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Taara firanšẹ kuna: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Ti ṣe iwọn)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Ti a da, ti o le ṣe iwọn)"</string>
+    <string name="profile_summary_full">"Awọn igbasilẹ %1$s ti a fọwọsi; awọn ohun elo ti a kojọpọ: %2$s; igba: %3$s; ààyò pàtàkì: %4$s%5$s; eto ẹkọ akọkọ: %6$s; ìran pàtàkì: %7$s."</string>
+    <string name="profile_material_evidence_full">"Ṣe iṣiro awọn ohun elo ti a gbejade nipasẹ aami ede taara; ti ṣeto awọn faili %1$s / %2$s; isori ti o wọpọ: %3$s."</string>
+    <string name="profile_stats_full">"Timo %1$s · Awọn ohun elo %2$s"</string>
+    <string name="profile_skill_confirm_full">"Awoṣe naa beere lati pe \"%1$s\" (%2$s), eyiti o ṣe awọn iṣẹ gidi lori ẹrọ yii. Gba ipaniyan laaye?"</string>
+    <string name="profile_compact_header">"[Profaili Akẹẹkọ · Fọto agbegbe, awọn iṣiro lori ẹrọ, kii ṣe ipilẹṣẹ-awọsanma]\nAwọn igbasilẹ ti o jẹri: %1$s / awọn ohun elo ti a kojọpọ: %2$s; apẹẹrẹ to: %3$s"</string>
+    <string name="profile_compact_weights">"Awọn iwuwo iwọn (ti a ṣatunṣe nipasẹ esi olumulo): %1$s"</string>
+    <string name="profile_compact_vark">"Iyanfẹ ẹkọ: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Ilana ikẹkọ akọkọ: %1$s"</string>
+    <string name="profile_compact_scene">"Ìran kíkọ́: %1$s (Àwọn ètò gbọ́dọ̀ pínyà Ní Kíláàsì/Lẹ́yìn Kíláàsì)"</string>
+    <string name="profile_compact_topics">"Awọn koko pataki: %1$s"</string>
+    <string name="profile_compact_weak">"Awọn agbegbe alailagbara: %1$s"</string>
+    <string name="profile_compact_study_time">"Akoko ikẹkọ akọkọ: %1$s"</string>
+    <string name="profile_compact_material">"Ayanfẹ ohun elo: %1$s"</string>
+    <string name="profile_compact_user_vark">"Àyànfẹ́ oníṣe: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Awọn akọsilẹ %1$s pada lati ẹrọ miiran"</item>
+        <item quantity="one">"Mu pada %1$s akọsilẹ lati ẹrọ miiran"</item>
+        <item quantity="two">"Awọn akọsilẹ %1$s pada lati ẹrọ miiran"</item>
+        <item quantity="few">"Awọn akọsilẹ %1$s pada lati ẹrọ miiran"</item>
+        <item quantity="many">"Awọn akọsilẹ %1$s pada lati ẹrọ miiran"</item>
+        <item quantity="other">"Awọn akọsilẹ %1$s pada lati ẹrọ miiran"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"O ni awọn kaadi atunwo %1$s lati sopo"</item>
+        <item quantity="one">"O ni kaadi atunwo %1$s lati fese"</item>
+        <item quantity="two">"O ni awọn kaadi atunwo %1$s lati fese"</item>
+        <item quantity="few">"O ni awọn kaadi atunwo %1$s lati fese"</item>
+        <item quantity="many">"O ni awọn kaadi atunwo %1$s lati fese"</item>
+        <item quantity="other">"O ni awọn kaadi atunyẹwo %1$s lati sọ di mimọ"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Ni awọn ọjọ %1$s"</item>
+        <item quantity="one">"Ni %1$s ọjọ"</item>
+        <item quantity="two">"Ni %1$s ọjọ"</item>
+        <item quantity="few">"Ni %1$s ọjọ"</item>
+        <item quantity="many">"Ni %1$s ọjọ"</item>
+        <item quantity="other">"Ni %1$s ọjọ"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Ile-ikawe (awọn eto %1$s)"</item>
+        <item quantity="one">"Ile-ikawe (ṣeto %1$s)"</item>
+        <item quantity="two">"Ile-ikawe (awọn eto %1$s)"</item>
+        <item quantity="few">"Ile-ikawe (%1$s ṣeto)"</item>
+        <item quantity="many">"Ile-ikawe (awọn eto %1$s)"</item>
+        <item quantity="other">"Ile-ikawe (awọn eto %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Wo awọn ero %1$s ti o wa tẹlẹ"</item>
+        <item quantity="one">"Wo eto %1$s ti o wa tẹlẹ"</item>
+        <item quantity="two">"Wo awọn eto %1$s ti o wa tẹlẹ"</item>
+        <item quantity="few">"Wo awọn eto %1$s ti o wa tẹlẹ"</item>
+        <item quantity="many">"Wo awọn eto %1$s ti o wa tẹlẹ"</item>
+        <item quantity="other">"Wo awọn eto %1$s ti o wa tẹlẹ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Ka awọn ohun elo %1$s ti a ṣafikun ni awọn ọjọ 7 kẹhin; ya awọn akọsilẹ ki o si fi wọn si awọn ìkàwé."</item>
+        <item quantity="one">"Ka ohun elo %1$s ti a ṣafikun ni awọn ọjọ 7 kẹhin; ya awọn akọsilẹ ki o si fi o si awọn ìkàwé."</item>
+        <item quantity="two">"Ka awọn ohun elo %1$s ti a ṣafikun ni awọn ọjọ 7 kẹhin; ya awọn akọsilẹ ki o si fi wọn si awọn ìkàwé."</item>
+        <item quantity="few">"Ka awọn ohun elo %1$s ti a ṣafikun ni awọn ọjọ 7 kẹhin; ya awọn akọsilẹ ki o si fi wọn si awọn ìkàwé."</item>
+        <item quantity="many">"Ka awọn ohun elo %1$s ti a ṣafikun ni awọn ọjọ 7 kẹhin; ya awọn akọsilẹ ki o si fi wọn si awọn ìkàwé."</item>
+        <item quantity="other">"Ka awọn ohun elo %1$s ti a ṣafikun ni awọn ọjọ 7 kẹhin; ya awọn akọsilẹ ki o si fi wọn si awọn ìkàwé."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Pari awọn kaadi atunyẹwo %1$s nitori oni nipasẹ atunwi aaye, iṣaju awọn kaadi ti o yẹ ati awọn kaadi tuntun."</item>
+        <item quantity="one">"Pari kaadi atunyẹwo %1$s nitori oni nipasẹ atunwi aaye, iṣaju awọn kaadi ti o yẹ ati awọn kaadi tuntun."</item>
+        <item quantity="two">"Pari awọn kaadi atunyẹwo %1$s nitori oni nipasẹ atunwi aaye, iṣaju awọn kaadi ti o yẹ ati awọn kaadi tuntun."</item>
+        <item quantity="few">"Pari awọn kaadi atunyẹwo %1$s nitori oni nipasẹ atunwi aaye, iṣaju awọn kaadi ti o yẹ ati awọn kaadi tuntun."</item>
+        <item quantity="many">"Pari awọn kaadi atunyẹwo %1$s nitori oni nipasẹ atunwi aaye, iṣaju awọn kaadi ti o yẹ ati awọn kaadi tuntun."</item>
+        <item quantity="other">"Pari awọn kaadi atunyẹwo %1$s nitori oni nipasẹ atunwi aaye, iṣaju awọn kaadi ti o yẹ ati awọn kaadi tuntun."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ohun kan, %3$s"</item>
+        <item quantity="one">"%1$s: nkan %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ohun kan, %3$s"</item>
+        <item quantity="few">"%1$s: nkan %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: nkan %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s awọn nkan, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Atunse %1$s igba"</item>
+        <item quantity="one">"Atunse %1$s akoko"</item>
+        <item quantity="two">"Atunse %1$s igba"</item>
+        <item quantity="few">"Atunse %1$s igba"</item>
+        <item quantity="many">"Atunse %1$s igba"</item>
+        <item quantity="other">"Atunse %1$s igba"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Lapapọ %1$s awọn ẹgbẹ"</item>
+        <item quantity="one">"Lapapọ %1$s ẹgbẹ"</item>
+        <item quantity="two">"Lapapọ %1$s awọn ẹgbẹ"</item>
+        <item quantity="few">"Lapapọ %1$s awọn ẹgbẹ"</item>
+        <item quantity="many">"Lapapọ awọn ẹgbẹ %1$s"</item>
+        <item quantity="other">"Lapapọ %1$s awọn ẹgbẹ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s awọn akọsilẹ"</item>
+        <item quantity="one">"%1$s · %2$s akiyesi"</item>
+        <item quantity="two">"%1$s · %2$s awọn akọsilẹ"</item>
+        <item quantity="few">"%1$s · %2$s awọn akọsilẹ"</item>
+        <item quantity="many">"%1$s · awọn akọsilẹ %2$s"</item>
+        <item quantity="other">"%1$s · %2$s awọn akọsilẹ"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; zousätzlech Materialien iwwer d\'Limite goufen an dës Kategorie fusionéiert"</string>
     <string name="materialorganize_and">"\"an\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Cloud Call fir Materialorganisatioun ass an Detailed Feature Settings ausgeschalt"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Entdeckt %1$s auslännesch Materialien (ID: %2$s). On-Device Veraarbechtung kann net iwwersetzen, sou datt keng chinesesch Iwwersetzung generéiert gouf; on-Device Schlësselwieder an Extraktiv Zesummefaassungen ginn zur Verfügung gestallt. Aktivéiert d\'Wollek fir Chinesesch Zesummefaassungen an Terminologie."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Entdeckt %1$s auslännesch Materialien (ID: %2$s). On-Device Veraarbechtung kann net iwwersetzen, sou datt keng Iwwersetzung generéiert gouf; on-Device Schlësselwieder an Extraktiv Zesummefaassungen ginn zur Verfügung gestallt. Aktivéiert d\'Wollek fir Zesummefaassungen an Terminologie an Ärer Sprooch."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Iwwerschreift d\'6-Kategorie-Limite; fusionéiert an \"Aner Materialien\" duerch on-Device Clustering"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Auslännesch Material Resumé · Cloud generéiert]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Long-Text Extraktiv Zesummefaassung ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct Empfang annuléiert oder gescheitert:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct Empfang gescheitert:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct Sendung ass gescheitert:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibréiert)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Ofgeleet, kalibréierbar)"</string>
+    <string name="profile_summary_full">"Bestätegt %1$s records; eropgelueden Materialien: %2$s; Sessiounen: %3$s; dominant Preferenz: %4$s%5$s; primary course of study: %6$s; Haaptszen: %7$s."</string>
+    <string name="profile_material_evidence_full">"Zielt eropgelueden Material direkt per Sproochtag; organiséiert %1$s / %2$s Dateien; gemeinsam Kategorien: %3$s."</string>
+    <string name="profile_stats_full">"Bestätegt %1$s · Material %2$s"</string>
+    <string name="profile_skill_confirm_full">"De Modell huet gefrot fir \"%1$s\" (%2$s) ze ruffen, deen richteg Operatiounen op dësem Apparat ausféiert. Ausféierung erlaben?"</string>
+    <string name="profile_compact_header">"[Learner Profile · Lokal Schnappschëss, Statistiken um Apparat, net Cloud-generéiert]\nConfirméiert records: %1$s / eropgelueden Materialien: %2$s; Probe genuch: %3$s"</string>
+    <string name="profile_compact_weights">"Dimensiounsgewiicht (ugepasst duerch Benotzerfeedback): %1$s"</string>
+    <string name="profile_compact_vark">"Léiervirléiften: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Primärstudium: %1$s"</string>
+    <string name="profile_compact_scene">"Léierszene: %1$s (Pläng mussen an der Klass / No der Klass trennen)"</string>
+    <string name="profile_compact_topics">"Top Themen: %1$s"</string>
+    <string name="profile_compact_weak">"Schwäche Beräicher: %1$s"</string>
+    <string name="profile_compact_study_time">"Haaptstudiezäit: %1$s"</string>
+    <string name="profile_compact_material">"Material Präferenz: %1$s"</string>
+    <string name="profile_compact_user_vark">"Benotzer-kalibréiert Präferenz: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"%1$s Notizen vun engem aneren Apparat restauréiert"</item>
+        <item quantity="one">"Restauréiert %1$s Notiz vun engem aneren Apparat"</item>
+        <item quantity="two">"Restauréiert %1$s Notizen vun engem aneren Apparat"</item>
+        <item quantity="few">"Restauréiert %1$s Notizen vun engem aneren Apparat"</item>
+        <item quantity="many">"Restauréiert %1$s Notizen vun engem aneren Apparat"</item>
+        <item quantity="other">"Restauréiert %1$s Notizen vun engem aneren Apparat"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Dir hutt %1$s Bewäertungskaarte fir ze konsolidéieren"</item>
+        <item quantity="one">"Dir hutt %1$s Bewäertungskaart fir ze konsolidéieren"</item>
+        <item quantity="two">"Dir hutt %1$s Bewäertungskaarte fir ze konsolidéieren"</item>
+        <item quantity="few">"Dir hutt %1$s Bewäertungskaarte fir ze konsolidéieren"</item>
+        <item quantity="many">"Dir hutt %1$s Bewäertungskaarte fir ze konsolidéieren"</item>
+        <item quantity="other">"Dir hutt %1$s Bewäertungskaarte fir ze konsolidéieren"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"An %1$s Deeg"</item>
+        <item quantity="one">"An %1$s Dag"</item>
+        <item quantity="two">"An %1$s Deeg"</item>
+        <item quantity="few">"An %1$s Deeg"</item>
+        <item quantity="many">"An %1$s Deeg"</item>
+        <item quantity="other">"An %1$s Deeg"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibliothéik (%1$s Sätz)"</item>
+        <item quantity="one">"Bibliothéik (%1$s Set)"</item>
+        <item quantity="two">"Bibliothéik (%1$s Sets)"</item>
+        <item quantity="few">"Bibliothéik (%1$s Sets)"</item>
+        <item quantity="many">"Bibliothéik (%1$s Sets)"</item>
+        <item quantity="other">"Bibliothéik (%1$s Sets)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"View bestehend %1$s Pläng"</item>
+        <item quantity="one">"View bestehend %1$s Plang"</item>
+        <item quantity="two">"View bestehend %1$s Pläng"</item>
+        <item quantity="few">"View bestehend %1$s Pläng"</item>
+        <item quantity="many">"View bestehend %1$s Pläng"</item>
+        <item quantity="other">"View bestehend %1$s Pläng"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Liest déi %1$s Materialien déi an de leschten 7 Deeg dobäigesat goufen; Noten huelen an se an d\'Bibliothéik bäidroen."</item>
+        <item quantity="one">"Liest dat %1$s Material dat an de leschten 7 Deeg dobäigesat gouf; Noten huelen an et an d\'Bibliothéik bäidroen."</item>
+        <item quantity="two">"Liest déi %1$s Materialien an de leschten 7 Deeg; Noten huelen an se an d\'Bibliothéik bäidroen."</item>
+        <item quantity="few">"Liest déi %1$s Materialien an de leschten 7 Deeg; Noten huelen an se an d\'Bibliothéik bäidroen."</item>
+        <item quantity="many">"Liest déi %1$s Materialien an de leschten 7 Deeg; Noten huelen an se an d\'Bibliothéik bäidroen."</item>
+        <item quantity="other">"Liest déi %1$s Materialien déi an de leschten 7 Deeg dobäigesat goufen; Noten huelen an se an d\'Bibliothéik bäidroen."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Fëllt d\'%1$s Iwwerpréiwungskaarten aus, déi haut verschriwwen sinn, duerch spaltet Widderhuelung, Prioritéit vu wéinst Kaarten an nei Kaarten."</item>
+        <item quantity="one">"Fëllt d\'%1$s Iwwerpréiwungskaart aus, déi haut verlaangt ass, duerch eng plazéiert Widderhuelung, Prioritéit vu wéinst Kaarten an nei Kaarten."</item>
+        <item quantity="two">"Fëllt déi %1$s Iwwerpréiwungskaarten aus, déi haut verschriwwen sinn, andeems se widderholl Widderhuelung, Prioritéit vu wéinst Kaarten an nei Kaarten."</item>
+        <item quantity="few">"Fëllt déi %1$s Iwwerpréiwungskaarten aus, déi haut verschriwwen sinn, duerch spaltet Widderhuelung, Prioritéit vu wéinst Kaarten an nei Kaarten."</item>
+        <item quantity="many">"Fëllt déi %1$s Iwwerpréiwungskaarten aus, déi haut verschriwwen sinn, andeems se widderholl widderhuelen, Prioritéite wéinst Kaarten an nei Kaarten."</item>
+        <item quantity="other">"Fëllt déi %1$s Iwwerpréiwungskaarten aus, déi haut verschriwwen sinn, duerch spaltet Widderhuelung, Prioritéit vu wéinst Kaarten an nei Kaarten."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s Elementer, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s Element, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s Elementer, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s Elementer, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s Elementer, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s Artikelen, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s Mol korrigéiert"</item>
+        <item quantity="one">"%1$s Kéier korrigéiert"</item>
+        <item quantity="two">"%1$s Mol korrigéiert"</item>
+        <item quantity="few">"%1$s Mol korrigéiert"</item>
+        <item quantity="many">"%1$s Mol korrigéiert"</item>
+        <item quantity="other">"%1$s Mol korrigéiert"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Ganzen %1$s Gruppen"</item>
+        <item quantity="one">"Ganzen %1$s Grupp"</item>
+        <item quantity="two">"Ganzen %1$s Gruppen"</item>
+        <item quantity="few">"Ganzen %1$s Gruppen"</item>
+        <item quantity="many">"Ganzen %1$s Gruppen"</item>
+        <item quantity="other">"Ganzen %1$s Gruppen"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s Notizen"</item>
+        <item quantity="one">"%1$s · %2$s Notiz"</item>
+        <item quantity="two">"%1$s · %2$s Notizen"</item>
+        <item quantity="few">"%1$s · %2$s Notizen"</item>
+        <item quantity="many">"%1$s · %2$s Notizen"</item>
+        <item quantity="other">"%1$s · %2$s Notizen"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

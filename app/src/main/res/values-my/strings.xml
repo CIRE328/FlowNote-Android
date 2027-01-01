@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ကန့်သတ်ချက်ထက်ပိုသော အပိုပစ္စည်းများကို ဤအမျိုးအစားထဲသို့ ပေါင်းထည့်ခဲ့သည်။"</string>
     <string name="materialorganize_and">"\"နှင့်\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"အသေးစိတ်အင်္ဂါရပ် ဆက်တင်များတွင် ပစ္စည်းစုစည်းမှုအတွက် Cloud ခေါ်ဆိုမှုကို ပိတ်ထားသည်။"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s နိုင်ငံခြားပစ္စည်းများ (id: %2$s) စစ်ဆေးတွေ့ရှိခဲ့သည်။ စက်ပေါ်တွင် စီမံဆောင်ရွက်ပေးခြင်းဖြင့် ဘာသာပြန်ဆိုခြင်း မပြုနိုင်သောကြောင့် တရုတ်ဘာသာပြန်ခြင်းကို မထုတ်လုပ်နိုင်ခဲ့ပါ။ စက်ပေါ်ရှိ သော့ချက်စာလုံးများနှင့် ကောက်နုတ်ချက် အနှစ်ချုပ်များကို ပေးထားသည်။ တရုတ်အနှစ်ချုပ်နှင့် ဝေါဟာရအသုံးအနှုန်းများအတွက် cloud ကို ဖွင့်ပါ။"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"ရှာဖွေတွေ့ရှိထားသော နိုင်ငံခြားပစ္စည်းများ %1$s (id- %2$s)။ စက်ပေါ်တွင် စီမံဆောင်ရွက်ပေးခြင်းဖြင့် ဘာသာပြန်ဆိုခြင်း မပြုနိုင်သောကြောင့် ဘာသာပြန်ခြင်းကို မထုတ်ပေးခဲ့ပါ။ စက်ပေါ်ရှိ သော့ချက်စာလုံးများနှင့် ကောက်နုတ်ချက် အနှစ်ချုပ်များကို ပေးထားသည်။ သင့်ဘာသာစကားဖြင့် အကျဉ်းချုပ်နှင့် ဝေါဟာရအသုံးအနှုန်းများအတွက် cloud ကို ဖွင့်ပါ။"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"အမျိုးအစား 6 ကန့်သတ်ချက်ကို ကျော်လွန်နေပါသည်။ စက်ပေါ်ရှိ အစုလိုက်အပြုံလိုက်ဖြင့် \"Other Materials\" သို့ ပေါင်းစည်းထားသည်။"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[နိုင်ငံခြားပစ္စည်းအကျဉ်းချုပ် · တိမ်တိုက်ထုတ်ပေးသည်]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[စာတိုရှည် ကောက်နှုတ်ချက် အကျဉ်းချုပ် ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct လက်ခံခြင်းကို ပယ်ဖျက်သည် သို့မဟုတ် မအောင်မြင်ပါ-\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi တိုက်ရိုက်လက်ခံခြင်း မအောင်မြင်ပါ-\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi တိုက်ရိုက်ပေးပို့မှု မအောင်မြင်ပါ-\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(ချိန်ညှိထားသည်)"</string>
+    <string name="profile_calibration_inferred">"\u0020(အကြမ်းဖျင်း၊ ချိန်ညှိနိုင်သော)"</string>
+    <string name="profile_summary_full">"အတည်ပြုထားသော %1$s မှတ်တမ်းများ၊ တင်ထားသောပစ္စည်းများ- %2$s; စက်ရှင်များ- %3$s; အသာစီးဦးစားပေး- %4$s%5$s; မူလတန်း လေ့လာမှု- %6$s; အဓိကမြင်ကွင်း- %7$s။"</string>
+    <string name="profile_material_evidence_full">"အပ်လုဒ်လုပ်ထားသောပစ္စည်းများကို ဘာသာစကားတဂ်ဖြင့် တိုက်ရိုက်ရေတွက်သည်။ ဖွဲ့စည်းထားသော %1$s / %2$s ဖိုင်များ၊ ဘုံအမျိုးအစားများ- %3$s။"</string>
+    <string name="profile_stats_full">"အတည်ပြုထားသော %1$s · ပစ္စည်းများ %2$s"</string>
+    <string name="profile_skill_confirm_full">"ဤစက်ပစ္စည်းပေါ်တွင် အမှန်တကယ် လုပ်ဆောင်ချက်များကို လုပ်ဆောင်ပေးသည့် \"%1$s\" (%2$s) ကို ခေါ်ရန် တောင်းဆိုထားသည့် မော်ဒယ်။ ကွပ်မျက်ခွင့်ပြုမလား။"</string>
+    <string name="profile_compact_header">"[လေ့လာသူပရိုဖိုင် · ဒေသတွင်းလျှပ်တစ်ပြက်ရိုက်ချက်၊ စက်ပစ္စည်းပေါ်ရှိ ကိန်းဂဏန်းအချက်အလက်များ၊ cloud-ထုတ်ပေးခြင်းမဟုတ်]\nအတည်ပြုထားသော မှတ်တမ်းများ- %1$s / အပ်လုဒ်လုပ်ထားသောပစ္စည်းများ- %2$s; လုံလောက်သော နမူနာ- %3$s"</string>
+    <string name="profile_compact_weights">"အတိုင်းအတာအလေးချိန်များ (အသုံးပြုသူ အကြံပြုချက်ဖြင့် ချိန်ညှိထားသည်- %1$s"</string>
+    <string name="profile_compact_vark">"သင်ယူမှုဦးစားပေး- %1$s%2$s"</string>
+    <string name="profile_compact_course">"မူလတန်း လေ့လာမှုသင်တန်း- %1$s"</string>
+    <string name="profile_compact_scene">"သင်ယူမှုမြင်ကွင်း- %1$s (အစီအစဥ်များကို အတန်း/အတန်းပြီးနောက် အတန်းတွင် ခွဲခြားထားရမည်)"</string>
+    <string name="profile_compact_topics">"ထိပ်တန်းအကြောင်းအရာများ- %1$s"</string>
+    <string name="profile_compact_weak">"အားနည်းသောနေရာများ- %1$s"</string>
+    <string name="profile_compact_study_time">"အဓိကလေ့လာချိန်- %1$s"</string>
+    <string name="profile_compact_material">"ပစ္စည်းဦးစားပေး- %1$s"</string>
+    <string name="profile_compact_user_vark">"အသုံးပြုသူ-ချိန်ကိုက်သတ်မှတ်ထားသော ဦးစားပေး- %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"အခြားစက်မှ %1$s မှတ်စုများကို ပြန်လည်ရယူသည်။"</item>
+        <item quantity="one">"အခြားစက်မှ မှတ်စု %1$s ခုကို ပြန်ယူထားသည်။"</item>
+        <item quantity="two">"အခြားစက်မှ မှတ်စု %1$s ခုကို ပြန်လည်ရယူခဲ့သည်။"</item>
+        <item quantity="few">"အခြားစက်မှ မှတ်စု %1$s ခုကို ပြန်လည်ရယူခဲ့သည်။"</item>
+        <item quantity="many">"အခြားစက်မှ မှတ်စု %1$s ခုကို ပြန်လည်ရယူခဲ့သည်။"</item>
+        <item quantity="other">"အခြားစက်မှ မှတ်စု %1$s ကို ပြန်လည်ရယူထားသည်။"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"စုစည်းရန် သင့်တွင် %1$s ပြန်လည်သုံးသပ်ကတ်များရှိသည်။"</item>
+        <item quantity="one">"စုစည်းရန် သင့်တွင် သုံးသပ်ချက်ကတ် %1$s ခုရှိသည်။"</item>
+        <item quantity="two">"စုစည်းရန် သင့်တွင် ပြန်လည်သုံးသပ်ကတ် %1$s ခုရှိသည်။"</item>
+        <item quantity="few">"စုစည်းရန် သင့်တွင် သုံးသပ်ချက်ကတ် %1$s ခုရှိသည်။"</item>
+        <item quantity="many">"စုစည်းရန် သင့်တွင် ပြန်လည်သုံးသပ်ကတ် %1$s ခုရှိသည်။"</item>
+        <item quantity="other">"စုစည်းရန် သင့်တွင် ပြန်လည်သုံးသပ်ကတ် %1$s ရှိသည်။"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s ရက်များတွင်"</item>
+        <item quantity="one">"%1$s ရက်အတွင်း"</item>
+        <item quantity="two">"%1$s ရက်အတွင်း"</item>
+        <item quantity="few">"%1$s ရက်အတွင်း"</item>
+        <item quantity="many">"%1$s ရက်အတွင်း"</item>
+        <item quantity="other">"ရက် %1$s အတွင်း"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"စာကြည့်တိုက် (%1$sစုံ)၊"</item>
+        <item quantity="one">"စာကြည့်တိုက် (%1$s စုံ)"</item>
+        <item quantity="two">"စာကြည့်တိုက် (%1$sစုံ)"</item>
+        <item quantity="few">"စာကြည့်တိုက် (%1$sစုံ)"</item>
+        <item quantity="many">"စာကြည့်တိုက် (%1$s စုံ)၊"</item>
+        <item quantity="other">"စာကြည့်တိုက် အစုံ (%1$s)၊"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"ရှိပြီးသား %1$s အစီအစဉ်များကို ကြည့်ပါ။"</item>
+        <item quantity="one">"ရှိပြီးသား အစီအစဉ် %1$s ကို ကြည့်ပါ။"</item>
+        <item quantity="two">"ရှိပြီးသား အစီအစဉ် %1$s ခုကို ကြည့်ပါ။"</item>
+        <item quantity="few">"ရှိပြီးသား အစီအစဉ် %1$s ခုကို ကြည့်ပါ။"</item>
+        <item quantity="many">"လက်ရှိ အစီအစဉ် %1$s ခုကို ကြည့်ပါ။"</item>
+        <item quantity="other">"ရှိပြီးသား အစီအစဉ် %1$s ကို ကြည့်ပါ။"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"ပြီးခဲ့သော 7 ရက်အတွင်း ထည့်ထားသော %1$s ပစ္စည်းများဖတ်ပါ။ မှတ်စုများယူ၍ စာကြည့်တိုက်သို့ထည့်ပါ။"</item>
+        <item quantity="one">"ပြီးခဲ့သော 7 ရက်အတွင်း ထည့်ထားသည့် အကြောင်းအရာ %1$s ခုကို ဖတ်ပါ။ မှတ်စုများယူ၍ စာကြည့်တိုက်သို့ထည့်ပါ။"</item>
+        <item quantity="two">"ပြီးခဲ့သော 7 ရက်အတွင်း ထည့်ထားသော အကြောင်းအရာ %1$s ခုကို ဖတ်ပါ။ မှတ်စုများယူ၍ စာကြည့်တိုက်သို့ထည့်ပါ။"</item>
+        <item quantity="few">"ပြီးခဲ့သော 7 ရက်အတွင်း ထည့်ထားသော အကြောင်းအရာ %1$s ခုကို ဖတ်ပါ။ မှတ်စုများယူ၍ စာကြည့်တိုက်သို့ထည့်ပါ။"</item>
+        <item quantity="many">"ပြီးခဲ့သော 7 ရက်အတွင်း ပေါင်းထည့်ထားသော အကြောင်းအရာ %1$s ခုကို ဖတ်ပါ။ မှတ်စုများယူ၍ စာကြည့်တိုက်သို့ထည့်ပါ။"</item>
+        <item quantity="other">"ပြီးခဲ့သော 7 ရက်အတွင်း ထည့်ထားသော ပစ္စည်း %1$s ကိုဖတ်ပါ။ မှတ်စုများယူ၍ စာကြည့်တိုက်သို့ထည့်ပါ။"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"သက်တမ်းတိုးကတ်များနှင့် ကတ်အသစ်များကို ဦးစားပေး၍ သက်တမ်းအလိုက် ထပ်ခါတလဲလဲ ပြုလုပ်ခြင်းဖြင့် ယနေ့ ပေးရမည့် %1$s ပြန်လည်သုံးသပ်ကတ်များကို အပြီးသတ်ပါ။"</item>
+        <item quantity="one">"သက်တမ်းအလိုက် ကတ်များနှင့် ကတ်အသစ်များကို ဦးစားပေး၍ ကွက်လပ်ထပ်ကာထပ်ကာဖြင့် ယနေ့ ကုန်ဆုံးမည့် ပြန်လည်သုံးသပ်ကတ် %1$s ခုကို အပြီးသတ်ပါ။"</item>
+        <item quantity="two">"သက်တမ်းအလိုက် ကတ်များနှင့် ကတ်အသစ်များကို ဦးစားပေး၍ ကွက်လပ်ထပ်ကာထပ်ကာဖြင့် ယနေ့သတ်မှတ်ထားသော ကတ် %1$s ခုကို အပြီးသတ်ပါ။"</item>
+        <item quantity="few">"သက်တမ်းအလိုက် ကတ်များနှင့် ကတ်အသစ်များကို ဦးစားပေး၍ ကွက်လပ်ထပ်ကာထပ်ကာဖြင့် ယနေ့တွင် အပြီးသတ်ရန် ကတ် %1$s ခုကို အပြီးသတ်ပါ။"</item>
+        <item quantity="many">"သက်တမ်းအလိုက် ကတ်များနှင့် ကတ်အသစ်များကို ဦးစားပေး၍ ကွက်လပ်ထပ်ကာထပ်ကာဖြင့် ယနေ့အတွက် ပြန်လည်သုံးသပ်ကတ် %1$s ခုကို အပြီးသတ်ပါ။"</item>
+        <item quantity="other">"သက်တမ်းအလိုက် ကတ်များနှင့် ကတ်အသစ်များကို ဦးစားပေး၍ ရက်အကန့်အသတ်မရှိ ထပ်ခါတလဲလဲလုပ်ခြင်းဖြင့် ယနေ့ ပေးရမည့် ပြန်လည်သုံးသပ်ကတ် %1$s ကို အပြီးသတ်ပါ။"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s- ပစ္စည်း %2$s ခု၊ %3$s"</item>
+        <item quantity="one">"%1$s- %2$s ခု၊ %3$s"</item>
+        <item quantity="two">"%1$s- %2$s ခု၊ %3$s"</item>
+        <item quantity="few">"%1$s- %2$s ခု၊ %3$s"</item>
+        <item quantity="many">"%1$s- %2$s ခု၊ %3$s"</item>
+        <item quantity="other">"%1$s- ပစ္စည်း %2$s၊ %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"ပြင်ပေးလို့ %1$sမ်းသာပါတယ်။"</item>
+        <item quantity="one">"%1$s ကြိမ် ပြင်ထားသည်။"</item>
+        <item quantity="two">"%1$s ကြိမ် ပြင်ပေးတယ်။"</item>
+        <item quantity="few">"%1$s ကြိမ် ပြင်ပေးတယ်။"</item>
+        <item quantity="many">"%1$s ကြိမ် ပြုပြင်ခဲ့သည်။"</item>
+        <item quantity="other">"အကြိမ် %1$s ပြုပြင်ခဲ့သည်။"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"စုစုပေါင်း %1$s အဖွဲ့"</item>
+        <item quantity="one">"စုစုပေါင်း %1$s အုပ်စု"</item>
+        <item quantity="two">"စုစုပေါင်း %1$s ဖွဲ့"</item>
+        <item quantity="few">"စုစုပေါင်း %1$s ဖွဲ့"</item>
+        <item quantity="many">"စုစုပေါင်း %1$s ဖွဲ့"</item>
+        <item quantity="other">"စုစုပေါင်း %1$s အဖွဲ့"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s မှတ်စု"</item>
+        <item quantity="one">"%1$s · %2$s မှတ်စု"</item>
+        <item quantity="two">"%1$s · %2$s မှတ်စု"</item>
+        <item quantity="few">"%1$s · %2$s မှတ်စု"</item>
+        <item quantity="many">"%1$s · %2$s မှတ်စု"</item>
+        <item quantity="other">"%1$s · %2$s မှတ်စု"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

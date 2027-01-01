@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; nyenzo za ziada juu ya kikomo ziliunganishwa katika kitengo hiki"</string>
     <string name="materialorganize_and">"\"na\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Simu ya wingu kwa ajili ya kupanga nyenzo imezimwa katika Mipangilio ya Kina ya Vipengee"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Imegunduliwa %1$s nyenzo za kigeni (kitambulisho: %2$s). Uchakataji kwenye kifaa hauwezi kutafsiri, kwa hivyo hakuna tafsiri ya Kichina iliyotolewa; maneno muhimu kwenye kifaa na muhtasari wa dondoo hutolewa. Washa wingu kwa muhtasari na istilahi za Kichina."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Imegunduliwa %1$s nyenzo za kigeni (kitambulisho: %2$s). Uchakataji kwenye kifaa hauwezi kutafsiri, kwa hivyo hakuna tafsiri iliyotolewa; maneno muhimu kwenye kifaa na muhtasari wa dondoo hutolewa. Washa wingu kwa muhtasari na istilahi katika lugha yako."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Inazidi kikomo cha kategoria 6; imeunganishwa katika \"Nyenzo Nyingine\" kwa kuunganisha kwenye kifaa"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Muhtasari wa Nyenzo za Kigeni · Imetolewa na Wingu]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Muhtasari wa Ziada wa maandishi marefu ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Upokeaji wa Wi-Fi Direct umeghairiwa au umeshindwa:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Upokeaji wa moja kwa moja wa Wi-Fi umeshindwa:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Utumaji wa moja kwa moja wa Wi-Fi umeshindwa:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Imesawazishwa)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Imekisiwa, inayoweza kurekebishwa)"</string>
+    <string name="profile_summary_full">"Rekodi %1$s zilizothibitishwa; nyenzo zilizopakiwa: %2$s; vipindi: %3$s; mapendeleo kuu: %4$s%5$s; kozi ya msingi ya masomo: %6$s; tukio kuu: %7$s."</string>
+    <string name="profile_material_evidence_full">"Huhesabu nyenzo zilizopakiwa kwa lebo ya lugha moja kwa moja; faili %1$s / %2$s zilizopangwa; kategoria za kawaida: %3$s."</string>
+    <string name="profile_stats_full">"Imethibitishwa %1$s · Nyenzo %2$s"</string>
+    <string name="profile_skill_confirm_full">"Muundo uliomba kupiga simu \"%1$s\" (%2$s), ambayo hufanya operesheni halisi kwenye kifaa hiki. Ungependa kuruhusu utekelezaji?"</string>
+    <string name="profile_compact_header">"[Wasifu wa Mwanafunzi · Muhtasari wa ndani, takwimu za kifaa, zisizozalishwa na wingu]\nRekodi zilizothibitishwa: %1$s / nyenzo zilizopakiwa: %2$s; sampuli ya kutosha: %3$s"</string>
+    <string name="profile_compact_weights">"Uzito wa vipimo (hurekebishwa na maoni ya mtumiaji): %1$s"</string>
+    <string name="profile_compact_vark">"Mapendeleo ya kujifunza: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Kozi ya msingi ya masomo: %1$s"</string>
+    <string name="profile_compact_scene">"Tukio la kujifunza: %1$s (lazima mipango itenganishwe Katika Darasa / Baada ya Darasa)"</string>
+    <string name="profile_compact_topics">"Mada kuu: %1$s"</string>
+    <string name="profile_compact_weak">"Maeneo dhaifu: %1$s"</string>
+    <string name="profile_compact_study_time">"Muda mkuu wa masomo: %1$s"</string>
+    <string name="profile_compact_material">"Upendeleo wa nyenzo: %1$s"</string>
+    <string name="profile_compact_user_vark">"Mapendeleo yaliyorekebishwa na mtumiaji: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Imerejesha madokezo %1$s kutoka kwa kifaa kingine"</item>
+        <item quantity="one">"Imerejesha noti %1$s kutoka kwa kifaa kingine"</item>
+        <item quantity="two">"Imerejesha maelezo %1$s kutoka kwa kifaa kingine"</item>
+        <item quantity="few">"Imerejesha maelezo %1$s kutoka kwa kifaa kingine"</item>
+        <item quantity="many">"Imerejesha maelezo %1$s kutoka kwa kifaa kingine"</item>
+        <item quantity="other">"Imerejesha maelezo %1$s kutoka kwa kifaa kingine"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Una kadi %1$s za ukaguzi za kujumuisha"</item>
+        <item quantity="one">"Una kadi %1$s ya ukaguzi ya kujumuisha"</item>
+        <item quantity="two">"Una kadi %1$s za ukaguzi za kujumuisha"</item>
+        <item quantity="few">"Una kadi %1$s za ukaguzi za kujumuisha"</item>
+        <item quantity="many">"Una kadi %1$s za ukaguzi za kujumuisha"</item>
+        <item quantity="other">"Una kadi %1$s za ukaguzi za kujumuisha"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Katika siku %1$s"</item>
+        <item quantity="one">"Katika siku %1$s"</item>
+        <item quantity="two">"Katika siku %1$s"</item>
+        <item quantity="few">"Katika siku %1$s"</item>
+        <item quantity="many">"Katika siku %1$s"</item>
+        <item quantity="other">"Katika siku %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Maktaba (seti %1$s)"</item>
+        <item quantity="one">"Maktaba (seti %1$s)"</item>
+        <item quantity="two">"Maktaba (seti %1$s)"</item>
+        <item quantity="few">"Maktaba (seti %1$s)"</item>
+        <item quantity="many">"Maktaba (seti %1$s)"</item>
+        <item quantity="other">"Maktaba (seti %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Tazama mipango %1$s iliyopo"</item>
+        <item quantity="one">"Tazama mpango %1$s uliopo"</item>
+        <item quantity="two">"Tazama mipango %1$s iliyopo"</item>
+        <item quantity="few">"Tazama mipango %1$s iliyopo"</item>
+        <item quantity="many">"Tazama mipango %1$s iliyopo"</item>
+        <item quantity="other">"Tazama mipango %1$s iliyopo"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Soma nyenzo %1$s zilizoongezwa katika siku 7 zilizopita; andika maelezo na uwaongeze kwenye maktaba."</item>
+        <item quantity="one">"Soma nyenzo %1$s iliyoongezwa katika siku 7 zilizopita; andika maelezo na uiongeze kwenye maktaba."</item>
+        <item quantity="two">"Soma nyenzo %1$s zilizoongezwa katika siku 7 zilizopita; andika maelezo na uwaongeze kwenye maktaba."</item>
+        <item quantity="few">"Soma nyenzo %1$s zilizoongezwa katika siku 7 zilizopita; andika maelezo na uwaongeze kwenye maktaba."</item>
+        <item quantity="many">"Soma nyenzo %1$s zilizoongezwa katika siku 7 zilizopita; andika maelezo na uwaongeze kwenye maktaba."</item>
+        <item quantity="other">"Soma nyenzo %1$s zilizoongezwa katika siku 7 zilizopita; andika maelezo na uwaongeze kwenye maktaba."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Kamilisha kadi %1$s za ukaguzi zinazotarajiwa leo kwa kurudiwa kwa nafasi, kuweka kipaumbele kadi zinazohitajika na kadi mpya."</item>
+        <item quantity="one">"Kamilisha kadi %1$s ya ukaguzi inayodaiwa leo kwa kurudia kwa nafasi, kuweka kipaumbele kadi zinazohitajika na kadi mpya."</item>
+        <item quantity="two">"Kamilisha kadi %1$s za ukaguzi zinazotarajiwa leo kwa kurudiwa kwa nafasi, kuweka kipaumbele kadi zinazohitajika na kadi mpya."</item>
+        <item quantity="few">"Kamilisha kadi %1$s za ukaguzi zinazotarajiwa leo kwa kurudia kwa nafasi, kuweka kipaumbele kadi zinazostahili na kadi mpya."</item>
+        <item quantity="many">"Kamilisha kadi %1$s za ukaguzi zinazotarajiwa leo kwa kurudiwa kwa nafasi, kuweka kipaumbele kadi zinazohitajika na kadi mpya."</item>
+        <item quantity="other">"Kamilisha kadi %1$s za ukaguzi zinazotarajiwa leo kwa kurudiwa kwa nafasi, kuweka kipaumbele kadi zinazostahili na kadi mpya."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s vipengee, %3$s"</item>
+        <item quantity="one">"%1$s: kipengee %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: vipengee %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: vipengee %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: vipengee %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: vipengee %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Imesahihishwa mara %1$s"</item>
+        <item quantity="one">"Imesahihishwa mara %1$s"</item>
+        <item quantity="two">"Imesahihishwa mara %1$s"</item>
+        <item quantity="few">"Imesahihishwa mara %1$s"</item>
+        <item quantity="many">"Imesahihishwa mara %1$s"</item>
+        <item quantity="other">"Imesahihishwa mara %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Jumla ya vikundi %1$s"</item>
+        <item quantity="one">"Jumla ya kikundi %1$s"</item>
+        <item quantity="two">"Jumla ya vikundi %1$s"</item>
+        <item quantity="few">"Jumla ya vikundi %1$s"</item>
+        <item quantity="many">"Jumla ya vikundi %1$s"</item>
+        <item quantity="other">"Jumla ya vikundi %1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s madokezo"</item>
+        <item quantity="one">"%1$s · Dokezo %2$s"</item>
+        <item quantity="two">"%1$s · Vidokezo %2$s"</item>
+        <item quantity="few">"%1$s · Vidokezo %2$s"</item>
+        <item quantity="many">"%1$s · Vidokezo %2$s"</item>
+        <item quantity="other">"%1$s · Vidokezo %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

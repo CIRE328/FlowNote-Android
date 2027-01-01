@@ -7,6 +7,7 @@ import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
 import androidx.compose.runtime.mutableStateOf
+import com.flownote.learning.R
 import java.util.Locale
 
 const val LANG_ZH: String = "zh-CN"
@@ -49,6 +50,36 @@ fun currentLanguagePreference(): String = I18nService.currentLanguagePreference(
 
 /** 按资源 id 取当前语言文案，args 依次填充 %1$s、%2$s…。 */
 fun t(resId: Int, vararg args: String): String = I18nService.get(resId, *args)
+
+/** 按数量取当前语言复数文案（R.plurals）。 */
+fun tp(resId: Int, quantity: Int, vararg args: String): String = I18nService.getQuantity(resId, quantity, *args)
+
+/**
+ * 为已包含左括号 / 左引号的本地化前缀补上匹配的右括号 / 右引号，
+ * 避免代码里硬编码 "）" / "」" 导致非中文语言标点错乱。
+ */
+fun closingPunctuationFor(text: String): String {
+    val openToClose = mapOf(
+        '(' to ')', '（' to '）', '[' to ']', '【' to '】', '「' to '」', '«' to '»'
+    )
+    val stack = ArrayDeque<Char>()
+    for (ch in text) {
+        if (openToClose.containsKey(ch)) {
+            stack.addLast(ch)
+        } else if (openToClose.containsValue(ch) && stack.isNotEmpty()) {
+            val open = stack.last()
+            if (openToClose[open] == ch) stack.removeLast()
+        }
+    }
+    if (stack.isNotEmpty()) return openToClose[stack.last()].toString()
+    return when (text.trimEnd().lastOrNull()) {
+        '"' -> "\""
+        '„' -> "“"
+        '“' -> "”"
+        '«' -> "»"
+        else -> t(R.string.punct_paren_close)
+    }
+}
 
 /**
  * 应用语言与多语言资源解析。
@@ -361,6 +392,13 @@ object I18nService {
         if (p != null) return p(resId, args)
         val res = resources()
         return if (args.isEmpty()) res.getString(resId) else res.getString(resId, *args)
+    }
+
+    fun getQuantity(resId: Int, quantity: Int, vararg args: String): String {
+        val p = provider
+        if (p != null) return p(resId, args)
+        val res = resources()
+        return res.getQuantityString(resId, quantity, *args)
     }
 
     /**

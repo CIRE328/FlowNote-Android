@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; лимиттан өстәмә материаллар бу категориягә кушылды"</string>
     <string name="materialorganize_and">"\"һәм\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Материаль оештыру өчен болытлы шалтырату җентекле көйләүләрдә сүндерелгән"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s чит материаллар табылды (id: %2$s). Deviceайланмада эшкәртү тәрҗемә итә алмый, шуңа күрә бер генә Кытай тәрҗемәсе дә ясалмады; җайланмадагы ачкыч сүзләр һәм чыгару йомгаклары бирелгән. Кытай йомгаклары һәм терминология өчен болытны рөхсәт итегез."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s чит материаллар табылды (id: %2$s). Deviceайланмада эшкәртү тәрҗемә итә алмый, шуңа күрә тәрҗемә ясалмады; җайланмадагы ачкыч сүзләр һәм чыгару йомгаклары бирелгән. Сезнең телегездә кыскача мәгълүматлар һәм терминология өчен болытны рөхсәт итегез."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6 категорияле чиктән артып китә; җайланма кластеры белән \"Башка материалларга\" кушылды"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Чит ил материаллары турында кыскача мәгълүмат;"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Озын тексттан алынган кыскача мәгълүмат · \u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi туры кабул итү юкка чыгарылды яки уңышсыз: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi туры кабул итү уңышсыз: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi туры җибәрү уңышсыз: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020 (Калибрланган)"</string>
+    <string name="profile_calibration_inferred">"\u0020 (Тәкъдим ителә, калибрлана)"</string>
+    <string name="profile_summary_full">"Расланган %1$s язмалар; йөкләнгән материаллар: %2$s; сессияләр: %3$s; доминант өстенлек: %4$s %5$s; башлангыч уку курсы: %6$s; төп күренеш: %7$s."</string>
+    <string name="profile_material_evidence_full">"Йөкләнгән материалларны турыдан-туры тел тамгасы белән саныйлар; оештырылган %1$s / %2$s файллар; гомуми категорияләр: %3$s."</string>
+    <string name="profile_stats_full">"Расланган %1$s · Материаллар %2$s"</string>
+    <string name="profile_skill_confirm_full">"Бу модель бу җайланмада реаль операцияләр башкаручы \"%1$s\" (%2$scall) шалтыратуны сорады. Башкарырга рөхсәт итәсезме?"</string>
+    <string name="profile_compact_header">"[Укучы профиле · Localирле скриншот, җайланма статистикасы, болыт тудырмаган] \n расланган язмалар: %1$s / йөкләнгән материаллар: %2$s; җитәрлек үрнәк: %3$s"</string>
+    <string name="profile_compact_weights">"Ensionлчәм авырлыклары (кулланучылар фикере белән көйләнә): %1$s"</string>
+    <string name="profile_compact_vark">"Өйрәнү өстенлеге: %1$s %2$s"</string>
+    <string name="profile_compact_course">"Башлангыч курс: %1$s"</string>
+    <string name="profile_compact_scene">"Уку күренеше: %1$s (планнар класста / класстан соң аерылырга тиеш)"</string>
+    <string name="profile_compact_topics">"Төп темалар: %1$s"</string>
+    <string name="profile_compact_weak">"Зәгыйфь өлкәләр: %1$s"</string>
+    <string name="profile_compact_study_time">"Төп уку вакыты: %1$s"</string>
+    <string name="profile_compact_material">"Материал өстенлек: %1$s"</string>
+    <string name="profile_compact_user_vark">"Кулланучының калибрланган өстенлеге: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Башка җайланмадан %1$s язма торгызылды"</item>
+        <item quantity="one">"Башка җайланмадан %1$s язма торгызылды"</item>
+        <item quantity="two">"Башка җайланмадан %1$s язма торгызылды"</item>
+        <item quantity="few">"Башка җайланмадан %1$s язма торгызылды"</item>
+        <item quantity="many">"Башка җайланмадан %1$s язма торгызылды"</item>
+        <item quantity="other">"Башка җайланмадан %1$s язма торгызылды"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Сездә консолидацияләү өчен %1$s карау картасы бар"</item>
+        <item quantity="one">"Сездә консолидацияләү өчен %1$s карау картасы бар"</item>
+        <item quantity="two">"Сездә консолидацияләү өчен %1$s карау картасы бар"</item>
+        <item quantity="few">"Консолидацияләү өчен сезнең %1$s карау картасы бар"</item>
+        <item quantity="many">"Сездә консолидацияләү өчен %1$s карау картасы бар"</item>
+        <item quantity="other">"Сездә консолидацияләү өчен %1$s карау картасы бар"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s көн эчендә"</item>
+        <item quantity="one">"%1$s көн эчендә"</item>
+        <item quantity="two">"%1$s көн эчендә"</item>
+        <item quantity="few">"%1$s көн эчендә"</item>
+        <item quantity="many">"%1$s көн эчендә"</item>
+        <item quantity="other">"%1$s көн эчендә"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Китапханә (%1$s комплект)"</item>
+        <item quantity="one">"Китапханә (%1$s комплект)"</item>
+        <item quantity="two">"Китапханә (%1$s комплект)"</item>
+        <item quantity="few">"Китапханә (%1$s комплект)"</item>
+        <item quantity="many">"Китапханә (%1$s комплект)"</item>
+        <item quantity="other">"Китапханә (%1$s комплект)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Хәзерге %1$s планны карау"</item>
+        <item quantity="one">"Хәзерге %1$s планны карау"</item>
+        <item quantity="two">"Хәзерге %1$s планны карау"</item>
+        <item quantity="few">"Хәзерге %1$s планны карау"</item>
+        <item quantity="many">"Хәзерге %1$s планны карау"</item>
+        <item quantity="other">"Хәзерге %1$s планны карау"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Соңгы 7 көндә өстәлгән %1$s материалны укыгыз; искәрмәләр алыгыз һәм аларны китапханәгә өстәгез."</item>
+        <item quantity="one">"Соңгы 7 көндә өстәлгән %1$s материалны укыгыз; искәрмәләр алыгыз һәм китапханәгә өстәгез."</item>
+        <item quantity="two">"Соңгы 7 көндә өстәлгән %1$s материалны укыгыз; искәрмәләр алыгыз һәм аларны китапханәгә өстәгез."</item>
+        <item quantity="few">"Соңгы 7 көндә өстәлгән %1$s материалны укыгыз; искәрмәләр алыгыз һәм аларны китапханәгә өстәгез."</item>
+        <item quantity="many">"Соңгы 7 көндә өстәлгән %1$s материалны укыгыз; искәрмәләр алыгыз һәм аларны китапханәгә өстәгез."</item>
+        <item quantity="other">"Соңгы 7 көндә өстәлгән %1$s материалны укыгыз; искәрмәләр алыгыз һәм аларны китапханәгә өстәгез."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Бүгенге көндә каралган %1$s карау карточкасын тулыландырып, тиешле карточкаларга һәм яңа карталарга өстенлек бирегез."</item>
+        <item quantity="one">"Карточкаларны һәм яңа карточкаларны өстен күреп, бүгенге көндә %1$s карау картасын тулы кабатлау белән тәмамлагыз."</item>
+        <item quantity="two">"Бүгенге көндә каралган %1$s карау картасын тулы кабатлау, тулы карточкаларга һәм яңа карточкаларга өстенлек бирегез."</item>
+        <item quantity="few">"Бүгенге көндә каралган %1$s карточканы тулыландыру, тиешле карточкаларга һәм яңа карточкаларга өстенлек бирегез."</item>
+        <item quantity="many">"Бүгенге карточкаларны һәм яңа карточкаларны өстен күреп, %1$s тапкыр карау карточкаларын тулыландыру белән тәмамлагыз."</item>
+        <item quantity="other">"Бүгенге көндә %1$s карточканы тулыландырып, тиешле карточкаларга һәм яңа карталарга өстенлек бирегез."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s әйберләр, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s пункт, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s әйбер, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s әйбер, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s әйбер, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s әйбер, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s тапкыр төзәтелде"</item>
+        <item quantity="one">"%1$s тапкыр төзәтелде"</item>
+        <item quantity="two">"%1$s тапкыр төзәтелде"</item>
+        <item quantity="few">"%1$s тапкыр төзәтелде"</item>
+        <item quantity="many">"%1$s тапкыр төзәтелде"</item>
+        <item quantity="other">"%1$s тапкыр төзәтелде"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Барлыгы %1$s төркем"</item>
+        <item quantity="one">"Барлыгы %1$s төркем"</item>
+        <item quantity="two">"Барлыгы %1$s төркем"</item>
+        <item quantity="few">"Барлыгы %1$s төркем"</item>
+        <item quantity="many">"Барлыгы %1$s төркем"</item>
+        <item quantity="other">"Барлыгы %1$s төркем"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s искәрмәләр"</item>
+        <item quantity="one">"%1$s · %2$s язма"</item>
+        <item quantity="two">"%1$s · %2$s язма"</item>
+        <item quantity="few">"%1$s · %2$s язма"</item>
+        <item quantity="many">"%1$s · %2$s язма"</item>
+        <item quantity="other">"%1$s · %2$s язма"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

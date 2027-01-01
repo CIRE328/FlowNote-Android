@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; bahan tambahan leuwih wates anu dihijikeun kana kategori ieu"</string>
     <string name="materialorganize_and">"\"jeung\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Telepon awan pikeun pangatur bahan dipareuman dina Setélan Fitur Detil"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Dideteksi %1$s bahan asing (id: %2$s). Pamrosésan dina alat teu tiasa narjamahkeun, janten teu aya tarjamahan Cina anu dihasilkeun; kecap konci dina alat sareng kasimpulan ekstraktif disayogikeun. Aktipkeun awan pikeun kasimpulan sareng terminologi Cina."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Dideteksi %1$s bahan asing (id: %2$s). Pamrosésan dina alat teu tiasa narjamahkeun, janten teu aya tarjamahan anu dihasilkeun; kecap konci dina alat sareng kasimpulan ekstraktif disayogikeun. Aktipkeun awan pikeun kasimpulan sareng terminologi dina basa anjeun."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ngalangkungan wates 6-kategori; dihijikeun kana \"Bahan lianna\" ku clustering on-alat"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Ringkesan Bahan Asing · Awan dihasilkeun]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Ringkesan Ekstraktif Teks Panjang ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct nampi dibatalkeun atanapi gagal:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Gagal nampi Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Kiriman Wi-Fi Direct gagal:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibrasi)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Disimpulkeun, bisa dikalibrasi)"</string>
+    <string name="profile_summary_full">"Rékaman %1$s anu dikonfirmasi; bahan nu dimuat: %2$s; sési: %3$s; preferensi dominan: %4$s%5$s; mata kuliah primér: %6$s; adegan utama: %7$s."</string>
+    <string name="profile_material_evidence_full">"Ngitung bahan anu diunggah ku tag basa sacara langsung; ngatur file %1$s / %2$s; kategori umum: %3$s."</string>
+    <string name="profile_stats_full">"Dikonfirmasi %1$s · Bahan %2$s"</string>
+    <string name="profile_skill_confirm_full">"Model dipénta pikeun nelepon \"%1$s\" (%2$s), anu ngalakukeun operasi nyata dina alat ieu. Ngidinan palaksanaan?"</string>
+    <string name="profile_compact_header">"[Profil Murid · Snapshot lokal, statistik dina alat, sanés awan-awan]\nCatatan anu dikonfirmasi: %1$s / bahan anu diunggah: %2$s; sampel cukup: %3$s"</string>
+    <string name="profile_compact_weights">"Beurat diménsi (disaluyukeun ku eupan balik pamaké): %1$s"</string>
+    <string name="profile_compact_vark">"Preferensi diajar: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Mata kuliah primér: %1$s"</string>
+    <string name="profile_compact_scene">"Adegan pangajaran: %1$s (rencana kudu misah Di Kelas / Sanggeus Kelas)"</string>
+    <string name="profile_compact_topics">"Topik anu paling luhur: %1$s"</string>
+    <string name="profile_compact_weak">"Wewengkon lemah: %1$s"</string>
+    <string name="profile_compact_study_time">"Waktu diajar utama: %1$s"</string>
+    <string name="profile_compact_material">"Preferensi bahan: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preferensi dikalibrasi pamaké: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Malikkeun %1$s catetan ti alat sejen"</item>
+        <item quantity="one">"Malikkeun %1$s catetan ti alat sejen"</item>
+        <item quantity="two">"Malikkeun %1$s catetan ti alat sejen"</item>
+        <item quantity="few">"Malikkeun %1$s catetan ti alat sejen"</item>
+        <item quantity="many">"Malikkeun %1$s catetan ti alat sejen"</item>
+        <item quantity="other">"Malikkeun %1$s catetan tina alat anu sanés"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Anjeun gaduh %1$s kartu review pikeun konsolidasi"</item>
+        <item quantity="one">"Anjeun gaduh %1$s kartu review pikeun ngumpulkeun"</item>
+        <item quantity="two">"Anjeun gaduh %1$s kartu review pikeun ngumpulkeun"</item>
+        <item quantity="few">"Anjeun gaduh %1$s kartu review pikeun ngumpulkeun"</item>
+        <item quantity="many">"Anjeun gaduh %1$s kartu review pikeun ngumpulkeun"</item>
+        <item quantity="other">"Anjeun gaduh %1$s kartu review pikeun ngumpulkeun"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Dina %1$s dinten"</item>
+        <item quantity="one">"Dina %1$s dinten"</item>
+        <item quantity="two">"Dina %1$s dinten"</item>
+        <item quantity="few">"Dina %1$s dinten"</item>
+        <item quantity="many">"Dina %1$s poé"</item>
+        <item quantity="other">"Dina %1$s poé"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Perpustakaan (%1$s sét)"</item>
+        <item quantity="one">"Perpustakaan (%1$s set)"</item>
+        <item quantity="two">"Perpustakaan (%1$s set)"</item>
+        <item quantity="few">"Perpustakaan (%1$s set)"</item>
+        <item quantity="many">"Perpustakaan (%1$s sét)"</item>
+        <item quantity="other">"Perpustakaan (%1$s set)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Tingali %1$s rencana anu aya"</item>
+        <item quantity="one">"Tingali %1$s rencana anu aya"</item>
+        <item quantity="two">"Tingali %1$s rencana anu aya"</item>
+        <item quantity="few">"Tingali %1$s rencana anu tos aya"</item>
+        <item quantity="many">"Tingali %1$s rencana anu aya"</item>
+        <item quantity="other">"Tingali %1$s rencana anu aya"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Baca %1$s bahan ditambahkeun dina panungtungan 7 poé; nyokot catetan jeung tambahkeun ka perpustakaan."</item>
+        <item quantity="one">"Baca %1$s bahan ditambahkeun dina panungtungan 7 poé; nyokot catetan jeung tambahkeun ka perpustakaan."</item>
+        <item quantity="two">"Baca %1$s bahan ditambahkeun dina panungtungan 7 poé; nyokot catetan jeung tambahkeun ka perpustakaan."</item>
+        <item quantity="few">"Baca %1$s bahan ditambahkeun dina panungtungan 7 poé; nyokot catetan jeung tambahkeun ka perpustakaan."</item>
+        <item quantity="many">"Baca %1$s bahan ditambahkeun dina panungtungan 7 poé; nyokot catetan jeung tambahkeun ka perpustakaan."</item>
+        <item quantity="other">"Baca %1$s bahan ditambahkeun dina panungtungan 7 poé; nyokot catetan jeung tambahkeun ka perpustakaan."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Ngalengkepan %1$s kartu ulasan alatan kiwari ku spasi pengulangan, prioritizing kartu alatan sarta kartu anyar."</item>
+        <item quantity="one">"Lengkepkeun %1$s kartu ulasan anu ditungtut ayeuna ku pengulangan jarak, prioritas kartu anu dibayar sareng kartu énggal."</item>
+        <item quantity="two">"Lengkepkeun %1$s kartu ulasan anu dibayar ayeuna ku pengulangan jarak, prioritas kartu anu dibayar sareng kartu énggal."</item>
+        <item quantity="few">"Lengkepkeun %1$s kartu resensi anu dibayar ayeuna ku pengulangan jarak, prioritas kartu anu dibayar sareng kartu énggal."</item>
+        <item quantity="many">"Lengkepkeun %1$s kartu ulasan anu ayeuna ku jalan ulangan jarak, prioritas kartu anu dibayar sareng kartu énggal."</item>
+        <item quantity="other">"Lengkepkeun %1$s kartu resensi anu dibayar ayeuna ku pengulangan jarak, prioritas kartu anu dibayar sareng kartu énggal."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s barang, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s item, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Dilereskeun %1$s kali"</item>
+        <item quantity="one">"Dilereskeun %1$s waktos"</item>
+        <item quantity="two">"Dilereskeun %1$s kali"</item>
+        <item quantity="few">"Dilereskeun %1$s kali"</item>
+        <item quantity="many">"Dilereskeun %1$s kali"</item>
+        <item quantity="other">"Dilereskeun %1$s kali"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Total %1$s grup"</item>
+        <item quantity="one">"Total %1$s grup"</item>
+        <item quantity="two">"Total %1$s grup"</item>
+        <item quantity="few">"Total %1$s grup"</item>
+        <item quantity="many">"Total %1$s grup"</item>
+        <item quantity="other">"Total %1$s grup"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s catetan"</item>
+        <item quantity="one">"%1$s · %2$s catetan"</item>
+        <item quantity="two">"%1$s · %2$s catetan"</item>
+        <item quantity="few">"%1$s · %2$s catetan"</item>
+        <item quantity="many">"%1$s · %2$s catetan"</item>
+        <item quantity="other">"%1$s · %2$s catetan"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

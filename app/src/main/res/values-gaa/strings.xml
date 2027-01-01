@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; akɛ nibii krokomɛi ni fe husu lɛ fata he awo nɛkɛ kuu nɛɛ mli"</string>
     <string name="materialorganize_and">"\" kɛ \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Agbe atatu tsɛmɔ kɛha nibii ahe gbɛjianɔtoo yɛ Nibii Amli Fitsofitso He Gbɛjianɔtoo lɛ mli"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ana maŋsɛɛ nibii %1$s (id: %2$s). Nibii ni akɛtsuɔ nii yɛ tsɔne lɛ nɔ lɛ nyɛɛɛ atsɔɔ shishi, no hewɔ lɛ, afeee Chinese shishitsɔɔmɔ ko; akɛ wiemɔi titrii ni yɔɔ tsɔne lɛ nɔ kɛ saji kukuji ni ajieɔ kɛjɛɔ mli lɛ haa. Ha atatu lɛ atsu nii kɛha Chinese kukuji kɛ wiemɔi."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ana %1$s maŋsɛɛ nibii (id: %2$s). Nɔ ni akɛtsuɔ nii yɛ tsɔne lɛ nɔ lɛ nyɛɛɛ atsɔɔ shishi, no hewɔ lɛ, afeee shishitsɔɔmɔ ko; akɛ wiemɔi titrii ni yɔɔ tsɔne lɛ nɔ kɛ saji kukuji ni ajieɔ kɛjɛɔ mli lɛ haa. Ha atatu lɛ atsu nii kɛha saji kukuji kɛ wiemɔi yɛ owiemɔ mli."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Efeɔ 6-kui husu lɛ; akɛfee \"Nibii Krokomɛi\" kɛtsɔ tsɔne lɛ nɔ kuu nɔ"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Maŋsɛɛ nibii kukuji · Atatu ni afee]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Niŋmaa kakadaŋŋ ajieɔ mli kuku ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi tɛ̃ɛ nine shɛɔ nɔ loo etsuuu nii:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi tɛ̃ɛ nine shɛɛɛ nɔ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi tɛ̃ɛ ni akɛmajeɔ lɛ yeee omanye:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Asusu)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Atsɔɔ, abaanyɛ asusu he)"</string>
+    <string name="profile_summary_full">"Ama nɔ mi %1$s niŋmaai; nibii ni akɛwo nɔ: %2$s; nifeemɔi: %3$s; nɔ ni fe fɛɛ: %4$s%5$s; shishijee nikasemɔ: %6$s; shihilɛ titri: %7$s."</string>
+    <string name="profile_material_evidence_full">"Kaneɔ nibii ni akɛwo nɔ kɛtsɔ wiemɔ kadimɔ nɔ tɛ̃ɛ; ato %1$s / %2$s faili ahe gbɛjianɔ; henɔi ni afɔɔ namɔ: %3$s."</string>
+    <string name="profile_stats_full">"Ama nɔ mi %1$s · Nibii %2$s"</string>
+    <string name="profile_skill_confirm_full">"Nɔkwɛmɔnɔ lɛ bi ni atsɛ \"%1$s\" (%2$s), ni tsuɔ nitsumɔi diɛŋtsɛ yɛ tsɔne nɛɛ nɔ. Aŋmɛ gbɛ ni agbe lɛ?"</string>
+    <string name="profile_compact_header">"[Nikaselɔ He Saji · Kuu lɛ mli mfoniri, akɔntaabuu ni yɔɔ tsɔne lɛ nɔ, jeee atatu mli nɔ ni afee]\nNiŋmaai ni ama nɔ mi: %1$s / nibii ni akɛwo nɔ: %2$s; nɔkwɛmɔnɔ ni fa: %3$s"</string>
+    <string name="profile_compact_weights">"Dimenshin tsiimɔi (tsake kɛtsɔ mɔ ni kɛtsuɔ nii lɛ hetoo nɔ): %1$s"</string>
+    <string name="profile_compact_vark">"Nikasemɔ suɔmɔ: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Nikasemɔ shishijee: %1$s"</string>
+    <string name="profile_compact_scene">"Nikasemɔ shihilɛ: %1$s (esa akɛ gbɛjianɔtoo lɛ mli agbala yɛ klas mli / klas sɛɛ)"</string>
+    <string name="profile_compact_topics">"Yitsoi: %1$s"</string>
+    <string name="profile_compact_weak">"He ni bɛ hewalɛ: %1$s"</string>
+    <string name="profile_compact_study_time">"Nikasemɔ be titri: %1$s"</string>
+    <string name="profile_compact_material">"Nibii ni osumɔɔ: %1$s"</string>
+    <string name="profile_compact_user_vark">"Mɔ ni kɛtsuɔ nii lɛ suɔmɔ: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Aku sɛɛ akɛ %1$s niŋmaai kɛjɛ tsɔne kroko nɔ"</item>
+        <item quantity="one">"Akɛ niŋmaa %1$s kɛjɛ tsɔne kroko nɔ ekoŋŋ"</item>
+        <item quantity="two">"Akɛ niŋmaai %1$s ni jɛ tsɔne kroko nɔ lɛ ku sɛɛ aba"</item>
+        <item quantity="few">"Akɛ niŋmaai %1$s ni jɛ tsɔne kroko nɔ lɛ ku sɛɛ eba"</item>
+        <item quantity="many">"Akɛ niŋmaai %1$s ni jɛ tsɔne kroko nɔ lɛ ku sɛɛ eba"</item>
+        <item quantity="other">"Akɛ niŋmaai %1$s ni jɛ tsɔne kroko nɔ lɛ ku sɛɛ aba"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Oyɛ %1$s kaadii ni okɛbaakwɛ mli"</item>
+        <item quantity="one">"Oyɛ kaadi %1$s ni okɛbaakwɛ mli"</item>
+        <item quantity="two">"Oyɛ kaadii %1$s ni okɛbaakwɛ mli"</item>
+        <item quantity="few">"Oyɛ kaadii %1$s ni okɛbaakwɛ mli"</item>
+        <item quantity="many">"Oyɛ kaadii %1$s ni okɛbaakwɛ mli ni okɛbaafata he"</item>
+        <item quantity="other">"Oyɛ kaadii %1$s ni okɛbaakwɛ mli ni okɛbaafata he"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Yɛ gbii %1$s mli"</item>
+        <item quantity="one">"Yɛ gbi %1$s mli"</item>
+        <item quantity="two">"Yɛ gbii %1$s mli"</item>
+        <item quantity="few">"Yɛ gbii %1$s mli"</item>
+        <item quantity="many">"Yɛ gbii %1$s mli"</item>
+        <item quantity="other">"Yɛ gbii %1$s mli"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Wolotoohe (%1$s henɔi)"</item>
+        <item quantity="one">"Wolotoohe (%1$s)"</item>
+        <item quantity="two">"Wolotoohe (%1$s)"</item>
+        <item quantity="few">"Wolotoohe (%1$s henɔi)"</item>
+        <item quantity="many">"Wolotoohe (sɛɛtii %1$s)"</item>
+        <item quantity="other">"Wolotoohe (sɛɛtii %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Kwɛmɔ gbɛjianɔtoi %1$s ni yɔɔ momo"</item>
+        <item quantity="one">"Kwɛmɔ gbɛjianɔtoo %1$s ni yɔɔ momo"</item>
+        <item quantity="two">"Kwɛmɔ %1$s gbɛjianɔtoi ni yɔɔ momo"</item>
+        <item quantity="few">"Kwɛmɔ gbɛjianɔtoi %1$s ni yɔɔ momo"</item>
+        <item quantity="many">"Kwɛmɔ gbɛjianɔtoi %1$s ni yɔɔ momo lɛ"</item>
+        <item quantity="other">"Kwɛmɔ gbɛjianɔtoi %1$s ni yɔɔ momo lɛ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Kanemɔ nibii %1$s ni akɛfata he yɛ naagbee gbii 7 lɛ amli lɛ; ŋmaa saji ni okɛfata wojiatoohe lɛ he."</item>
+        <item quantity="one">"Kanemɔ saji %1$s ni akɛfata he yɛ naagbee gbii 7 lɛ amli lɛ; ŋmaa saji ni okɛfata wojiatoohe lɛ he."</item>
+        <item quantity="two">"Kanemɔ nibii %1$s ni akɛfata he yɛ naagbee gbii 7 lɛ amli lɛ; ŋmaa saji ni okɛfata wojiatoohe lɛ he."</item>
+        <item quantity="few">"Kanemɔ nibii %1$s ni akɛfata he yɛ naagbee gbii 7 lɛ amli lɛ; ŋmaa saji ni okɛfata wojiatoohe lɛ he."</item>
+        <item quantity="many">"Kanemɔ nibii %1$s ni akɛfata he yɛ naagbee gbii 7 lɛ amli lɛ; ŋmaa saji ni okɛfata wojiatoohe lɛ he."</item>
+        <item quantity="other">"Kanemɔ nibii %1$s ni akɛfata he yɛ naagbee gbii 7 lɛ amli lɛ; ŋmaa saji ni okɛfata wojiatoohe lɛ he."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Gbe %1$s mlikwɛmɔ kaadii ni esa akɛ afee ŋmɛnɛ lɛ naa kɛtsɔ sɛɛkuu nɔ, ni okɛ kaadii ni esa akɛ afee kɛ kaadii heei awo hiɛ."</item>
+        <item quantity="one">"Gbee kaadi %1$s ni esa akɛ okɛtsu nii ŋmɛnɛ lɛ naa kɛtsɔ sɛɛkuu nɔ, ni okɛ kaadii ni esa akɛ okɛtsu nii kɛ kaadii heei lɛ awo hiɛ."</item>
+        <item quantity="two">"Gbe %1$s kaadii ni esa akɛ okwɛ mli ŋmɛnɛ lɛ naa kɛtsɔ sɛɛkuu nɔ, kaadii ni esa akɛ okwɛ mli kɛ kaadii heei."</item>
+        <item quantity="few">"Gbee kaadii %1$s ni esa akɛ akwɛ mli ŋmɛnɛ lɛ naa kɛtsɔ sɛɛkuu ni ato he gbɛjianɔ lɛ nɔ, ni okɛ kaadii ni esa akɛ okɛtsu nii kɛ kaadii heei lɛ awo hiɛ."</item>
+        <item quantity="many">"Gbee kaadii %1$s ni esa akɛ akwɛ mli ŋmɛnɛ lɛ naa kɛtsɔ sɛɛkuu ni ato he gbɛjianɔ lɛ nɔ, ni okɛ kaadii ni esa akɛ akwɛ mli lɛ kɛ kaadii heei lɛ awo hiɛ."</item>
+        <item quantity="other">"Gbee kaadii %1$s ni esa akɛ akwɛ mli ŋmɛnɛ lɛ naa kɛtsɔ sɛɛkuu ni ato he gbɛjianɔ lɛ nɔ, ni okɛ kaadii ni esa akɛ akwɛ mli kɛ kaadii heei lɛ awo hiɛ."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s nibii, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s nibii, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s nibii, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s nibii, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s nibii, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s nibii, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Atsake shii %1$s"</item>
+        <item quantity="one">"Jajemɔ %1$s be"</item>
+        <item quantity="two">"Atsake shii %1$s"</item>
+        <item quantity="few">"Atsake shii %1$s sɔŋŋ"</item>
+        <item quantity="many">"Ajaje lɛ shii %1$s sɔŋŋ"</item>
+        <item quantity="other">"Atsake shii %1$s sɔŋŋ"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Kuu %1$s fɛɛ"</item>
+        <item quantity="one">"Kuu %1$s fɛɛ"</item>
+        <item quantity="two">"Kuu %1$s fɛɛ"</item>
+        <item quantity="few">"Kuu %1$s fɛɛ"</item>
+        <item quantity="many">"Kuu %1$s fɛɛ"</item>
+        <item quantity="other">"Kuu %1$s fɛɛ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s niŋmaai"</item>
+        <item quantity="one">"%1$s · %2$s niŋmaa"</item>
+        <item quantity="two">"%1$s · %2$s niŋmaai"</item>
+        <item quantity="few">"%1$s · %2$s niŋmaai"</item>
+        <item quantity="many">"%1$s · niŋmaai %2$s"</item>
+        <item quantity="other">"%1$s · niŋmaai %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

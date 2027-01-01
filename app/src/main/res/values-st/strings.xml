@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; lisebelisoa tse eketsehileng ho feta moeli li ile tsa kopanngoa sehlopheng sena"</string>
     <string name="materialorganize_and">"\"le\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Mehala ea Cloud bakeng sa ho hlophisa lintho e timiloe ho Litlhophiso tse Felletseng"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"E fumanoe %1$s lisebelisoa tsa kantle (id: %2$s). Ts\'ebetso ea sesebelisoa ha e khone ho fetolela, kahoo ha ho phetolelo ea Sechaena e entsoeng; ho fanoe ka mantsoe a sehlooho a sesebelisoa le kakaretso ea kakaretso. Lumella leru bakeng sa likakaretso le mantsoe a Sechaena."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ho fumanoe %1$s lisebelisoa tsa kantle ho naha (id: %2$s). Ts\'ebetso ea sesebelisoa ha e khone ho fetolela, kahoo ha ho phetolelo e entsoeng; ho fanoe ka mantsoe a sehlooho a sesebelisoa le kakaretso ea kakaretso. Lumella cloud bakeng sa likakaretso le mantsoe ka puo ea hau."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"E feta moeli oa lihlopha tse 6; e kopantsoe ho \"Lisebelisoa Tse Ling\" ka ho kopanya sesebediswa"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Kakaretso ea Litaba tsa kantle · Cloud e hlahisitsoeng]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Kakaretso ea mongolo o molelele ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Kamohelo ea Wi-Fi Direct e hlakotsoe kapa e hlotsoe:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Kamohelo ea Wi-Fi Direct ha e atlehe:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Ho romella ka Wi-Fi ka kotloloho ho hlolehile:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(E lokisitsoe)"</string>
+    <string name="profile_calibration_inferred">"\u0020(E nahannoe, e ka lekanngoa)"</string>
+    <string name="profile_summary_full">"Lirekoto tse netefalitsoeng %1$s; thepa e kentsoeng: %2$s; mananeo: %3$s; khetho ea mantlha: %4$s%5$s; thuto ea mathomo: %6$s; ketsahalo e kholo: %7$s."</string>
+    <string name="profile_material_evidence_full">"E bala lisebelisoa tse kentsoeng ka tag ea puo ka kotloloho; hlophisitsoe %1$s / %2$s lifaele; mekhahlelo e tloaelehileng: %3$s."</string>
+    <string name="profile_stats_full">"E netefalitsoe %1$s · Lisebelisoa %2$s"</string>
+    <string name="profile_skill_confirm_full">"Moetso o kopuoe ho letsetsa \"%1$s\" (%2$s), e sebetsang hantle sesebelisoa sena. Lumella ho phethahatsa?"</string>
+    <string name="profile_compact_header">"[Tlhaloso ea Moithuti · Sets\'oants\'o sa lehae, lipalo-palo tsa sesebelisoa, eseng tse hlahisoang ke maru]\nLirekoto tse netefalitsoeng: %1$s / lisebelisoa tse kentsoeng: %2$s; sampole e lekane: %3$s"</string>
+    <string name="profile_compact_weights">"Boima ba boholo (bo lokisitsoe ho latela maikutlo a basebelisi): %1$s"</string>
+    <string name="profile_compact_vark">"Khetho ea ho ithuta: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Lithuto tsa mantlha: %1$s"</string>
+    <string name="profile_compact_scene">"Sebaka sa ho Ithuta: %1$s (merero e tlameha ho arohana Ka Phaposi / Ka mor\'a Phaposi)"</string>
+    <string name="profile_compact_topics">"Lihlooho tse holimo: %1$s"</string>
+    <string name="profile_compact_weak">"Libaka tse fokolang: %1$s"</string>
+    <string name="profile_compact_study_time">"Nako ea mantlha ea ho ithuta: %1$s"</string>
+    <string name="profile_compact_material">"Lintho tse ratoang: %1$s"</string>
+    <string name="profile_compact_user_vark">"Khetho e lekantsoeng ke basebelisi: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"E khutlisitse lintlha tse %1$s ho sesebelisoa se seng"</item>
+        <item quantity="one">"E khutlisitse molaetsa o le %1$s ho tsoa sesebelisoa se seng"</item>
+        <item quantity="two">"E khutlisitse lintlha tse %1$s ho tsoa sesebelisoa se seng"</item>
+        <item quantity="few">"E khutlisitse lintlha tse %1$s ho tsoa sesebelisoa se seng"</item>
+        <item quantity="many">"E khutlisitse lintlha tse %1$s ho tsoa sesebelisoa se seng"</item>
+        <item quantity="other">"E khutlisitse lintlha tse %1$s ho tsoa sesebelisoa se seng"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"U na le likarete tse %1$s tsa tlhahlobo tseo u lokelang ho li kopanya"</item>
+        <item quantity="one">"U na le karete e %1$s ea tlhahlobo eo u lokelang ho e kopanya"</item>
+        <item quantity="two">"U na le likarete tse %1$s tsa tlhahlobo tseo u lokelang ho li kopanya"</item>
+        <item quantity="few">"U na le likarete tse %1$s tsa tlhahlobo tseo u lokelang ho li kopanya"</item>
+        <item quantity="many">"U na le likarete tse %1$s tsa tlhahlobo tseo u lokelang ho li kopanya"</item>
+        <item quantity="other">"U na le likarete tse %1$s tsa tlhahlobo tseo u lokelang ho li kopanya"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Ka matsatsi a %1$s"</item>
+        <item quantity="one">"Ka letsatsi le %1$s"</item>
+        <item quantity="two">"Ka matsatsi a %1$s"</item>
+        <item quantity="few">"Ka matsatsi a %1$s"</item>
+        <item quantity="many">"Ka matsatsi a %1$s"</item>
+        <item quantity="other">"Ka matsatsi a %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Laeborari (lihlopha tse %1$s)"</item>
+        <item quantity="one">"Laeborari (sete e le %1$s)"</item>
+        <item quantity="two">"Laeborari (lihlopha tse %1$s)"</item>
+        <item quantity="few">"Laeborari (lihlopha tse %1$s)"</item>
+        <item quantity="many">"Laeborari (lihlopha tse %1$s)"</item>
+        <item quantity="other">"Laeborari (lihlopha tse %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Sheba merero e %1$s e teng"</item>
+        <item quantity="one">"Sheba moralo o le %1$s o teng"</item>
+        <item quantity="two">"Sheba merero e %1$s e teng"</item>
+        <item quantity="few">"Sheba meralo e %1$s e teng"</item>
+        <item quantity="many">"Sheba meralo e %1$s e teng"</item>
+        <item quantity="other">"Sheba meralo e %1$s e teng"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Bala lisebelisoa tse %1$s tse kentsoeng matsatsing a 7 a fetileng; ngola lintlha ebe u li kenya laebraring."</item>
+        <item quantity="one">"Bala boitsebiso ba %1$s bo kentsoeng matsatsing a 7 a fetileng; ngola lintlha \'me u e kenye laebraring."</item>
+        <item quantity="two">"Bala lisebelisoa tsa %1$s tse kentsoeng matsatsing a 7 a fetileng; ngola lintlha ebe u li kenya laebraring."</item>
+        <item quantity="few">"Bala lisebelisoa tsa %1$s tse kentsoeng matsatsing a 7 a fetileng; ngola lintlha ebe u li kenya laebraring."</item>
+        <item quantity="many">"Bala lisebelisoa tsa %1$s tse kentsoeng matsatsing a 7 a fetileng; ngola lintlha ebe u li kenya laebraring."</item>
+        <item quantity="other">"Bala lisebelisoa tse %1$s tse kentsoeng matsatsing a 7 a fetileng; ngola lintlha ebe u li kenya laebraring."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Tlatsa likarete tse %1$s tsa tlhahlobo tse lokelang ho etsoa kajeno ka ho pheta-pheta, ho etelletsa pele likarete tse loketseng le likarete tse ncha."</item>
+        <item quantity="one">"Tlatsa %1$s karete ea tlhahlobo e lokelang ho etsoa kajeno ka ho pheta-pheta, ho beha likarete tsa bohlokoa le likarete tse ncha."</item>
+        <item quantity="two">"Tlatsa likarete tse %1$s tsa tlhahlobo tse lokelang ho etsoa kajeno ka ho pheta-pheta, ho etelletsa pele likarete tse loketseng le likarete tse ncha."</item>
+        <item quantity="few">"Tlatsa likarete tse %1$s tsa tlhahlobo tse lokelang ho etsoa kajeno ka ho pheta-pheta, ho etelletsa pele likarete tse loketseng le likarete tse ncha."</item>
+        <item quantity="many">"Tlatsa likarete tse %1$s tsa tlhahlobo tse lokelang ho etsoa kajeno ka ho pheta-pheta, ho etelletsa pele likarete tse loketseng le likarete tse ncha."</item>
+        <item quantity="other">"Tlatsa likarete tse %1$s tsa tlhahlobo tse lokelang ho etsoa kajeno ka ho pheta-pheta, ho beha likarete tse lokelang pele le likarete tse ncha."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s lintho, %3$s"</item>
+        <item quantity="one">"%1$s: ntho e %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: Lintho tse %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: Lintho tse %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: Lintho tse %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: lintho tse %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"E lokisitsoe makhetlo a %1$s"</item>
+        <item quantity="one">"Nako e lokisitsoeng %1$s"</item>
+        <item quantity="two">"E lokisitsoe ka makhetlo a %1$s"</item>
+        <item quantity="few">"E lokisitsoe ka makhetlo a %1$s"</item>
+        <item quantity="many">"E lokisitsoe makhetlo a %1$s"</item>
+        <item quantity="other">"E lokisitsoe makhetlo a %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Kakaretso %1$s lihlopha"</item>
+        <item quantity="one">"Kakaretso ea sehlopha se %1$s"</item>
+        <item quantity="two">"Kakaretso ea lihlopha tse %1$s"</item>
+        <item quantity="few">"Kakaretso ea lihlopha tse %1$s"</item>
+        <item quantity="many">"Kakaretso ea lihlopha tse %1$s"</item>
+        <item quantity="other">"Kakaretso ea lihlopha tse %1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s lintlha"</item>
+        <item quantity="one">"%1$s · %2$s molaetsa"</item>
+        <item quantity="two">"%1$s · lintlha tse %2$s"</item>
+        <item quantity="few">"%1$s · lintlha tse %2$s"</item>
+        <item quantity="many">"%1$s · lintlha tse %2$s"</item>
+        <item quantity="other">"%1$s · lintlha tse %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

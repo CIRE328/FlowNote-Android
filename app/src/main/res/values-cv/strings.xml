@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ҫак категорие чикӗрен тухнӑ хушма материалсем пӗрлешнӗ"</string>
     <string name="materialorganize_and">"\" тата \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Материала йӗркелеме пӗлӗт чӗнӗвӗ Тӗплӗн функци настройкисенче сӳнтернӗ"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s ют материалсем тупнӑ (id: %2$s). Устройство ҫинчи ӗҫ куҫарма пултараймасть, ҫавӑнпа та китайла куҫару пулман; устройствӑри тӗп сӑмахсем тата экстрактивлӑ сводкӑсем панӑ. Китай сводкисемпе терминологийӗсем валли пӗлӗте ӗҫлеттерӗр."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s ют материалсем тупнӑ (id: %2$s). Устройство ҫинчи ӗҫ куҫарма пултараймасть, ҫавӑнпа та куҫару пулман; устройствӑри тӗп сӑмахсем тата экстрактивлӑ сводкӑсем панӑ. Хӑвӑр чӗлхепе пӗтӗмлетӳсемпе терминологи валли пӗлӗте ӗҫлеттерӗр."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"категориллӗ чикӗрен иртет; хатӗр ҫинчи кластеризаципе «Ытти материалсем» ҫине пӗрлештернӗ"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Ют ҫӗршыв материалӗн пӗтӗмлетӗвӗ · Пӗлӗт генерациленӗ]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Вӑрӑм текстлӑ пӗтӗмлетӳ ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi тӳрӗ йышӑнӑва пӑрахӑҫланӑ е ӗҫлемен:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi тӳрӗ йышӑну ӑнӑҫсӑр пулнӑ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct ярса пама май килмерӗ:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Калибрланӑ)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Пӗтӗмлетнӗ, калибровка тума пулать)"</string>
+    <string name="profile_summary_full">"Ҫирӗплетнӗ %1$s ҫырусем; ярса панӑ материалсем: %2$s; сеанссем: %3$s; доминантлӑ преференци: %4$s%5$s; тӗп вӗренӳ курсӗ: %6$s; тӗп сцена: %7$s."</string>
+    <string name="profile_material_evidence_full">"Ҫырса янӑ материалсене чӗлхе тегӗ тӑрӑх тӳрремӗнех шутлать; йӗркеленӗ %1$s / %2$s файлсем; пӗрлехи категорисем: %3$s."</string>
+    <string name="profile_stats_full">"Ҫирӗплетнӗ %1$s · Материалсем %2$s"</string>
+    <string name="profile_skill_confirm_full">"Модель ҫак хатӗр ҫинче чӑн-чӑн операцисем тӑвакан ​​\"%1$s\" (%2$s) чӗнме ыйтнӑ. Ӗҫе пурнӑҫлама ирӗк парӑр-и?"</string>
+    <string name="profile_compact_header">"[Вӗренекен профилӗ · Вырӑнти ӳкерчӗк, хатӗр ҫинчи статистика, пӗлӗт ҫинче мар]\nҪирӗплетнӗ ҫырусем: %1$s / ярса панӑ материалсем: %2$s; ҫителӗклӗ тӗслӗх: %3$s"</string>
+    <string name="profile_compact_weights">"Виҫе йывӑрӑшӗсем (пользователь хыпарӗсем тӑрӑх тӳрлетнӗ): %1$s"</string>
+    <string name="profile_compact_vark">"Вӗренӳ кӑмӑлӗ: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Тӗп вӗренӳ курсӗ: %1$s"</string>
+    <string name="profile_compact_scene">"Вӗренӳ сцени: %1$s (плансем Класра / Класс хыҫҫӑн уйрӑлса тӑмалла)"</string>
+    <string name="profile_compact_topics">"Тӗп темӑсем: %1$s"</string>
+    <string name="profile_compact_weak">"Вӑйсӑр енсем: %1$s"</string>
+    <string name="profile_compact_study_time">"Тӗп вӗренӳ вӑхӑчӗ: %1$s"</string>
+    <string name="profile_compact_material">"Материал суйласа илни: %1$s"</string>
+    <string name="profile_compact_user_vark">"Пулӑшакан калибровка тунӑ кӑмӑл: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Ытти хатӗртен %1$s заметкӑна тавӑрнӑ"</item>
+        <item quantity="one">"Урӑх хатӗртен %1$s нота тавӑрнӑ"</item>
+        <item quantity="two">"Урӑх хатӗртен %1$s заметкӑна тавӑрнӑ"</item>
+        <item quantity="few">"Урӑх хатӗртен %1$s заметкӑна тавӑрнӑ"</item>
+        <item quantity="many">"Урӑх хатӗртен %1$s заметкӑна тавӑрнӑ"</item>
+        <item quantity="other">"Ытти хатӗртен %1$s заметкӑна тавӑрнӑ"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Сирӗн пӗрлештермелли %1$s тишкерӳ картти пур"</item>
+        <item quantity="one">"Сирӗн %1$s тишкерӳ картти пур, ӑна пӗрлештермелле"</item>
+        <item quantity="two">"Сирӗн %1$s тишкерӳ картти пур, вӗсене пӗрлештермелле"</item>
+        <item quantity="few">"Сирӗн %1$s тишкерӳ картти пур, вӗсене пӗрлештермелле"</item>
+        <item quantity="many">"Сирӗн %1$s тишкерӳ картти пур, вӗсене пӗрлештермелле"</item>
+        <item quantity="other">"Сирӗн %1$s тишкерӳ картти пур, вӗсене пӗрлештермелле"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s кунра"</item>
+        <item quantity="one">"%1$s кунра"</item>
+        <item quantity="two">"%1$s кунра"</item>
+        <item quantity="few">"%1$s кунран"</item>
+        <item quantity="many">"%1$s кунра"</item>
+        <item quantity="other">"%1$s кун хушшинче"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Библиотека (%1$s комплект)"</item>
+        <item quantity="one">"Библиотека (%1$s комплект)"</item>
+        <item quantity="two">"Библиотека (%1$s комплекта)"</item>
+        <item quantity="few">"Библиотека (%1$s комплекта)"</item>
+        <item quantity="many">"Библиотека (%1$s комплект)"</item>
+        <item quantity="other">"Библиотека (%1$s комплект)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Пур %1$s плана пӑхӑр"</item>
+        <item quantity="one">"Хальхи %1$s плана пӑхӑр"</item>
+        <item quantity="two">"Хальхи %1$s плана пӑхӑр"</item>
+        <item quantity="few">"Хальхи %1$s плана пӑхӑр"</item>
+        <item quantity="many">"Хальхи %1$s плана пӑхӑр"</item>
+        <item quantity="other">"Хальхи %1$s плана пӑхӑр"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Юлашки 7 кун хушшинче хушнӑ %1$s материала вуласа тухӑр; ҫырса хурӑр та вӗсене библиотекӑна хушӑр."</item>
+        <item quantity="one">"Юлашки 7 кун хушшинче хушса хунӑ %1$s материала вуласа тухмалла; ҫырса хурӑр та ӑна библиотекӑна хушӑр."</item>
+        <item quantity="two">"Юлашки 7 кун хушшинче хушса хунӑ %1$s материала вуласа тухӑр; ҫырса хурӑр та вӗсене библиотекӑна хушӑр."</item>
+        <item quantity="few">"Юлашки 7 кунра хушса хунӑ %1$s материала вуласа тухӑр; ҫырса хурӑр та вӗсене библиотекӑна хушӑр."</item>
+        <item quantity="many">"Юлашки 7 кун хушшинче хушса хунӑ %1$s материала вуласа тухӑр; ҫырса хурӑр та вӗсене библиотекӑна хушӑр."</item>
+        <item quantity="other">"Юлашки 7 кун хушшинче хушнӑ %1$s материала вуласа тухӑр; ҫырса хурӑр та вӗсене библиотекӑна хушӑр."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Паянхи %1$s тишкерӳ карточкисене хушӑран тепӗр хут ҫырса тултарӑр, тивӗҫлӗ карточкӑсемпе ҫӗнӗ карточкӑсене мала хурӑр."</item>
+        <item quantity="one">"Паянхи %1$s тишкерӳ карточкине хушӑксемпе тепӗр хут ҫырса тултарӑр, тивӗҫлӗ карточкӑсемпе ҫӗнӗ карточкӑсене мала хурӑр."</item>
+        <item quantity="two">"Паянхи %1$s тишкерӳ карточкине хушӑксемпе тепӗр хут ҫырса тултарӑр, тивӗҫлӗ карточкӑсемпе ҫӗнӗ карточкӑсене мала хурӑр."</item>
+        <item quantity="few">"Паянхи %1$s тишкерӳ карточкине хушӑксемпе тепӗр хут ҫырса тултарӑр, тивӗҫлӗ карточкӑсемпе ҫӗнӗ карточкӑсене мала хурӑр."</item>
+        <item quantity="many">"Паянхи %1$s тишкерӳ карточкине хушӑнса тепӗр хут ҫырса тултарӑр, тивӗҫлӗ карточкӑсемпе ҫӗнӗ карточкӑсене мала хурӑр."</item>
+        <item quantity="other">"Паянхи %1$s тишкерӳ карточкине хушӑран тепӗр хут ҫырса тултарӑр, тивӗҫлӗ карточкӑсемпе ҫӗнӗ карточкӑсене мала хурӑр."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s япаласем, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s япала, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s япала, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s япала, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s япала, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s япала, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s хут тӳрлетнӗ"</item>
+        <item quantity="one">"Тӳрлетнӗ %1$s вӑхӑт"</item>
+        <item quantity="two">"%1$s хут тӳрлетнӗ"</item>
+        <item quantity="few">"%1$s хут тӳрлетнӗ"</item>
+        <item quantity="many">"%1$s хут тӳрлетнӗ"</item>
+        <item quantity="other">"%1$s хут тӳрлетнӗ"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Пурӗ %1$s ушкӑн"</item>
+        <item quantity="one">"Пурӗ %1$s ушкӑн"</item>
+        <item quantity="two">"Пурӗ %1$s ушкӑн"</item>
+        <item quantity="few">"Пурӗ %1$s ушкӑн"</item>
+        <item quantity="many">"Пурӗ %1$s ушкӑн"</item>
+        <item quantity="other">"Пурӗ %1$s ушкӑн"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s заметки"</item>
+        <item quantity="one">"%1$s · %2$s заметка"</item>
+        <item quantity="two">"%1$s · %2$s заметки"</item>
+        <item quantity="few">"%1$s · %2$s заметки"</item>
+        <item quantity="many">"%1$s · %2$s заметок"</item>
+        <item quantity="other">"%1$s · %2$s заметок"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; çäkden artyk goşmaça materiallar bu kategoriýa birleşdirildi"</string>
     <string name="materialorganize_and">"\"we\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Maddy gurnamak üçin bulut jaňy Jikme-jik aýratynlyk sazlamalarynda öçürilýär"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s daşary ýurt materiallary (id: %2$s) tapyldy. Enjamda gaýtadan işlemek terjime edip bilmeýär, şonuň üçin hytaý dilinden terjime edilmedi; enjamdaky açar sözler we göçürme gysgaça mazmuny berilýär. Hytaýyň gysgaça mazmuny we terminologiýasy üçin buludy açyň."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s daşary ýurt materiallary tapyldy (id: %2$s). Enjamda gaýtadan işlemek terjime edip bilmeýär, şonuň üçin hiç hili terjime edilmedi; enjamdaky açar sözler we göçürme gysgaça mazmuny berilýär. Diliňizdäki gysgaça mazmun we terminologiýa üçin buludy açyň."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6 kategoriýa çäginden geçýär; enjamdaky toparlara bölünip \"Beýleki materiallara\" birleşdirildi"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Daşary ýurt materiallarynyň gysgaça mazmuny · Bulut döredildi]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Uzyn tekstli Gysgaça mazmun · \u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi göni kabul etmek ýatyryldy ýa-da şowsuz: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi göni kabul etmek şowsuz: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi göni ibermek şowsuz: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020 (Kalibrlenen)"</string>
+    <string name="profile_calibration_inferred">"\u0020 (Göz öňünde tutulan, takyklap bolýan)"</string>
+    <string name="profile_summary_full">"Tassyklanan %1$s ýazgylar; ýüklenen materiallar: %2$s; seanslar: %3$s; agdyklyk edýän ileri tutma: %4$s %5$s; başlangyç okuw: %6$s; esasy sahna: %7$s."</string>
+    <string name="profile_material_evidence_full">"Göçürilen materiallary dil belligi boýunça hasaplaýar; tertipli %1$s / %2$s faýllar; umumy kategoriýalar: %3$s."</string>
+    <string name="profile_stats_full">"Tassyklanyldy %1$s · Materiallar %2$s"</string>
+    <string name="profile_skill_confirm_full">"Model bu enjamda hakyky amallary ýerine ýetirýän \"%1$s\" (%2$s) jaň etmegini isledi. Executionerine ýetirmäge rugsat beriň?"</string>
+    <string name="profile_compact_header">"[Learner Profile · Local snapshot, on-device statistics, not cloud-generated]\nConfirmed records: %1$s / uploaded materials: %2$s; sample sufficient: %3$s"</string>
+    <string name="profile_compact_weights">"Ölçeg agramlary (ulanyjynyň pikirleri bilen sazlanýar): %1$s"</string>
+    <string name="profile_compact_vark">"Okuw islegi: %1$s %2$s"</string>
+    <string name="profile_compact_course">"Başlangyç okuw: %1$s"</string>
+    <string name="profile_compact_scene">"Okuw sahnasy: %1$s (meýilnamalar synpda / sapakdan soň aýrylmaly)"</string>
+    <string name="profile_compact_topics">"Iň ýokary mowzuklar: %1$s"</string>
+    <string name="profile_compact_weak">"Gowşak ýerler: %1$s"</string>
+    <string name="profile_compact_study_time">"Esasy okuw wagty: %1$s"</string>
+    <string name="profile_compact_material">"Material isleg: %1$s"</string>
+    <string name="profile_compact_user_vark">"Ulanyjy-kalibrlenen ileri tutma: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Başga enjamdan %1$s bellik dikeldildi"</item>
+        <item quantity="one">"Başga enjamdan %1$s bellik dikeldildi"</item>
+        <item quantity="two">"Başga enjamdan %1$s bellik dikeldildi"</item>
+        <item quantity="few">"Başga enjamdan %1$s bellik dikeldildi"</item>
+        <item quantity="many">"Başga enjamdan %1$s bellik dikeldildi"</item>
+        <item quantity="other">"Başga enjamdan %1$s bellik dikeldildi"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Jebisleşdirmek üçin %1$s syn kartyňyz bar"</item>
+        <item quantity="one">"Jebisleşdirmek üçin %1$s syn kartyňyz bar"</item>
+        <item quantity="two">"Jebisleşdirmek üçin %1$s syn kartyňyz bar"</item>
+        <item quantity="few">"Jebisleşdirmek üçin %1$s syn kartyňyz bar"</item>
+        <item quantity="many">"Jebisleşdirmek üçin %1$s syn kartyňyz bar"</item>
+        <item quantity="other">"Jebisleşdirmek üçin %1$s syn kartyňyz bar"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s günde"</item>
+        <item quantity="one">"%1$s günde"</item>
+        <item quantity="two">"%1$s günde"</item>
+        <item quantity="few">"%1$s günde"</item>
+        <item quantity="many">"%1$s günde"</item>
+        <item quantity="other">"%1$s günde"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Kitaphana (%1$s toplum)"</item>
+        <item quantity="one">"Kitaphana (%1$s toplum)"</item>
+        <item quantity="two">"Kitaphana (%1$s toplum)"</item>
+        <item quantity="few">"Kitaphana (%1$s toplum)"</item>
+        <item quantity="many">"Kitaphana (%1$s toplum)"</item>
+        <item quantity="other">"Kitaphana (%1$s toplum)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Bar bolan %1$s meýilnamany görüň"</item>
+        <item quantity="one">"Bar bolan %1$s meýilnamany görüň"</item>
+        <item quantity="two">"Bar bolan %1$s meýilnamany görüň"</item>
+        <item quantity="few">"Bar bolan %1$s meýilnamany görüň"</item>
+        <item quantity="many">"Bar bolan %1$s meýilnamany görüň"</item>
+        <item quantity="other">"Bar bolan %1$s meýilnamany görüň"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Soňky 7 günde goşulan %1$s materialy okaň; bellik alyň we kitaphana goşuň."</item>
+        <item quantity="one">"Soňky 7 günde goşulan %1$s materialy okaň; bellik alyň we kitaphana goşuň."</item>
+        <item quantity="two">"Soňky 7 günde goşulan %1$s materialy okaň; bellik alyň we kitaphana goşuň."</item>
+        <item quantity="few">"Soňky 7 günde goşulan %1$s materialy okaň; bellik alyň we kitaphana goşuň."</item>
+        <item quantity="many">"Soňky 7 günde goşulan %1$s materialy okaň; bellik alyň we kitaphana goşuň."</item>
+        <item quantity="other">"Soňky 7 günde goşulan %1$s materialy okaň; bellik alyň we kitaphana goşuň."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Karzlary we täze kartoçkalary ileri tutup, şu gün berilmeli %1$s gözden geçiriş kartasyny aralyk gaýtalamak bilen tamamlaň."</item>
+        <item quantity="one">"Karzlary we täze kartoçkalary ileri tutup, şu gün berilmeli %1$s gözden geçiriş kartasyny aralyk gaýtalamak bilen tamamlaň."</item>
+        <item quantity="two">"Karzlary we täze kartoçkalary ileri tutup, şu gün berilmeli %1$s gözden geçiriş kartasyny aralyk gaýtalamak bilen tamamlaň."</item>
+        <item quantity="few">"Karzlary we täze kartoçkalary ileri tutup, şu gün berilmeli %1$s gözden geçiriş kartasyny aralyk gaýtalamak bilen tamamlaň."</item>
+        <item quantity="many">"Karzlary we täze kartlary ileri tutup, şu gün berilmeli %1$s gözden geçiriş kartasyny aralyk gaýtalamak bilen tamamlaň."</item>
+        <item quantity="other">"Karzlary we täze kartoçkalary ileri tutup, şu gün berilmeli %1$s gözden geçiriş kartasyny aralyk gaýtalamak bilen tamamlaň."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s elementler, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s zat, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s zat, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s zat, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s zat, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s gezek düzedildi"</item>
+        <item quantity="one">"%1$s gezek düzedildi"</item>
+        <item quantity="two">"%1$s gezek düzedildi"</item>
+        <item quantity="few">"%1$s gezek düzedildi"</item>
+        <item quantity="many">"%1$s gezek düzedildi"</item>
+        <item quantity="other">"%1$s gezek düzedildi"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Jemi %1$s topar"</item>
+        <item quantity="one">"Jemi %1$s topar"</item>
+        <item quantity="two">"Jemi %1$s topar"</item>
+        <item quantity="few">"Jemi %1$s topar"</item>
+        <item quantity="many">"Jemi %1$s topar"</item>
+        <item quantity="other">"Jemi %1$s topar"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s bellikler"</item>
+        <item quantity="one">"%1$s · %2$s bellik"</item>
+        <item quantity="two">"%1$s · %2$s bellik"</item>
+        <item quantity="few">"%1$s · %2$s bellik"</item>
+        <item quantity="many">"%1$s · %2$s bellik"</item>
+        <item quantity="other">"%1$s · %2$s bellik"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

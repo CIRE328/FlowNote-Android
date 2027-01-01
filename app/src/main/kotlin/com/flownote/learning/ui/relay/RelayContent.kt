@@ -578,7 +578,7 @@ fun RelayContent(
 
                 if (channels.channelStatus.isNotEmpty()) {
                     Text(
-                        t(R.string.relay_channel) + "：" + channels.channelStatus,
+                        t(R.string.relay_channel) + t(R.string.punct_colon) + channels.channelStatus,
                         style = MaterialTheme.typography.bodySmall, color = c.accent,
                         modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
                     )

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">";超過限制嘅額外材料已經合併到呢個類別"</string>
     <string name="materialorganize_and">"\" 同 \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"喺「詳細功能設定」入面閂咗用嚟整理物料嘅雲端呼叫"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"檢測到 %1$s 異物（ ID ： %2$s ）。裝置上嘅處理係翻譯唔到，所以冇生成中文翻譯；提供咗裝置上嘅關鍵字同埋提取性摘要。啟用中文摘要同术語嘅雲端。"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"檢測到 %1$s 異物（ ID ： %2$s ）。裝置上嘅處理係翻譯唔到，所以冇生成翻譯；提供咗裝置上嘅關鍵字同埋提取性摘要。啟用雲端嚟用你語言嘅摘要同术語。"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"超過6個類別嘅限制；透過裝置上嘅聚類合併成「其他材料」"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"【外國材料總結 · 雲生成】"</string>
     <string name="materialorganize_long_text_extractive_summary">"[ 長文提取摘要 · \u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi 直接接收取消或失敗： \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi 直接接收失敗： \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi 直送失敗： \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020 （已校準）"</string>
+    <string name="profile_calibration_inferred">"\u0020 （推斷，可校正）"</string>
+    <string name="profile_summary_full">"確認咗嘅 %1$s 記錄；上載嘅材料： %2$s ；工作階段： %3$s ；主導偏好： %4$s %5$s ；主要學習課程： %6$s ；主要場景： %7$s 。"</string>
+    <string name="profile_material_evidence_full">"直接按語言標籤計數上載嘅材料；組織咗 %1$s/%2$s 檔案；常見類別： %3$s 。"</string>
+    <string name="profile_stats_full">"確認咗 %1$s · 材料 %2$s"</string>
+    <string name="profile_skill_confirm_full">"模型要求調用「 %1$s 」（ %2$s ），呢個會喺呢部裝置上面執行實際操作。允許執行？"</string>
+    <string name="profile_compact_header">"[ 學習者簡介 · 本地快照，裝置上嘅統計資料，唔係雲端生成 ] \n 確認記錄： %1$s / 上載材料： %2$s ；足夠樣本： %3$s"</string>
+    <string name="profile_compact_weights">"尺寸權重（根據用戶反饋調整）： %1$s"</string>
+    <string name="profile_compact_vark">"學習偏好： %1$s %2$s"</string>
+    <string name="profile_compact_course">"主修課程： %1$s"</string>
+    <string name="profile_compact_scene">"學習場景： %1$s （計劃要分開上堂 / 下堂）"</string>
+    <string name="profile_compact_topics">"熱門話題： %1$s"</string>
+    <string name="profile_compact_weak">"弱點： %1$s"</string>
+    <string name="profile_compact_study_time">"主要學習時間： %1$s"</string>
+    <string name="profile_compact_material">"材質偏好： %1$s"</string>
+    <string name="profile_compact_user_vark">"用戶校準偏好設定： %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"喺另一部裝置度還原咗%1$s個筆記"</item>
+        <item quantity="one">"喺另一部裝置度還原咗%1$s張筆記"</item>
+        <item quantity="two">"喺另一部裝置度還原咗%1$s張筆記"</item>
+        <item quantity="few">"喺另一部裝置度還原咗%1$s張筆記"</item>
+        <item quantity="many">"喺另一部裝置度還原咗%1$s張筆記"</item>
+        <item quantity="other">"喺另一部裝置度還原咗%1$s張筆記"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"你有%1$s張評論卡要整合"</item>
+        <item quantity="one">"你有 %1$s 嘅評論卡要整合"</item>
+        <item quantity="two">"你有 %1$s 嘅評論卡要整合"</item>
+        <item quantity="few">"你有 %1$s 嘅評論卡要整合"</item>
+        <item quantity="many">"你有%1$s張評論卡要整合"</item>
+        <item quantity="other">"你有%1$s張評論卡要整合"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"喺%1$s日之後"</item>
+        <item quantity="one">"喺 %1$s 日內"</item>
+        <item quantity="two">"喺 %1$s 日內"</item>
+        <item quantity="few">"喺 %1$s 日內"</item>
+        <item quantity="many">"喺%1$s日之後"</item>
+        <item quantity="other">"喺%1$s日之後"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"圖書館（%1$s套）"</item>
+        <item quantity="one">"庫（ %1$s 集）"</item>
+        <item quantity="two">"庫（ %1$s 集）"</item>
+        <item quantity="few">"庫（ %1$s 集）"</item>
+        <item quantity="many">"圖書館（%1$s套）"</item>
+        <item quantity="other">"圖書館（%1$s套）"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"睇下現有嘅%1$s個計劃"</item>
+        <item quantity="one">"睇下現有嘅%1$s個計劃"</item>
+        <item quantity="two">"睇下現有嘅%1$s個計劃"</item>
+        <item quantity="few">"睇下現有嘅%1$s個計劃"</item>
+        <item quantity="many">"睇下現有嘅%1$s個計劃"</item>
+        <item quantity="other">"睇返現有嘅%1$s個計劃"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"睇過去7日加入嘅%1$s材料；記低啲筆記，然後將佢哋加入圖書館。"</item>
+        <item quantity="one">"睇吓過去7日加入嘅%1$s份材料；記低啲筆記，然後將佢加入圖書館。"</item>
+        <item quantity="two">"睇吓過去7日加入嘅%1$s份材料；記低啲筆記，然後將佢哋加入圖書館。"</item>
+        <item quantity="few">"睇吓過去7日加入嘅%1$s份材料；記低啲筆記，然後將佢哋加入圖書館。"</item>
+        <item quantity="many">"睇吓過去7日加入嘅%1$s份材料；記低啲筆記，然後將佢哋加入圖書館。"</item>
+        <item quantity="other">"睇吓過去7日加入嘅%1$s份材料；記低啲筆記，然後將佢哋加入圖書館。"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"透過間隔重複完成今日到期嘅%1$s張評論卡，優先處理到期卡同新卡。"</item>
+        <item quantity="one">"完成今日到期嘅 %1$s 張審查卡，並以間隔重複方式完成，優先處理到期卡同新卡。"</item>
+        <item quantity="two">"透過間隔重複，完成今日到期嘅 %1$s 審查卡，優先處理到期卡同新卡。"</item>
+        <item quantity="few">"以間隔重複方式完成今日到期嘅 %1$s 張評論卡，優先處理到期卡同新卡。"</item>
+        <item quantity="many">"完成今日到期嘅%1$s張評論卡，並以間隔重複方式完成，優先處理到期卡同新卡。"</item>
+        <item quantity="other">"完成今日到期嘅%1$s張評論卡，並以間隔重複方式完成，優先處理到期卡同新卡。"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s ： %2$s 項， %3$s"</item>
+        <item quantity="one">"%1$s ： %2$s 項， %3$s"</item>
+        <item quantity="two">"%1$s ： %2$s 項， %3$s"</item>
+        <item quantity="few">"%1$s ： %2$s 項， %3$s"</item>
+        <item quantity="many">"%1$s ： %2$s 項， %3$s"</item>
+        <item quantity="other">"%1$s ： %2$s 個項目， %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"更正咗%1$s次"</item>
+        <item quantity="one">"更正咗%1$s次"</item>
+        <item quantity="two">"更正咗%1$s次"</item>
+        <item quantity="few">"更正咗%1$s次"</item>
+        <item quantity="many">"更正咗%1$s次"</item>
+        <item quantity="other">"更正咗%1$s次"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"總共有%1$s個組別"</item>
+        <item quantity="one">"總共%1$s組"</item>
+        <item quantity="two">"總共%1$s組"</item>
+        <item quantity="few">"總共%1$s組"</item>
+        <item quantity="many">"總共%1$s組"</item>
+        <item quantity="other">"總共%1$s組"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s 筆記"</item>
+        <item quantity="one">"%1$s · %2$s 註"</item>
+        <item quantity="two">"%1$s · %2$s 個筆記"</item>
+        <item quantity="few">"%1$s · %2$s 個筆記"</item>
+        <item quantity="many">"%1$s · %2$s個筆記"</item>
+        <item quantity="other">"%1$s · %2$s個筆記"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

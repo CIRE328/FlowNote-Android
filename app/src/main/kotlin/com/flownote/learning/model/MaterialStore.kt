@@ -15,16 +15,93 @@ import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import java.util.Locale
 
+/**
+ * 资料语言：正常数据存 BCP-47 tag（如 zh-CN / en-US / ja-JP / ko-KR / fr-FR）。
+ * 历史数据里的 `zh` / `en` 归一为 `zh-CN` / `en-US`，`other` 保留为兼容桶（显示为「其他语种」）。
+ */
 object MaterialLang {
-    const val ZH = "zh"
-    const val EN = "en"
+    const val ZH = LANG_ZH
+    const val EN = LANG_EN
+    const val JA = "ja-JP"
+    const val KO = "ko-KR"
     const val OTHER = "other"
 
-    fun label(v: String): String = when (v) {
-        EN -> t(R.string.material_english)
-        OTHER -> t(R.string.material_other_languages)
-        else -> t(R.string.material_chinese)
+    /** 归一化资料语言：空值 / 非法值 / 历史 other 归到 [OTHER]，其余归到稳定 BCP-47 tag。 */
+    fun normalize(v: String?): String {
+        val raw = v?.trim().orEmpty()
+        if (raw.isEmpty() || raw.equals(OTHER, ignoreCase = true)) return OTHER
+        val normalized = normalizeLanguage(raw)
+        return normalized.ifEmpty { OTHER }
+    }
+
+    /** 当前界面显示语言，新建资料时的默认语言。 */
+    fun defaultTag(): String = normalizeLanguage(currentLanguage()).ifEmpty { EN }
+
+    fun label(v: String): String {
+        val normalized = normalize(v)
+        if (normalized == OTHER) return t(R.string.material_other_languages)
+        val uiLocale = LocaleCatalog.displayLocaleFor(currentLanguage())
+        return LocaleCatalog.displayName(normalized, uiLocale)
+            .ifBlank { LocaleCatalog.nativeName(normalized).ifBlank { normalized } }
+    }
+
+    fun isChinese(v: String): Boolean {
+        val normalized = normalize(v)
+        if (normalized == OTHER) return false
+        return Locale.forLanguageTag(normalized).language.equals("zh", ignoreCase = true)
+    }
+
+    /** 非中文资料（含历史「其他语种」桶）视为外文，用于整理时生成译文摘要与术语。 */
+    fun isForeign(v: String): Boolean = !isChinese(v)
+
+    /**
+     * 统一语种检测（资料导入与笔记镜像共用）：
+     * 优先按文字系统识别（假名→日语、谚文→韩语、汉字→中文、西里尔/阿拉伯/希伯来/希腊/天城文/泰文等），
+     * 拉丁字母无法可靠区分具体语种，统一回落到英文 tag，用户可在资料编辑里调整。
+     */
+    fun detect(text: String): String {
+        var han = 0
+        var kana = 0
+        var hangul = 0
+        var latin = 0
+        var cyrillic = 0
+        var arabic = 0
+        var hebrew = 0
+        var greek = 0
+        var devanagari = 0
+        var thai = 0
+        val sample = if (text.length > 2000) text.take(2000) else text
+        for (ch in sample) {
+            val c = ch.code
+            when {
+                c in 0x3040..0x30FF || c in 0x31F0..0x31FF || c in 0xFF66..0xFF9D -> kana++
+                c in 0xAC00..0xD7AF || c in 0x1100..0x11FF || c in 0x3130..0x318F -> hangul++
+                c in 0x4E00..0x9FFF || c in 0x3400..0x4DBF -> han++
+                c in 0x0041..0x005A || c in 0x0061..0x007A || c in 0x00C0..0x024F -> latin++
+                c in 0x0400..0x04FF -> cyrillic++
+                c in 0x0600..0x06FF || c in 0x0750..0x077F -> arabic++
+                c in 0x0590..0x05FF -> hebrew++
+                c in 0x0370..0x03FF -> greek++
+                c in 0x0900..0x097F -> devanagari++
+                c in 0x0E00..0x0E7F -> thai++
+            }
+        }
+        return when {
+            kana > 0 && (han == 0 || kana >= 2 || han < 20) -> JA
+            hangul > 0 && hangul >= han -> KO
+            han > 0 && (latin == 0 || han * 3 >= latin) -> ZH
+            latin >= 3 -> EN
+            han > 0 -> ZH
+            cyrillic > 0 -> "ru-RU"
+            arabic > 0 -> "ar"
+            hebrew > 0 -> "he-IL"
+            greek > 0 -> "el-GR"
+            devanagari > 0 -> "hi-IN"
+            thai > 0 -> "th-TH"
+            else -> OTHER
+        }
     }
 }
 
@@ -71,7 +148,7 @@ data class MaterialItem(
         put("content", content)
         put("course", course)
         put("scene", scene)
-        put("lang", lang)
+        put("lang", MaterialLang.normalize(lang))
         put("origin", origin)
         put("category", category)
         put("summary", summary)
@@ -89,7 +166,7 @@ data class MaterialItem(
             content = o.string("content"),
             course = o.string("course"),
             scene = o.string("scene"),
-            lang = o.string("lang", MaterialLang.ZH),
+            lang = MaterialLang.normalize(o.string("lang", MaterialLang.ZH)),
             origin = o.string("origin", MaterialOrigin.PASTE),
             category = o.string("category"),
             summary = o.string("summary"),
@@ -159,9 +236,10 @@ fun emptyOrganizeResult(): OrganizeResult = OrganizeResult()
 
 data class MaterialStats(
     val total: Int = 0,
-    val zh: Int = 0,
-    val en: Int = 0,
-    val other: Int = 0,
+    /** 按归一化语言 tag 统计的资料数（含历史 other 桶）。 */
+    val languages: Map<String, Int> = emptyMap(),
+    val chinese: Int = 0,
+    val foreign: Int = 0,
     val inClass: Int = 0,
     val afterClass: Int = 0,
     val categorized: Int = 0,
@@ -214,22 +292,7 @@ object MaterialStore {
     } }
 
     /** 由笔记文本粗略判断语种，用于镜像资料的语种统计。 */
-    internal fun detectLang(text: String): String {
-        var cjk = 0
-        var latin = 0
-        for (ch in text) {
-            when {
-                ch.code in 0x4E00..0x9FFF -> cjk++
-                ch in 'a'..'z' || ch in 'A'..'Z' -> latin++
-            }
-        }
-        return when {
-            cjk > 0 && cjk >= latin / 3 -> MaterialLang.ZH
-            latin >= 3 -> MaterialLang.EN
-            cjk > 0 -> MaterialLang.ZH
-            else -> MaterialLang.OTHER
-        }
-    }
+    internal fun detectLang(text: String): String = MaterialLang.detect(text)
 
     suspend fun ensureFromNote(
         note: NoteItem,
@@ -253,11 +316,14 @@ object MaterialStore {
                 else -> System.currentTimeMillis()
             }.takeIf { it > 0 } ?: System.currentTimeMillis()
             val normScene = if (scene == StudyScene.AFTER_CLASS) StudyScene.AFTER_CLASS else StudyScene.IN_CLASS
-            val lang = detectLang(note.text)
+            val detectedLang = detectLang(note.text)
             val prev = readItems(backend) ?: return@withLock false
             val existing = prev.firstOrNull { it.id == note.id }
             if (existing != null) {
                 val current = existing.toItem()
+                // 镜像资料首次入库按正文自动识别语种；之后保留已有（可能被用户手工修改过的）语言标记。
+                val currentLang = MaterialLang.normalize(current.lang)
+                val lang = if (currentLang == MaterialLang.OTHER) detectedLang else currentLang
                 val updated = current.copy(
                     content = note.text,
                     course = course.trim(),
@@ -279,7 +345,7 @@ object MaterialStore {
                 content = note.text,
                 course = course.trim(),
                 scene = normScene,
-                lang = lang,
+                lang = detectedLang,
                 origin = originForNoteSource(note.source),
                 category = "",
                 summary = "",
@@ -413,19 +479,14 @@ object MaterialStore {
     /** 统计数据；读取失败返回 null，调用方不能把失败当成「没有资料」。 */
     suspend fun statsOrNull(): MaterialStats? {
         val list = uploadedOrNull() ?: return null
-        var zh = 0
-        var en = 0
-        var other = 0
         var inClass = 0
         var afterClass = 0
         var categorized = 0
         val catCount = LinkedHashMap<String, Int>()
+        val langCount = LinkedHashMap<String, Int>()
         for (m in list) {
-            when (m.lang) {
-                MaterialLang.EN -> en++
-                MaterialLang.OTHER -> other++
-                else -> zh++
-            }
+            val lang = MaterialLang.normalize(m.lang)
+            langCount[lang] = (langCount[lang] ?: 0) + 1
             if (m.scene == StudyScene.AFTER_CLASS) afterClass++ else inClass++
             if (m.category.isNotEmpty()) {
                 categorized++
@@ -433,11 +494,12 @@ object MaterialStore {
             }
         }
         val topCategories = catCount.entries.sortedByDescending { it.value }.take(6).map { it.key }
+        val chinese = list.count { MaterialLang.isChinese(it.lang) }
         return MaterialStats(
             total = list.size,
-            zh = zh,
-            en = en,
-            other = other,
+            languages = langCount,
+            chinese = chinese,
+            foreign = list.size - chinese,
             inClass = inClass,
             afterClass = afterClass,
             categorized = categorized,
@@ -520,7 +582,7 @@ object MaterialStore {
         content = content,
         course = course,
         scene = scene,
-        lang = lang,
+        lang = MaterialLang.normalize(lang),
         origin = origin,
         category = category,
         summary = summary,
@@ -539,7 +601,7 @@ object MaterialStore {
         content = content,
         course = course,
         scene = scene,
-        lang = lang,
+        lang = MaterialLang.normalize(lang),
         origin = origin,
         category = category,
         summary = summary,

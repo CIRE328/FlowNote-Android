@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ба ин категория маводи иловагии зиёда аз лимит муттаҳид карда шуданд"</string>
     <string name="materialorganize_and">"\"ва\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Даъвати абрӣ барои ташкили мавод дар Танзимоти муфассали хусусият хомӯш карда шудааст"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s маводи хориҷӣ ошкор карда шуд (id: %2$s). Коркарди дар дастгоҳ тарҷума карда наметавонад, аз ин рӯ тарҷумаи чинӣ тавлид нашудааст; Калидвожаҳои дастгоҳ ва хулосаҳои истихроҷӣ пешниҳод карда мешаванд. Абрро барои хулосаҳо ва истилоҳоти чинӣ фаъол созед."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s маводи хориҷӣ ошкор карда шуд (id: %2$s). Коркарди дастгоҳ тарҷума карда наметавонад, аз ин рӯ тарҷума тавлид нашудааст; Калидвожаҳои калидӣ дар дастгоҳ ва хулосаҳои истихроҷӣ пешниҳод карда мешаванд. Абрро барои хулосаҳо ва истилоҳот дар забони худ фаъол созед."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Аз меъёри категорияи 6 зиёд аст; ба \"Маводҳои дигар\" тавассути кластер дар дастгоҳ муттаҳид карда шуд"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Хулосаи маводи хориҷӣ · Абри тавлидшуда]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Хулосаи истихроҷи матни дароз ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Қабули Wi-Fi Direct бекор ё ноком шуд: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Қабули Wi-Fi Direct ноком шуд: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Ирсоли Wi-Fi Direct ноком шуд: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Калибрченшуда)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Хулосаи, калибршаванда)"</string>
+    <string name="profile_summary_full">"%1$s сабтҳои тасдиқшуда; маводи боршуда: %2$s; ҷаласаҳо: %3$s; афзалияти бартаридошта: %4$s%5$s; Курси ибтидоии таҳсил: %6$s; саҳнаи асосӣ: %7$s."</string>
+    <string name="profile_material_evidence_full">"Маводҳои боршударо аз рӯи теги забон бевосита ҳисоб мекунад; %1$s / %2$s файлҳои муташаккил; категорияҳои умумӣ: %3$s."</string>
+    <string name="profile_stats_full">"Тасдиқ карда шуд %1$s · Маводҳо %2$s"</string>
+    <string name="profile_skill_confirm_full">"Модел дархост кард, ки ба \"%1$s\" (%2$s) занг занад, ки амалиёти воқеиро дар ин дастгоҳ иҷро мекунад. Иҷозат додан ба иҷро?"</string>
+    <string name="profile_compact_header">"[Профили омӯзанда · Сурати маҳаллӣ, омори дастгоҳ, на аз абр тавлидшуда]\nСабтҳои тасдиқшуда: %1$s / маводи боршуда: %2$s; намунаи кофӣ: %3$s"</string>
+    <string name="profile_compact_weights">"Вазни андоза (тавассути фикру мулоҳизаҳои корбар танзим карда мешавад): %1$s"</string>
+    <string name="profile_compact_vark">"Афзалияти омӯзиш: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Курси ибтидоии омӯзиш: %1$s"</string>
+    <string name="profile_compact_scene">"Саҳнаи омӯзиш: %1$s (нақшаҳо бояд дар синф / баъд аз дарс ҷудо шаванд)"</string>
+    <string name="profile_compact_topics">"Мавзӯъҳои беҳтарин: %1$s"</string>
+    <string name="profile_compact_weak">"Ҷойҳои заиф: %1$s"</string>
+    <string name="profile_compact_study_time">"Вақти асосии омӯзиш: %1$s"</string>
+    <string name="profile_compact_material">"Афзалияти моддӣ: %1$s"</string>
+    <string name="profile_compact_user_vark">"Афзалияти аз ҷониби корбар калибршуда: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"%1$s ёддошт аз дастгоҳи дигар барқарор карда шуд"</item>
+        <item quantity="one">"%1$s ёддошт аз дастгоҳи дигар барқарор карда шуд"</item>
+        <item quantity="two">"%1$s ёддошт аз дастгоҳи дигар барқарор карда шуд"</item>
+        <item quantity="few">"%1$s ёддоштро аз дастгоҳи дигар барқарор кард"</item>
+        <item quantity="many">"%1$s ёддоштро аз дастгоҳи дигар барқарор кард"</item>
+        <item quantity="other">"%1$s ёддошт аз дастгоҳи дигар барқарор карда шуд"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Шумо %1$s корти баррасииро барои муттаҳид кардан доред"</item>
+        <item quantity="one">"Шумо %1$s корти баррасииро барои муттаҳид кардан доред"</item>
+        <item quantity="two">"Шумо %1$s корти баррасииро барои муттаҳид кардан доред"</item>
+        <item quantity="few">"Шумо %1$s корти баррасииро барои муттаҳид кардан доред"</item>
+        <item quantity="many">"Шумо %1$s корти баррасииро барои муттаҳид кардан доред"</item>
+        <item quantity="other">"Шумо %1$s корти баррасиро барои муттаҳид кардан доред"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Дар %1$s рӯз"</item>
+        <item quantity="one">"Дар %1$s руз"</item>
+        <item quantity="two">"Дар %1$s руз"</item>
+        <item quantity="few">"Дар %1$s руз"</item>
+        <item quantity="many">"Дар %1$s руз"</item>
+        <item quantity="other">"Дар %1$s руз"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Китобхона (%1$s маҷмӯи)"</item>
+        <item quantity="one">"Китобхона (%1$s маҷмӯи)"</item>
+        <item quantity="two">"Китобхона (%1$s маҷмӯи)"</item>
+        <item quantity="few">"Китобхона (%1$s маҷмӯи)"</item>
+        <item quantity="many">"Китобхона (%1$s маҷмӯи)"</item>
+        <item quantity="other">"Китобхона (%1$s маҷмӯи)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"%1$s нақшаҳои мавҷударо бинед"</item>
+        <item quantity="one">"%1$s нақшаи мавҷударо бинед"</item>
+        <item quantity="two">"%1$s нақшаи мавҷударо бинед"</item>
+        <item quantity="few">"%1$s нақшаи мавҷударо бинед"</item>
+        <item quantity="many">"%1$s нақшаи мавҷударо бинед"</item>
+        <item quantity="other">"%1$s нақшаи мавҷударо бинед"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"%1$s маводи дар 7 рӯзи охир иловашударо хонед; қайдҳо гиред ва онҳоро ба китобхона илова кунед."</item>
+        <item quantity="one">"%1$s маводи дар 7 рӯзи охир иловашударо хонед; қайд кунед ва онро ба китобхона илова кунед."</item>
+        <item quantity="two">"%1$s маводи дар 7 рӯзи охир иловашударо хонед; қайдҳо гиред ва онҳоро ба китобхона илова кунед."</item>
+        <item quantity="few">"%1$s маводи дар 7 рӯзи охир иловашударо хонед; қайдҳо гиред ва онҳоро ба китобхона илова кунед."</item>
+        <item quantity="many">"%1$s маводи дар 7 рӯзи охир иловашударо хонед; қайдҳо гиред ва онҳоро ба китобхона илова кунед."</item>
+        <item quantity="other">"%1$s маводи дар 7 рӯзи охир иловашударо хонед; қайдҳо гиред ва онҳоро ба китобхона илова кунед."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Корти баррасии %1$s-ро, ки имрӯз бояд бо такрори фосилавӣ анҷом дода шавад, ба кортҳои баррасишаванда ва кортҳои нав афзалият диҳед."</item>
+        <item quantity="one">"Корти баррасии %1$s-ро, ки имрӯз бояд бо такрори фосилавӣ анҷом дода шавад, ба кортҳои баррасишаванда ва кортҳои нав афзалият диҳед."</item>
+        <item quantity="two">"%1$s корти бознигарии имрӯзаро бо такрори фосилавӣ ба анҷом расонед ва ба кортҳои мувофиқ ва кортҳои нав афзалият диҳед."</item>
+        <item quantity="few">"%1$s корти баррасиро, ки имрӯз бояд бо такрори фосилавӣ анҷом дода шавад, ба кортҳои баррасишаванда ва кортҳои нав афзалият диҳед."</item>
+        <item quantity="many">"%1$s корти баррасиро, ки имрӯз бояд бо такрори фосилавӣ анҷом дода шавад, ба кортҳои баррасишаванда ва кортҳои нав афзалият диҳед."</item>
+        <item quantity="other">"%1$s корти баррасиро, ки имрӯз бояд бо такрори фосилавӣ анҷом дода шавад, ба кортҳои баррасишаванда ва кортҳои нав афзалият диҳед."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ашё, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s адад, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s адад, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s адад, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s адад, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s адад, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s маротиба ислоҳ карда шуд"</item>
+        <item quantity="one">"%1$s маротиба ислоҳ шуд"</item>
+        <item quantity="two">"%1$s маротиба ислоҳ шуд"</item>
+        <item quantity="few">"%1$s маротиба ислоҳ шуд"</item>
+        <item quantity="many">"%1$s маротиба ислоҳ шудааст"</item>
+        <item quantity="other">"%1$s маротиба ислоҳ шуд"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Ҳамагӣ %1$s гурӯҳ"</item>
+        <item quantity="one">"Ҳамагӣ %1$s гурӯҳ"</item>
+        <item quantity="two">"Ҳамагӣ %1$s гурӯҳ"</item>
+        <item quantity="few">"Ҳамагӣ %1$s гурӯҳ"</item>
+        <item quantity="many">"Ҳамагӣ %1$s гурӯҳ"</item>
+        <item quantity="other">"Ҳамагӣ %1$s гурӯҳ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s қайдҳо"</item>
+        <item quantity="one">"%1$s · %2$s ёддошт"</item>
+        <item quantity="two">"%1$s · %2$s ёддошт"</item>
+        <item quantity="few">"%1$s · %2$s ёддошт"</item>
+        <item quantity="many">"%1$s · %2$s қайд"</item>
+        <item quantity="other">"%1$s · %2$s қайд"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

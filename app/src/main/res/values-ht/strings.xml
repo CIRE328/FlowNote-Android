@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; materyèl adisyonèl sou limit la te fizyone nan kategori sa a"</string>
     <string name="materialorganize_and">"\"ak\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Apèl Cloud pou òganize materyèl yo etenn nan Anviwònman Detaye Karakteristik"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Detekte %1$s materyèl etranje (id: %2$s). Pwosesis sou aparèy la pa kapab tradwi, kidonk pa gen okenn tradiksyon Chinwa ki te pwodwi; yo bay mo kle sou aparèy ak rezime ekstrè. Pèmèt nwaj la pou rezime Chinwa ak tèminoloji."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Detekte %1$s materyèl etranje (id: %2$s). Pwosesis sou aparèy la pa kapab tradwi, kidonk pa gen okenn tradiksyon te pwodwi; yo bay mo kle sou aparèy ak rezime ekstrè. Pèmèt nwaj la pou rezime ak tèminoloji nan lang ou."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Depase limit 6 kategori; fizyone nan \"Lòt Materyèl\" pa gwoupman sou aparèy"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Rezime materyèl etranje · Cloud pwodwi]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Rezime ekstraksyon tèks long ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct resevwa anile oswa echwe:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct resevwa echwe:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Voye Wi-Fi dirèk echwe:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibre)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Dedui, kalibrab)"</string>
+    <string name="profile_summary_full">"Konfime %1$s dosye; materyèl telechaje: %2$s; sesyon: %3$s; preferans dominan: %4$s%5$s; kou prensipal etid: %6$s; sèn prensipal: %7$s."</string>
+    <string name="profile_material_evidence_full">"Konte materyèl telechaje pa tag lang dirèkteman; òganize %1$s / %2$s fichye; kategori komen: %3$s."</string>
+    <string name="profile_stats_full">"Konfime %1$s · Materyèl %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modèl la mande pou yo rele \"%1$s\" (%2$s), ki fè operasyon reyèl sou aparèy sa a. Pèmèt ekzekisyon?"</string>
+    <string name="profile_compact_header">"[Pwofil Aprann · Enstantane lokal, estatistik sou aparèy, pa nwaj pwodwi]\nDosye konfime: %1$s / materyèl ki telechaje: %2$s; echantiyon ase: %3$s"</string>
+    <string name="profile_compact_weights">"Pwa dimansyon (ajiste pa fidbak itilizatè): %1$s"</string>
+    <string name="profile_compact_vark">"Preferans pou aprann: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Kou etid prensipal: %1$s"</string>
+    <string name="profile_compact_scene">"Sèn aprantisaj: %1$s (plan yo dwe separe nan klas la / apre klas la)"</string>
+    <string name="profile_compact_topics">"Sijè prensipal yo: %1$s"</string>
+    <string name="profile_compact_weak">"Zòn fèb: %1$s"</string>
+    <string name="profile_compact_study_time">"Tan etid prensipal: %1$s"</string>
+    <string name="profile_compact_material">"Preferans materyèl: %1$s"</string>
+    <string name="profile_compact_user_vark">"Itilizatè-a kalibre preferans: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Retabli %1$s nòt ki soti nan yon lòt aparèy"</item>
+        <item quantity="one">"Retabli %1$s nòt ki soti nan yon lòt aparèy"</item>
+        <item quantity="two">"Retabli %1$s nòt ki soti nan yon lòt aparèy"</item>
+        <item quantity="few">"Retabli %1$s nòt ki soti nan yon lòt aparèy"</item>
+        <item quantity="many">"Retabli %1$s nòt ki soti nan yon lòt aparèy"</item>
+        <item quantity="other">"Retabli %1$s nòt ki soti nan yon lòt aparèy"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Ou gen %1$s kat revizyon pou konsolide"</item>
+        <item quantity="one">"Ou gen %1$s kat revizyon pou konsolide"</item>
+        <item quantity="two">"Ou gen %1$s kat revizyon pou konsolide"</item>
+        <item quantity="few">"Ou gen %1$s kat revizyon pou konsolide"</item>
+        <item quantity="many">"Ou gen %1$s kat revizyon pou konsolide"</item>
+        <item quantity="other">"Ou gen %1$s kat revizyon pou konsolide"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Nan %1$s jou"</item>
+        <item quantity="one">"Nan %1$s jou"</item>
+        <item quantity="two">"Nan %1$s jou"</item>
+        <item quantity="few">"Nan %1$s jou"</item>
+        <item quantity="many">"Nan %1$s jou"</item>
+        <item quantity="other">"Nan %1$s jou"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibliyotèk (%1$s ansanm)"</item>
+        <item quantity="one">"Bibliyotèk (%1$s seri)"</item>
+        <item quantity="two">"Bibliyotèk (%1$s seri)"</item>
+        <item quantity="few">"Bibliyotèk (%1$s seri)"</item>
+        <item quantity="many">"Bibliyotèk (%1$s seri)"</item>
+        <item quantity="other">"Bibliyotèk (%1$s ansanm)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Gade %1$s plan ki egziste deja"</item>
+        <item quantity="one">"Gade %1$s plan ki egziste deja"</item>
+        <item quantity="two">"Gade %1$s plan ki egziste deja"</item>
+        <item quantity="few">"Gade %1$s plan ki egziste deja"</item>
+        <item quantity="many">"Gade %1$s plan ki egziste deja"</item>
+        <item quantity="other">"Gade %1$s plan ki egziste deja"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Li %1$s materyèl ki te ajoute nan 7 dènye jou yo; pran nòt epi ajoute yo nan bibliyotèk la."</item>
+        <item quantity="one">"Li %1$s materyèl ki te ajoute nan 7 dènye jou yo; pran nòt epi ajoute li nan bibliyotèk la."</item>
+        <item quantity="two">"Li %1$s materyèl ki te ajoute nan 7 dènye jou yo; pran nòt epi ajoute yo nan bibliyotèk la."</item>
+        <item quantity="few">"Li %1$s materyèl ki te ajoute nan 7 dènye jou yo; pran nòt epi ajoute yo nan bibliyotèk la."</item>
+        <item quantity="many">"Li %1$s materyèl ki te ajoute nan 7 dènye jou yo; pran nòt epi ajoute yo nan bibliyotèk la."</item>
+        <item quantity="other">"Li %1$s materyèl ki te ajoute nan 7 dènye jou yo; pran nòt epi ajoute yo nan bibliyotèk la."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Konplete %1$s kat revizyon yo dwe jodi a pa repetisyon espas, bay priyorite kat yo dwe ak nouvo kat."</item>
+        <item quantity="one">"Konplete %1$s kat revizyon ki dwe jodi a pa repetisyon espace, bay priyorite kat akòz ak nouvo kat."</item>
+        <item quantity="two">"Konplete %1$s kat revizyon yo dwe jodi a pa repetisyon espas, bay priyorite kat dwe ak nouvo kat."</item>
+        <item quantity="few">"Konplete %1$s kat revizyon yo dwe jodi a pa repetisyon espas, bay priyorite kat akòz ak nouvo kat."</item>
+        <item quantity="many">"Ranpli %1$s kat revizyon yo dwe jodi a pa repetisyon espas, bay priyorite kat yo dwe ak nouvo kat."</item>
+        <item quantity="other">"Ranpli %1$s kat revizyon yo dwe jodi a pa repetisyon espas, bay priyorite kat yo dwe ak nouvo kat."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s atik, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s atik, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s atik, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s atik, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s atik, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s atik, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Korije %1$s fwa"</item>
+        <item quantity="one">"Korije %1$s fwa"</item>
+        <item quantity="two">"Korije %1$s fwa"</item>
+        <item quantity="few">"Korije %1$s fwa"</item>
+        <item quantity="many">"Korije %1$s fwa"</item>
+        <item quantity="other">"Korije %1$s fwa"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Total %1$s gwoup"</item>
+        <item quantity="one">"Total %1$s gwoup"</item>
+        <item quantity="two">"Total %1$s gwoup"</item>
+        <item quantity="few">"Total %1$s gwoup"</item>
+        <item quantity="many">"Total %1$s gwoup"</item>
+        <item quantity="other">"Total %1$s gwoup"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s nòt"</item>
+        <item quantity="one">"%1$s · %2$s nòt"</item>
+        <item quantity="two">"%1$s · %2$s nòt"</item>
+        <item quantity="few">"%1$s · %2$s nòt"</item>
+        <item quantity="many">"%1$s · %2$s nòt"</item>
+        <item quantity="other">"%1$s · %2$s nòt"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

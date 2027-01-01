@@ -56,6 +56,23 @@ def parse_strings(path: pathlib.Path) -> dict[str, str]:
     return result
 
 
+def parse_plurals(path: pathlib.Path) -> dict[str, dict[str, str]]:
+    tree = ET.parse(path)
+    root = tree.getroot()
+    result: dict[str, dict[str, str]] = {}
+    for node in root.findall("plurals"):
+        name = node.attrib.get("name")
+        if not name:
+            continue
+        items: dict[str, str] = {}
+        for item in node.findall("item"):
+            quantity = item.attrib.get("quantity")
+            if quantity:
+                items[quantity] = "".join(item.itertext())
+        result[name] = items
+    return result
+
+
 def placeholders(value: str) -> list[str]:
     return sorted(PLACEHOLDER_RE.findall(value))
 
@@ -68,11 +85,15 @@ def main() -> int:
         return 1
     try:
         base = parse_strings(default_file)
+        base_plurals = parse_plurals(default_file)
     except ET.ParseError as exc:
         print(f"[i18n_coverage] values/strings.xml XML 非法：{exc}")
         return 1
-    total = len(base)
+    total = len(base) + len(base_plurals)
     base_ph = {k: placeholders(v) for k, v in base.items()}
+    base_plural_ph = {
+        k: {q: placeholders(v) for q, v in items.items()} for k, items in base_plurals.items()
+    }
 
     coverage: dict[str, int] = {}
     errors: list[str] = []
@@ -84,6 +105,7 @@ def main() -> int:
             continue
         try:
             table = parse_strings(strings_file)
+            plural_table = parse_plurals(strings_file)
         except ET.ParseError as exc:
             errors.append(f"{directory.name}/strings.xml XML 非法：{exc}")
             continue
@@ -99,6 +121,27 @@ def main() -> int:
         for key in base:
             if key not in table:
                 errors.append(f"{directory.name}: 缺少 key {key}")
+        for key, items in plural_table.items():
+            if key not in base_plurals:
+                continue
+            expected = base_plural_ph[key]
+            if set(items) != set(expected):
+                errors.append(f"{directory.name}: {key} 复数形态不完整 {sorted(items)} != {sorted(expected)}")
+                continue
+            bad = False
+            for quantity, value in items.items():
+                if expected.get(quantity) != placeholders(value):
+                    errors.append(
+                        f"{directory.name}: {key}[{quantity}] 占位符不一致 "
+                        f"{placeholders(value)} != {expected.get(quantity)}"
+                    )
+                    bad = True
+                    break
+            if not bad:
+                valid += 1
+        for key in base_plurals:
+            if key not in plural_table:
+                errors.append(f"{directory.name}: 缺少复数 key {key}")
         coverage[tag] = max(coverage.get(tag, 0), valid)
 
     if errors:

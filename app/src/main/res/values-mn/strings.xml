@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; хязгаараас хэтэрсэн нэмэлт материалыг энэ ангилалд нэгтгэсэн"</string>
     <string name="materialorganize_and">"\"ба\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Материалын зохион байгуулалтад зориулсан үүлэн дуудлагыг Нарийвчилсан функцийн тохиргоонд унтраасан"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s гадаад материалыг илрүүлсэн (id: %2$s). Төхөөрөмж дээрх боловсруулалтыг орчуулах боломжгүй тул хятад орчуулга үүсгээгүй; төхөөрөмж дээрх түлхүүр үгс болон задлах хураангуйг өгсөн болно. Хятад хэлний хураангуй болон нэр томьёоны хувьд клоудыг идэвхжүүлнэ үү."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s гадаад материалыг илрүүлсэн (id: %2$s). Төхөөрөмж дээрх боловсруулалтыг орчуулах боломжгүй тул орчуулга үүсгээгүй; төхөөрөмж дээрх түлхүүр үгс болон задлах хураангуйг өгсөн болно. Өөрийн хэл дээрх хураангуй болон нэр томъёоны хувьд клоудыг идэвхжүүлнэ үү."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6 ангиллын хязгаараас хэтэрсэн; төхөөрөмж дээрх кластерын аргаар \"Бусад материал\"-д нэгтгэсэн"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Гадаад материалын хураангуй · Үүл үүсгэсэн]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Урт текст задлах хураангуй ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct хүлээн авалт цуцлагдсан эсвэл амжилтгүй болсон:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct хүлээн авалт амжилтгүй болсон:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Шууд илгээж чадсангүй:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(шалгасан)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Таамагласан, тохируулж болох)"</string>
+    <string name="profile_summary_full">"Батлагдсан %1$s бүртгэл; байршуулсан материал: %2$s; сесс: %3$s; давамгайлах сонголт: %4$s%5$s; үндсэн хичээл: %6$s; үндсэн үзэгдэл: %7$s."</string>
+    <string name="profile_material_evidence_full">"Байршуулсан материалыг хэлний шошгооор шууд тоолно; зохион байгуулалттай %1$s / %2$s файл; нийтлэг ангилал: %3$s."</string>
+    <string name="profile_stats_full">"Баталгаажсан %1$s · Материал %2$s"</string>
+    <string name="profile_skill_confirm_full">"Загвар нь энэ төхөөрөмж дээр бодит үйлдэл хийдэг \"%1$s\" (%2$s) руу залгах хүсэлт гаргасан. Гүйцэтгэхийг зөвшөөрөх үү?"</string>
+    <string name="profile_compact_header">"[Суралцагчийн профайл · Орон нутгийн агшин зуурын зураг, төхөөрөмж дээрх статистик, үүлд үүсгээгүй]\nБаталгаажсан бүртгэл: %1$s / байршуулсан материал: %2$s; хангалттай жишээ: %3$s"</string>
+    <string name="profile_compact_weights">"Хэмжээний жин (хэрэглэгчийн санал хүсэлтээр тохируулсан): %1$s"</string>
+    <string name="profile_compact_vark">"Сурах сонголт: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Анхан шатны сургалт: %1$s"</string>
+    <string name="profile_compact_scene">"Сурах үзэгдэл: %1$s (төлөвлөгөөнүүд нь ангид / Хичээлийн дараа тусдаа байх ёстой)"</string>
+    <string name="profile_compact_topics">"Шилдэг сэдвүүд: %1$s"</string>
+    <string name="profile_compact_weak">"Сул газар: %1$s"</string>
+    <string name="profile_compact_study_time">"Хичээлийн үндсэн цаг: %1$s"</string>
+    <string name="profile_compact_material">"Материалын сонголт: %1$s"</string>
+    <string name="profile_compact_user_vark">"Хэрэглэгчийн тохируулсан сонголт: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Өөр төхөөрөмжөөс %1$s тэмдэглэл сэргээсэн"</item>
+        <item quantity="one">"Өөр төхөөрөмжөөс %1$s тэмдэглэлийг сэргээсэн"</item>
+        <item quantity="two">"Өөр төхөөрөмжөөс %1$s тэмдэглэл сэргээсэн"</item>
+        <item quantity="few">"Өөр төхөөрөмжөөс %1$s тэмдэглэл сэргээсэн"</item>
+        <item quantity="many">"Өөр төхөөрөмжөөс %1$s тэмдэглэлийг сэргээсэн"</item>
+        <item quantity="other">"Өөр төхөөрөмжөөс %1$s тэмдэглэлийг сэргээсэн"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Танд нэгтгэх %1$s хяналтын карт байна"</item>
+        <item quantity="one">"Танд нэгтгэх %1$s хяналтын карт байна"</item>
+        <item quantity="two">"Танд нэгтгэх %1$s хяналтын карт байна"</item>
+        <item quantity="few">"Танд нэгтгэх %1$s хяналтын карт байна"</item>
+        <item quantity="many">"Танд нэгтгэх %1$s хяналтын карт байна"</item>
+        <item quantity="other">"Танд нэгтгэх %1$s хяналтын карт байна"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s хоногийн дотор"</item>
+        <item quantity="one">"%1$s өдрийн дотор"</item>
+        <item quantity="two">"%1$s хоногийн дотор"</item>
+        <item quantity="few">"%1$s хоногийн дотор"</item>
+        <item quantity="many">"%1$s хоногийн дотор"</item>
+        <item quantity="other">"%1$s хоногийн дотор"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Номын сан (%1$s багц)"</item>
+        <item quantity="one">"Номын сан (%1$s багц)"</item>
+        <item quantity="two">"Номын сан (%1$s багц)"</item>
+        <item quantity="few">"Номын сан (%1$s багц)"</item>
+        <item quantity="many">"Номын сан (%1$s багц)"</item>
+        <item quantity="other">"Номын сан (%1$s багц)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Одоо байгаа %1$s төлөвлөгөөг харах"</item>
+        <item quantity="one">"Одоо байгаа %1$s төлөвлөгөөг харах"</item>
+        <item quantity="two">"Одоо байгаа %1$s төлөвлөгөөг харах"</item>
+        <item quantity="few">"Одоо байгаа %1$s төлөвлөгөөг харах"</item>
+        <item quantity="many">"Одоо байгаа %1$s төлөвлөгөөг харах"</item>
+        <item quantity="other">"Одоо байгаа %1$s төлөвлөгөөг харах"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Сүүлийн 7 хоногт нэмсэн %1$s материалыг уншина уу; тэмдэглэл хөтөлж, номын санд нэмнэ үү."</item>
+        <item quantity="one">"Сүүлийн 7 хоногт нэмсэн %1$s материалыг уншина уу; тэмдэглэл хөтөлж, номын санд нэмнэ үү."</item>
+        <item quantity="two">"Сүүлийн 7 хоногт нэмсэн %1$s материалыг уншина уу; тэмдэглэл хөтөлж, номын санд нэмнэ үү."</item>
+        <item quantity="few">"Сүүлийн 7 хоногт нэмсэн %1$s материалыг уншина уу; тэмдэглэл хөтөлж, номын санд нэмнэ үү."</item>
+        <item quantity="many">"Сүүлийн 7 хоногт нэмсэн %1$s материалыг уншина уу; тэмдэглэл хөтөлж, номын санд нэмнэ үү."</item>
+        <item quantity="other">"Сүүлийн 7 хоногт нэмсэн %1$s материалыг уншина уу; тэмдэглэл хөтөлж, номын санд нэмнэ үү."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Өнөөдөр дуусгавар болох %1$s хяналтын картыг завсарлагаанаар бөглөж, дуусгавар болох картууд болон шинэ картуудыг эрэмбэлэн гүйцэтгээрэй."</item>
+        <item quantity="one">"Өнөөдөр төлөх ёстой %1$s хяналтын картыг завсарлагаанаар бөглөж, дуусгавар болох картууд болон шинэ картуудыг эрэмбэлэх."</item>
+        <item quantity="two">"Өнөөдөр төлөх ёстой %1$s хяналтын картыг завсарлагаанаар бөглөж, дуусгавар болох картууд болон шинэ картуудыг эрэмбэлэх."</item>
+        <item quantity="few">"Өнөөдөр төлөх ёстой %1$s хяналтын картыг завсарлагаанаар бөглөж, дуусгавар болох картууд болон шинэ картуудыг эрэмбэлэх."</item>
+        <item quantity="many">"Өнөөдөр төлөх ёстой %1$s хяналтын картыг завсарлагаанаар бөглөж, дуусгавар болох картууд болон шинэ картуудыг эрэмбэлээрэй."</item>
+        <item quantity="other">"Өнөөдөр төлөх ёстой %1$s хяналтын картыг завсарлагаанаар бөглөж, дуусгавар болох картууд болон шинэ картуудыг эрэмбэлээрэй."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s зүйл, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s зүйл, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s зүйл, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s зүйл, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s зүйл, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s зүйл, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s удаа зассан"</item>
+        <item quantity="one">"%1$s удаа зассан"</item>
+        <item quantity="two">"%1$s удаа зассан"</item>
+        <item quantity="few">"%1$s удаа зассан"</item>
+        <item quantity="many">"%1$s удаа зассан"</item>
+        <item quantity="other">"%1$s удаа зассан"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Нийт %1$s бүлэг"</item>
+        <item quantity="one">"Нийт %1$s бүлэг"</item>
+        <item quantity="two">"Нийт %1$s бүлэг"</item>
+        <item quantity="few">"Нийт %1$s бүлэг"</item>
+        <item quantity="many">"Нийт %1$s бүлэг"</item>
+        <item quantity="other">"Нийт %1$s бүлэг"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s тэмдэглэл"</item>
+        <item quantity="one">"%1$s · %2$s тэмдэглэл"</item>
+        <item quantity="two">"%1$s · %2$s тэмдэглэл"</item>
+        <item quantity="few">"%1$s · %2$s тэмдэглэл"</item>
+        <item quantity="many">"%1$s · %2$s тэмдэглэл"</item>
+        <item quantity="other">"%1$s · %2$s тэмдэглэл"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

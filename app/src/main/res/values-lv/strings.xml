@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; papildu materiāli, kas pārsniedz limitu, tika apvienoti šajā kategorijā"</string>
     <string name="materialorganize_and">"\"un\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Mākoņzvans materiālu organizēšanai ir izslēgts sadaļā Detalizētie funkciju iestatījumi"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Konstatēti %1$s svešķermeņi (id: %2$s). Ierīcē veiktā apstrāde nevar tulkot, tāpēc tulkojums ķīniešu valodā netika ģenerēts; tiek nodrošināti ierīcē esošie atslēgvārdi un izvilkšanas kopsavilkumi. Iespējojiet mākoni ķīniešu kopsavilkumiem un terminoloģijai."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Konstatēti %1$s svešķermeņi (id: %2$s). Ierīcē veiktā apstrāde nevar tulkot, tāpēc tulkojums netika ģenerēts; tiek nodrošināti ierīcē esošie atslēgvārdi un izvilkšanas kopsavilkumi. Iespējojiet mākoni, lai iegūtu kopsavilkumus un terminoloģiju savā valodā."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Pārsniedz 6 kategoriju ierobežojumu; apvienots sadaļā \"Citi materiāli\", grupējot ierīcē"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Ārvalstu materiālu kopsavilkums · Mākoņa ģenerēts]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Gara teksta izvilkšanas kopsavilkums ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct saņemšana ir atcelta vai neizdevās:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct saņemšana neizdevās:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct sūtīšana neizdevās:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibrēts)"</string>
+    <string name="profile_calibration_inferred">"\u0020(secināts, kalibrējams)"</string>
+    <string name="profile_summary_full">"Apstiprināti %1$s ieraksti; augšupielādētie materiāli: %2$s; sesijas: %3$s; dominējošā izvēle: %4$s%5$s; pamatstudiju kurss: %6$s; galvenā aina: %7$s."</string>
+    <string name="profile_material_evidence_full">"Uzskaita augšupielādētos materiālus tieši pēc valodas atzīmes; sakārtoti %1$s / %2$s faili; izplatītas kategorijas: %3$s."</string>
+    <string name="profile_stats_full">"Apstiprināts %1$s · Materiāli %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modelis pieprasīja izsaukt \"%1$s\" (%2$s), kas šajā ierīcē veic reālas darbības. Vai atļaut izpildi?"</string>
+    <string name="profile_compact_header">"[Apmācāmā profils · Lokāls momentuzņēmums, statistika ierīcē, nav ģenerēta mākonī]\nApstiprinātie ieraksti: %1$s / augšupielādētie materiāli: %2$s; pietiekams paraugs: %3$s"</string>
+    <string name="profile_compact_weights">"Izmēru svari (pielāgoti pēc lietotāju atsauksmēm): %1$s"</string>
+    <string name="profile_compact_vark">"Mācību preference: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Pamatstudiju kurss: %1$s"</string>
+    <string name="profile_compact_scene">"Mācību aina: %1$s (plāni jānodala klasē/pēc nodarbības)"</string>
+    <string name="profile_compact_topics">"Populārākās tēmas: %1$s"</string>
+    <string name="profile_compact_weak">"Vājās zonas: %1$s"</string>
+    <string name="profile_compact_study_time">"Galvenais mācību laiks: %1$s"</string>
+    <string name="profile_compact_material">"Materiāla izvēle: %1$s"</string>
+    <string name="profile_compact_user_vark">"Lietotāja kalibrēta preference: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"No citas ierīces tika atjaunotas %1$s piezīmes"</item>
+        <item quantity="one">"Atjaunota %1$s piezīme no citas ierīces"</item>
+        <item quantity="two">"Atjaunotas %1$s piezīmes no citas ierīces"</item>
+        <item quantity="few">"Atjaunotas %1$s piezīmes no citas ierīces"</item>
+        <item quantity="many">"Atjaunotas %1$s piezīmes no citas ierīces"</item>
+        <item quantity="other">"Atjaunotas %1$s piezīmes no citas ierīces"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Jums ir %1$s apvienojamās atsauksmju kartītes"</item>
+        <item quantity="one">"Jums ir jāapvieno %1$s pārskatu kartīte"</item>
+        <item quantity="two">"Jums ir jāapvieno %1$s atsauksmju kartītes"</item>
+        <item quantity="few">"Jums ir jāapvieno %1$s atsauksmju kartītes"</item>
+        <item quantity="many">"Jums ir jāapvieno %1$s atsauksmju kartītes"</item>
+        <item quantity="other">"Jums ir jāapvieno %1$s atsauksmju kartītes"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s dienu laikā"</item>
+        <item quantity="one">"%1$s dienas laikā"</item>
+        <item quantity="two">"%1$s dienu laikā"</item>
+        <item quantity="few">"%1$s dienu laikā"</item>
+        <item quantity="many">"%1$s dienu laikā"</item>
+        <item quantity="other">"%1$s dienu laikā"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibliotēka (%1$s komplektu)"</item>
+        <item quantity="one">"Bibliotēka (%1$s komplekts)"</item>
+        <item quantity="two">"Bibliotēka (%1$s komplekti)"</item>
+        <item quantity="few">"Bibliotēka (%1$s komplekti)"</item>
+        <item quantity="many">"Bibliotēka (%1$s komplekti)"</item>
+        <item quantity="other">"Bibliotēka (%1$s komplekti)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Skatīt esošos %1$s plānus"</item>
+        <item quantity="one">"Skatīt esošo %1$s plānu"</item>
+        <item quantity="two">"Skatīt esošos %1$s plānus"</item>
+        <item quantity="few">"Skatīt esošos %1$s plānus"</item>
+        <item quantity="many">"Skatīt esošos %1$s plānus"</item>
+        <item quantity="other">"Skatīt esošos %1$s plānus"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Izlasiet %1$s materiālus, kas pievienoti pēdējo 7 dienu laikā; veiciet piezīmes un pievienojiet tās bibliotēkai."</item>
+        <item quantity="one">"Izlasiet %1$s materiālu, kas pievienots pēdējo 7 dienu laikā; veiciet piezīmes un pievienojiet to bibliotēkai."</item>
+        <item quantity="two">"Izlasiet %1$s materiālus, kas pievienoti pēdējo 7 dienu laikā; veiciet piezīmes un pievienojiet tās bibliotēkai."</item>
+        <item quantity="few">"Izlasiet %1$s materiālus, kas pievienoti pēdējo 7 dienu laikā; veiciet piezīmes un pievienojiet tās bibliotēkai."</item>
+        <item quantity="many">"Izlasiet %1$s materiālus, kas pievienoti pēdējo 7 dienu laikā; veiciet piezīmes un pievienojiet tās bibliotēkai."</item>
+        <item quantity="other">"Izlasiet %1$s materiālus, kas pievienoti pēdējo 7 dienu laikā; veiciet piezīmes un pievienojiet tās bibliotēkai."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Aizpildiet %1$s pārskatu kartītes, kas ir jāiesniedz šodien, atkārtojot ar intervālu, prioritāti piešķirot derīgām kartītēm un jaunām kartītēm."</item>
+        <item quantity="one">"Aizpildiet %1$s pārskata kartīti, kas ir jāiesniedz šodien, atkārtojot ar intervālu, prioritāti piešķirot kartītēm un jaunām kartītēm."</item>
+        <item quantity="two">"Aizpildiet %1$s pārskatu kartītes, kas jāiesniedz šodien, atkārtojot ar intervālu, piešķirot prioritāti apmaksājamajām kartītēm un jaunām kartītēm."</item>
+        <item quantity="few">"Aizpildiet %1$s pārskatu kartītes, kas jāiesniedz šodien, atkārtojot ar intervālu, prioritāti piešķirot apmaksājamajām kartītēm un jaunām kartītēm."</item>
+        <item quantity="many">"Aizpildiet %1$s pārskatu kartītes, kas ir jāiesniedz šodien, atkārtojot ar intervālu, prioritāti piešķirot kartītēm un jaunām kartītēm."</item>
+        <item quantity="other">"Aizpildiet %1$s pārskatu kartītes, kas ir jāiesniedz šodien, atkārtojot ar intervālu, piešķirot prioritāti derīgām kartītēm un jaunām kartītēm."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s vienumi, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s prece, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s preces, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s preces, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s preces, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s vienumi, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Labots %1$s reizes"</item>
+        <item quantity="one">"Labots %1$s reizi"</item>
+        <item quantity="two">"Labots %1$s reizes"</item>
+        <item quantity="few">"Labots %1$s reizes"</item>
+        <item quantity="many">"Labots %1$s reizes"</item>
+        <item quantity="other">"Labots %1$s reizes"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Kopā %1$s grupu"</item>
+        <item quantity="one">"Kopā %1$s grupa"</item>
+        <item quantity="two">"Kopā %1$s grupas"</item>
+        <item quantity="few">"Kopā %1$s grupas"</item>
+        <item quantity="many">"Kopā %1$s grupas"</item>
+        <item quantity="other">"Kopā %1$s grupas"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s piezīmes"</item>
+        <item quantity="one">"%1$s · %2$s piezīme"</item>
+        <item quantity="two">"%1$s · %2$s piezīmes"</item>
+        <item quantity="few">"%1$s · %2$s piezīmes"</item>
+        <item quantity="many">"%1$s · %2$s piezīmes"</item>
+        <item quantity="other">"%1$s · %2$s piezīmes"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

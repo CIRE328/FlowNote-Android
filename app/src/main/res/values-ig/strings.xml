@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; Ejikọtara ihe ndị agbakwunyere karịa oke n\'ime otu a"</string>
     <string name="materialorganize_and">"\"na\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Agbanyụrụ oku igwe ojii maka ịhazi ihe na Ntọala njirimara zuru ezu"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Achọpụtara %1$s ngwa mba ofesi (id: %2$s). Nhazi na ngwaọrụ enweghị ike ịtụgharị asụsụ ya, yabụ enweghị ntụgharị asụsụ Chinese ewepụtaghị; A na-enye mkpụrụokwu dị na ngwaọrụ na nchịkọta mpụta. Kwado igwe ojii maka nchịkọta na nkọwa okwu China."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Achọpụtara %1$s ngwa mba ofesi (id: %2$s). Nhazi na ngwaọrụ enweghị ike ịtụgharị asụsụ ya mere ọ nweghị ntụgharị emepụtara; A na-enye mkpụrụokwu dị na ngwaọrụ na nchịkọta mpụta. Kwado igwe ojii maka nchịkọta na nkọwa okwu n\'asụsụ gị."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Gafere oke oke nke 6; jikọtara ya na \"Ihe ndị ọzọ\" site na nchịkọta ngwaọrụ"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Nchịkọta ihe ndị mba ọzọ · igwe emepụtara]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Nchịkọta nkọwa ogologo ederede ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"A kagbuo ma ọ bụ daa Wi-Fi Direct nnata:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Nweta Wi-Fi Direct dara: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Nzipu Wi-Fi Direct dara:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(haziri)"</string>
+    <string name="profile_calibration_inferred">"\u0020 (atụnyere, enwere ike ịhazi ya)"</string>
+    <string name="profile_summary_full">"Ndekọ %1$s enwetara; ihe ebugoro: %2$s; oge: %3$s; ọkacha mmasị: %4$s%5$s; usoro mmụta izizi: %6$s; Isi ihe nkiri: %7$s."</string>
+    <string name="profile_material_evidence_full">"Ọ na-agụta ihe ndị ebugoro site na mkpado asụsụ ozugbo; faịlụ %1$s / %2$s ahaziri ahazi; otu ndị nkịtị: %3$s."</string>
+    <string name="profile_stats_full">"Ekwenyere %1$s · Akụrụngwa %2$s"</string>
+    <string name="profile_skill_confirm_full">"Ihe nlereanya a rịọrọ ka ọ kpọọ \"%1$s\" (%2$s), nke na-arụ ọrụ n\'ezie na ngwaọrụ a. Hapụ ogbugbu?"</string>
+    <string name="profile_compact_header">"[ Profaịlụ onye mmụta · foto mpaghara, ọnụ ọgụgụ ngwaọrụ, ọ bụghị igwe ojii sitere na ya]\nndekọ ekwenyere: %1$s / ihe ebugoro: %2$s; nlele zuru oke: %3$s"</string>
+    <string name="profile_compact_weights">"Ọnụọgụ nha (nke nzaghachi onye ọrụ kwadoro): %1$s"</string>
+    <string name="profile_compact_vark">"Mmasị mmụta: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Usoro ọmụmụ nke izizi: %1$s"</string>
+    <string name="profile_compact_scene">"Ọnọdụ mmụta: %1$s (atụmatụ ga-ekewarịrị na Klas / Mgbe klaasị gasịrị)"</string>
+    <string name="profile_compact_topics">"Isi isiokwu: %1$s"</string>
+    <string name="profile_compact_weak">"Ebe adịghị ike: %1$s"</string>
+    <string name="profile_compact_study_time">"Isi oge ọmụmụ: %1$s"</string>
+    <string name="profile_compact_material">"Mmasị ihe onwunwe: %1$s"</string>
+    <string name="profile_compact_user_vark">"Mmasị onye ọrụ kwadoro: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"eweghachite ndetu %1$s site na ngwaọrụ ọzọ"</item>
+        <item quantity="one">"Eweghachite %1$s ndetu site na ngwaọrụ ọzọ"</item>
+        <item quantity="two">"eweghachite ndetu %1$s site na ngwaọrụ ọzọ"</item>
+        <item quantity="few">"eweghachite ndetu %1$s site na ngwaọrụ ọzọ"</item>
+        <item quantity="many">"ndetu %1$s eweghachitere na ngwaọrụ ọzọ"</item>
+        <item quantity="other">"Eweghachite ndetu %1$s site na ngwaọrụ ọzọ"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Ị nwere kaadị nyocha %1$s iji mekwaa"</item>
+        <item quantity="one">"Ị nwere kaadị nlele %1$s iji mekwaa"</item>
+        <item quantity="two">"Ị nwere kaadị nyocha %1$s iji mekwaa"</item>
+        <item quantity="few">"Ị nwere kaadị nyocha %1$s iji mekwaa"</item>
+        <item quantity="many">"Ị nwere kaadị nyocha %1$s iji mekwaa"</item>
+        <item quantity="other">"Ị nwere kaadị nleba anya %1$s iji mekwaa"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"N\'ime ụbọchị %1$s"</item>
+        <item quantity="one">"N\'ime ụbọchị %1$s"</item>
+        <item quantity="two">"N\'ime ụbọchị %1$s"</item>
+        <item quantity="few">"N\'ime ụbọchị %1$s"</item>
+        <item quantity="many">"N\'ime ụbọchị %1$s"</item>
+        <item quantity="other">"N\'ime %1$s ụbọchị"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Ụlọ akwụkwọ (%1$s sets)"</item>
+        <item quantity="one">"Ụlọ akwụkwọ (%1$s set)"</item>
+        <item quantity="two">"Ụlọ akwụkwọ (ụdị %1$s)"</item>
+        <item quantity="few">"Ọbá akwụkwọ (%1$s tent)"</item>
+        <item quantity="many">"Ọbá akwụkwọ (%1$s tent)"</item>
+        <item quantity="other">"Ụlọ akwụkwọ (%1$s sets)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Lelee atụmatụ %1$s dị ugbu a"</item>
+        <item quantity="one">"Lelee atụmatụ %1$s dị ugbu a"</item>
+        <item quantity="two">"Lelee atụmatụ %1$s dị ugbu a"</item>
+        <item quantity="few">"Lelee atụmatụ %1$s dị ugbu a"</item>
+        <item quantity="many">"Lelee atụmatụ %1$s ​​dị ugbu a"</item>
+        <item quantity="other">"Lelee atụmatụ %1$s dị ugbu a"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Gụọ ihe %1$s agbakwunyere na ụbọchị 7 ikpeazụ; dee ndetu ma tinye ha n\'ọba akwụkwọ."</item>
+        <item quantity="one">"Gụọ ihe %1$s agbakwunyere na ụbọchị 7 ikpeazụ; dee ndetu ma tinye ya n\'ọba akwụkwọ."</item>
+        <item quantity="two">"Gụọ ihe %1$s agbakwunyere na ụbọchị 7 ikpeazụ; dee ndetu ma tinye ha n\'ọba akwụkwọ."</item>
+        <item quantity="few">"Gụọ ihe %1$s agbakwunyere na ụbọchị 7 ikpeazụ; dee ndetu ma tinye ha n\'ọba akwụkwọ."</item>
+        <item quantity="many">"Gụọ ihe %1$s agbakwunyere n\'ime ụbọchị asaa gara aga; dee ndetu ma tinye ha n\'ọba akwụkwọ."</item>
+        <item quantity="other">"Gụọ ihe %1$s agbakwunyere na ụbọchị 7 ikpeazụ; dee ndetu ma tinye ha n\'ọba akwụkwọ."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Mezue kaadị nlele %1$s nke ruru taa site na ikwugharị oghere, na-ebute kaadị kwesịrị ekwesị na kaadị ọhụrụ."</item>
+        <item quantity="one">"Mezue kaadị nlele %1$s nke ruru taa site na ikwugharị oghere, na-ebute kaadị kwesịrị ekwesị na kaadị ọhụrụ."</item>
+        <item quantity="two">"Mezue %1$s kaadị nleba anya taa site na ikwugharị oghere, na-ebute kaadị kwesịrị ekwesị na kaadị ọhụrụ."</item>
+        <item quantity="few">"Mezue kaadị nlele %1$s nke ruru taa site na ikwugharị oghere, na-ebute kaadị kwesịrị ekwesị na kaadị ọhụrụ."</item>
+        <item quantity="many">"Mezue kaadị nlele %1$s nke ruru taa site na ikwugharị oghere, na-ebute kaadị kwesịrị ekwesị na kaadị ọhụrụ."</item>
+        <item quantity="other">"Mezue kaadị nlele %1$s nke ruru taa site na ikwugharị oghere, na-ebute kaadị kwesịrị ekwesị na kaadị ọhụrụ."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ihe, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ihe, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ihe, %3$s"</item>
+        <item quantity="few">"%1$s: ihe %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ihe, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s ihe, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Emeziri ugboro %1$s"</item>
+        <item quantity="one">"Emeziri ugboro %1$s"</item>
+        <item quantity="two">"Emeziri ugboro %1$s"</item>
+        <item quantity="few">"Emeziri ugboro %1$s"</item>
+        <item quantity="many">"Emeziri ugboro %1$s"</item>
+        <item quantity="other">"Emeziri ugboro %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"mkpokọta %1$s otu"</item>
+        <item quantity="one">"mkpokọta %1$s otu"</item>
+        <item quantity="two">"Mgbakọta %1$s otu"</item>
+        <item quantity="few">"Mgbakọta %1$s otu"</item>
+        <item quantity="many">"Mgbakọta %1$s otu"</item>
+        <item quantity="other">"Mgbakọta %1$s otu"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"ndetu %1$s · %2$s"</item>
+        <item quantity="one">"%1$s · %2$s ndetu"</item>
+        <item quantity="two">"%1$s · ndetu %2$s"</item>
+        <item quantity="few">"%1$s · ndetu %2$s"</item>
+        <item quantity="many">"ndetu %1$s · %2$s"</item>
+        <item quantity="other">"%1$s · ndetu %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

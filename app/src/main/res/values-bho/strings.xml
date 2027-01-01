@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; सीमा से अधिका के अतिरिक्त सामग्री के एह श्रेणी में मिला दिहल गइल"</string>
     <string name="materialorganize_and">"\" औरी \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"सामग्री के आयोजन खातिर क्लाउड कॉल विस्तृत फीचर सेटिंग में बंद बा"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s विदेशी सामग्री (आईडी: %2$s) के पता चलल। ऑन-डिवाइस प्रोसेसिंग अनुवाद ना क सके ला, एह से कौनों चीनी अनुवाद ना पैदा भइल; ऑन-डिवाइस कीवर्ड आ निष्कर्षण सारांश दिहल गइल बा। चीनी सारांश आ शब्दावली खातिर क्लाउड सक्षम करीं।"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s विदेशी सामग्री (आईडी: %2$s) के पता चलल। ऑन-डिवाइस प्रोसेसिंग अनुवाद ना क सके ला, एह से कौनों अनुवाद ना पैदा भइल; ऑन-डिवाइस कीवर्ड आ निष्कर्षण सारांश दिहल गइल बा। अपना भाषा में सारांश आ शब्दावली खातिर क्लाउड सक्षम करीं।"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-श्रेणी के सीमा से अधिका हो जाला; ऑन-डिवाइस क्लस्टरिंग द्वारा \"अन्य सामग्री\" में मर्ज कइल गइल"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[विदेशी सामग्री सारांश · बादल जनरेट कइल गइल]।"</string>
     <string name="materialorganize_long_text_extractive_summary">"[लंबा पाठ के निष्कर्षण सारांश ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"वाई-फाई डायरेक्ट रिसीव रद्द हो गइल भा असफल हो गइल:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"वाई-फाई डायरेक्ट रिसीव फेल हो गइल:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"वाई-फाई डायरेक्ट भेजल असफल:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(कैलिब्रेटेड) के बा।"</string>
+    <string name="profile_calibration_inferred">"\u0020(अनुमानित, कैलिब्रेटेबल) के बा।"</string>
+    <string name="profile_summary_full">"पुष्टि भइल %1$s रिकार्ड; अपलोड कइल गइल सामग्री: %2$s; सत्र: %3$s के बा; प्रमुख पसंद: %4$s%5$s; अध्ययन के प्राथमिक पाठ्यक्रम: %6$s; मुख्य दृश्य: %7$s के बा।"</string>
+    <string name="profile_material_evidence_full">"भाषा टैग के आधार पर अपलोड कइल सामग्री के सीधे गिनती करे ला; संगठित %1$s / %2$s फाइल; आम श्रेणी: %3$s के बा।"</string>
+    <string name="profile_stats_full">"पुष्टि भइल %1$s · सामग्री %2$s"</string>
+    <string name="profile_skill_confirm_full">"मॉडल \"%1$s\" (%2$s) के कॉल करे के अनुरोध कइलस, जवन एह डिवाइस पर असली ऑपरेशन करे ला। निष्पादन के अनुमति दिहल जाव?"</string>
+    <string name="profile_compact_header">"[शिक्षक प्रोफाइल · स्थानीय स्नैपशॉट, ऑन-डिवाइस आँकड़ा, क्लाउड-जनरेट ना]\nपुष्ट रिकार्ड: %1$s / अपलोड कइल सामग्री: %2$s; नमूना पर्याप्त बा: %3$s"</string>
+    <string name="profile_compact_weights">"आयाम वजन (उपयोगकर्ता के प्रतिक्रिया से समायोजित): %1$s"</string>
+    <string name="profile_compact_vark">"सीखल पसंद: %1$s%2$s"</string>
+    <string name="profile_compact_course">"अध्ययन के प्राथमिक पाठ्यक्रम: %1$s"</string>
+    <string name="profile_compact_scene">"सीखल जाए वाला दृश्य: %1$s (योजना के अलग होखे के चाहीं कक्षा में / कक्षा के बाद)"</string>
+    <string name="profile_compact_topics">"विषय विषय: %1$s के बा।"</string>
+    <string name="profile_compact_weak">"कमजोर क्षेत्र: %1$s के बा।"</string>
+    <string name="profile_compact_study_time">"मुख्य अध्ययन के समय: %1$s"</string>
+    <string name="profile_compact_material">"सामग्री के पसंद: %1$s बा।"</string>
+    <string name="profile_compact_user_vark">"उपयोगकर्ता द्वारा कैलिब्रेटेड पसंद: %1$s बा।"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"दोसरा डिवाइस से %1$s नोट बहाल कइल गइल"</item>
+        <item quantity="one">"दोसरा डिवाइस से %1$s नोट बहाल कइल गइल"</item>
+        <item quantity="two">"दोसरा डिवाइस से %1$s गो नोट बहाल कइल गइल"</item>
+        <item quantity="few">"दोसरा डिवाइस से %1$s गो नोट बहाल कइल गइल"</item>
+        <item quantity="many">"दोसरा डिवाइस से %1$s गो नोट बहाल कइल गइल"</item>
+        <item quantity="other">"दोसरा डिवाइस से %1$s नोट बहाल कर दिहल गइल"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"रउरा लगे %1$s गो रिव्यू कार्ड बा जवना के एकीकृत करे के बा"</item>
+        <item quantity="one">"रउरा लगे समेकित करे खातिर %1$s समीक्षा कार्ड बा"</item>
+        <item quantity="two">"रउरा लगे %1$s गो रिव्यू कार्ड बा जवना के एकीकृत करे के बा"</item>
+        <item quantity="few">"रउरा लगे %1$s गो रिव्यू कार्ड बा जवना के एकीकृत करे के बा"</item>
+        <item quantity="many">"रउरा लगे %1$s गो रिव्यू कार्ड बा जवना के एकीकृत करे के बा"</item>
+        <item quantity="other">"रउरा लगे %1$s गो रिव्यू कार्ड बा जवना के एकीकृत करे के बा"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s दिन में 0 दिन में बा"</item>
+        <item quantity="one">"%1$s दिन में 1 दिन में बा"</item>
+        <item quantity="two">"%1$s दिन में 2 दिन में बा"</item>
+        <item quantity="few">"%1$s दिन में बा"</item>
+        <item quantity="many">"%1$s दिन में 11 दिन में बा"</item>
+        <item quantity="other">"%1$s दिन में 100 दिन में बा"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"लाइब्रेरी (%1$s सेट) के बा।"</item>
+        <item quantity="one">"लाइब्रेरी (%1$s सेट) के बा।"</item>
+        <item quantity="two">"लाइब्रेरी (%1$s सेट) के बा।"</item>
+        <item quantity="few">"लाइब्रेरी (%1$s सेट) के बा।"</item>
+        <item quantity="many">"लाइब्रेरी (%1$s सेट) के बा।"</item>
+        <item quantity="other">"लाइब्रेरी (%1$s सेट) के बा।"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"मौजूदा %1$s योजना देखल जाव"</item>
+        <item quantity="one">"मौजूदा %1$s योजना देखल जाव"</item>
+        <item quantity="two">"मौजूदा %1$s योजना देखल जाव"</item>
+        <item quantity="few">"मौजूदा %1$s योजना देखल जाव"</item>
+        <item quantity="many">"मौजूदा %1$s गो योजना देखल जाव"</item>
+        <item quantity="other">"मौजूदा %1$s योजना देखल जाव"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"पिछला 7 दिन में जोड़ल गइल %1$s सामग्री पढ़ीं; नोट लेके लाइब्रेरी में जोड़ दीं।"</item>
+        <item quantity="one">"पिछला 7 दिन में जोड़ल गइल %1$s सामग्री पढ़ीं; नोट लेके लाइब्रेरी में जोड़ दीं।"</item>
+        <item quantity="two">"पिछला 7 दिन में जोड़ल गइल %1$s गो सामग्री पढ़ीं; नोट लेके लाइब्रेरी में जोड़ दीं।"</item>
+        <item quantity="few">"पिछला 7 दिन में जोड़ल गइल %1$s गो सामग्री पढ़ीं; नोट लेके लाइब्रेरी में जोड़ दीं।"</item>
+        <item quantity="many">"पिछला 7 दिन में जोड़ल गइल %1$s गो सामग्री पढ़ीं; नोट लेके लाइब्रेरी में जोड़ दीं।"</item>
+        <item quantity="other">"पिछला 7 दिन में जोड़ल गइल %1$s सामग्री पढ़ीं; नोट लेके लाइब्रेरी में जोड़ दीं।"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"आज देय %1$s समीक्षा कार्ड के स्पेस रिपीटेशन करके पूरा करीं, ड्यू कार्ड आ नया कार्ड के प्राथमिकता देत।"</item>
+        <item quantity="one">"आज देय %1$s समीक्षा कार्ड के स्पेस रिपीटेशन करके पूरा करीं, ड्यू कार्ड आ नया कार्ड के प्राथमिकता दीं।"</item>
+        <item quantity="two">"आज देय %1$s समीक्षा कार्ड के स्पेस रिपीटेशन करके पूरा करीं, ड्यू कार्ड आ नया कार्ड के प्राथमिकता दीं।"</item>
+        <item quantity="few">"आज देय %1$s समीक्षा कार्ड के स्पेस रिपीटेशन करके पूरा करीं, ड्यू कार्ड आ नया कार्ड के प्राथमिकता दीं।"</item>
+        <item quantity="many">"आज देय %1$s गो समीक्षा कार्ड के स्पेस रिपीटेशन करके पूरा करीं, ड्यू कार्ड आ नया कार्ड के प्राथमिकता दीं।"</item>
+        <item quantity="other">"आज देय %1$s समीक्षा कार्ड के स्पेस रिपीटेशन करके पूरा करीं, ड्यू कार्ड आ नया कार्ड के प्राथमिकता दीं।"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s आइटम, %3$s के बा।"</item>
+        <item quantity="one">"%1$s: %2$s आइटम, %3$s बा।"</item>
+        <item quantity="two">"%1$s: %2$s आइटम, %3$s बा।"</item>
+        <item quantity="few">"%1$s: %2$s आइटम, %3$s के बा।"</item>
+        <item quantity="many">"%1$s: %2$s गो आइटम, %3$s बा।"</item>
+        <item quantity="other">"%1$s: %2$s आइटम, %3$s के बा।"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s बेर सुधारल गइल बा"</item>
+        <item quantity="one">"%1$s बार सुधारल गइल"</item>
+        <item quantity="two">"%1$s बेर सुधारल गइल बा"</item>
+        <item quantity="few">"%1$s बेर सुधारल गइल बा"</item>
+        <item quantity="many">"%1$s बेर सुधारल गइल"</item>
+        <item quantity="other">"%1$s बेर सुधारल गइल"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"कुल %1$s समूह के बा"</item>
+        <item quantity="one">"कुल %1$s समूह के बा"</item>
+        <item quantity="two">"कुल %1$s गो समूह बा"</item>
+        <item quantity="few">"कुल %1$s गो समूह बा"</item>
+        <item quantity="many">"कुल %1$s गो समूह बा"</item>
+        <item quantity="other">"कुल %1$s गो समूह बा"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s नोट कइल गइल बा"</item>
+        <item quantity="one">"%1$s · %2$s नोट बा"</item>
+        <item quantity="two">"%1$s · %2$s गो नोट बा"</item>
+        <item quantity="few">"%1$s · %2$s गो नोट बा"</item>
+        <item quantity="many">"%1$s · %2$s गो नोट बा"</item>
+        <item quantity="other">"%1$s · %2$s नोट के बा"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

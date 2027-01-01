@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; សម្ភារៈបន្ថែមលើសពីដែនកំណត់ត្រូវបានបញ្ចូលទៅក្នុងប្រភេទនេះ។"</string>
     <string name="materialorganize_and">"\"និង\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"ការហៅតាមពពកសម្រាប់ការរៀបចំសម្ភារៈត្រូវបានបិទនៅក្នុងការកំណត់លក្ខណៈពិសេសលម្អិត"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"រកឃើញ %1$s សម្ភារបរទេស (id: %2$s)។ ដំណើរការលើឧបករណ៍មិនអាចបកប្រែបានទេ ដូច្នេះគ្មានការបកប្រែភាសាចិនត្រូវបានបង្កើតទេ។ ពាក្យគន្លឹះនៅលើឧបករណ៍ និងសេចក្តីសង្ខេបដកស្រង់ត្រូវបានផ្តល់ជូន។ បើកដំណើរការពពកសម្រាប់ការសង្ខេប និងវាក្យស័ព្ទចិន។"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"បានរកឃើញវត្ថុបរទេស %1$s (លេខសម្គាល់៖ %2$s)។ ដំណើរការលើឧបករណ៍មិនអាចបកប្រែបានទេ ដូច្នេះគ្មានការបកប្រែត្រូវបានបង្កើតទេ។ ពាក្យគន្លឹះនៅលើឧបករណ៍ និងសេចក្តីសង្ខេបដកស្រង់ត្រូវបានផ្តល់ជូន។ បើកដំណើរការពពកសម្រាប់ការសង្ខេប និងវាក្យស័ព្ទជាភាសារបស់អ្នក។"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"លើសពីដែនកំណត់ 6 ប្រភេទ; បញ្ចូលទៅក្នុង \"សម្ភារៈផ្សេងទៀត\" ដោយការដាក់ចង្កោមនៅលើឧបករណ៍"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[សេចក្ដីសង្ខេបអំពីសម្ភារៈបរទេស · ពពកបានបង្កើត]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[អត្ថបទសង្ខេបដកស្រង់អត្ថបទវែង ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"ការទទួល Wi-Fi Direct ត្រូវបានលុបចោល ឬបរាជ័យ៖\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"ការទទួល Wi-Fi ផ្ទាល់បានបរាជ័យ៖\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"ការផ្ញើ Wi-Fi ផ្ទាល់បានបរាជ័យ៖\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(ក្រិតតាមខ្នាត)"</string>
+    <string name="profile_calibration_inferred">"\u0020(អាច​សន្និដ្ឋាន​បាន, ក្រិតតាមខ្នាត)"</string>
+    <string name="profile_summary_full">"បាន​បញ្ជាក់ %1$s កំណត់ត្រា; សម្ភារៈដែលបានផ្ទុកឡើង៖ %2$s; វគ្គ៖ %3$s; ចំណូលចិត្តលេចធ្លោ៖ %4$s%5$s; វគ្គបឋមសិក្សា៖ %6$s; ឈុតសំខាន់៖ %7$s។"</string>
+    <string name="profile_material_evidence_full">"រាប់សម្ភារៈដែលបានផ្ទុកឡើងដោយស្លាកភាសាដោយផ្ទាល់; រៀបចំឯកសារ %1$s / %2$s; ប្រភេទទូទៅ៖ %3$s។"</string>
+    <string name="profile_stats_full">"បញ្ជាក់ %1$s · សម្ភារៈ %2$s"</string>
+    <string name="profile_skill_confirm_full">"ម៉ូដែលបានស្នើឱ្យហៅទៅ \"%1$s\" (%2$s) ដែលអនុវត្តប្រតិបត្តិការពិតប្រាកដនៅលើឧបករណ៍នេះ។ អនុញ្ញាតឱ្យអនុវត្ត?"</string>
+    <string name="profile_compact_header">"[ប្រវត្តិរូបអ្នកសិក្សា · រូបថតក្នុងតំបន់ ស្ថិតិនៅលើឧបករណ៍ មិនមែនបង្កើតដោយពពកទេ]\nកំណត់ត្រាដែលបានបញ្ជាក់៖ %1$s / សម្ភារៈដែលបានផ្ទុកឡើង៖ %2$s; គំរូគ្រប់គ្រាន់៖ %3$s"</string>
+    <string name="profile_compact_weights">"ទម្ងន់វិមាត្រ (កែតម្រូវដោយមតិអ្នកប្រើ)៖ %1$s"</string>
+    <string name="profile_compact_vark">"ចំណូលចិត្តការរៀន៖ %1$s%2$s"</string>
+    <string name="profile_compact_course">"វគ្គសិក្សាបឋមសិក្សា៖ %1$s"</string>
+    <string name="profile_compact_scene">"ឈុតសិក្សា៖ %1$s (ផែនការត្រូវតែដាច់ដោយឡែកពីគ្នាក្នុងថ្នាក់ / After Class)"</string>
+    <string name="profile_compact_topics">"ប្រធានបទពេញនិយម៖ %1$s"</string>
+    <string name="profile_compact_weak">"តំបន់ខ្សោយ៖ %1$s"</string>
+    <string name="profile_compact_study_time">"ម៉ោងសិក្សាចម្បង៖ %1$s"</string>
+    <string name="profile_compact_material">"ចំណូលចិត្តសម្ភារៈ៖ %1$s"</string>
+    <string name="profile_compact_user_vark">"ចំណូលចិត្ត​កំណត់​ដោយ​អ្នក​ប្រើ៖ %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"បានស្ដារចំណាំ %1$s ពីឧបករណ៍ផ្សេងទៀត។"</item>
+        <item quantity="one">"បានស្ដារចំណាំ %1$s ពីឧបករណ៍ផ្សេងទៀត។"</item>
+        <item quantity="two">"បានស្ដារចំណាំ %1$s ពីឧបករណ៍ផ្សេងទៀត។"</item>
+        <item quantity="few">"បានស្ដារចំណាំ %1$s ពីឧបករណ៍ផ្សេងទៀត។"</item>
+        <item quantity="many">"បានស្ដារកំណត់ចំណាំចំនួន %1$s ពីឧបករណ៍ផ្សេងទៀត។"</item>
+        <item quantity="other">"បានស្ដារចំណាំ %1$s ពីឧបករណ៍ផ្សេងទៀត។"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"អ្នកមានកាតពិនិត្យចំនួន %1$s ដើម្បីបង្រួបបង្រួម"</item>
+        <item quantity="one">"អ្នកមានកាតពិនិត្យចំនួន %1$s ដើម្បីបង្រួបបង្រួម"</item>
+        <item quantity="two">"អ្នកមានកាតពិនិត្យចំនួន %1$s ដើម្បីបង្រួបបង្រួម"</item>
+        <item quantity="few">"អ្នកមានកាតពិនិត្យចំនួន %1$s ដើម្បីបង្រួបបង្រួម"</item>
+        <item quantity="many">"អ្នកមានកាតពិនិត្យចំនួន %1$s ដើម្បីបង្រួបបង្រួម"</item>
+        <item quantity="other">"អ្នកមានកាតពិនិត្យចំនួន %1$s ដើម្បីបង្រួបបង្រួម"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"ក្នុងរយៈពេល %1$s ថ្ងៃ។"</item>
+        <item quantity="one">"ក្នុងរយៈពេល %1$s ថ្ងៃ។"</item>
+        <item quantity="two">"ក្នុងរយៈពេល %1$s ថ្ងៃ។"</item>
+        <item quantity="few">"ក្នុងរយៈពេល %1$s ថ្ងៃ។"</item>
+        <item quantity="many">"ក្នុងរយៈពេល %1$s ថ្ងៃ។"</item>
+        <item quantity="other">"ក្នុងរយៈពេល %1$s ថ្ងៃ។"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"បណ្ណាល័យ (%1$s ឈុត)"</item>
+        <item quantity="one">"បណ្ណាល័យ (%1$sឈុត)"</item>
+        <item quantity="two">"បណ្ណាល័យ (%1$s ឈុត)"</item>
+        <item quantity="few">"បណ្ណាល័យ (%1$s ឈុត)"</item>
+        <item quantity="many">"បណ្ណាល័យ (%1$s ឈុត)"</item>
+        <item quantity="other">"បណ្ណាល័យ (%1$s ឈុត)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"មើលផែនការ %1$s ដែលមានស្រាប់"</item>
+        <item quantity="one">"មើលគម្រោង %1$s ដែលមានស្រាប់"</item>
+        <item quantity="two">"មើលគម្រោង %1$s ដែលមានស្រាប់"</item>
+        <item quantity="few">"មើលគម្រោង %1$s ដែលមានស្រាប់"</item>
+        <item quantity="many">"មើលផែនការ %1$s ដែលមានស្រាប់"</item>
+        <item quantity="other">"មើលផែនការ %1$s ដែលមានស្រាប់"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"អាន %1$s សម្ភារៈបន្ថែមក្នុងរយៈពេល 7 ថ្ងៃចុងក្រោយ; កត់ត្រា ហើយបន្ថែមវាទៅក្នុងបណ្ណាល័យ។"</item>
+        <item quantity="one">"អានសម្ភារៈ %1$s ដែលបានបន្ថែមក្នុងរយៈពេល 7 ថ្ងៃចុងក្រោយ; កត់ត្រា ហើយបន្ថែមវាទៅក្នុងបណ្ណាល័យ។"</item>
+        <item quantity="two">"អានសម្ភារៈ %1$s ដែលបានបន្ថែមក្នុងរយៈពេល 7 ថ្ងៃចុងក្រោយ; កត់ត្រា ហើយបន្ថែមវាទៅក្នុងបណ្ណាល័យ។"</item>
+        <item quantity="few">"អានសម្ភារៈ %1$s ដែលបានបន្ថែមក្នុងរយៈពេល 7 ថ្ងៃចុងក្រោយ; កត់ត្រា ហើយបន្ថែមវាទៅក្នុងបណ្ណាល័យ។"</item>
+        <item quantity="many">"អានសម្ភារៈ %1$s ដែលបានបន្ថែមក្នុងរយៈពេល 7 ថ្ងៃចុងក្រោយ; កត់ត្រា ហើយបន្ថែមវាទៅក្នុងបណ្ណាល័យ។"</item>
+        <item quantity="other">"អានសម្ភារៈចំនួន %1$s ដែលបានបន្ថែមក្នុងរយៈពេល 7 ថ្ងៃចុងក្រោយ។ កត់ត្រា ហើយបន្ថែមវាទៅក្នុងបណ្ណាល័យ។"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"បំពេញកាតពិនិត្យចំនួន %1$s ដែលដល់ថ្ងៃកំណត់ដោយពាក្យដដែលៗដែលមានចន្លោះពេល ផ្តល់អាទិភាពដល់កាតដល់កំណត់ និងកាតថ្មី។"</item>
+        <item quantity="one">"បំពេញកាតពិនិត្យចំនួន %1$s ដែលដល់កំណត់នៅថ្ងៃនេះដោយពាក្យដដែលៗដែលមានចន្លោះពេល ផ្តល់អាទិភាពដល់កាតដល់កំណត់ និងកាតថ្មី។"</item>
+        <item quantity="two">"បំពេញកាតពិនិត្យចំនួន %1$s ដែលដល់ថ្ងៃកំណត់ដោយពាក្យដដែលៗដែលមានចន្លោះពេល ផ្តល់អាទិភាពដល់កាតដល់កំណត់ និងកាតថ្មី។"</item>
+        <item quantity="few">"បំពេញកាតពិនិត្យចំនួន %1$s ដែលដល់ថ្ងៃកំណត់ដោយពាក្យដដែលៗដែលមានចន្លោះពេល ផ្តល់អាទិភាពដល់កាតដល់កំណត់ និងកាតថ្មី។"</item>
+        <item quantity="many">"បំពេញកាតពិនិត្យចំនួន %1$s ដែលដល់កំណត់នៅថ្ងៃនេះដោយពាក្យដដែលៗដែលមានចន្លោះពេល ផ្តល់អាទិភាពដល់កាតដល់កំណត់ និងកាតថ្មី។"</item>
+        <item quantity="other">"បំពេញកាតពិនិត្យចំនួន %1$s ដែលដល់ថ្ងៃកំណត់ដោយពាក្យដដែលៗដែលមានចន្លោះពេល ផ្តល់អាទិភាពដល់កាតដល់កំណត់ និងកាតថ្មី។"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s៖ ធាតុ %2$s, %3$s"</item>
+        <item quantity="one">"%1$s៖ ធាតុ %2$s, %3$s"</item>
+        <item quantity="two">"%1$s៖ ធាតុ %2$s, %3$s"</item>
+        <item quantity="few">"%1$s៖ ធាតុ %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ធាតុ, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s ធាតុ, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"កែ %1$s ដង"</item>
+        <item quantity="one">"កែ %1$s ដង"</item>
+        <item quantity="two">"កែ %1$s ដង"</item>
+        <item quantity="few">"កែ %1$s ដង"</item>
+        <item quantity="many">"កែ %1$s ដង"</item>
+        <item quantity="other">"កែ %1$s ដង"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"សរុប %1$s ក្រុម"</item>
+        <item quantity="one">"សរុប %1$s ក្រុម"</item>
+        <item quantity="two">"សរុប %1$s ក្រុម"</item>
+        <item quantity="few">"សរុប %1$s ក្រុម"</item>
+        <item quantity="many">"សរុប %1$s ក្រុម"</item>
+        <item quantity="other">"សរុប %1$s ក្រុម"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s កំណត់ចំណាំ"</item>
+        <item quantity="one">"%1$s · %2$s ចំណាំ"</item>
+        <item quantity="two">"%1$s · %2$s កំណត់ចំណាំ"</item>
+        <item quantity="few">"%1$s · %2$s កំណត់ចំណាំ"</item>
+        <item quantity="many">"%1$s · %2$s កំណត់ចំណាំ"</item>
+        <item quantity="other">"%1$s · %2$s កំណត់ចំណាំ"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

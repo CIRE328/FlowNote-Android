@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; materials addicionals per sobre del límit es van fusionar en aquesta categoria"</string>
     <string name="materialorganize_and">"\" i \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"La trucada al núvol per a l\'organització del material està desactivada a la configuració detallada de les funcions"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"S\'han detectat %1$s materials estranys (id: %2$s). El processament al dispositiu no es pot traduir, de manera que no s\'ha generat cap traducció al xinès; Es proporcionen paraules clau al dispositiu i resums extractius. Activa el núvol per a resums i terminologia xinesa."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"S\'han detectat %1$s materials estranys (id: %2$s). El processament al dispositiu no es pot traduir, de manera que no s\'ha generat cap traducció; Es proporcionen paraules clau al dispositiu i resums extractius. Habiliteu el núvol per obtenir resums i terminologia en el vostre idioma."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Supera el límit de 6 categories; fusionat a \"Altres materials\" mitjançant l\'agrupació en el dispositiu"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Resum de material estranger · Núvol generat]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Resum extractiu de text llarg ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Recepció Wi-Fi Direct cancel·lada o fallada:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"La recepció de Wi-Fi Direct ha fallat: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Ha fallat l\'enviament de Wi-Fi Direct:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(calibrat)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Deduït, calibrable)"</string>
+    <string name="profile_summary_full">"%1$s registres confirmats; materials penjats: %2$s; sessions: %3$s; preferència dominant: %4$s%5$s; curs primari: %6$s; escena principal: %7$s."</string>
+    <string name="profile_material_evidence_full">"Compta els materials penjats directament per etiqueta d\'idioma; fitxers %1$s/%2$s organitzats; categories comunes: %3$s."</string>
+    <string name="profile_stats_full">"Confirmat %1$s · Materials %2$s"</string>
+    <string name="profile_skill_confirm_full">"El model ha sol·licitat trucar a \"%1$s\" (%2$s), que realitza operacions reals en aquest dispositiu. Permetre l\'execució?"</string>
+    <string name="profile_compact_header">"[Perfil de l\'alumne · Instantània local, estadístiques del dispositiu, no generades al núvol]\nRegistres confirmats: %1$s/materials penjats: %2$s; mostra suficient: %3$s"</string>
+    <string name="profile_compact_weights">"Peses de dimensions (ajustades per comentaris dels usuaris): %1$s"</string>
+    <string name="profile_compact_vark">"Preferència d\'aprenentatge: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Curs primari: %1$s"</string>
+    <string name="profile_compact_scene">"Escena d\'aprenentatge: %1$s (els plans s\'han de separar A classe/Després de classe)"</string>
+    <string name="profile_compact_topics">"Temes principals: %1$s"</string>
+    <string name="profile_compact_weak">"Zones febles: %1$s"</string>
+    <string name="profile_compact_study_time">"Hora d\'estudi principal: %1$s"</string>
+    <string name="profile_compact_material">"Preferència de material: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preferència calibrada per l\'usuari: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"S\'han restaurat %1$s notes d\'un altre dispositiu"</item>
+        <item quantity="one">"S\'ha restaurat %1$s nota des d\'un altre dispositiu"</item>
+        <item quantity="two">"S\'han restaurat %1$s notes des d\'un altre dispositiu"</item>
+        <item quantity="few">"S\'han restaurat %1$s notes des d\'un altre dispositiu"</item>
+        <item quantity="many">"S\'han restaurat %1$s notes des d\'un altre dispositiu"</item>
+        <item quantity="other">"S\'han restaurat %1$s notes des d\'un altre dispositiu"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Teniu %1$s targetes de revisió per consolidar"</item>
+        <item quantity="one">"Tens %1$s targeta de ressenya per consolidar"</item>
+        <item quantity="two">"Tens %1$s targetes de ressenya per consolidar"</item>
+        <item quantity="few">"Tens %1$s targetes de ressenya per consolidar"</item>
+        <item quantity="many">"Tens %1$s targetes de ressenya per consolidar"</item>
+        <item quantity="other">"Tens %1$s targetes de revisió per consolidar"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"En %1$s dies"</item>
+        <item quantity="one">"En %1$s dia"</item>
+        <item quantity="two">"En %1$s dies"</item>
+        <item quantity="few">"En %1$s dies"</item>
+        <item quantity="many">"En %1$s dies"</item>
+        <item quantity="other">"En %1$s dies"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Biblioteca (%1$s jocs)"</item>
+        <item quantity="one">"Biblioteca (%1$s joc)"</item>
+        <item quantity="two">"Biblioteca (%1$s jocs)"</item>
+        <item quantity="few">"Biblioteca (%1$s jocs)"</item>
+        <item quantity="many">"Biblioteca (%1$s conjunts)"</item>
+        <item quantity="other">"Biblioteca (%1$s jocs)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Veure els %1$s plans existents"</item>
+        <item quantity="one">"Veure %1$s pla existent"</item>
+        <item quantity="two">"Veure els %1$s plans existents"</item>
+        <item quantity="few">"Veure els %1$s plans existents"</item>
+        <item quantity="many">"Consulta els %1$s plans existents"</item>
+        <item quantity="other">"Consulta els %1$s plans existents"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Llegeix els %1$s materials afegits en els darrers 7 dies; prendre notes i afegir-les a la biblioteca."</item>
+        <item quantity="one">"Llegeix l\'%1$s material afegit en els darrers 7 dies; prendre notes i afegir-lo a la biblioteca."</item>
+        <item quantity="two">"Llegeix els %1$s materials afegits en els darrers 7 dies; prendre notes i afegir-les a la biblioteca."</item>
+        <item quantity="few">"Llegeix els %1$s materials afegits en els darrers 7 dies; prendre notes i afegir-les a la biblioteca."</item>
+        <item quantity="many">"Llegeix els %1$s materials afegits en els darrers 7 dies; prendre notes i afegir-les a la biblioteca."</item>
+        <item quantity="other">"Llegeix els %1$s materials afegits en els darrers 7 dies; prendre notes i afegir-les a la biblioteca."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Completa les %1$s targetes de revisió que s\'han de pagar avui mitjançant la repetició espaiada, prioritzant les targetes vençudes i les noves."</item>
+        <item quantity="one">"Completa la targeta de revisió %1$s que s\'ha de lliurar avui fent repeticions espaciades, prioritzant les targetes vençudes i les noves."</item>
+        <item quantity="two">"Completa les %1$s targetes de revisió que s\'han de lliurar avui fent repeticions espaciades, prioritzant les targetes vençudes i les noves."</item>
+        <item quantity="few">"Completa les %1$s targetes de revisió que s\'han de lliurar avui fent repeticions espaciades, prioritzant les targetes vençudes i les noves."</item>
+        <item quantity="many">"Completa les %1$s targetes de revisió que s\'han de lliurar avui mitjançant la repetició espaiada, prioritzant les targetes vençudes i les noves."</item>
+        <item quantity="other">"Completa les %1$s targetes de revisió que s\'han de pagar avui mitjançant la repetició espaiada, prioritzant les targetes vençudes i les noves."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s elements, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s elements, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s elements, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s elements, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s elements, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"S\'ha corregit %1$s vegades"</item>
+        <item quantity="one">"Corregit %1$s cop"</item>
+        <item quantity="two">"Corregit %1$s vegades"</item>
+        <item quantity="few">"Corregit %1$s vegades"</item>
+        <item quantity="many">"S\'ha corregit %1$s vegades"</item>
+        <item quantity="other">"Corregit %1$s vegades"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Total %1$s grups"</item>
+        <item quantity="one">"Total %1$s grup"</item>
+        <item quantity="two">"Total %1$s grups"</item>
+        <item quantity="few">"Total %1$s grups"</item>
+        <item quantity="many">"Total %1$s grups"</item>
+        <item quantity="other">"Total %1$s grups"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s notes"</item>
+        <item quantity="one">"%1$s · %2$s nota"</item>
+        <item quantity="two">"%1$s · %2$s notes"</item>
+        <item quantity="few">"%1$s · %2$s notes"</item>
+        <item quantity="many">"%1$s · %2$s notes"</item>
+        <item quantity="other">"%1$s · %2$s notes"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

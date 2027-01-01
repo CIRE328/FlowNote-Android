@@ -277,15 +277,15 @@ object ProfileEngine {
     }
 
     private fun buildMaterial(mats: MaterialStats, feedback: Map<String, Int>): ProfileDimension {
-        val buckets = listOf(
-            Bucket(t(R.string.profile_chinese_materials), mats.zh),
-            Bucket(t(R.string.profile_foreign_materials), mats.en),
-            Bucket(t(R.string.material_other_languages), mats.other)
+        val buckets = mats.languages.entries
+            .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
+            .map { Bucket(MaterialLang.label(it.key), it.value) }
+        val evidence = t(
+            R.string.profile_material_evidence_full,
+            mats.categorized.toString(),
+            mats.total.toString(),
+            if (mats.topCategories.isNotEmpty()) mats.topCategories.joinToString(t(R.string.edgeskill_k641e74)) else t(R.string.profile_none)
         )
-        val evidence = t(R.string.profile_counts_uploaded_materials_by_language) +
-            mats.categorized.toString() + " / " + mats.total.toString() + t(R.string.profile_files) +
-            t(R.string.profile_common_categories) + (if (mats.topCategories.isNotEmpty()) mats.topCategories.joinToString("、") else t(R.string.profile_none)) + "。" +
-            t(R.string.profile_chinese_summaries_and_terminology_notes)
         return ProfileDimension(
             key = ProfileDim.MATERIAL,
             label = ProfileDim.label(ProfileDim.MATERIAL),
@@ -330,32 +330,40 @@ object ProfileEngine {
                 scene = d.slices[0].label + " " + (d.slices[0].ratio * 100).roundToLong().toString() + "%"
             }
         }
-        val cal = if (override.isNotEmpty()) t(R.string.profile_calibrated) else t(R.string.profile_inferred_calibratable)
-        return t(R.string.profile_confirmed) + confirmed.toString() + t(R.string.profile_records_uploaded) + mats.total.toString() +
-            t(R.string.profile_files_2) + sessionCount.toString() + t(R.string.profile_sessions_dominant_preference) + vark + cal +
-            t(R.string.profile_main_course) + course + t(R.string.profile_main_scene) + scene + "。"
+        val cal = if (override.isNotEmpty()) t(R.string.profile_calibration_calibrated) else t(R.string.profile_calibration_inferred)
+        return t(
+            R.string.profile_summary_full,
+            confirmed.toString(),
+            mats.total.toString(),
+            sessionCount.toString(),
+            vark,
+            cal,
+            course,
+            scene
+        )
     }
 
     fun compact(profile: LearnerProfile): String {
         val en = !LanguageDirective.useChineseBase()
         var text = buildString {
             append(
-                t(R.string.profile_learner_profile_local_snapshot_on_device)
-            )
-            append(t(R.string.profile_confirmed_records))
-                .append(profile.confirmedNoteCount.toString())
-                .append(t(R.string.profile_uploaded_materials))
-                .append(profile.materialCount.toString())
-                .append(t(R.string.profile_sample_sufficient))
-                .append(if (profile.sampleEnough) (t(R.string.profile_prompt_yes)) else (t(R.string.profile_no_answer_conservatively)))
-                .append("\n")
+                t(
+                    R.string.profile_compact_header,
+                    profile.confirmedNoteCount.toString(),
+                    profile.materialCount.toString(),
+                    if (profile.sampleEnough) t(R.string.profile_prompt_yes) else t(R.string.profile_no_answer_conservatively)
+                )
+            ).append("\n")
             val weighted = profile.dimensions.filter { abs(it.weight - 1.0) > 0.001 || it.key == ProfileDim.VARK }
             if (weighted.isNotEmpty()) {
-                append(t(R.string.profile_dimension_weights_adjusted_by_user))
-                append(weighted.joinToString(t(R.string.edgeskill_k641e74)) { d ->
-                    d.label + " " + "%.1f".format(java.util.Locale.US, d.weight)
-                })
-                append("\n")
+                append(
+                    t(
+                        R.string.profile_compact_weights,
+                        weighted.joinToString(t(R.string.edgeskill_k641e74)) { d ->
+                            d.label + " " + "%.1f".format(java.util.Locale.US, d.weight)
+                        }
+                    )
+                ).append("\n")
             }
             var dominantVark = ""
             var dominantCourse = ""
@@ -383,16 +391,15 @@ object ProfileEngine {
                 } else {
                     t(R.string.profile_inferred_user_can_calibrate)
                 }
-                append(t(R.string.profile_learning_preference)).append(dominantVark).append(varkTag).append("\n")
+                append(t(R.string.profile_compact_vark, dominantVark, varkTag)).append("\n")
             }
-            if (dominantCourse.isNotEmpty()) append(t(R.string.profile_main_courses)).append(dominantCourse).append("\n")
+            if (dominantCourse.isNotEmpty()) append(t(R.string.profile_compact_course, dominantCourse)).append("\n")
             if (dominantScene.isNotEmpty()) {
-                append(t(R.string.profile_learning_scene)).append(dominantScene)
-                    .append(t(R.string.profile_u0020_plans_must_separate_in_class))
+                append(t(R.string.profile_compact_scene, dominantScene)).append("\n")
             }
-            if (topTerms.isNotEmpty()) append(t(R.string.profile_top_topics)).append(topTerms).append("\n")
-            if (topWeak.isNotEmpty()) append(t(R.string.profile_weak_areas)).append(topWeak).append("\n")
-            if (topTime.isNotEmpty()) append(t(R.string.profile_main_study_time)).append(topTime).append("\n")
+            if (topTerms.isNotEmpty()) append(t(R.string.profile_compact_topics, topTerms)).append("\n")
+            if (topWeak.isNotEmpty()) append(t(R.string.profile_compact_weak, topWeak)).append("\n")
+            if (topTime.isNotEmpty()) append(t(R.string.profile_compact_study_time, topTime)).append("\n")
             if (profile.materialCount > 0) {
                 var lang = ""
                 for (d in profile.dimensions) {
@@ -400,11 +407,15 @@ object ProfileEngine {
                         lang = d.slices[0].label + " " + (d.slices[0].ratio * 100).roundToLong().toString() + "%"
                     }
                 }
-                append(t(R.string.profile_material_preference))
-                    .append(if (lang.isNotEmpty()) lang else (t(R.string.profile_prompt_no_data_yet))).append("\n")
+                append(
+                    t(
+                        R.string.profile_compact_material,
+                        if (lang.isNotEmpty()) lang else t(R.string.profile_prompt_no_data_yet)
+                    )
+                ).append("\n")
             }
             if (profile.varkOverride.isNotEmpty()) {
-                append(t(R.string.profile_user_calibrated_preference)).append(varkLabel(profile.varkOverride)).append("\n")
+                append(t(R.string.profile_compact_user_vark, varkLabel(profile.varkOverride))).append("\n")
             }
         }
         val maxLen = if (en) 900 else 820

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; unwyd deunyddiau ychwanegol dros y terfyn i\'r categori hwn"</string>
     <string name="materialorganize_and">"\" a \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Mae galwad cwmwl am drefnu deunydd yn cael ei ddiffodd yn y Gosodiadau Nodwedd Manwl"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Wedi canfod %1$s deunyddiau tramor (id: %2$s). Ni all prosesu ar-ddyfais gyfieithu, felly ni chynhyrchwyd cyfieithiad Tsieinëeg; darperir allweddeiriau ar-ddyfais a chrynodebau echdynnu. Galluogi\'r cwmwl ar gyfer crynodebau a therminoleg Tsieineaidd."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Wedi canfod %1$s defnyddiau tramor (id: %2$s). Ni all prosesu ar ddyfais gyfieithu, felly ni chynhyrchwyd cyfieithiad; darperir allweddeiriau ar-ddyfais a chrynodebau echdynnu. Galluogi\'r cwmwl ar gyfer crynodebau a therminoleg yn eich iaith."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Yn fwy na\'r terfyn 6-categori; uno i mewn i \"Deunyddiau Eraill\" drwy glystyru ar-ddyfais"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Crynodeb o Ddeunydd Tramor · Cynhyrchwyd y Cwmwl]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Crynodeb Echdyniadol Testun Hir ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Derbyniad Wi-Fi Direct wedi\'i ganslo neu wedi methu: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wedi methu derbyniad Wi-Fi Direct: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Methodd anfon Wi-Fi Direct: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Wedi\'i galibro)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Casglwyd, graddadwy)"</string>
+    <string name="profile_summary_full">"%1$s cofnod wedi\'u cadarnhau; deunyddiau wedi\'u llwytho i fyny: %2$s; sesiynau: %3$s; dewis dominyddol: %4$s%5$s; cwrs astudio cynradd: %6$s; prif olygfa: %7$s."</string>
+    <string name="profile_material_evidence_full">"Yn cyfrif deunyddiau wedi\'u llwytho i fyny yn ôl tag iaith yn uniongyrchol; trefnus %1$s / %2$s ffeil; categorïau cyffredin: %3$s."</string>
+    <string name="profile_stats_full">"Wedi cadarnhau %1$s · Deunyddiau %2$s"</string>
+    <string name="profile_skill_confirm_full">"Gofynnodd y model i alw \"%1$s\" (%2$s), sy\'n cyflawni gweithrediadau go iawn ar y ddyfais hon. Caniatáu gweithredu?"</string>
+    <string name="profile_compact_header">"[Proffil Dysgwr · Ciplun lleol, ystadegau ar ddyfais, heb eu cynhyrchu gan gwmwl]\nCofnodion wedi\'u cadarnhau: %1$s / deunyddiau wedi\'u llwytho i fyny: %2$s; digon o sampl: %3$s"</string>
+    <string name="profile_compact_weights">"Pwysau dimensiwn (wedi\'u haddasu gan adborth defnyddwyr): %1$s"</string>
+    <string name="profile_compact_vark">"Dewis dysgu: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Prif gwrs astudio: %1$s"</string>
+    <string name="profile_compact_scene">"Golygfa ddysgu: %1$s (rhaid i gynlluniau wahanu Yn y Dosbarth / Ar ôl Dosbarth)"</string>
+    <string name="profile_compact_topics">"Prif bynciau: %1$s"</string>
+    <string name="profile_compact_weak">"Ardaloedd gwan: %1$s"</string>
+    <string name="profile_compact_study_time">"Prif amser astudio: %1$s"</string>
+    <string name="profile_compact_material">"Dewis deunydd: %1$s"</string>
+    <string name="profile_compact_user_vark">"Dewis wedi\'i raddnodi gan ddefnyddwyr: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Wedi adfer %1$s nodyn o ddyfais arall"</item>
+        <item quantity="one">"Wedi adfer %1$s nodyn o ddyfais arall"</item>
+        <item quantity="two">"Wedi adfer %1$s nodyn o ddyfais arall"</item>
+        <item quantity="few">"Wedi adfer %1$s nodyn o ddyfais arall"</item>
+        <item quantity="many">"Wedi adfer %1$s nodyn o ddyfais arall"</item>
+        <item quantity="other">"Wedi adfer %1$s o nodiadau o ddyfais arall"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Mae gennych chi %1$s cerdyn adolygu i\'w cydgrynhoi"</item>
+        <item quantity="one">"Mae gennych %1$s cerdyn adolygu i\'w atgyfnerthu"</item>
+        <item quantity="two">"Mae gennych %1$s gerdyn adolygu i\'w cydgrynhoi"</item>
+        <item quantity="few">"Mae gennych %1$s cerdyn adolygu i\'w cydgrynhoi"</item>
+        <item quantity="many">"Mae gennych %1$s cerdyn adolygu i\'w cydgrynhoi"</item>
+        <item quantity="other">"Mae gennych %1$s o gardiau adolygu i\'w cydgrynhoi"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Mewn %1$s diwrnod"</item>
+        <item quantity="one">"Mewn %1$s diwrnod"</item>
+        <item quantity="two">"Mewn %1$s ddiwrnod"</item>
+        <item quantity="few">"Mewn %1$s diwrnod"</item>
+        <item quantity="many">"Mewn %1$s diwrnod"</item>
+        <item quantity="other">"Mewn %1$s diwrnod"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Llyfrgell (%1$s set)"</item>
+        <item quantity="one">"Llyfrgell (%1$s set)"</item>
+        <item quantity="two">"Llyfrgell (%1$s set)"</item>
+        <item quantity="few">"Llyfrgell (%1$s set)"</item>
+        <item quantity="many">"Llyfrgell (%1$s set)"</item>
+        <item quantity="other">"Llyfrgell (%1$s set)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Gweld %1$s cynllun presennol"</item>
+        <item quantity="one">"Gweld %1$s cynllun presennol"</item>
+        <item quantity="two">"Gweld %1$s gynllun presennol"</item>
+        <item quantity="few">"Gweld y %1$s chynllun presennol"</item>
+        <item quantity="many">"Gweld %1$s cynllun presennol"</item>
+        <item quantity="other">"Gweld y %1$s cynllun presennol"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Darllenwch y %1$s deunydd a ychwanegwyd yn ystod y 7 diwrnod diwethaf; cymryd nodiadau a\'u hychwanegu at y llyfrgell."</item>
+        <item quantity="one">"Darllenwch yr %1$s deunydd a ychwanegwyd yn ystod y 7 diwrnod diwethaf; cymryd nodiadau a\'u hychwanegu at y llyfrgell."</item>
+        <item quantity="two">"Darllenwch y %1$s ddeunydd a ychwanegwyd yn ystod y 7 diwrnod diwethaf; cymryd nodiadau a\'u hychwanegu at y llyfrgell."</item>
+        <item quantity="few">"Darllenwch y %1$s deunydd a ychwanegwyd yn ystod y 7 diwrnod diwethaf; cymryd nodiadau a\'u hychwanegu at y llyfrgell."</item>
+        <item quantity="many">"Darllenwch yr %1$s deunydd a ychwanegwyd yn ystod y 7 diwrnod diwethaf; cymryd nodiadau a\'u hychwanegu at y llyfrgell."</item>
+        <item quantity="other">"Darllenwch y %1$s o ddeunyddiau a ychwanegwyd yn ystod y 7 diwrnod diwethaf; cymryd nodiadau a\'u hychwanegu at y llyfrgell."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Cwblhewch y %1$s cerdyn adolygu sy\'n ddyledus heddiw trwy ailadrodd bylchau, gan flaenoriaethu cardiau dyledus a chardiau newydd."</item>
+        <item quantity="one">"Cwblhewch yr %1$s cerdyn adolygu sy\'n ddyledus heddiw trwy ailadrodd bylchog, gan flaenoriaethu cardiau dyledus a chardiau newydd."</item>
+        <item quantity="two">"Cwblhewch y %1$s gerdyn adolygu sy\'n ddyledus heddiw trwy ailadrodd bylchog, gan flaenoriaethu cardiau dyledus a chardiau newydd."</item>
+        <item quantity="few">"Cwblhewch y %1$s cherdyn adolygu sydd i fod i gael eu cyhoeddi heddiw gan ailadrodd bylchau, gan flaenoriaethu cardiau dyledus a chardiau newydd."</item>
+        <item quantity="many">"Cwblhewch yr %1$s cerdyn adolygu sy\'n ddyledus heddiw trwy ailadrodd bylchog, gan flaenoriaethu cardiau dyledus a chardiau newydd."</item>
+        <item quantity="other">"Cwblhewch y %1$s o gardiau adolygu sy\'n ddyledus heddiw trwy ailadrodd bylchau, gan flaenoriaethu cardiau dyledus a chardiau newydd."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s eitem, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s eitem, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s eitem, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s eitem, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s eitem, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s eitem, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Wedi\'i gywiro %1$s gwaith"</item>
+        <item quantity="one">"Wedi\'i gywiro %1$s amser"</item>
+        <item quantity="two">"Wedi\'i gywiro %1$s waith"</item>
+        <item quantity="few">"Wedi\'i gywiro %1$s gwaith"</item>
+        <item quantity="many">"Wedi\'i gywiro %1$s o weithiau"</item>
+        <item quantity="other">"Wedi\'i gywiro %1$s gwaith"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Cyfanswm o %1$s grŵp"</item>
+        <item quantity="one">"Cyfanswm %1$s grŵp"</item>
+        <item quantity="two">"Cyfanswm o %1$s grŵp"</item>
+        <item quantity="few">"Cyfanswm o %1$s grŵp"</item>
+        <item quantity="many">"Cyfanswm o %1$s grŵp"</item>
+        <item quantity="other">"Cyfanswm o %1$s o grwpiau"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s nodyn"</item>
+        <item quantity="one">"%1$s · %2$s nodyn"</item>
+        <item quantity="two">"%1$s · %2$s nodyn"</item>
+        <item quantity="few">"%1$s · %2$s nodyn"</item>
+        <item quantity="many">"%1$s · %2$s nodyn"</item>
+        <item quantity="other">"%1$s · %2$s nodyn"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

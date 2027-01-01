@@ -155,7 +155,9 @@ data class NoteItem(
     fun applyCorrection(newText: String): NoteItem {
         val trimmed = newText.trim()
         if (trimmed.isEmpty() || trimmed == text) return this
-        val line = "「" + text + "」→「" + trimmed + "」 " + formatTimeOfDay(System.currentTimeMillis())
+        val open = t(R.string.punct_quote_open)
+        val close = t(R.string.punct_quote_close)
+        val line = open + text + close + "→" + open + trimmed + close + " " + formatTimeOfDay(System.currentTimeMillis())
         return copy(
             originalText = if (originalText.isEmpty()) text else originalText,
             editHistory = if (editHistory.isNotEmpty()) editHistory + "\n" + line else line,

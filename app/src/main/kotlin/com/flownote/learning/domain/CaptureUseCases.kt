@@ -51,9 +51,14 @@ class CaptureUseCases(private val editor: SessionEditor) {
 
     // ── 云端大模型 ───────────────────────────────────────────────
 
-    /** 云端翻译：把采集文本翻译成目标语言。 */
-    suspend fun translate(text: String, targetLang: String, config: LLMConfig, cancelKey: String = ""): LLMResult =
-        CloudLLMService.translate(text, targetLang, config, cancelKey)
+    /** 云端翻译：把采集文本从源语言翻译成目标语言。 */
+    suspend fun translate(
+        text: String,
+        sourceLang: String,
+        targetLang: String,
+        config: LLMConfig,
+        cancelKey: String = ""
+    ): LLMResult = CloudLLMService.translate(text, sourceLang, targetLang, config, cancelKey)
 
     /** 探测当前配置的大模型是否支持音频转写接口。 */
     suspend fun probeAudioSupport(config: LLMConfig, cancelKey: String = ""): AudioCapability =

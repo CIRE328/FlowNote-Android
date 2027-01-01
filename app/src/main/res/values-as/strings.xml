@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; সীমাৰ ওপৰৰ অতিৰিক্ত সামগ্ৰীসমূহ এই শ্ৰেণীত একত্ৰিত কৰা হৈছিল"</string>
     <string name="materialorganize_and">"\" আৰু \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"সামগ্ৰী সংগঠনৰ বাবে ক্লাউড কল বিৱৰিত বৈশিষ্ট্য সংহতিসমূহত বন্ধ কৰা হয়"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"ধৰা পৰিছে %1$s বিদেশী সামগ্ৰী (id: %2$s)। অন-ডিভাইচ প্ৰচেছিঙে অনুবাদ কৰিব নোৱাৰে, গতিকে কোনো চীনা অনুবাদ সৃষ্টি কৰা হোৱা নাছিল; অন-ডিভাইচ কীৱৰ্ড আৰু এক্সট্ৰেক্টিভ সাৰাংশ প্ৰদান কৰা হয়। চীনা সাৰাংশ আৰু পৰিভাষাৰ বাবে ক্লাউড সামৰ্থবান কৰক।"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"ধৰা পৰিছে %1$s বিদেশী সামগ্ৰী (id: %2$s)। অন-ডিভাইচ প্ৰচেছিঙে অনুবাদ কৰিব নোৱাৰে, গতিকে কোনো অনুবাদ সৃষ্টি কৰা হোৱা নাছিল; অন-ডিভাইচ কীৱৰ্ড আৰু এক্সট্ৰেক্টিভ সাৰাংশ প্ৰদান কৰা হয়। আপোনাৰ ভাষাত সাৰাংশ আৰু পৰিভাষাৰ বাবে ক্লাউড সামৰ্থবান কৰক।"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-শ্ৰেণীৰ সীমা অতিক্ৰম কৰে; অন-ডিভাইচ ক্লাষ্টাৰিং দ্বাৰা \"অন্য সামগ্ৰীসমূহ\" ত একত্ৰিত কৰা হৈছে"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[বিদেশী সামগ্ৰীৰ সাৰাংশ · ক্লাউড সৃষ্টি কৰা]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[দীঘলীয়া পাঠ্য নিষ্কাশন সাৰাংশ ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"ৱাই-ফাই ডাইৰেক্ট ৰিচিভ বাতিল বা বিফল:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"ৱাই-ফাই ডাইৰেক্ট ৰিচিভ বিফল:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"ৱাই-ফাই প্ৰত্যক্ষ প্ৰেৰণ ব্যৰ্থ:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(মানাংকিত)"</string>
+    <string name="profile_calibration_inferred">"\u0020(অনুমান কৰা, মানাংকনযোগ্য)"</string>
+    <string name="profile_summary_full">"নিশ্চিত কৰা হৈছে %1$s ৰেকৰ্ডসমূহ; আপলোড কৰা সামগ্ৰীসমূহ: %2$s; অধিবেশনসমূহ: %3$s; প্ৰধান পছন্দ: %4$s%5$s; অধ্যয়নৰ প্ৰাথমিক পাঠ্যক্ৰম: %6$s; মূল দৃশ্য: %7$s।"</string>
+    <string name="profile_material_evidence_full">"ভাষা টেগ অনুসৰি আপলোড কৰা সামগ্ৰীসমূহ পোনপটীয়াকৈ গণনা কৰে; সংগঠিত %1$s / %2$s ফাইলসমূহ; সাধাৰণ শ্ৰেণীসমূহ: %3$s।"</string>
+    <string name="profile_stats_full">"নিশ্চিত কৰা হৈছে %1$s · সামগ্ৰীসমূহ %2$s"</string>
+    <string name="profile_skill_confirm_full">"মডেলে \"%1$s\" (%2$s) কল কৰিবলৈ অনুৰোধ কৰিছে, যি এই ডিভাইচত প্ৰকৃত কাৰ্য্যসমূহ সম্পাদন কৰে। ফাঁচীৰ অনুমতি দিব?"</string>
+    <string name="profile_compact_header">"[শিক্ষকৰ আলেখ্যন · স্থানীয় স্নেপশ্বট, অন-ডিভাইচ পৰিসংখ্যা, ক্লাউড-উৎপন্ন নহয়]\nনিশ্চিত ৰেকৰ্ডসমূহ: %1$s / আপলোড কৰা সামগ্ৰীসমূহ: %2$s; নমুনা যথেষ্ট: %3$s"</string>
+    <string name="profile_compact_weights">"মাত্ৰা ওজন (ব্যৱহাৰকাৰীৰ মতামতৰ দ্বাৰা সামঞ্জস্য কৰা): %1$s"</string>
+    <string name="profile_compact_vark">"শিক্ষণ পছন্দ: %1$s%2$s"</string>
+    <string name="profile_compact_course">"অধ্যয়নৰ প্ৰাথমিক পাঠ্যক্ৰম: %1$s"</string>
+    <string name="profile_compact_scene">"শিক্ষণ দৃশ্য: %1$s (পৰিকল্পনাসমূহ শ্ৰেণীত / শ্ৰেণীৰ পিছত পৃথক হ\'ব লাগিব)"</string>
+    <string name="profile_compact_topics">"বিষয় বিষয়সমূহ: %1$s"</string>
+    <string name="profile_compact_weak">"দুৰ্বল অঞ্চল: %1$s"</string>
+    <string name="profile_compact_study_time">"মূল অধ্যয়নৰ সময়: %1$s"</string>
+    <string name="profile_compact_material">"সামগ্ৰীৰ পছন্দ: %1$s"</string>
+    <string name="profile_compact_user_vark">"ব্যৱহাৰকাৰী-মানাংকিত পছন্দ: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"অন্য ডিভাইচৰ পৰা %1$s টোকা পুনৰুদ্ধাৰ কৰা হৈছে"</item>
+        <item quantity="one">"অন্য ডিভাইচৰ পৰা %1$s টোকা পুনৰুদ্ধাৰ কৰা হৈছে"</item>
+        <item quantity="two">"অন্য ডিভাইচৰ পৰা %1$sটা টোকা পুনৰুদ্ধাৰ কৰা হৈছে"</item>
+        <item quantity="few">"অন্য ডিভাইচৰ পৰা %1$sটা টোকা পুনৰুদ্ধাৰ কৰা হৈছে"</item>
+        <item quantity="many">"আন এটা ডিভাইচৰ পৰা %1$sটা টোকা পুনৰুদ্ধাৰ কৰা হৈছে"</item>
+        <item quantity="other">"আন এটা ডিভাইচৰ পৰা %1$s টা টোকা পুনৰুদ্ধাৰ কৰা হৈছে"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"আপোনাৰ ওচৰত %1$s টা পৰ্যালোচনা কাৰ্ড আছে একত্ৰিত কৰিবলৈ"</item>
+        <item quantity="one">"আপোনাৰ হাতত %1$s টা ৰিভিউ কাৰ্ড আছে একত্ৰিত কৰিবলৈ"</item>
+        <item quantity="two">"আপোনাৰ %1$s টা ৰিভিউ কাৰ্ড আছে একত্ৰিত কৰিবলৈ"</item>
+        <item quantity="few">"আপোনাৰ %1$s খন পৰ্যালোচনা কাৰ্ড একত্ৰিত কৰিবলৈ আছে"</item>
+        <item quantity="many">"আপোনাৰ ওচৰত একত্ৰিত কৰিবলৈ %1$sখন পৰ্যালোচনা কাৰ্ড আছে"</item>
+        <item quantity="other">"আপোনাৰ ওচৰত একত্ৰিত কৰিবলৈ %1$s খন পৰ্যালোচনা কাৰ্ড আছে"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s দিনত"</item>
+        <item quantity="one">"%1$s দিনত"</item>
+        <item quantity="two">"%1$s দিনত"</item>
+        <item quantity="few">"%1$s দিনত"</item>
+        <item quantity="many">"%1$s দিনত"</item>
+        <item quantity="other">"%1$s দিনৰ ভিতৰত"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"লাইব্ৰেৰী (%1$s sets)"</item>
+        <item quantity="one">"লাইব্ৰেৰী (%1$s set)"</item>
+        <item quantity="two">"লাইব্ৰেৰী (%1$s sets)"</item>
+        <item quantity="few">"লাইব্ৰেৰী (%1$s sets)"</item>
+        <item quantity="many">"লাইব্ৰেৰী (%1$s ছেট)"</item>
+        <item quantity="other">"লাইব্ৰেৰী (%1$s ছেট)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"বৰ্তমানৰ %1$s পৰিকল্পনা চাওক"</item>
+        <item quantity="one">"বৰ্তমানৰ %1$s টা পৰিকল্পনা চাওক"</item>
+        <item quantity="two">"বৰ্তমানৰ %1$s টা পৰিকল্পনা চাওক"</item>
+        <item quantity="few">"বৰ্তমানৰ %1$sটা পৰিকল্পনা চাওক"</item>
+        <item quantity="many">"বৰ্তমানৰ %1$sটা পৰিকল্পনা চাওক"</item>
+        <item quantity="other">"বৰ্তমানৰ %1$s টা পৰিকল্পনা চাওক"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"যোৱা 7 দিনত যোগ কৰা %1$s টা সামগ্ৰী পঢ়ক; টোকা লওক আৰু সেইবোৰ লাইব্ৰেৰীত যোগ কৰক।"</item>
+        <item quantity="one">"যোৱা 7 দিনত যোগ কৰা %1$s টা সামগ্ৰী পঢ়ক; টোকা লওক আৰু ইয়াক লাইব্ৰেৰীত যোগ কৰক।"</item>
+        <item quantity="two">"যোৱা 7 দিনত যোগ কৰা %1$sটা সামগ্ৰী পঢ়ক; টোকা লওক আৰু সেইবোৰ লাইব্ৰেৰীত যোগ কৰক।"</item>
+        <item quantity="few">"যোৱা 7 দিনত যোগ কৰা %1$sটা সামগ্ৰী পঢ়ক; টোকা লওক আৰু সেইবোৰ লাইব্ৰেৰীত যোগ কৰক।"</item>
+        <item quantity="many">"যোৱা 7 দিনত যোগ কৰা %1$sটা সামগ্ৰী পঢ়ক; টোকা লওক আৰু সেইবোৰ লাইব্ৰেৰীত যোগ কৰক।"</item>
+        <item quantity="other">"যোৱা 7 দিনত যোগ কৰা %1$s টা সামগ্ৰী পঢ়ক; টোকা লওক আৰু সেইবোৰ লাইব্ৰেৰীত যোগ কৰক।"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"আজিয়েই দিবলগীয়া %1$s পৰ্যালোচনা কাৰ্ডসমূহ ব্যৱধানত পুনৰাবৃত্তি কৰি সম্পূৰ্ণ কৰক, প্ৰাপ্য কাৰ্ড আৰু নতুন কাৰ্ডসমূহক অগ্ৰাধিকাৰ দি।"</item>
+        <item quantity="one">"আজিয়েই দিবলগীয়া %1$sটা পৰ্যালোচনা কাৰ্ডখন ব্যৱধানত পুনৰাবৃত্তি কৰি সম্পূৰ্ণ কৰক, প্ৰাপ্য কাৰ্ড আৰু নতুন কাৰ্ডসমূহক অগ্ৰাধিকাৰ দি।"</item>
+        <item quantity="two">"আজিয়েই দিবলগীয়া %1$s খন পৰ্যালোচনা কাৰ্ড ব্যৱধানত পুনৰাবৃত্তি কৰি সম্পূৰ্ণ কৰক, প্ৰাপ্য কাৰ্ড আৰু নতুন কাৰ্ডক অগ্ৰাধিকাৰ দি।"</item>
+        <item quantity="few">"আজিয়েই দিবলগীয়া %1$sখন পৰ্যালোচনা কাৰ্ড ব্যৱধানত পুনৰাবৃত্তি কৰি সম্পূৰ্ণ কৰক, প্ৰাপ্য কাৰ্ড আৰু নতুন কাৰ্ডক অগ্ৰাধিকাৰ দি।"</item>
+        <item quantity="many">"আজি দিবলগীয়া %1$sখন পৰ্যালোচনা কাৰ্ড ব্যৱধানত পুনৰাবৃত্তি কৰি সম্পূৰ্ণ কৰক, প্ৰাপ্য কাৰ্ড আৰু নতুন কাৰ্ডক অগ্ৰাধিকাৰ দি।"</item>
+        <item quantity="other">"আজি দিবলগীয়া %1$sখন পৰ্যালোচনা কাৰ্ড ব্যৱধানত পুনৰাবৃত্তি কৰি সম্পূৰ্ণ কৰক, প্ৰাপ্য কাৰ্ড আৰু নতুন কাৰ্ডক অগ্ৰাধিকাৰ দি।"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s বস্তু, %3$s"</item>
+        <item quantity="one">"%1$s: %2$sটা বস্তু, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s টা বস্তু, %3$s"</item>
+        <item quantity="few">"%1$s: %2$sটা বস্তু, %3$s"</item>
+        <item quantity="many">"%1$s: %2$sটা বস্তু, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s টা বস্তু, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s বাৰ শুধৰোৱা হৈছে"</item>
+        <item quantity="one">"%1$s বাৰ শুধৰোৱা হৈছে"</item>
+        <item quantity="two">"%1$s বাৰ শুধৰোৱা হৈছে"</item>
+        <item quantity="few">"%1$s বাৰ শুধৰোৱা হৈছে"</item>
+        <item quantity="many">"%1$s বাৰ শুধৰণি কৰা হৈছে"</item>
+        <item quantity="other">"%1$s বাৰ শুধৰোৱা হৈছে"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"মুঠ %1$s টা গোট"</item>
+        <item quantity="one">"মুঠ %1$s টা গ্ৰুপ"</item>
+        <item quantity="two">"মুঠ %1$s টা গোট"</item>
+        <item quantity="few">"মুঠ %1$s টা গোট"</item>
+        <item quantity="many">"মুঠ %1$sটা গোট"</item>
+        <item quantity="other">"মুঠ %1$s টা গোট"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s টোকাসমূহ"</item>
+        <item quantity="one">"%1$s · %2$s টা টোকা"</item>
+        <item quantity="two">"%1$s · %2$s টা টোকা"</item>
+        <item quantity="few">"%1$s · %2$s টা টোকা"</item>
+        <item quantity="many">"%1$s · %2$s টা টোকা"</item>
+        <item quantity="other">"%1$s · %2$s টা টোকা"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -225,7 +225,8 @@ class TtsReader {
 
                             override fun onError(utteranceId: String?, errorCode: Int) {
                                 if (utteranceId != null && utteranceId == currentRequestId) {
-                                    resolvePending(TtsState.ERROR, t(R.string.aicapability_tts_error) + errorCode.toString() + "）")
+                                    val prefix = t(R.string.aicapability_tts_error)
+                                    resolvePending(TtsState.ERROR, prefix + errorCode.toString() + closingPunctuationFor(prefix))
                                 }
                             }
 

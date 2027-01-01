@@ -67,18 +67,21 @@ object DocumentParseService {
     private suspend fun parsePdf(path: String): DocumentParseResult {
         val file = File(path)
         if (!file.exists()) {
-            return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + t(R.string.documentparse_file_read_failed) + "）")
+            val prefix = t(R.string.documentparse_pdf_parsing_failed)
+            return DocumentParseResult(false, "", "pdf", prefix + t(R.string.documentparse_file_read_failed) + closingPunctuationFor(prefix))
         }
         var doc: PDDocument? = null
         try {
             doc = try {
                 PDDocument.load(file)
             } catch (e: InvalidPasswordException) {
-                return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + t(R.string.documentparse_wrong_password) + "）")
+                val prefix = t(R.string.documentparse_pdf_parsing_failed)
+                return DocumentParseResult(false, "", "pdf", prefix + t(R.string.documentparse_wrong_password) + closingPunctuationFor(prefix))
             } catch (e: Exception) {
                 val msg = e.message ?: ""
                 val reason = if (msg.contains("password", true) || msg.contains("encrypt", true)) t(R.string.documentparse_wrong_password) else t(R.string.documentparse_format_error)
-                return DocumentParseResult(false, "", "pdf", t(R.string.documentparse_pdf_parsing_failed) + reason + "）")
+                val prefix = t(R.string.documentparse_pdf_parsing_failed)
+                return DocumentParseResult(false, "", "pdf", prefix + reason + closingPunctuationFor(prefix))
             }
             val count = doc.numberOfPages
             val textPageCount = minOf(count, MAX_TEXT_PAGES)
@@ -106,8 +109,8 @@ object DocumentParseService {
                 if (count > textPageCount) {
                     message += t(R.string.documentparse_total_2) + count.toString() + t(R.string.documentparse_pages_only_first_2) + textPageCount.toString() + t(R.string.documentparse_pages)
                 }
-                if (failedPages > 0) message += "，" + failedPages.toString() + t(R.string.documentparse_pages_failed_pages_skipped)
-                message += "）"
+                if (failedPages > 0) message += t(R.string.punct_comma) + failedPages.toString() + t(R.string.documentparse_pages_failed_pages_skipped)
+                message += closingPunctuationFor(message)
                 return DocumentParseResult(true, body, "pdf", message)
             }
             // 文字层为空：判定为扫描件/图片型 PDF，逐页渲染后走端侧 OCR
@@ -212,9 +215,10 @@ object DocumentParseService {
         }
         if (ocrText.toString().trim().isNotEmpty()) {
             var body: String = ocrText.toString().trim()
-            val msg = t(R.string.documentparse_pdf_has_no_text_layer_automatically) + okPages.toString() + t(R.string.documentparse_pages) +
+            val baseMsg = t(R.string.documentparse_pdf_has_no_text_layer_automatically) + okPages.toString() + t(R.string.documentparse_pages) +
                 (if (failedPages > 0) t(R.string.documentparse_kd01594) + failedPages.toString() + t(R.string.documentparse_failed_page_s_skipped) else "") +
-                (if (pageCount > limit) t(R.string.documentparse_first) + limit.toString() + t(R.string.documentparse_pages) else "") + "）"
+                (if (pageCount > limit) t(R.string.documentparse_first) + limit.toString() + t(R.string.documentparse_pages) else "")
+            val msg = baseMsg + closingPunctuationFor(baseMsg)
             if (pageCount > limit) {
                 body += t(R.string.documentparse_total) + pageCount.toString() + t(R.string.documentparse_pages_only_first_3) + limit.toString() + t(R.string.documentparse_pages_parsed)
             }

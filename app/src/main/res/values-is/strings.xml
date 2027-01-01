@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; viðbótarefni yfir mörkin voru sameinuð í þennan flokk"</string>
     <string name="materialorganize_and">"\"og\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Slökkt er á skýjakalli til að skipuleggja efni í Ítarlegar eiginleikastillingum"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Fann %1$s erlent efni (kennitala: %2$s). Vinnsla í tæki getur ekki þýtt, svo engin kínversk þýðing var búin til; Leitarorð í tækinu og útdráttarsamantektir eru veittar. Virkjaðu skýið fyrir kínverskar samantektir og hugtök."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Fann %1$s erlent efni (auðkenni: %2$s). Vinnsla í tæki getur ekki þýtt, svo engin þýðing var búin til; Leitarorð í tækinu og útdráttarsamantektir eru veittar. Virkjaðu skýið fyrir samantektir og hugtök á þínu tungumáli."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Fer yfir 6 flokka mörkin; sameinuð í „Annað efni“ með þyrpingum í tækinu"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Yfirlit yfir erlent efni · Ský myndað]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Langtexti útdráttarsamantekt ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct móttaka aflýst eða mistókst:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi bein móttaka mistókst:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi bein sending mistókst:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(kvarðað)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Ályktað, kvarðanlegt)"</string>
+    <string name="profile_summary_full">"Staðfestar %1$s færslur; hlaðið upp efni: %2$s; lotur: %3$s; dominant preference: %4$s%5$s; primary course of study: %6$s; aðalatriði: %7$s."</string>
+    <string name="profile_material_evidence_full">"Telur hlaðið efni beint eftir tungumálamerki; skipulagðar %1$s / %2$s skrár; algengir flokkar: %3$s."</string>
+    <string name="profile_stats_full">"Staðfest %1$s · Efni %2$s"</string>
+    <string name="profile_skill_confirm_full">"Líkanið bað um að hringja í „%1$s“ (%2$s), sem framkvæmir raunverulegar aðgerðir á þessu tæki. Leyfa framkvæmd?"</string>
+    <string name="profile_compact_header">"[Nemendaprófíll · Staðbundin skyndimynd, tölfræði í tækinu, ekki mynduð úr skýi]\nStaðfestar skrár: %1$s / efni sem hlaðið var upp: %2$s; sýnishorn nægjanlegt: %3$s"</string>
+    <string name="profile_compact_weights">"Víddarþyngd (lagað með endurgjöf notenda): %1$s"</string>
+    <string name="profile_compact_vark">"Námsval: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Grunnnám: %1$s"</string>
+    <string name="profile_compact_scene">"Námsvettvangur: %1$s (áætlanir verða að vera aðskildar í kennslustund / eftir kennslu)"</string>
+    <string name="profile_compact_topics">"Helstu umræðuefni: %1$s"</string>
+    <string name="profile_compact_weak">"Veik svæði: %1$s"</string>
+    <string name="profile_compact_study_time">"Aðalnámstími: %1$s"</string>
+    <string name="profile_compact_material">"Efnisval: %1$s"</string>
+    <string name="profile_compact_user_vark">"Notendakvörðuð kjörstilling: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Endurheimti %1$s glósur úr öðru tæki"</item>
+        <item quantity="one">"Endurheimti %1$s athugasemd úr öðru tæki"</item>
+        <item quantity="two">"Endurheimti %1$s glósur úr öðru tæki"</item>
+        <item quantity="few">"Endurheimti %1$s glósur úr öðru tæki"</item>
+        <item quantity="many">"Endurheimti %1$s glósur úr öðru tæki"</item>
+        <item quantity="other">"Endurheimtu %1$s glósur úr öðru tæki"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Þú hefur %1$s umsagnarspjöld til að sameina"</item>
+        <item quantity="one">"Þú hefur %1$s umsagnarspjald til að sameina"</item>
+        <item quantity="two">"Þú hefur %1$s endurskoðunarspjöld til að sameina"</item>
+        <item quantity="few">"Þú hefur %1$s endurskoðunarspjöld til að sameina"</item>
+        <item quantity="many">"Þú hefur %1$s endurskoðunarspjöld til að sameina"</item>
+        <item quantity="other">"Þú hefur %1$s endurskoðunarspjöld til að sameina"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Eftir %1$s daga"</item>
+        <item quantity="one">"Á %1$s degi"</item>
+        <item quantity="two">"Á %1$s dögum"</item>
+        <item quantity="few">"Á %1$s dögum"</item>
+        <item quantity="many">"Á %1$s dögum"</item>
+        <item quantity="other">"Á %1$s dögum"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bókasafn (%1$s sett)"</item>
+        <item quantity="one">"Bókasafn (%1$s sett)"</item>
+        <item quantity="two">"Bókasafn (%1$s sett)"</item>
+        <item quantity="few">"Bókasafn (%1$s sett)"</item>
+        <item quantity="many">"Bókasafn (%1$s sett)"</item>
+        <item quantity="other">"Bókasafn (%1$s sett)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Skoða núverandi %1$s áætlanir"</item>
+        <item quantity="one">"Skoða núverandi %1$s áætlun"</item>
+        <item quantity="two">"Skoða núverandi %1$s áætlanir"</item>
+        <item quantity="few">"Skoðaðu núverandi %1$s áætlanir"</item>
+        <item quantity="many">"Skoðaðu núverandi %1$s áætlanir"</item>
+        <item quantity="other">"Skoðaðu núverandi %1$s áætlanir"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Lestu %1$s efni sem bætt var við á síðustu 7 dögum; taka minnispunkta og bæta þeim við bókasafnið."</item>
+        <item quantity="one">"Lestu %1$s efni sem bætt var við á síðustu 7 dögum; taka minnispunkta og bæta því við bókasafnið."</item>
+        <item quantity="two">"Lestu %1$s efnin sem bætt var við á síðustu 7 dögum; taka minnispunkta og bæta þeim við bókasafnið."</item>
+        <item quantity="few">"Lestu %1$s efnin sem bætt var við á síðustu 7 dögum; taka minnispunkta og bæta þeim við bókasafnið."</item>
+        <item quantity="many">"Lestu %1$s efni sem bætt var við á síðustu 7 dögum; taka minnispunkta og bæta þeim við bókasafnið."</item>
+        <item quantity="other">"Lestu %1$s efni sem bætt var við á síðustu 7 dögum; taka minnispunkta og bæta þeim við bókasafnið."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Ljúktu við %1$s endurskoðunarspjöldin sem eiga skila í dag með því að endurtaka á milli, forgangsraða gjalddagaspjöldum og nýjum spjöldum."</item>
+        <item quantity="one">"Ljúktu við %1$s endurskoðunarspjaldið sem á að skila í dag með því að endurtaka á milli, forgangsraða gjalddagaspjöldum og nýjum spjöldum."</item>
+        <item quantity="two">"Ljúktu við %1$s endurskoðunarspjöldin sem eiga skila í dag með því að endurtaka á milli, forgangsraða gjalddagaspjöldum og nýjum spjöldum."</item>
+        <item quantity="few">"Ljúktu við %1$s endurskoðunarspjöldin sem eiga skila í dag með því að endurtaka á milli, forgangsraða gjalddagaspjöldum og nýjum spjöldum."</item>
+        <item quantity="many">"Ljúktu við %1$s endurskoðunarspjöldin sem á að skila í dag með því að endurtaka á milli, forgangsraðaðu gjalddagaspjöldum og nýjum spjöldum."</item>
+        <item quantity="other">"Ljúktu við %1$s endurskoðunarspjöldin sem eiga skilað í dag með því að endurtaka millibil, forgangsraða gjalddagaspjöldum og nýjum kortum."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s atriði, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s atriði, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s atriði, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s atriði, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s atriði, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s atriði, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Leiðrétt %1$s sinnum"</item>
+        <item quantity="one">"Leiðrétt %1$s sinni"</item>
+        <item quantity="two">"Leiðrétt %1$s sinnum"</item>
+        <item quantity="few">"Leiðrétt %1$s sinnum"</item>
+        <item quantity="many">"Leiðrétt %1$s sinnum"</item>
+        <item quantity="other">"Leiðrétt %1$s sinnum"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Alls %1$s hópar"</item>
+        <item quantity="one">"Samtals %1$s hópur"</item>
+        <item quantity="two">"Alls %1$s hópar"</item>
+        <item quantity="few">"Alls %1$s hópar"</item>
+        <item quantity="many">"Alls %1$s hópar"</item>
+        <item quantity="other">"Alls %1$s hópar"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s athugasemdir"</item>
+        <item quantity="one">"%1$s · %2$s athugasemd"</item>
+        <item quantity="two">"%1$s · %2$s athugasemdir"</item>
+        <item quantity="few">"%1$s · %2$s athugasemdir"</item>
+        <item quantity="many">"%1$s · %2$s athugasemdir"</item>
+        <item quantity="other">"%1$s · %2$s glósur"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

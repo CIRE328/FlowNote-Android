@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ifipe ifyalundwako ukucila pa cipimo fyasangilwe muli ili ibumba"</string>
     <string name="materialorganize_and">"\" kabili \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Ukubilisha kwa mwikumbi ukwa kupanga ifintu kwaimikwa mu Mipekanishishe ya Fibombelo Ifyalondolwelwe"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ifyasangwa %1$s ifyakunse ya calo (id: %2$s). Ukubomfya pa cibombelo te kuti kupilibule, eico takwali ukupilibula kwa ciChinese ukwapangilwe; amashiwi yacindama aya pa cibombelo ne fishinka fyafuminemo fyalipeelwa. Lekeni ikumbi lyakufumyapo amashiwi ya ciChinese."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ifyasangwa %1$s ifyakunse ya calo (id: %2$s). Ukubomfya pa cibombelo te kuti kupilibule, eico takwali ukupilibula ukwapangilwe; amashiwi yacindama aya pa cibombelo ne fishinka fyafuminemo fyalipeelwa. Lekeni ikumbi libe ilyakufushako na mashiwi mu lulimi lwenu."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ukucila pa cipimo ca fiputulwa 6; ukubikwa pamo mu \"Ifibombelo fimbi\" ukupitila mu kulonganika pa cibombelo"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Ukufumyapo Ifya Kubomfya Ifya Kuli Bambi · Ikumbi lyapangwa]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Ifyalembwa ifitali ifyakufumyamo ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Ukupokelela kwa Wi-Fi ukwalungama kwakanshiwa nangula ukwafilwa:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Ukupokelela ukwalungatana ukwa Wi-Fi kwafilwa:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Ukutuma ukwalungatana ukwa Wi-Fi kwafilwa:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Icapimilwe)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Icafuminemo, icapimikwa)"</string>
+    <string name="profile_summary_full">"Amalembo ayashininkishiwa %1$s; ifipe ifyabikwa: %2$s; ifiputulwa: %3$s; ukutemwa ukwacilapo: %4$s%5$s; isambililo lya kubalilapo: %6$s; icifulo icikulu: %7$s."</string>
+    <string name="profile_material_evidence_full">"Ipenda ifipe ifyabikwa ukulingana ne cishibilo ca lulimi ukwabula ukupita mu mbali; amafailo ayatantikwa %1$s / %2$s; imisango iyaishibikwa: %3$s."</string>
+    <string name="profile_stats_full">"Cashininkishiwa %1$s · Ifibombelo %2$s"</string>
+    <string name="profile_skill_confirm_full">"Icilangililo calomba ukwita \"%1$s\" (%2$s), icibomba imilimo iya cine cine pali ici cibombelo. Bushe mulesuminisha ukubepaya?"</string>
+    <string name="profile_compact_header">"[Ilyashi lya Musambi · Icikope ca mu ncende, ifipendo fya pa cibombelo, te fyapangwa mu makumbi]\nIfyalembwa ifyashininkishiwa: %1$s / ifipe ifyabikwa: %2$s; icakumwenako icalinga: %3$s"</string>
+    <string name="profile_compact_weights">"Imipikile ya mipikile (iyalungishiwa ukulingana na mashiwi ya babomfya): %1$s"</string>
+    <string name="profile_compact_vark">"Ukutemwa ukusambilila: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Isambililo lyakubalilapo: %1$s"</string>
+    <string name="profile_compact_scene">"Icifulo ca kusambililamo: %1$s (amapange yafwile ukupaatukana Mu Kalasi / Pa numa ya Kalasi)"</string>
+    <string name="profile_compact_topics">"Imitwe iya pamulu: %1$s"</string>
+    <string name="profile_compact_weak">"Incende ishacepa: %1$s"</string>
+    <string name="profile_compact_study_time">"Inshita iyakulisha iya kusambilila: %1$s"</string>
+    <string name="profile_compact_material">"Ifyakubomfya ifyo mulefwaya: %1$s"</string>
+    <string name="profile_compact_user_vark">"Ukutemwa ukwapimilwe no ulebomfya: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Amanoti %1$s ayabweshiwa ukufuma ku cibombelo cimbi"</item>
+        <item quantity="one">"Icikomo %1$s icabweshiwa ukufuma ku cibombelo cimbi"</item>
+        <item quantity="two">"Amanoti %1$s ayabweshiwa ukufuma ku cibombelo cimbi"</item>
+        <item quantity="few">"Amanoti %1$s ayabweshiwa ukufuma ku cibombelo cimbi"</item>
+        <item quantity="many">"Amanoti %1$s ayabweshiwa ukufuma ku cibombelo cimbi"</item>
+        <item quantity="other">"Amanoti %1$s ayabweshiwa ukufuma ku cibombelo cimbi"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Muli na makhadi %1$s aya kupitulukamo aya kulonganika"</item>
+        <item quantity="one">"Muli na %1$s khadi lyakupitulukamo ilyakubika pamo"</item>
+        <item quantity="two">"Muli na %1$s amakaadi ya kupitulukamo aya kulonganika"</item>
+        <item quantity="few">"Muli na %1$s amakaadi ya kupitulukamo aya kulonganika"</item>
+        <item quantity="many">"Muli na makhadi %1$s aya kupitulukamo aya kulonganika"</item>
+        <item quantity="other">"Muli na makhadi %1$s aya kupitulukamo aya kulonganika"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Mu nshiku %1$s"</item>
+        <item quantity="one">"Mu bushiku bwa %1$s"</item>
+        <item quantity="two">"Mu nshiku %1$s"</item>
+        <item quantity="few">"Mu nshiku %1$s"</item>
+        <item quantity="many">"Mu nshiku %1$s"</item>
+        <item quantity="other">"Mu nshiku %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Ibuuku lya fitabo (amabumba %1$s)"</item>
+        <item quantity="one">"Ibuuku lya fitabo (%1$s ukubikwa)"</item>
+        <item quantity="two">"Ibuuku lya fitabo (%1$s ifipekanishiwe)"</item>
+        <item quantity="few">"Ibuuku lya fitabo (%1$s ifipekanishiwe)"</item>
+        <item quantity="many">"Ibuuku lya fitabo (amaseti %1$s)"</item>
+        <item quantity="other">"Ibuuku lya fitabo (amaseti %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Moneni amapulani %1$s ayaliko"</item>
+        <item quantity="one">"Moneni ubupekanyo %1$s ubulipo"</item>
+        <item quantity="two">"Moneni amapange ayaliko aya %1$s"</item>
+        <item quantity="few">"Moneni amapange ayaliko aya %1$s"</item>
+        <item quantity="many">"Moneni amapulani %1$s ayaliko"</item>
+        <item quantity="other">"Moneni amapulani %1$s ayaliko"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Belengeni ifipe %1$s ifyalundwako mu nshiku 7 ishapita; ukulemba ifya kulemba no kufibika mu laibulale."</item>
+        <item quantity="one">"Belengeni ifyebo %1$s ifyalundwako mu nshiku 7 ishapita; ukulembapo no kufibika mu laibulale."</item>
+        <item quantity="two">"Belengeni ifipe %1$s ifyalundwako mu nshiku 7 ishapita; ukulemba ifya kulemba no kufibika mu laibulale."</item>
+        <item quantity="few">"Belengeni ifipe %1$s ifyalundwako mu nshiku 7 ishapita; ukulemba ifya kulemba no kufibika mu laibulale."</item>
+        <item quantity="many">"Belengeni ifya kupangapanga %1$s ifyalundwako mu nshiku 7 ishapita; ukulemba ifya kulemba no kufibika mu laibulale."</item>
+        <item quantity="other">"Belengeni ifya kupangapanga %1$s ifyalundwako mu nshiku 7 ishapitapo; ukulemba ifya kulemba no kufibika mu laibulale."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Pwisheni amakaadi ya kupitulukamo %1$s ayafwile ukupeelwa ilelo ukupitila mu kubwelelamo ukwapusanapusana, ukubika pa ntanshi amakaadi ayafwile ukubomba na makaadi ayapya."</item>
+        <item quantity="one">"Pwisheni khadi %1$s iya kupitulukamo ilyalinga lelo ukupitila mu kubwelelamo ukwapusanapusana, ukubika pa ntanshi amakaadi ayalinga na makaadi ayapya."</item>
+        <item quantity="two">"Pwisheni amakaadi %1$s aya kupitulukamo ayafwile ukupeelwa lelo ukupitila mu kubwelelamo ukwapusanapusana, ukubika pa ntanshi amakaadi ayafwile ukubomba na makaadi ayapya."</item>
+        <item quantity="few">"Pwisheni amakaadi %1$s aya kupitulukamo ayafwile ukupeelwa lelo ukupitila mu kubwelelamo ukwapusanapusana, ukubika pa ntanshi amakaadi ayafwile ukubomba na makaadi ayapya."</item>
+        <item quantity="many">"Pwisheni amakaadi %1$s aya kupenda ayafwile ukupeelwa lelo ukupitila mu kubwelelamo ukwapusanapusana, ukubika pa ntanshi amakaadi ayafwile ukupeelwa na makaadi ayapya."</item>
+        <item quantity="other">"Pwisheni amakaadi %1$s aya kupitulukamo ayafwile ukupeelwa lelo ukupitila mu kubwelelamo ukwapusanapusana, ukubika pa ntanshi amakaadi ayafwile ukubomba na makaadi ayapya."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ifintu, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s icintu, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ifintu, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ifintu, %3$s"</item>
+        <item quantity="many">"%1$s: ifintu %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: ifintu %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Icalungishiwa imiku %1$s"</item>
+        <item quantity="one">"Inshita iyalungishiwa %1$s"</item>
+        <item quantity="two">"Ukulungika %1$s inshita"</item>
+        <item quantity="few">"Ukulungika %1$s inshita"</item>
+        <item quantity="many">"Calungishiwa imiku %1$s"</item>
+        <item quantity="other">"Calungishiwa imiku %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Amabumba yonse pamo %1$s"</item>
+        <item quantity="one">"Ibumba lyonse %1$s"</item>
+        <item quantity="two">"Amabumba yonse pamo %1$s"</item>
+        <item quantity="few">"Amabumba yonse pamo %1$s"</item>
+        <item quantity="many">"Amabumba yonse pamo %1$s"</item>
+        <item quantity="other">"Amabumba yonse pamo %1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ifyebo"</item>
+        <item quantity="one">"%1$s · %2$s icishinka"</item>
+        <item quantity="two">"%1$s · %2$s ifyebo"</item>
+        <item quantity="few">"%1$s · Ifilembo %2$s"</item>
+        <item quantity="many">"%1$s · Ifilembo %2$s"</item>
+        <item quantity="other">"%1$s · Ifilembo %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

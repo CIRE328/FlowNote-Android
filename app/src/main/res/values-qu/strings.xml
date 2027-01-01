@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; materiales adicionales sobre el límite nisqakuna kay categoría nisqaman huñusqa karqanku"</string>
     <string name="materialorganize_and">"\" chaymanta \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Material organizacionpaq puyu waqyayqa Detallada Ruway Ajustes kaqpi wañuchisqa kachkan"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Hawa llaqtamanta materialkuna tarisqa %1$s (id: %2$s). Dispositivopi ruwayqa manam tikrayta atinchu, chayrayku mana chino tikrayqa ruwasqachu karqan; dispositivopi llalliq simikuna chaymanta hurqunapaq resumenkuna qusqa kanku. Chino resumenkunapaq chaymanta terminología kaqpaq phuyuta atichiy."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s hawa llaqtamanta materialkunata tarisqa (id: %2$s). Dispositivopi ruwayqa manam tikrayta atinchu, chayrayku mana tikrayqa paqarichisqachu; dispositivopi llalliq simikuna chaymanta hurqunapaq resumenkuna qusqa kanku. Puyuta atichiy resumenkunapaq chaymanta terminología simiykipi."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6 categoría nisqa limite nisqamanta aswan hatun; \"Huk Materiales\" kaqman hukllachasqa dispositivopi qutuchakuywan"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Hawa llaqtamanta Material Resumen · Puyu paqarichisqa]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Resumen Extractivo de largo texto ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct chaskiy cancelasqa utaq mana ruwasqa:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct chaskiy mana atikunchu:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Chiqan kachayqa manam atirqanchu:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Calibrasqa) ."</string>
+    <string name="profile_calibration_inferred">"\u0020(Inferido, calibrado)"</string>
+    <string name="profile_summary_full">"Chiqapchasqa %1$s qillqakuna; churasqa materialkuna: %2$s; huñunakuykuna: %3$s; kamachiq munasqa: %4$s%5$s; ñawpaq yachay kursu: %6$s; hatun escena: %7$s."</string>
+    <string name="profile_material_evidence_full">"Chiqamanta simi etiqueta nisqawan kargasqa materialkunata yupan; organizasqa %1$s / %2$s willañiqikuna; común categoríakuna: %3$s."</string>
+    <string name="profile_stats_full">"Chiqapchasqa %1$s · Materiales %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modelo mañasqa \"%1$s\" (%2$s) waqyananpaq, mayqinchus chiqa llamk\'aykunata kay dispositivopi ruwan. ¿Wañuchiyta saqiychu?"</string>
+    <string name="profile_compact_header">"[Yachakuqpa Perfilnin · Llaqtamanta instantánea, dispositivopi yupaykuna, mana puyumanta ruwasqachu]\nTaqichasqa qillqakuna: %1$s / yapasqa materialkuna: %2$s; muestra suficiente: %3$s"</string>
+    <string name="profile_compact_weights">"Dimensión llasakuna (ruraqpa yuyayninwan allichasqa): %1$s"</string>
+    <string name="profile_compact_vark">"Yachay munasqa: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Ñawpaq yachay kursu: %1$s"</string>
+    <string name="profile_compact_scene">"Yachay escena: %1$s (plankuna t\'aqakunan tiyan Clasepi / Clase qhipaman)"</string>
+    <string name="profile_compact_topics">"Uma rimaykuna: %1$s"</string>
+    <string name="profile_compact_weak">"Pisi kallpayuq kitikuna: %1$s"</string>
+    <string name="profile_compact_study_time">"Hatun yachay pacha: %1$s"</string>
+    <string name="profile_compact_material">"Material munasqa: %1$s"</string>
+    <string name="profile_compact_user_vark">"Ruwaqpa calibrado munasqa: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Huk aparatomanta %1$s qillqakunata kutichisqa"</item>
+        <item quantity="one">"Huk aparatomanta %1$s notata kutichisqa"</item>
+        <item quantity="two">"Huk aparatomanta %1$s notakunata kutichisqa"</item>
+        <item quantity="few">"Huk aparatomanta %1$s notakunata kutichisqa"</item>
+        <item quantity="many">"Huk aparatomanta %1$s notakunata kutichisqa"</item>
+        <item quantity="other">"Huk aparatomanta %1$s notakunata kutichisqa"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"%1$s tarjeta de revisión nisqayuqmi kanki hukllawanaykipaq"</item>
+        <item quantity="one">"%1$s tarjeta de revisión nisqayuqmi kanki hukllawanaykipaq"</item>
+        <item quantity="two">"%1$s tarjeta de revisión nisqayuqmi kanki hukllawanaykipaq"</item>
+        <item quantity="few">"%1$s tarjeta de revisión nisqayuqmi kanki hukllawanaykipaq"</item>
+        <item quantity="many">"%1$s tarjeta de revisión nisqayuqmi kanki hukllawanaykipaq"</item>
+        <item quantity="other">"%1$s tarjetakuna revisión nisqayuqmi kanki hukllanaykipaq"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s punchawpi"</item>
+        <item quantity="one">"%1$s punchawpi"</item>
+        <item quantity="two">"%1$s punchawpi"</item>
+        <item quantity="few">"%1$s punchawpi"</item>
+        <item quantity="many">"%1$s punchawpi"</item>
+        <item quantity="other">"%1$s p\'unchawkunapi"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Biblioteca (%1$s conjuntos) ."</item>
+        <item quantity="one">"Biblioteca (%1$s conjunto) ."</item>
+        <item quantity="two">"Biblioteca (%1$s conjunto) ."</item>
+        <item quantity="few">"Biblioteca (%1$s conjunto) ."</item>
+        <item quantity="many">"Biblioteca (%1$s conjunto) ."</item>
+        <item quantity="other">"Biblioteca (%1$s huñusqa) ."</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Kunan kaq %1$s plankunata qhaway"</item>
+        <item quantity="one">"Qhaway kunan kaq %1$s planta"</item>
+        <item quantity="two">"Qhaway kunan kaq %1$s plankunata"</item>
+        <item quantity="few">"Qhaway kunan kaq %1$s plankunata"</item>
+        <item quantity="many">"Kunan kaq %1$s plankunata qhaway"</item>
+        <item quantity="other">"Qhaway kunan kaq %1$s planokunata"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Ñawinchay %1$s materialkuna yapasqa 7 punchawkunapi; anotakunata ruwaspa bibliotecaman yapay."</item>
+        <item quantity="one">"Ñawinchay %1$s material yapasqa kay qhipa 7 p’unchawkunapi; notakunata ruwaspa bibliotecaman yapay."</item>
+        <item quantity="two">"Ñawinchay %1$s materialkuna yapasqa 7 punchawkunapi; anotakunata ruwaspa bibliotecaman yapay."</item>
+        <item quantity="few">"Ñawinchay %1$s materialkuna yapasqa 7 punchawkunapi; anotakunata ruwaspa bibliotecaman yapay."</item>
+        <item quantity="many">"Ñawinchay %1$s materialkuna yapasqa 7 punchawkunapi; anotakunata ruwaspa bibliotecaman yapay."</item>
+        <item quantity="other">"Ñawinchay %1$s materialkuna yapasqa 7 punchawkunapi; anotakunata ruwaspa bibliotecaman yapay."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Kunan p\'unchaw %1$s qhaway tarjetakunata hunt\'achiy espaciado kutichiywan, ñawpaqman churaspa vencido tarjetakunata chaymanta musuq tarjetakunata."</item>
+        <item quantity="one">"Kunan punchaw %1$s revisión tarjetata hunt\'achiy espaciado kutichiywan, ñawpaqman churaspa vencido tarjetakunata musuq tarjetakunatapas."</item>
+        <item quantity="two">"Kunan punchaw %1$s revisión tarjetakunata hunt’achiy espaciado kutichiywan, ñawpaqman churaspa vencido tarjetakunata musuq tarjetakunatapas."</item>
+        <item quantity="few">"Kunan punchaw %1$s revisión tarjetakunata hunt’achiy espaciado kutichiywan, ñawpaqman churaspa vencido tarjetakunata musuq tarjetakunatapas."</item>
+        <item quantity="many">"Kunan punchawpi %1$s revisión tarjetakunata huntachiy, espaciasqa kuti-kutirispa, ñawpaqman churaspa vencido tarjetakunata hinaspa musuq tarjetakunata."</item>
+        <item quantity="other">"Kunan punchaw %1$s revisión tarjetakunata hunt’achiy espaciado kutichiywan, ñawpaqman churaspa vencido tarjetakunata musuq tarjetakunatapas."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s imakuna, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s imayay, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s imakuna, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s imakuna, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s imakuna, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s imakuna, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s kutita allichasqa"</item>
+        <item quantity="one">"%1$s kuti allichasqa"</item>
+        <item quantity="two">"%1$s kutita allichasqa"</item>
+        <item quantity="few">"%1$s kutita allichasqa"</item>
+        <item quantity="many">"%1$s kutita allichasqa"</item>
+        <item quantity="other">"%1$s kutita allichasqa"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Llapanpi %1$s qutukuna"</item>
+        <item quantity="one">"Llapanpi %1$s qutu"</item>
+        <item quantity="two">"Llapanpiqa %1$s huñukuna"</item>
+        <item quantity="few">"Llapanpiqa %1$s huñukuna"</item>
+        <item quantity="many">"Llapanpiqa %1$s huñukunam"</item>
+        <item quantity="other">"Llapanpiqa %1$s huñukunam"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s qillqasqakuna"</item>
+        <item quantity="one">"%1$s · %2$s qillqasqa"</item>
+        <item quantity="two">"%1$s · %2$s qillqasqakuna"</item>
+        <item quantity="few">"%1$s · %2$s qillqasqakuna"</item>
+        <item quantity="many">"%1$s · %2$s qillqasqakuna"</item>
+        <item quantity="other">"%1$s · %2$s qillqasqakuna"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

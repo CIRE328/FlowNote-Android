@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; چەكتىن ئېشىپ كەتكەن قوشۇمچە ماتېرىياللار بۇ تۈرگە بىرلەشتۈرۈلدى"</string>
     <string name="materialorganize_and">"\"and\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"ماتېرىيال تەشكىللەش ئۈچۈن بۇلۇت چاقىرىش تەپسىلىي ئىقتىدار تەڭشىكىدە ئېتىلىدۇ"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"بايقالغان %1$s چەتئەل ماتېرىياللىرى (id: %2$s). ئۈسكۈنىدە بىر تەرەپ قىلىش تەرجىمە قىلالمايدۇ ، شۇڭا ھېچقانداق خەنزۇچە تەرجىمە ھاسىل قىلىنمىدى ئۈسكۈنىدىكى ئاچقۇچلۇق سۆزلەر ۋە قوشۇمچە خۇلاسە تەمىنلەنگەن. خەنزۇچە خۇلاسە ۋە ئاتالغۇلار ئۈچۈن بۇلۇتنى قوزغىتىڭ."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"بايقالغان %1$s چەتئەل ماتېرىياللىرى (id: %2$s). ئۈسكۈنىدە بىر تەرەپ قىلىش تەرجىمە قىلالمايدۇ ، شۇڭا ھېچقانداق تەرجىمە ھاسىل قىلىنمىدى ئۈسكۈنىدىكى ئاچقۇچلۇق سۆزلەر ۋە قوشۇمچە خۇلاسە تەمىنلەنگەن. تىلىڭىزدىكى خۇلاسە ۋە ئاتالغۇلار ئۈچۈن بۇلۇتنى قوزغىتىڭ."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6 تۈردىكى چەكتىن ئېشىپ كەتتى ئۈسكۈنىلەرنى توپلاش ئارقىلىق «باشقا ماتېرىياللار» غا قوشۇلدى"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[چەتئەل ماتېرىياللىرى خۇلاسىسى · بۇلۇت ھاسىل قىلىندى]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[ئۇزۇن تېكىستلىك قىسقىچە خۇلاسە · \u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi بىۋاسىتە قوبۇل قىلىش ئەمەلدىن قالدۇرۇلدى ياكى مەغلۇپ بولدى: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi بىۋاسىتە قوبۇل قىلىش مەغلۇپ بولدى: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi بىۋاسىتە ئەۋەتىش مەغلۇپ بولدى: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020 (Calibrated)"</string>
+    <string name="profile_calibration_inferred">"\u0020 (تەۋسىيە قىلىنغان ، تەڭشىگىلى بولىدىغان)"</string>
+    <string name="profile_summary_full">"جەزملەشتۈرۈلگەن %1$s خاتىرىلەر يۈكلەنگەن ماتېرىياللار: %2$s; يىغىن: %3$s; ھۆكۈمرانلىق ئەۋزەللىكى: %4$s %5$s; دەسلەپكى دەرسلىك: %6$s; ئاساسلىق كۆرۈنۈش: %7$s."</string>
+    <string name="profile_material_evidence_full">"يۈكلەنگەن ماتېرىياللارنى تىل بەلگىسى ئارقىلىق بىۋاسىتە ھېسابلايدۇ. تەشكىللەنگەن %1$s / %2$s ھۆججەتلەر ئورتاق تۈرلەر: %3$s."</string>
+    <string name="profile_stats_full">"جەزملەشتۈرۈلگەن %1$s · ماتېرىياللار %2$s"</string>
+    <string name="profile_skill_confirm_full">"مودېل بۇ ئۈسكۈنىدە ھەقىقىي مەشغۇلات قىلىدىغان «%1$s» (%2$s) غا تېلېفون قىلىشنى تەلەپ قىلدى. ئىجرا قىلىشقا يول قويامسىز؟"</string>
+    <string name="profile_compact_header">"[Learner Profile · Local snapshot, on-device statistics, not cloud-generated]\nConfirmed records: %1$s / uploaded materials: %2$s; sample sufficient: %3$s"</string>
+    <string name="profile_compact_weights">"رازمېرى ئېغىرلىقى (ئابونتلارنىڭ ئىنكاسى بىلەن تەڭشىلىدۇ): %1$s"</string>
+    <string name="profile_compact_vark">"ئۆگىنىش ئەۋزەللىكى: %1$s %2$s"</string>
+    <string name="profile_compact_course">"دەسلەپكى ئۆگىنىش دەرسلىكى: %1$s"</string>
+    <string name="profile_compact_scene">"ئۆگىنىش مەنزىرىسى: %1$s (پىلان دەرستىن كېيىن / دەرستىن كېيىن ئايرىلىشى كېرەك)"</string>
+    <string name="profile_compact_topics">"تېما: %1$s"</string>
+    <string name="profile_compact_weak">"ئاجىز رايونلار: %1$s"</string>
+    <string name="profile_compact_study_time">"ئاساسلىق ئۆگىنىش ۋاقتى: %1$s"</string>
+    <string name="profile_compact_material">"ماتېرىيال ئەۋزەللىكى: %1$s"</string>
+    <string name="profile_compact_user_vark">"ئىشلەتكۈچى تەڭشىگەن مايىللىقى: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"باشقا ئۈسكۈنىدىن %1$s خاتىرە ئەسلىگە كەلتۈرۈلدى"</item>
+        <item quantity="one">"باشقا ئۈسكۈنىدىن %1$s خاتىرە ئەسلىگە كەلتۈرۈلدى"</item>
+        <item quantity="two">"باشقا ئۈسكۈنىدىن %1$s خاتىرە ئەسلىگە كەلتۈرۈلدى"</item>
+        <item quantity="few">"باشقا ئۈسكۈنىدىن %1$s خاتىرە ئەسلىگە كەلتۈرۈلدى"</item>
+        <item quantity="many">"باشقا ئۈسكۈنىدىن %1$s خاتىرە ئەسلىگە كەلتۈرۈلدى"</item>
+        <item quantity="other">"باشقا ئۈسكۈنىدىن %1$s خاتىرە ئەسلىگە كەلتۈرۈلدى"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"مۇستەھكەملەش ئۈچۈن %1$s تەكشۈرۈش كارتىڭىز بار"</item>
+        <item quantity="one">"مۇستەھكەملەش ئۈچۈن %1$s تەكشۈرۈش كارتىڭىز بار"</item>
+        <item quantity="two">"مۇستەھكەملەش ئۈچۈن %1$s تەكشۈرۈش كارتىڭىز بار"</item>
+        <item quantity="few">"مۇستەھكەملەش ئۈچۈن %1$s تەكشۈرۈش كارتىڭىز بار"</item>
+        <item quantity="many">"مۇستەھكەملەش ئۈچۈن %1$s تەكشۈرۈش كارتىڭىز بار"</item>
+        <item quantity="other">"مۇستەھكەملەش ئۈچۈن %1$s تەكشۈرۈش كارتىڭىز بار"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s كۈندە"</item>
+        <item quantity="one">"%1$s كۈندە"</item>
+        <item quantity="two">"%1$s كۈندە"</item>
+        <item quantity="few">"%1$s كۈندە"</item>
+        <item quantity="many">"%1$s كۈندە"</item>
+        <item quantity="other">"%1$s كۈندە"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"كۈتۈپخانا (%1$s يۈرۈش)"</item>
+        <item quantity="one">"كۈتۈپخانا (%1$s يۈرۈش)"</item>
+        <item quantity="two">"كۈتۈپخانا (%1$s يۈرۈش)"</item>
+        <item quantity="few">"كۈتۈپخانا (%1$s يۈرۈش)"</item>
+        <item quantity="many">"كۈتۈپخانا (%1$s يۈرۈش)"</item>
+        <item quantity="other">"كۈتۈپخانا (%1$s يۈرۈش)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"مەۋجۇت %1$s پىلاننى كۆرۈڭ"</item>
+        <item quantity="one">"مەۋجۇت %1$s پىلاننى كۆرۈڭ"</item>
+        <item quantity="two">"مەۋجۇت %1$s پىلاننى كۆرۈڭ"</item>
+        <item quantity="few">"مەۋجۇت %1$s پىلاننى كۆرۈڭ"</item>
+        <item quantity="many">"مەۋجۇت %1$s پىلاننى كۆرۈڭ"</item>
+        <item quantity="other">"مەۋجۇت %1$s پىلاننى كۆرۈڭ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"يېقىنقى 7 كۈندە قوشۇلغان %1$s ماتېرىيالنى ئوقۇڭ خاتىرە قالدۇرۇپ كۈتۈپخانىغا قوشۇڭ."</item>
+        <item quantity="one">"يېقىنقى 7 كۈندە قوشۇلغان %1$s ماتېرىيالنى ئوقۇڭ خاتىرە قالدۇرۇپ كۈتۈپخانىغا قوشۇڭ."</item>
+        <item quantity="two">"يېقىنقى 7 كۈندە قوشۇلغان %1$s ماتېرىيالنى ئوقۇڭ خاتىرە قالدۇرۇپ كۈتۈپخانىغا قوشۇڭ."</item>
+        <item quantity="few">"يېقىنقى 7 كۈندە قوشۇلغان %1$s ماتېرىيالنى ئوقۇڭ خاتىرە قالدۇرۇپ كۈتۈپخانىغا قوشۇڭ."</item>
+        <item quantity="many">"يېقىنقى 7 كۈندە قوشۇلغان %1$s ماتېرىيالنى ئوقۇڭ خاتىرە قالدۇرۇپ كۈتۈپخانىغا قوشۇڭ."</item>
+        <item quantity="other">"يېقىنقى 7 كۈندە قوشۇلغان %1$s ماتېرىيالنى ئوقۇڭ خاتىرە قالدۇرۇپ كۈتۈپخانىغا قوشۇڭ."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"مۇۋاپىق بولغان كارتا ۋە يېڭى كارتىلارنى ئالدىنقى ئورۇنغا قويۇپ ، بۈگۈن تەكرارلىنىدىغان %1$s تەكشۈرۈش كارتىسىنى تولۇقلاڭ."</item>
+        <item quantity="one">"مۇۋاپىق كارتا ۋە يېڭى كارتىلارنى ئالدىنقى ئورۇنغا قويۇپ ، بۈگۈن تەكرارلىنىدىغان %1$s تەكشۈرۈش كارتىسىنى تولۇقلاڭ."</item>
+        <item quantity="two">"مۇۋاپىق كارتا ۋە يېڭى كارتىلارنى ئالدىنقى ئورۇنغا قويۇپ ، بوشلۇقنى تەكرارلاش ئارقىلىق بۈگۈن تاپشۇرۇشقا تېگىشلىك %1$s تەكشۈرۈش كارتىسىنى تاماملاڭ."</item>
+        <item quantity="few">"مۇۋاپىق كارتا ۋە يېڭى كارتىلارنى ئالدىنقى ئورۇنغا قويۇپ ، بۈگۈن تەكرارلىنىدىغان %1$s تەكشۈرۈش كارتىسىنى تولۇقلاڭ."</item>
+        <item quantity="many">"مۇۋاپىق كارتا ۋە يېڭى كارتىلارنى ئالدىنقى ئورۇنغا قويۇپ ، بۈگۈن تەكرارلىنىدىغان %1$s تەكشۈرۈش كارتىسىنى تولۇقلاڭ."</item>
+        <item quantity="other">"مۇۋاپىق كارتا ۋە يېڭى كارتىلارنى مۇھىم ئورۇنغا قويۇپ ، بۈگۈن تەكرارلىنىدىغان %1$s تەكشۈرۈش كارتىسىنى تولۇقلاڭ."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s تۈرلەر ، %3$s"</item>
+        <item quantity="one">"%1$s: %2$s تۈر ، %3$s"</item>
+        <item quantity="two">"%1$s: %2$s تۈر ، %3$s"</item>
+        <item quantity="few">"%1$s: %2$s تۈر ، %3$s"</item>
+        <item quantity="many">"%1$s: %2$s تۈر ، %3$s"</item>
+        <item quantity="other">"%1$s: %2$s تۈر ، %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s قېتىم تۈزىتىلدى"</item>
+        <item quantity="one">"%1$s قېتىم تۈزىتىلدى"</item>
+        <item quantity="two">"%1$s قېتىم تۈزىتىلدى"</item>
+        <item quantity="few">"%1$s قېتىم تۈزىتىلدى"</item>
+        <item quantity="many">"%1$s قېتىم تۈزىتىلدى"</item>
+        <item quantity="other">"%1$s قېتىم تۈزىتىلدى"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"جەمئىي %1$s گۇرۇپپا"</item>
+        <item quantity="one">"جەمئىي %1$s گۇرۇپپا"</item>
+        <item quantity="two">"جەمئىي %1$s گۇرۇپپا"</item>
+        <item quantity="few">"جەمئىي %1$s گۇرۇپپا"</item>
+        <item quantity="many">"جەمئىي %1$s گۇرۇپپا"</item>
+        <item quantity="other">"جەمئىي %1$s گۇرۇپپا"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ئىزاھات"</item>
+        <item quantity="one">"%1$s · %2$s خاتىرە"</item>
+        <item quantity="two">"%1$s · %2$s خاتىرە"</item>
+        <item quantity="few">"%1$s · %2$s خاتىرە"</item>
+        <item quantity="many">"%1$s · %2$s خاتىرە"</item>
+        <item quantity="other">"%1$s · %2$s خاتىرە"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

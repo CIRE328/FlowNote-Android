@@ -23,6 +23,7 @@ import com.flownote.learning.model.LLM_FEATURE_PROFILE_QA
 import com.flownote.learning.model.MaterialCategory
 import com.flownote.learning.model.MaterialItem
 import com.flownote.learning.model.MaterialLang
+import com.flownote.learning.model.MaterialOrganizeService
 import com.flownote.learning.model.MaterialStore
 import com.flownote.learning.model.MediaMetadataResult
 import com.flownote.learning.model.NoteItem
@@ -286,6 +287,99 @@ class DomainUseCasesMemoryTest {
         assertTrue(useCases.ensureMaterialFromNote(mirrorNote, "生物", StudyScene.IN_CLASS, 1_700_000_000_000L, "s1"))
         assertEquals(1, useCases.allMaterials().count { it.id == "n2" })
         assertFalse(useCases.ensureMaterialFromNote(mirrorNote, "生物", StudyScene.IN_CLASS, 1_700_000_000_000L, ""))
+    }
+
+    @Test
+    fun material_bcp47LanguageNormalizationDetectionStatsAndProfile() = runBlocking<Unit> {
+        // 旧三枚举值与 BCP-47 tag 归一化
+        assertEquals("zh-CN", MaterialLang.normalize("zh"))
+        assertEquals("zh-CN", MaterialLang.normalize("zh_CN"))
+        assertEquals("en-US", MaterialLang.normalize("en"))
+        assertEquals("ja-JP", MaterialLang.normalize("ja-JP"))
+        assertEquals("fr-FR", MaterialLang.normalize("fr-FR"))
+        assertEquals(MaterialLang.OTHER, MaterialLang.normalize("other"))
+        assertEquals(MaterialLang.OTHER, MaterialLang.normalize(""))
+        assertEquals(MaterialLang.OTHER, MaterialLang.normalize("12345"))
+        assertTrue(MaterialLang.isChinese("zh-CN"))
+        assertTrue(MaterialLang.isChinese("zh-TW"))
+        assertFalse(MaterialLang.isChinese("ja-JP"))
+        assertFalse(MaterialLang.isChinese(MaterialLang.OTHER))
+        assertTrue(MaterialLang.isForeign("ja-JP"))
+        assertTrue(MaterialLang.isForeign(MaterialLang.OTHER))
+
+        // 语种检测覆盖主要文字系统，未知/纯符号回落 other
+        assertEquals(MaterialLang.ZH, MaterialLang.detect("微积分是研究变化的数学分支。"))
+        assertEquals(MaterialLang.EN, MaterialLang.detect("Calculus is the study of continuous change."))
+        assertEquals(MaterialLang.JA, MaterialLang.detect("これは日本語の資料です。"))
+        assertEquals(MaterialLang.KO, MaterialLang.detect("한국어 학습 자료입니다."))
+        assertEquals("ru-RU", MaterialLang.detect("Привет мир"))
+        assertEquals("ar", MaterialLang.detect("مرحبا بالعالم"))
+        assertEquals("th-TH", MaterialLang.detect("สวัสดีครับ"))
+        assertEquals(MaterialLang.OTHER, MaterialLang.detect("12345 !!!"))
+
+        // 旧数据读写归一化 + 统计按语言 tag 计数
+        val useCases = MaterialUseCases(SessionRepository())
+        val legacy = listOf(
+            MaterialItem(id = "m-zh", title = "中文旧值", content = "线性代数", lang = "zh"),
+            MaterialItem(id = "m-en", title = "英文旧值", content = "linear algebra", lang = "en"),
+            MaterialItem(id = "m-ja", title = "日语", content = "線形代数", lang = MaterialLang.JA),
+            MaterialItem(id = "m-other", title = "旧其他", content = "???", lang = "other")
+        )
+        for (m in legacy) assertTrue(useCases.addMaterial(m))
+        val stored = useCases.allMaterials().associateBy { it.id }
+        assertEquals("zh-CN", stored.getValue("m-zh").lang)
+        assertEquals("en-US", stored.getValue("m-en").lang)
+        assertEquals("ja-JP", stored.getValue("m-ja").lang)
+        assertEquals(MaterialLang.OTHER, stored.getValue("m-other").lang)
+        val stats = MaterialStore.statsOrNull()!!
+        assertEquals(4, stats.total)
+        assertEquals(mapOf("zh-CN" to 1, "en-US" to 1, "ja-JP" to 1, "other" to 1), stats.languages)
+        assertEquals(1, stats.chinese)
+        assertEquals(3, stats.foreign)
+
+        // JSON 读写同样兼容旧值
+        val json = stored.getValue("m-en").toJson()
+        assertEquals("en-US", MaterialItem.fromJson(json).lang)
+
+        // 画像资料维度按语言 tag 动态生成切片
+        val profile = ProfileUseCases(SessionRepository()).refreshProfile()
+        val materialDim = profile.dimensions.first { it.key == ProfileDim.MATERIAL }
+        assertEquals(4, materialDim.slices.sumOf { it.count })
+        assertEquals(4, materialDim.slices.size)
+        val sliceByLabel = materialDim.slices.associate { it.label to it.count }
+        assertEquals(1, sliceByLabel[MaterialLang.label("zh-CN")])
+        assertEquals(1, sliceByLabel[MaterialLang.label("ja-JP")])
+        assertEquals(1, sliceByLabel[MaterialLang.label(MaterialLang.OTHER)])
+
+        // 整理服务的外文判定：非中文（含日语与旧 other）允许生成摘要，中文条目被过滤
+        val raw = """
+            {"categories":[{"name":"语言","itemIds":["m-ja","m-zh","m-other"],"reason":"依据课程"}],
+             "foreign":[
+               {"itemId":"m-ja","zhSummary":"日语摘要","terms":[{"en":"線形代数","zh":"线性代数"}]},
+               {"itemId":"m-zh","zhSummary":"中文不应生成"},
+               {"itemId":"m-other","zhSummary":"其他摘要"}
+             ]}
+        """.trimIndent()
+        val organized = MaterialOrganizeService.parse(raw, stored.values.toList(), "", emptyList())
+        assertTrue(organized.ok)
+        assertEquals(2, organized.foreignNotes.size)
+        assertTrue(organized.foreignNotes.any { it.contains("m-ja") })
+        assertTrue(organized.foreignNotes.any { it.contains("m-other") })
+        assertFalse(organized.foreignNotes.any { it.contains("m-zh") })
+    }
+
+    @Test
+    fun material_mirrorLanguageKeepsManualEdit() = runBlocking<Unit> {
+        val useCases = MaterialUseCases(SessionRepository())
+        val note = NoteItem("n-ja", "これは日本語の資料です。", NoteSource.OCR, "板书", 0, 0.95, verify = VerifyState.CONFIRMED)
+        assertTrue(useCases.ensureMaterialFromNote(note, "日语", StudyScene.IN_CLASS, 1_700_000_000_000L, "s1"))
+        val mirror = useCases.allMaterials().first { it.id == "n-ja" }
+        assertEquals(MaterialLang.JA, mirror.lang)
+
+        // 用户在编辑弹窗里修改语言后，后续镜像同步不能覆盖手工语言
+        assertTrue(useCases.updateMaterial(mirror.copy(lang = "fr-FR")))
+        assertTrue(useCases.ensureMaterialFromNote(note, "日语", StudyScene.IN_CLASS, 1_700_000_000_000L, "s1"))
+        assertEquals("fr-FR", useCases.allMaterials().first { it.id == "n-ja" }.lang)
     }
 
     @Test

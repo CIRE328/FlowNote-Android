@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; fitaovana fanampiny mihoatra ny fetra dia natambatra ho amin\'ity sokajy ity"</string>
     <string name="materialorganize_and">"\"ary\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Ny antso amin\'ny rahona ho an\'ny fandaminana fitaovana dia maty ao amin\'ny Fikirana Feature Detailed"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Hita %1$s fitaovana vahiny (id: %2$s). Ny fanodinana amin\'ny fitaovana dia tsy afaka mandika, noho izany dia tsy nisy fandikan-teny sinoa noforonina; Ny teny fanalahidy ao amin\'ny fitaovana sy ny famintinana azo alaina dia omena. Alefaso ny rahona ho an\'ny famintinana sy teny sinoa."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Nahita fitaovana vahiny %1$s (id: %2$s). Ny fanodinana amin\'ny fitaovana dia tsy afaka mandika, noho izany dia tsy nisy fandikan-teny natao; Ny teny fanalahidy ao amin\'ny fitaovana sy ny famintinana azo alaina dia omena. Alefaso ny rahona ho an\'ny famintinana sy voambolana amin\'ny fiteninao."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Mihoatra ny fetran\'ny sokajy 6; natambatra ao amin\'ny \"Fitaovana hafa\" amin\'ny alàlan\'ny fivondronan\'ny fitaovana"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Famintinana ara-pitaovana vahiny · Navoakan\'ny rahona]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Famintinana an-tsoratra lavabe ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Nofoanana na tsy nahomby ny fandraisana Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Tsy nahomby ny fandraisana Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Tsy nahomby ny fandefasana Wi-Fi Direct:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Nokarama)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Voalaza, azo calibrate)"</string>
+    <string name="profile_summary_full">"%1$s rakitra voamarina; fitaovana nampidirina: %2$s; fivoriana: %3$s; safidim-bahoaka: %4$s%5$s; fampianarana fototra: %6$s; sehatra lehibe: %7$s."</string>
+    <string name="profile_material_evidence_full">"Manisa mivantana ireo fitaovana nampidirina tamin\'ny tenifototra fiteny; voarindra %1$s / %2$s rakitra; sokajy mahazatra: %3$s."</string>
+    <string name="profile_stats_full">"Nohamafisina %1$s · Fitaovana %2$s"</string>
+    <string name="profile_skill_confirm_full">"Nangataka hiantso ny \"%1$s\" (%2$s) ny maodely, izay manao asa tena izy amin\'ity fitaovana ity. Avela hovonoina?"</string>
+    <string name="profile_compact_header">"[Profilan\'ny Mpianatra · Saripika eo an-toerana, antontan\'isa eo amin\'ny fitaovana, fa tsy noforonin\'ny rahona]\nFiraketana voamarina: %1$s / fitaovana nampidirina: %2$s; santionany ampy: %3$s"</string>
+    <string name="profile_compact_weights">"Lanja refy (amboarin\'ny tamberin\'ny mpampiasa): %1$s"</string>
+    <string name="profile_compact_vark">"Safidy fianarana: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Kilonga fianarana: %1$s"</string>
+    <string name="profile_compact_scene">"Sehatra fianarana: %1$s (tsy maintsy misaraka ny drafitra ao an-dakilasy / aorian\'ny kilasy)"</string>
+    <string name="profile_compact_topics">"Lohahevitra ambony: %1$s"</string>
+    <string name="profile_compact_weak">"Faritra malemy: %1$s"</string>
+    <string name="profile_compact_study_time">"Fotoam-pianarana lehibe: %1$s"</string>
+    <string name="profile_compact_material">"Safidin\'ny fitaovana: %1$s"</string>
+    <string name="profile_compact_user_vark">"Safidin\'ny mpampiasa: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Naverina tamin\'ny fitaovana hafa ny naoty %1$s"</item>
+        <item quantity="one">"Naverina tamin\'ny fitaovana hafa ny naoty %1$s"</item>
+        <item quantity="two">"Naverina tamin\'ny fitaovana hafa ny naoty %1$s"</item>
+        <item quantity="few">"Naverina tamin\'ny fitaovana hafa ny naoty %1$s"</item>
+        <item quantity="many">"Naverina tamin\'ny fitaovana hafa ny naoty %1$s"</item>
+        <item quantity="other">"Naverina tamin\'ny laoniny ny naoty %1$s avy amin\'ny fitaovana hafa"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Manana karatra famerenana %1$s ianao hatambatra"</item>
+        <item quantity="one">"Manana kara-pandinihana %1$s ianao hatambatra"</item>
+        <item quantity="two">"Manana karatra famerenana %1$s ianao hatambatra"</item>
+        <item quantity="few">"Manana karatra famerenana %1$s ianao hatambatra"</item>
+        <item quantity="many">"Manana karatra famerenana %1$s ianao hatambatra"</item>
+        <item quantity="other">"Manana karatra famerenana %1$s ianao hatambatra"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Tao anatin\'ny %1$s andro"</item>
+        <item quantity="one">"Ao anatin\'ny %1$s andro"</item>
+        <item quantity="two">"Tao anatin\'ny %1$s andro"</item>
+        <item quantity="few">"Tao anatin\'ny %1$s andro"</item>
+        <item quantity="many">"Tao anatin\'ny %1$s andro"</item>
+        <item quantity="other">"Tao anatin\'ny %1$s andro"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Tranomboky (%1$s sets)"</item>
+        <item quantity="one">"Tranomboky (%1$s set)"</item>
+        <item quantity="two">"Tranomboky (%1$s sets)"</item>
+        <item quantity="few">"Tranomboky (%1$s sets)"</item>
+        <item quantity="many">"Tranomboky (%1$s sets)"</item>
+        <item quantity="other">"Tranomboky (%1$s sets)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Jereo ny drafitra %1$s efa misy"</item>
+        <item quantity="one">"Jereo ny drafitra %1$s efa misy"</item>
+        <item quantity="two">"Jereo ny drafitra %1$s efa misy"</item>
+        <item quantity="few">"Jereo ny drafitra %1$s efa misy"</item>
+        <item quantity="many">"Jereo ny drafitra %1$s efa misy"</item>
+        <item quantity="other">"Jereo ny drafitra %1$s efa misy"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Vakio ireo fitaovana %1$s nampiana tao anatin\'ny 7 andro farany; raiso an-tsoratra ary ampio ao amin\'ny tranomboky."</item>
+        <item quantity="one">"Vakio ny fitaovana %1$s nampiana tao anatin\'ny 7 andro farany; raiso an-tsoratra ary ampio ao amin\'ny tranomboky."</item>
+        <item quantity="two">"Vakio ireo fitaovana %1$s nampiana tao anatin\'ny 7 andro farany; raiso an-tsoratra ary ampio ao amin\'ny tranomboky."</item>
+        <item quantity="few">"Vakio ireo fitaovana %1$s nampiana tao anatin\'ny 7 andro farany; raiso an-tsoratra ary ampio ao amin\'ny tranomboky."</item>
+        <item quantity="many">"Vakio ireo fitaovana %1$s nampiana tao anatin\'ny 7 andro farany; raiso an-tsoratra ary ampio ao amin\'ny tranomboky."</item>
+        <item quantity="other">"Vakio ireo fitaovana %1$s nampiana tao anatin\'ny 7 andro farany; raiso an-tsoratra ary ampio ao amin\'ny tranomboky."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Fenoy ny karatra famerenana %1$s anio amin\'ny alàlan\'ny famerimberenana misy elanelana, laharam-pahamehana ny karatra tokony ho izy sy karatra vaovao."</item>
+        <item quantity="one">"Fenoy ny karatra famerenana %1$s tokony hatao anio amin\'ny alàlan\'ny famerimberenana misy elanelana, laharam-pahamehana ny karatra tokony ho izy sy karatra vaovao."</item>
+        <item quantity="two">"Fenoy ireo karatra famerenana %1$s tokony hatao anio amin\'ny alàlan\'ny famerimberenana misy elanelana, laharam-pahamehana ny karatra tokony ho izy sy karatra vaovao."</item>
+        <item quantity="few">"Fenoy ireo karatra famerenana %1$s tokony hatao anio amin\'ny alàlan\'ny famerimberenana misy elanelana, laharam-pahamehana ny karatra tokony ho izy sy karatra vaovao."</item>
+        <item quantity="many">"Fenoy ireo karatra famerenana %1$s tokony hatao anio amin\'ny alàlan\'ny famerimberenana misy elanelana, laharam-pahamehana ny karatra tokony ho izy sy karatra vaovao."</item>
+        <item quantity="other">"Fenoy ny karatra famerenana %1$s atolotra anio amin\'ny alàlan\'ny famerimberenana misy elanelana, ataovy laharam-pahamehana ny karatra tokony ho izy sy karatra vaovao."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s singa, %3$s"</item>
+        <item quantity="one">"%1$s: singa %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: singa %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: singa %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: singa %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: singa %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Nahitsy in-%1$s"</item>
+        <item quantity="one">"Nahitsy in-%1$s"</item>
+        <item quantity="two">"Nahitsy in-%1$s"</item>
+        <item quantity="few">"Nahitsy in-%1$s"</item>
+        <item quantity="many">"Nahitsy in-%1$s"</item>
+        <item quantity="other">"Nahitsy in-%1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Total vondrona %1$s"</item>
+        <item quantity="one">"Vondrona %1$s total"</item>
+        <item quantity="two">"Total vondrona %1$s"</item>
+        <item quantity="few">"Vondrona %1$s manontolo"</item>
+        <item quantity="many">"Total vondrona %1$s"</item>
+        <item quantity="other">"Total vondrona %1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s fanamarihana"</item>
+        <item quantity="one">"%1$s · fanamarihana %2$s"</item>
+        <item quantity="two">"%1$s · fanamarihana %2$s"</item>
+        <item quantity="few">"%1$s · %2$s naoty"</item>
+        <item quantity="many">"%1$s · %2$s fanamarihana"</item>
+        <item quantity="other">"%1$s · fanamarihana %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

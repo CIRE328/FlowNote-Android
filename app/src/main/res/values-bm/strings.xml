@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; fɛn wɛrɛw minnu tɛmɛna dan kan, olu farala ɲɔgɔn kan o kulu in kɔnɔ"</string>
     <string name="materialorganize_and">"\" ani \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Sankaba weleli min bɛ kɛ ka fɛnw labɛn, o bɛ faga Detailed Feature Settings kɔnɔ"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Dunanw ka fɛnw %1$s minnu sɔrɔla (id: %2$s). Minɛnw kan baarakɛcogo tɛ se ka baara kɛ, o la, Sinuwakan bamanankan baarakɛcogo si ma dilan; minɛn kɔnɔ daɲɛ kolomaw ni bɔli kuncɛlenw bɛ di. Sankaba in kɛ sababu ye ka Sinuwaw ka kumasenw ni daɲɛw labɛn."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Dunanw ka fɛnw %1$s kɔlɔsilenw (id: %2$s). Minɛn kan baarakɛcogo tɛ Se ka baara Kɛ, o la bamanankan-falen-falen si ma Dabɔ; minɛn kɔnɔ daɲɛ kolomaw ni bɔli kuncɛlenw bɛ di. Sankaba daminɛ walasa ka kumasenw ni daɲɛw sɔrɔ i ka kan na."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"A bɛ tɛmɛ dancɛ 6 kan; faralen ɲɔgɔn kan ka kɛ \"Fɛn wɛrɛw\" ye ni on-device clustering ye"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Foreign Material Summary · Sankaba min bɛ bɔ]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Sɛbɛn janw bɔli kuncɛlen ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct sɔrɔli tiɲɛna walima a ma ɲɛ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct sɔrɔli ma ɲɛ:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct cikan ma ɲɛ:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalifara)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Inferré, calibre) ."</string>
+    <string name="profile_summary_full">"%1$s sɛbɛnw dafalenw; fɛn minnu bilala sen kan: %2$s; kalansenw: %3$s; min ka di fanga ye: %4$s%5$s; kalansen fɔlɔ: %6$s; ɲɛnajɛba: %7$s."</string>
+    <string name="profile_material_evidence_full">"A bɛ fɛnw jate minnu bilala sen kan ka kɛɲɛ ni kan taamasiyɛn ye k’a ɲɛsin a yɛrɛ ma; labɛnna %1$s / %2$s filenw; kulu minnu bɛ sɔrɔ ɲɔgɔn fɛ: %3$s."</string>
+    <string name="profile_stats_full">"Dafalen %1$s · Fɛnw %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modeli ye ɲinini kɛ ka \"%1$s\" (%2$s) wele, min bɛ baara lakikaw kɛ nin minɛn in kan. A to mɔgɔfaga ka kɛ wa?"</string>
+    <string name="profile_compact_header">"[Kalandenw ka kunnafoni · Sigida ja, jatebɔ minnu bɛ minɛn kan, minnu ma dilan sankaba fɛ]\nSɛbɛn minnu sɛgɛsɛgɛra: %1$s / fɛnw bilalen don: %2$s; misali dafalen: %3$s"</string>
+    <string name="profile_compact_weights">"Dimension girinyaw (u bɛ ladilan ni baarakɛlaw ka jaabiw ye): %1$s"</string>
+    <string name="profile_compact_vark">"Kalan diyabɔcogo: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Kalansen fɔlɔ: %1$s"</string>
+    <string name="profile_compact_scene">"Kalansen kɛyɔrɔ: %1$s (labɛnw ka kan ka fara ɲɔgɔn kan Kalanso kɔnɔ / Kalanso kɔfɛ)"</string>
+    <string name="profile_compact_topics">"Barokunw: %1$s"</string>
+    <string name="profile_compact_weak">"Yɔrɔ barikamaw: %1$s"</string>
+    <string name="profile_compact_study_time">"Kalan waati kunba: %1$s"</string>
+    <string name="profile_compact_material">"Fɛn minnu ka di i ye: %1$s"</string>
+    <string name="profile_compact_user_vark">"Baarakɛla-kalifara ka ɲɛɲini: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Sɛbɛnni %1$s seginna ka bɔ minɛn wɛrɛ la"</item>
+        <item quantity="one">"Sɛbɛn %1$s seginna ka bɔ minɛn wɛrɛ la"</item>
+        <item quantity="two">"Kɔlɔsili %1$s seginna ka bɔ minɛn wɛrɛ la"</item>
+        <item quantity="few">"Kɔlɔsili %1$s seginna ka bɔ minɛn wɛrɛ la"</item>
+        <item quantity="many">"A ye sɛbɛnni %1$s lasegin ka bɔ minɛn wɛrɛ la"</item>
+        <item quantity="other">"Sɛbɛnni %1$s seginna ka bɔ minɛn wɛrɛ la"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Aw ye seginnkanni karti %1$s sɔrɔ ka fara ɲɔgɔn kan"</item>
+        <item quantity="one">"Aw ye seginnkanni karti %1$s sɔrɔ ka fara ɲɔgɔn kan"</item>
+        <item quantity="two">"Aw bɛ se ka seginnkanni karti %1$s sɔrɔ ka fara ɲɔgɔn kan"</item>
+        <item quantity="few">"Aw bɛ se ka seginnkanni karti %1$s sɔrɔ ka fara ɲɔgɔn kan"</item>
+        <item quantity="many">"Seginkanni karti %1$s b’aw bolo ka fara ɲɔgɔn kan"</item>
+        <item quantity="other">"Seginkanni karti %1$s b’aw bolo ka fara ɲɔgɔn kan"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Tile %1$s kɔnɔ"</item>
+        <item quantity="one">"Tile %1$s kɔnɔ"</item>
+        <item quantity="two">"Tile %1$s kɔnɔ"</item>
+        <item quantity="few">"Tile %1$s kɔnɔ"</item>
+        <item quantity="many">"Tile %1$s kɔnɔ"</item>
+        <item quantity="other">"Tile %1$s kɔnɔ"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Kitabumara (%1$s sets) ."</item>
+        <item quantity="one">"Kitabumara (%1$s set) ."</item>
+        <item quantity="two">"Kitabumaraso (%1$s sets) ."</item>
+        <item quantity="few">"Kitabumaraso (%1$s sets) ."</item>
+        <item quantity="many">"Kitabumaraso (%1$s sets) ."</item>
+        <item quantity="other">"Kitabumaraso (seti %1$s) ."</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Labɛn %1$s minnu bɛ yen, olu lajɛ"</item>
+        <item quantity="one">"Labɛn %1$s min bɛ yen, o lajɛ"</item>
+        <item quantity="two">"Labɛn %1$s minnu bɛ yen, olu lajɛ"</item>
+        <item quantity="few">"Labɛn %1$s minnu bɛ yen, olu lajɛ"</item>
+        <item quantity="many">"Labɛn %1$s minnu bɛ yen, olu lajɛ"</item>
+        <item quantity="other">"Labɛn %1$s minnu bɛ yen, olu lajɛ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Fɛn %1$s minnu farala ɲɔgɔn kan tile 7 tɛmɛnenw kɔnɔ, olu kalan; sɛbɛnniw kɛ k’u fara gafemarayɔrɔ kan."</item>
+        <item quantity="one">"Fɛn %1$s minnu farala ɲɔgɔn kan tile 7 tɛmɛnenw kɔnɔ, olu kalan; sɛbɛnniw kɛ k’u fara gafemarayɔrɔ kan."</item>
+        <item quantity="two">"Fɛn %1$s minnu farala ɲɔgɔn kan tile 7 tɛmɛnenw kɔnɔ, olu kalan; sɛbɛnniw kɛ k’u fara gafemarayɔrɔ kan."</item>
+        <item quantity="few">"Fɛn %1$s minnu farala ɲɔgɔn kan tile 7 tɛmɛnenw kɔnɔ, olu kalan; sɛbɛnniw kɛ k’u fara gafemarayɔrɔ kan."</item>
+        <item quantity="many">"Fɛn %1$s minnu farala ɲɔgɔn kan tile 7 tɛmɛnenw kɔnɔ, olu kalan; sɛbɛnniw kɛ k’u fara gafemarayɔrɔ kan."</item>
+        <item quantity="other">"Fɛn %1$s minnu farala ɲɔgɔn kan tile 7 tɛmɛnenw kɔnɔ, olu kalan; sɛbɛnniw kɛ k’u fara gafemarayɔrɔ kan."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Seginkanni karti %1$s minnu ka kan ka di bi, aw k’olu dafa ni segin-ka-bɔnyew ye minnu bɛ kɛ yɔrɔ kelen na, ka kartiw ni karti kuraw bila jɔyɔrɔ fɔlɔ la."</item>
+        <item quantity="one">"Seginkanni karti %1$s min ka kan ka di bi, aw k’o dafa ni segin-ka-bɔnyew ye minnu bɛ kɛ yɔrɔ kelen na, ka kartiw ni karti kuraw bila jɔyɔrɔ fɔlɔ la."</item>
+        <item quantity="two">"Seginkanni karti %1$s minnu ka kan ka di bi, aw k’olu dafa ni segin-ka-bɔnyew ye minnu bɛ kɛ yɔrɔ kelen na, ka kartiw ni karti kuraw bila jɔyɔrɔ fɔlɔ la."</item>
+        <item quantity="few">"Seginkanni karti %1$s minnu ka kan ka di bi, aw k’olu dafa ni segin-ka-bɔnyew ye minnu bɛ kɛ yɔrɔ kelen na, ka kartiw ni karti kuraw bila jɔyɔrɔ fɔlɔ la."</item>
+        <item quantity="many">"Seginkanni karti %1$s minnu ka kan ka di bi, aw k’olu dafa ni segin-ka-bɔnyew ye minnu bɛ kɛ yɔrɔ kelen na, ka kartiw ni karti kuraw bila jɔyɔrɔ fɔlɔ la."</item>
+        <item quantity="other">"Seginkanni karti %1$s minnu ka kan ka di bi, aw k’olu dafa ni segin-ka-bɔnyew ye minnu bɛ kɛ yɔrɔ kelen na, ka kartiw ni karti kuraw bila jɔyɔrɔ fɔlɔ la."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s fɛnw, %3$s"</item>
+        <item quantity="one">"%1$s: fɛn %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: fɛn %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: fɛn %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: fɛn %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: fɛn %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"A latilen don siɲɛ %1$s"</item>
+        <item quantity="one">"A latilen don siɲɛ %1$s"</item>
+        <item quantity="two">"A latilen don siɲɛ %1$s"</item>
+        <item quantity="few">"A latilen don siɲɛ %1$s"</item>
+        <item quantity="many">"A latilen don siɲɛ %1$s"</item>
+        <item quantity="other">"A latilen don siɲɛ %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Jɛkulu %1$s bɛɛ lajɛlen"</item>
+        <item quantity="one">"U bɛɛ lajɛlen ye kulu %1$s ye"</item>
+        <item quantity="two">"U bɛɛ lajɛlen ye kulu %1$s ye"</item>
+        <item quantity="few">"U bɛɛ lajɛlen ye kulu %1$s ye"</item>
+        <item quantity="many">"U bɛɛ lajɛlen ye kulu %1$s ye"</item>
+        <item quantity="other">"U bɛɛ lajɛlen ye kulu %1$s ye"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s sɛbɛnniw"</item>
+        <item quantity="one">"%1$s · %2$s sɛbɛnni"</item>
+        <item quantity="two">"%1$s · %2$s sɛbɛnniw"</item>
+        <item quantity="few">"%1$s · %2$s sɛbɛnniw"</item>
+        <item quantity="many">"%1$s · %2$s sɛbɛnni"</item>
+        <item quantity="other">"%1$s · %2$s sɛbɛnni"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

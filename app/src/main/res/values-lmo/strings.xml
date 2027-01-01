@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; olter materiai süper el limit sun stà giontà insema en chesta categuria"</string>
     <string name="materialorganize_and">"\" e \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"La chiamada cloud per l’organizaziun del material l’è disativada in di Impostaziun di funziunalità detaglià"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Rilevà %1$s materiai furesté (id: %2$s). L’elaboraziun sül dispusitif pœu no tradur, donca l’è stada generada nissuna traduziun cines; sun fornì parolles chiave sul dispositif e riassunt estratif. Abilita la nuvola per i riassunt e la terminologia cines."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Rilevà %1$s materiai furesté (id: %2$s). L’elaboraziun sül dispusitif pœu no tradur, donca nissuna traduziun l’è stada generada; sun fornì parolles chiave sul dispositif e riassunt estratif. Abilita la nuvola per riassunt e terminologia in de la tò lengua."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Süpera el limit di 6 categurie; fusionà en “Olter materiai” travers del raggruppament sül dispusitif"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Riassunt del material furesté · Generà en cloud]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Riassunt estratif de test lungh ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Riceziun diretta Wi-Fi annullada o fallìda:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"La riceziun diretta Wi-Fi l’è fallìda: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Invio dirett Wi-Fi l’è fallì:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Calibrà)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Dedut, calibrabil)"</string>
+    <string name="profile_summary_full">"Register %1$s cunfermà; materiai caricaa: %2$s; sesiun: %3$s; preferenza duminant: %4$s%5$s; curs de stüdi primari: %6$s; scena principal: %7$s."</string>
+    <string name="profile_material_evidence_full">"Cunta diretament i materiai cargà per tag linguistich; file urganizà %1$s / %2$s; categurì comun: %3$s."</string>
+    <string name="profile_stats_full">"Cunfermà %1$s · Materiai %2$s"</string>
+    <string name="profile_skill_confirm_full">"El mudel dumandava de ciamà “%1$s” (%2$s), che fa uperaziun real sü chestu dispusitif. Permett l’esecuziun?"</string>
+    <string name="profile_compact_header">"[Profil del student · Istantanea local, statistich sül dispusitif, minga generà in del cloud]\nRegister cunfermà: %1$s / materiai caricaa: %2$s; campiun sufisent: %3$s"</string>
+    <string name="profile_compact_weights">"Pes di dimensiun (ajust di feedback del utent): %1$s"</string>
+    <string name="profile_compact_vark">"Preferenz de apprendiment: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Curs de stüdi primari: %1$s"</string>
+    <string name="profile_compact_scene">"Scena de apprendiment: %1$s (i pian g’han de separà En class / Dopu la class)"</string>
+    <string name="profile_compact_topics">"Argument püsee impurtant: %1$s"</string>
+    <string name="profile_compact_weak">"Aree debul: %1$s"</string>
+    <string name="profile_compact_study_time">"Temp de stüdi principal: %1$s"</string>
+    <string name="profile_compact_material">"Preferenz del material: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preferenza calibrà del utent: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Restaurà %1$s nott de un olter dispusitif"</item>
+        <item quantity="one">"Restaurada %1$s nota de un olter dispusitif"</item>
+        <item quantity="two">"Restaurad %1$s not de un olter dispusitif"</item>
+        <item quantity="few">"Restaurad %1$s not de un olter dispusitif"</item>
+        <item quantity="many">"Restaurad %1$s not de un olter dispusitif"</item>
+        <item quantity="other">"Restaurad %1$s not de un olter dispusitif"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"G’he %1$s schede de revisiun da cunsulidar"</item>
+        <item quantity="one">"G’he %1$s scheda de revisiun da cunsulidar"</item>
+        <item quantity="two">"G’he %1$s schede de revisiun da cunsulidar"</item>
+        <item quantity="few">"G’he %1$s schede de revisiun da cunsulidar"</item>
+        <item quantity="many">"G’he %1$s schede de revisiun da cunsulidar"</item>
+        <item quantity="other">"G’he %1$s schede de revisiun da cunsulidar"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"En %1$s dì"</item>
+        <item quantity="one">"En %1$s dì"</item>
+        <item quantity="two">"Tra %1$s dì"</item>
+        <item quantity="few">"In %1$s dì"</item>
+        <item quantity="many">"In %1$s dì"</item>
+        <item quantity="other">"In %1$s dì"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Biblioteca (%1$s insèm)"</item>
+        <item quantity="one">"Biblioteca (%1$s set)"</item>
+        <item quantity="two">"Biblioteca (%1$s set)"</item>
+        <item quantity="few">"Biblioteca (%1$s set)"</item>
+        <item quantity="many">"Biblioteca (%1$s set)"</item>
+        <item quantity="other">"Biblioteca (%1$s set)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Visualizzà %1$s plan esistent"</item>
+        <item quantity="one">"Visualizzà %1$s plan esistent"</item>
+        <item quantity="two">"Visualizzà %1$s plan esistent"</item>
+        <item quantity="few">"Vedi %1$s plan esistent"</item>
+        <item quantity="many">"Vedi %1$s plan esistent"</item>
+        <item quantity="other">"Vedi %1$s pian esistent"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Legg i %1$s materiai giuntà en i ültem 7 dì; prend di not e giuntal a la biblioteca."</item>
+        <item quantity="one">"Legg el %1$s material agiunt in di ültem 7 dì; prend di not e giuntal a la biblioteca."</item>
+        <item quantity="two">"Legg i %1$s materiai giuntà in di ültem 7 dì; prend di not e giuntal a la biblioteca."</item>
+        <item quantity="few">"Legg i %1$s materiai giuntà in di ültem 7 dì; prend di not e giuntal a la biblioteca."</item>
+        <item quantity="many">"Legg i %1$s materiai giuntà in di ültem 7 dì; prend di not e giuntal a la biblioteca."</item>
+        <item quantity="other">"Legg i %1$s materiai giuntà in di ültem 7 dì; prend di not e giuntal a la biblioteca."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Cumpleta i %1$s schedi de revisiun dovuu incœu cunt una ripetiziun spaziada, dand priorità ai schedi dovuu e ai nœuf schedi."</item>
+        <item quantity="one">"Cumpleta la %1$s scheda de revisiun dovuda incœu cunt una ripetiziun spaziada, dand priorità ai schedi dovuu e ai nœuf schedi."</item>
+        <item quantity="two">"Cumpleta i %1$s schedi de revisiun dovuu incœu cunt una ripetiziun spaziada, dand priorità ai schedi dovuu e ai nœuf schedi."</item>
+        <item quantity="few">"Cumpleta i %1$s schedi de revisiun dovuu incœu cun ripetiziun spaziada, dand priorità ai schedi dovuu e ai nœuf schedi."</item>
+        <item quantity="many">"Cumpleta i %1$s schedi de revisiun dovuu incœu cun ripetiziun spaziada, dand priorità ai schedi dovuu e ai nœuf schedi."</item>
+        <item quantity="other">"Cumpleta i %1$s schedi de revisiun dovuu incœu cun ripetiziun spaziada, dand priorità ai schedi dovuu e ai nœuf schedi."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: element %2$s, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s element, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Curett %1$s volt"</item>
+        <item quantity="one">"Curett %1$s volta"</item>
+        <item quantity="two">"Curett %1$s volt"</item>
+        <item quantity="few">"Curett %1$s volt"</item>
+        <item quantity="many">"Curett %1$s volt"</item>
+        <item quantity="other">"Curett %1$s volt"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Total %1$s grupp"</item>
+        <item quantity="one">"Total %1$s grupp"</item>
+        <item quantity="two">"Total %1$s grupp"</item>
+        <item quantity="few">"Total %1$s grupp"</item>
+        <item quantity="many">"Total %1$s grupp"</item>
+        <item quantity="other">"Total %1$s grupp"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s not"</item>
+        <item quantity="one">"%1$s · %2$s nota"</item>
+        <item quantity="two">"%1$s · %2$s not"</item>
+        <item quantity="few">"%1$s · %2$s not"</item>
+        <item quantity="many">"%1$s · %2$s not"</item>
+        <item quantity="other">"%1$s · %2$s not"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

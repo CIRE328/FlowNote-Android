@@ -281,7 +281,7 @@ object GoalPlanService {
                 afterTasks.add(
                     PlanTask(
                         t(R.string.goalplan_due_review), alloc[0],
-                        t(R.string.goalplan_complete_the_review_cards_due_today, dueCount.toString())
+                        tp(R.plurals.plural_cards_due_today, dueCount, dueCount.toString())
                     )
                 )
             }
@@ -307,7 +307,7 @@ object GoalPlanService {
                 afterTasks.add(
                     PlanTask(
                         t(R.string.goalplan_read_new_materials), alloc[3],
-                        t(R.string.goalplan_read_the_0_materials_added_in_the_last_7, freshMaterials.toString())
+                        tp(R.plurals.plural_materials_recent, freshMaterials, freshMaterials.toString())
                     )
                 )
             }
@@ -323,8 +323,8 @@ object GoalPlanService {
         lines.add(t(R.string.goalplan_reason_the_schedule_below_is_based, reason))
         lines.add("")
         lines.add(
-            t(R.string.goalplan_goal) + goal.title + "（" + course + " · " + period + t(R.string.goalplan_scene) + sceneText +
-                t(R.string.goalplan_per_cycle) + totalMinutes.toString() + t(R.string.goalplan_min)
+            t(R.string.goalplan_goal) + goal.title + t(R.string.punct_paren_open) + course + " · " + period + t(R.string.goalplan_scene) + sceneText +
+                t(R.string.goalplan_per_cycle) + totalMinutes.toString() + t(R.string.goalplan_min) + t(R.string.punct_paren_close)
         )
         lines.add(
             t(R.string.goalplan_schedule_basis_due_today) + dueCount.toString() + t(R.string.goalplan_cards_forgotten_cards) +
@@ -341,7 +341,13 @@ object GoalPlanService {
             lines.add(t(R.string.goalplan_in_class_0_min, inMinutes.toString()))
             for (i in inTasks.indices) {
                 val task = inTasks[i]
-                lines.add((i + 1).toString() + ". " + task.title + t(R.string.goalplan_k01ac3c) + task.minutes.toString() + t(R.string.goalplan_min_2) + task.detail)
+                lines.add(
+                    t(
+                        R.string.goalplan_numbered_task,
+                        (i + 1).toString(),
+                        task.title + t(R.string.goalplan_k01ac3c) + task.minutes.toString() + t(R.string.goalplan_min_2) + task.detail
+                    )
+                )
             }
         }
         if (includeAfter) {
@@ -349,7 +355,13 @@ object GoalPlanService {
             lines.add(t(R.string.goalplan_after_class_0_min, afterMinutes.toString()))
             for (i in afterTasks.indices) {
                 val task = afterTasks[i]
-                lines.add((i + 1).toString() + ". " + task.title + t(R.string.goalplan_k01ac3c) + task.minutes.toString() + t(R.string.goalplan_min_2) + task.detail)
+                lines.add(
+                    t(
+                        R.string.goalplan_numbered_task,
+                        (i + 1).toString(),
+                        task.title + t(R.string.goalplan_k01ac3c) + task.minutes.toString() + t(R.string.goalplan_min_2) + task.detail
+                    )
+                )
             }
         }
         lines.add("")
@@ -405,7 +417,7 @@ object GoalPlanService {
             for (k in 0 until take) picked.add(tasks[(d + k) % tasks.size])
             if (picked.isEmpty()) picked.add(t(R.string.goalplan_review_key_points_related_to_0, goal.title))
             val content = picked.withIndex().joinToString("\n") { (i, task) ->
-                (i + 1).toString() + ". " + task
+                t(R.string.goalplan_numbered_task, (i + 1).toString(), task)
             }
             out.add(
                 DailyPlan(

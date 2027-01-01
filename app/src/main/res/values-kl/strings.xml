@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; killigititaq sinnerlugu atortussat allat immikkoortumut tassunga ataatsimoortinneqarput"</string>
     <string name="materialorganize_and">"\" aamma \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Materiaalinik aaqqissuussinermut cloud-imik saaffiginnissuteqarneq Detaljere funktion-instillinger-imi qaminneqarpoq"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Nassaarineqarpoq %1$s nunani allani atortussat (id: %2$s). Atortumi suliaqarneq nutserisinnaanngilaq, taamaattumik kinamiusut nutserisoqanngilaq; on-device-imi oqaatsit tunngaviusut aammalu uuttortaanerit pillugit nassuiaatit tunniunneqartarput. Kiinamiut naatsumik taaguutillu pillugit cloud atulersiguk."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Atortut allat %1$s nassaarineqarput (id: %2$s). Atortumi suliaqarneq nutserisinnaanngilaq, taamaattumik nutserisoqanngilaq; on-device-imi oqaatsit tunngaviusut aammalu uuttortaanerit pillugit nassuiaatit tunniunneqartarput. Oqaatsitit atorlugit nassuiaatinik aamma taaguutinik cloud-i atulersiguk."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-kategoriimik killigititaq qaangerlugu; \"Atortussat allat\"-mut ataatsimoortinneqarput on-device-mik klustereqarnikkut"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Nunat allat atortussaasa nassuiaataat · Cloud-imik pilersinneqartoq]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Long-tekst Uuttortaaneq Naatsumik ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Toqqaannartumik tigusineq unitsinneqarpoq imaluunniit iluatsinngilaq:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi toqqaannartumik tigusineq iluatsinngilaq:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Toqqaannartumik nassiussineq iluatsinngilaq:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Nalilerneqarpoq)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Nassuiarneqartoq, kalibrerneqarsinnaasoq)"</string>
+    <string name="profile_summary_full">"%1$s nalunaarsukkat uppernarsarneqartut; atortussat ikkussorneqartut: %2$s; ataatsimiinnerit: %3$s; pingaarnertut piumasaqaat: %4$s%5$s; ilinniarneq pingaarneq: %6$s; pingaarnertut takussutissaq: %7$s."</string>
+    <string name="profile_material_evidence_full">"Atortussat upload-erneqartut oqaatsit taaguutaat malillugit toqqaannartumik naatsorsortarpai; aaqqissuussat %1$s / %2$s filit; nalinginnaasumik immikkoortut: %3$s."</string>
+    <string name="profile_stats_full">"Uppernarsarneqarpoq %1$s · Atortut %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modelip piumasaraa sianernissaq \"%1$s\" (%2$s), taanna atortumi tassani suliassanik ilumoortunik suliaqartarpoq. Toqutsineq akueriuk?"</string>
+    <string name="profile_compact_header">"[Ilinniartup profilia · Sumiiffimmi assilisassiaq, atortumi kisitsisit, cloud-imit pilersinneqarsimanngitsut]\nUppernarsarneqartut nalunaarsukkat: %1$s / atortussat ikkussorneqartut: %2$s; misiliut naammappoq: %3$s"</string>
+    <string name="profile_compact_weights">"Mittarfiit oqimaassusaat (atuisup isumassarsiaatigut naleqqussarneqartoq): %1$s"</string>
+    <string name="profile_compact_vark">"Ilinniarnissamut piumasaq: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Ilinniarneq pingaarneq: %1$s"</string>
+    <string name="profile_compact_scene">"Ilinniartitsinermi scene: %1$s (pilersaarutit immikkoortinneqartariaqarpaat Klassimi / Klassip kingorna)"</string>
+    <string name="profile_compact_topics">"Sammisat qullerpaat: %1$s"</string>
+    <string name="profile_compact_weak">"Sumiiffiit nukiit: %1$s"</string>
+    <string name="profile_compact_study_time">"Piffissaq pingaarneq atuarfiusoq: %1$s"</string>
+    <string name="profile_compact_material">"Atortussaq piumaneqarluartoq: %1$s"</string>
+    <string name="profile_compact_user_vark">"Atuisup nalilersimasaa: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Atortumiit allamit %1$s notit iluarsineqarput"</item>
+        <item quantity="one">"Atortumiit allamit %1$s note iluarsineqarpoq"</item>
+        <item quantity="two">"Atortumi allamiit %1$s notit iluarsineqarput"</item>
+        <item quantity="few">"Atortumi allamiit %1$s notit iluarsineqarput"</item>
+        <item quantity="many">"Atortumi allamiit notat %1$s-it iluarsineqarput"</item>
+        <item quantity="other">"Atortumi allamiit %1$s-nik notit iluarsineqarput"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Illit %1$s-nik nalilersuinermik kortinik ataatsimoortinniarlugit peqarpit"</item>
+        <item quantity="one">"%1$s-mik nalilersuinermik kortimik ataatsimoortinniarlugu peqarpit"</item>
+        <item quantity="two">"Illit %1$s-nik nalilersuinermik kortinik ataatsimoortinniarlugit peqarpit"</item>
+        <item quantity="few">"Illit %1$s-nik nalilersuinermik kortinik ataatsimoortinniarlugit peqarpit"</item>
+        <item quantity="many">"Illit %1$s-nik nalilersuinermik kortinik ataatsimoortitsisussanik peqarpit"</item>
+        <item quantity="other">"Illit %1$s-nik nalilersuinermik kortinik ataatsimoortinniarlugit peqarpit"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Ulluni %1$s-ni"</item>
+        <item quantity="one">"Ulloq %1$s-imi"</item>
+        <item quantity="two">"Ullut %1$s-t ingerlaneranni"</item>
+        <item quantity="few">"Ullut %1$s-t ingerlaneranni"</item>
+        <item quantity="many">"Ullut %1$s-it ingerlaneranni"</item>
+        <item quantity="other">"Ullut %1$s-t ingerlaneranni"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Atuagaarniarfik (%1$s sæt)"</item>
+        <item quantity="one">"Atuagaarniarfik (%1$s sæt)"</item>
+        <item quantity="two">"Atuagaarniarfik (%1$s sæt)"</item>
+        <item quantity="few">"Atuagaarniarfik (%1$s sæt)"</item>
+        <item quantity="many">"Atuagaarniarfik (%1$s sæt)"</item>
+        <item quantity="other">"Atuagaarniarfik (%1$s sæt)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Pilersaarutit %1$s-t pioreersut takukkit"</item>
+        <item quantity="one">"Pilersaarut %1$s pioreersoq takuuk"</item>
+        <item quantity="two">"Pilersaarutit %1$s-t pioreersut takukkit"</item>
+        <item quantity="few">"Pilersaarutit %1$s-t pioreersut takukkit"</item>
+        <item quantity="many">"Pilersaarutit %1$s-it pioreersut takukkit"</item>
+        <item quantity="other">"Pilersaarutit %1$s-t pioreersut takukkit"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Ullut kingulliit 7-it ingerlaneranni atortussat %1$s-t ilanngunneqarsimasut atuarlugit; allattukkanik tigusillutit atuakkiorfimmut ilanngukkit."</item>
+        <item quantity="one">"Atuarlugu %1$s materiali ulluni kingullerni 7-ini ilanngunneqartoq; allattukkanik tigusillutit atuakkiorfimmut ilanngukkit."</item>
+        <item quantity="two">"Ullut kingulliit 7-it ingerlaneranni atortussat %1$s-t ilanngunneqartut atuarlugit; allattukkanik tigusillutit atuakkiorfimmut ilanngukkit."</item>
+        <item quantity="few">"Ullut kingulliit 7-it ingerlaneranni atortussat %1$s-t ilanngunneqartut atuarlugit; allattukkanik tigusillutit atuakkiorfimmut ilanngukkit."</item>
+        <item quantity="many">"Ullut kingulliit 7-it ingerlaneranni atortussat %1$s-it ilanngunneqartut atuarlugit; allattukkanik tigusillutit atuakkiorfimmut ilanngukkit."</item>
+        <item quantity="other">"Ullut kingulliit 7-it ingerlaneranni atortussat %1$s-t ilanngunneqartut atuarlugit; allattukkanik tigusillutit atuakkiorfimmut ilanngukkit."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Ullumikkut %1$s-mik nalilersuinermi kortit akiligassat naammassikkit, immikkoortinneqartumik uteqqiinermik, akiligassat kortit aamma kortit nutaat pingaarnersiorlugit."</item>
+        <item quantity="one">"Ullumikkut %1$s-imik nalilersuinermi korti naammassiuk immikkoortinneqarsimasumik uteqqiinermik, piumasaqaatit kortit aamma kortit nutaat pingaarnersiorlugit."</item>
+        <item quantity="two">"Ullumikkut nalilersuinermi kortit %1$s-t naammassiniarlugit immikkoortitsilluni uteqqinnikkut, kortit pisariaqartinneqartut aamma kortit nutaat pingaarnersiorlugit."</item>
+        <item quantity="few">"Ullumikkut nalilersuinermut kortit %1$s-t naammassikkit, immikkoortinneqarsimasumik uteqqiineq atorlugu, kortit aamma kortit nutaat pingaarnersiorlugit."</item>
+        <item quantity="many">"Ullumikkut nalilersuinermi kortit %1$s-it naammassiniarlugit immikkoortortaqarfiusumik uteqqiineq atorlugu, kortit pisariaqartinneqartut aamma kortit nutaat pingaarnersiorlugit."</item>
+        <item quantity="other">"Ullumikkut nalilersuinermut kortit %1$s-t naammassiniarlugit immikkoortortaqarfiusumik uteqqiineq atorlugu, kortit piumasaqaatit aamma kortit nutaat pingaarnersiorlugit."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s pisut, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s atortoq, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s-t, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s-t, %3$s"</item>
+        <item quantity="many">"%1$s: Nioqqutissat %2$s-it, %3$s"</item>
+        <item quantity="other">"%1$s: Nioqqutissat %2$s-t, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Eqqortinneqarpoq %1$s-riarluni"</item>
+        <item quantity="one">"Eqqortinneqarpoq %1$s-eriarluni"</item>
+        <item quantity="two">"%1$s-riarluni eqqorneqarpoq"</item>
+        <item quantity="few">"%1$s-riarluni eqqorneqarpoq"</item>
+        <item quantity="many">"%1$s-eriarluni eqqorneqarpoq"</item>
+        <item quantity="other">"%1$s-riarluni eqqortinneqarpoq"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Katillugit %1$s gruppit"</item>
+        <item quantity="one">"Katillugit %1$s gruppe"</item>
+        <item quantity="two">"Katillugit %1$s gruppit"</item>
+        <item quantity="few">"Katillugit %1$s gruppit"</item>
+        <item quantity="many">"Katillugit %1$s gruppit"</item>
+        <item quantity="other">"Katillugit %1$s-t gruppit"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s nalunaarsukkat"</item>
+        <item quantity="one">"%1$s · %2$s nalunaarsuut"</item>
+        <item quantity="two">"%1$s · %2$s nalunaarsukkat"</item>
+        <item quantity="few">"%1$s · %2$s nalunaarsukkat"</item>
+        <item quantity="many">"%1$s · %2$s-nik nalunaarsukkat"</item>
+        <item quantity="other">"%1$s · %2$s-nik nalunaarsukkat"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; yderligere materialer over grænsen blev slået sammen i denne kategori"</string>
     <string name="materialorganize_and">"\"og\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Cloud-opkald til materialeorganisering er slået fra i detaljerede funktionsindstillinger"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Detekteret %1$s fremmedlegemer (id: %2$s). Behandling på enheden kan ikke oversætte, så der blev ikke genereret nogen kinesisk oversættelse; nøgleord på enheden og uddragsresuméer er tilvejebragt. Aktiver skyen for kinesiske resuméer og terminologi."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Registrerede %1$s fremmedmaterialer (id: %2$s). Behandling på enheden kan ikke oversætte, så der blev ikke genereret nogen oversættelse. nøgleord på enheden og uddragsresuméer er tilvejebragt. Aktiver skyen for resuméer og terminologi på dit sprog."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Overskrider grænsen på 6 kategorier; slået sammen til \"Andre materialer\" ved klynging på enheden"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Oversigt over fremmed materiale · Cloud genereret]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Langtekstudtræksoversigt ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct-modtagelse annulleret eller mislykkedes:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct-modtagelse mislykkedes:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct afsendelse mislykkedes:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibreret)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Udledt, kalibrerbar)"</string>
+    <string name="profile_summary_full">"Bekræftede %1$s poster; uploadede materialer: %2$s; sessioner: %3$s; dominerende præference: %4$s%5$s; primære studieforløb: %6$s; hovedscene: %7$s."</string>
+    <string name="profile_material_evidence_full">"Tæller uploadede materialer direkte efter sprogtag; organiserede %1$s / %2$s filer; almindelige kategorier: %3$s."</string>
+    <string name="profile_stats_full">"Bekræftet %1$s · Materialer %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modellen anmodede om at kalde \"%1$s\" (%2$s), som udfører rigtige handlinger på denne enhed. Tillad henrettelse?"</string>
+    <string name="profile_compact_header">"[Lærerprofil · Lokalt øjebliksbillede, statistikker på enheden, ikke cloud-genereret]\nBekræftede registreringer: %1$s / uploadede materialer: %2$s; prøve nok: %3$s"</string>
+    <string name="profile_compact_weights">"Dimensionsvægte (justeret af brugerfeedback): %1$s"</string>
+    <string name="profile_compact_vark">"Indlæringspræference: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Primært studieforløb: %1$s"</string>
+    <string name="profile_compact_scene">"Læringsscene: %1$s (planerne skal adskilles i klassen/efter klassen)"</string>
+    <string name="profile_compact_topics">"Topemner: %1$s"</string>
+    <string name="profile_compact_weak">"Svage områder: %1$s"</string>
+    <string name="profile_compact_study_time">"Hovedstudietid: %1$s"</string>
+    <string name="profile_compact_material">"Materialepræference: %1$s"</string>
+    <string name="profile_compact_user_vark">"Brugerkalibreret præference: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Gendannet %1$s noter fra en anden enhed"</item>
+        <item quantity="one">"Gendannet %1$s note fra en anden enhed"</item>
+        <item quantity="two">"Gendannet %1$s noter fra en anden enhed"</item>
+        <item quantity="few">"Gendannet %1$s noter fra en anden enhed"</item>
+        <item quantity="many">"Gendannet %1$s noter fra en anden enhed"</item>
+        <item quantity="other">"Gendannet %1$s noter fra en anden enhed"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Du har %1$s anmeldelseskort at konsolidere"</item>
+        <item quantity="one">"Du har %1$s anmeldelseskort at konsolidere"</item>
+        <item quantity="two">"Du har %1$s anmeldelseskort at konsolidere"</item>
+        <item quantity="few">"Du har %1$s anmeldelseskort at konsolidere"</item>
+        <item quantity="many">"Du har %1$s anmeldelseskort at konsolidere"</item>
+        <item quantity="other">"Du har %1$s anmeldelseskort at konsolidere"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Om %1$s dage"</item>
+        <item quantity="one">"På %1$s dag"</item>
+        <item quantity="two">"Om %1$s dage"</item>
+        <item quantity="few">"Om %1$s dage"</item>
+        <item quantity="many">"Om %1$s dage"</item>
+        <item quantity="other">"Om %1$s dage"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibliotek (%1$s sæt)"</item>
+        <item quantity="one">"Bibliotek (%1$s sæt)"</item>
+        <item quantity="two">"Bibliotek (%1$s sæt)"</item>
+        <item quantity="few">"Bibliotek (%1$s sæt)"</item>
+        <item quantity="many">"Bibliotek (%1$s sæt)"</item>
+        <item quantity="other">"Bibliotek (%1$s sæt)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Se eksisterende %1$s planer"</item>
+        <item quantity="one">"Se eksisterende %1$s plan"</item>
+        <item quantity="two">"Se eksisterende %1$s planer"</item>
+        <item quantity="few">"Se eksisterende %1$s planer"</item>
+        <item quantity="many">"Se eksisterende %1$s planer"</item>
+        <item quantity="other">"Se eksisterende %1$s planer"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Læs de %1$s materialer tilføjet i de sidste 7 dage; tage noter og tilføje dem til biblioteket."</item>
+        <item quantity="one">"Læs %1$s materiale tilføjet i de sidste 7 dage; tage noter og tilføje det til biblioteket."</item>
+        <item quantity="two">"Læs de %1$s materialer tilføjet i de sidste 7 dage; tage noter og tilføje dem til biblioteket."</item>
+        <item quantity="few">"Læs de %1$s materialer tilføjet i de sidste 7 dage; tage noter og tilføje dem til biblioteket."</item>
+        <item quantity="many">"Læs de %1$s tilføjede materialer inden for de sidste 7 dage; tage noter og tilføje dem til biblioteket."</item>
+        <item quantity="other">"Læs de %1$s tilføjede materialer inden for de sidste 7 dage; tage noter og tilføje dem til biblioteket."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Fuldfør de %1$s anmeldelseskort, der skal betales i dag, ved at gentage mellemrum, prioriter forfaldne kort og nye kort."</item>
+        <item quantity="one">"Fuldfør det %1$s anmeldelseskort, der skal betales i dag, ved at gentage mellemrum, prioritering af forfaldne kort og nye kort."</item>
+        <item quantity="two">"Fuldfør de %1$s anmeldelseskort, der skal betales i dag, ved at gentage mellemrum, prioritering af forfaldne kort og nye kort."</item>
+        <item quantity="few">"Fuldfør de %1$s anmeldelseskort, der skal betales i dag, ved at gentage med mellemrum, prioritering af forfaldne kort og nye kort."</item>
+        <item quantity="many">"Fuldfør de %1$s anmeldelseskort, der skal betales i dag, ved at gentage med mellemrum, prioriter forfaldskort og nye kort."</item>
+        <item quantity="other">"Fuldfør de %1$s anmeldelseskort, der skal betales i dag, ved at gentage med mellemrum, prioritering af forfaldne kort og nye kort."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s elementer, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s element, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s elementer, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s elementer, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s elementer, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s elementer, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Rettet %1$s gange"</item>
+        <item quantity="one">"Rettet %1$s gang"</item>
+        <item quantity="two">"Rettet %1$s gange"</item>
+        <item quantity="few">"Rettet %1$s gange"</item>
+        <item quantity="many">"Rettet %1$s gange"</item>
+        <item quantity="other">"Rettet %1$s gange"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"I alt %1$s grupper"</item>
+        <item quantity="one">"I alt %1$s gruppe"</item>
+        <item quantity="two">"I alt %1$s grupper"</item>
+        <item quantity="few">"I alt %1$s grupper"</item>
+        <item quantity="many">"I alt %1$s grupper"</item>
+        <item quantity="other">"I alt %1$s grupper"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s noter"</item>
+        <item quantity="one">"%1$s · %2$s note"</item>
+        <item quantity="two">"%1$s · %2$s noter"</item>
+        <item quantity="few">"%1$s · %2$s noter"</item>
+        <item quantity="many">"%1$s · %2$s noter"</item>
+        <item quantity="other">"%1$s · %2$s noter"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

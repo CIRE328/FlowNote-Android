@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; Ko etahi atu rauemi i runga ake i te tepe i hanumi ki tenei waahanga"</string>
     <string name="materialorganize_and">"\"me\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Ka whakawetohia te karanga kapua mo te whakarite rauemi i roto i nga Tautuhinga Ahuahira Taipitopito"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"I kitea %1$s rauemi ke (id: %2$s). Ko te tukatuka i runga i te taputapu kaore e taea te whakamaori, na reira kaore he whakamaoritanga Hainamana i hangaia; Ka whakaratohia nga kupumatua i runga i te taputapu me nga whakarāpopototanga tangohanga. Whakahohehia te kapua mo nga whakarapopototanga Hainamana me nga kupu kupu."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"I kitea %1$s rauemi ke (id: %2$s). Ko te tukatuka i runga i te taputapu kaore e taea te whakamaori, na reira kaore he whakamaoritanga i hangaia; Ka whakaratohia nga kupumatua i runga i te taputapu me nga whakarāpopototanga tangohanga. Whakahohehia te kapua mo nga whakarapopototanga me nga kupu i to reo."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ka hipa ake i te tepe 6-waahanga; i hanumi ki \"Etahi atu Rauemi\" na roto i te rapoi i runga i te taputapu"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Whakarāpopototanga Rauemi Tawahi · Kapua i hangaia]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Whakarāpopototanga Tango Kupu-roa ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Kua whakakorehia, kua rahua ranei te whiwhinga Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"I rahua te whiwhinga Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"I rahua te tuku Wi-Fi Direct:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kua Whakaritea)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Ka whakatauhia, ka taea te whakarite)"</string>
+    <string name="profile_summary_full">"Kua whakaūngia %1$s records; nga rauemi tukuake: %2$s; wātū: %3$s; tino manakohanga: %4$s%5$s; akoranga tuatahi: %6$s; tirohanga matua: %7$s."</string>
+    <string name="profile_material_evidence_full">"Ka tatau tika i nga rauemi kua tukuna ma te tohu reo; kua whakaritea nga kōnae %1$s / %2$s; ngā kāwai noa: %3$s."</string>
+    <string name="profile_stats_full">"Kua Whakapumautia %1$s · Rauemi %2$s"</string>
+    <string name="profile_skill_confirm_full">"I tono te tauira ki te waea \"%1$s\" (%2$s), e mahi ana i nga mahi tuturu i runga i tenei taputapu. Whakaaetia te whakamatenga?"</string>
+    <string name="profile_compact_header">"[Kotaha Akonga · Whakaahuatanga o te rohe, nga tatauranga i runga i te taputapu, ehara i te kapua-hangaia]\nNga rekoata kua whakapumautia: %1$s / nga rauemi tukuake: %2$s; tauira rawaka: %3$s"</string>
+    <string name="profile_compact_weights">"Taumaha inenga (whakatikahia e te urupare a te kaiwhakamahi): %1$s"</string>
+    <string name="profile_compact_vark">"Manakohanga ako: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Akoranga tuatahi: %1$s"</string>
+    <string name="profile_compact_scene">"Te waahi ako: %1$s (me wehe nga mahere i roto i te karaehe / muri i te karaehe)"</string>
+    <string name="profile_compact_topics">"Kaupapa matua: %1$s"</string>
+    <string name="profile_compact_weak">"Nga waahi ngoikore: %1$s"</string>
+    <string name="profile_compact_study_time">"Wā ako matua: %1$s"</string>
+    <string name="profile_compact_material">"Manakohanga rawa: %1$s"</string>
+    <string name="profile_compact_user_vark">"Manakohanga kua tautuhia e te kaiwhakamahi: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"%1$s nga tuhipoka i whakahokia mai i tetahi atu taputapu"</item>
+        <item quantity="one">"%1$s te tuhipoka i whakahokia mai i tetahi atu taputapu"</item>
+        <item quantity="two">"E %1$s nga tuhipoka i whakahokia mai i tetahi atu taputapu"</item>
+        <item quantity="few">"E %1$s nga tuhipoka i whakahokia mai i tetahi atu taputapu"</item>
+        <item quantity="many">"%1$s nga tuhipoka i whakahokia mai i tetahi atu taputapu"</item>
+        <item quantity="other">"%1$s nga tuhipoka i whakahokia mai i tetahi atu taputapu"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"E %1$s au kaari arotake hei whakakotahi"</item>
+        <item quantity="one">"%1$s to kaari arotake hei whakakotahi"</item>
+        <item quantity="two">"Kei a koe %1$s nga kaari arotake hei whakakotahi"</item>
+        <item quantity="few">"Kei a koe %1$s nga kaari arotake hei whakakotahi"</item>
+        <item quantity="many">"Kei a koe nga kaari arotake %1$s hei whakakotahi"</item>
+        <item quantity="other">"Kei a koe nga kaari arotake %1$s hei whakakotahi"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"I roto i nga ra %1$s"</item>
+        <item quantity="one">"I roto i te %1$s ra"</item>
+        <item quantity="two">"I roto i nga ra e %1$s"</item>
+        <item quantity="few">"I roto i nga ra %1$s"</item>
+        <item quantity="many">"I roto i nga ra %1$s"</item>
+        <item quantity="other">"I roto i nga ra %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Whare Pukapuka (%1$s huinga)"</item>
+        <item quantity="one">"Whare Pukapuka (%1$s huinga)"</item>
+        <item quantity="two">"Whare Pukapuka (%1$s huinga)"</item>
+        <item quantity="few">"Whare Pukapuka (%1$s huinga)"</item>
+        <item quantity="many">"Whare Pukapuka (%1$s huinga)"</item>
+        <item quantity="other">"Whare Pukapuka (%1$s huinga)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Tirohia nga mahere %1$s o naianei"</item>
+        <item quantity="one">"Tirohia te mahere %1$s o naianei"</item>
+        <item quantity="two">"Tirohia nga mahere e %1$s o naianei"</item>
+        <item quantity="few">"Tirohia nga mahere e %1$s o naianei"</item>
+        <item quantity="many">"Tirohia nga mahere %1$s o naianei"</item>
+        <item quantity="other">"Tirohia nga mahere %1$s o naianei"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Panuitia nga rauemi e %1$s kua tapirihia i nga ra e 7 kua hipa; tuhi tuhipoka me te taapiri atu ki te whare pukapuka."</item>
+        <item quantity="one">"Pānuihia te %1$s rauemi i tapirihia i nga ra e 7 kua hipa; tuhi tuhipoka ka taapiri atu ki te whare pukapuka."</item>
+        <item quantity="two">"Pānuihia ngā rauemi e %1$s kua tāpirihia i ngā rā e 7 kua hipa; tuhi tuhipoka me te taapiri atu ki te whare pukapuka."</item>
+        <item quantity="few">"Pānuihia ngā rauemi e %1$s kua tāpirihia i ngā rā e 7 kua hipa; tuhi tuhipoka me te taapiri atu ki te whare pukapuka."</item>
+        <item quantity="many">"Pānuihia ngā rauemi %1$s i tāpirihia i ngā rā e 7 kua hipa; tuhi tuhipoka me te taapiri atu ki te whare pukapuka."</item>
+        <item quantity="other">"Pānuihia nga rauemi %1$s i tapirihia i nga ra e 7 kua hipa; tuhi tuhipoka me te taapiri atu ki te whare pukapuka."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Whakaotia nga kaari arotake %1$s e tika ana i tenei ra ma te tukurua mokowhiti, me te whakarite i nga kaari tika me nga kaari hou."</item>
+        <item quantity="one">"Whakaotia te kaari arotake %1$s e tika ana i tenei ra ma te tukurua mokowhiti, me te whakarite i nga kaari tika me nga kaari hou."</item>
+        <item quantity="two">"Whakaotia nga kaari arotake e %1$s e tika ana i tenei ra ma te tukurua mokowhiti, me te whakarite i nga kaari tika me nga kaari hou."</item>
+        <item quantity="few">"Whakaotia nga kaari arotake e %1$s e tika ana i tenei ra ma te tukurua mokowhiti, me te whakarite i nga kaari tika me nga kaari hou."</item>
+        <item quantity="many">"Whakaotia nga kaari arotake %1$s e tika ana i tenei ra ma te tukurua mokowhiti, me te whakarite i nga kaari tika me nga kaari hou."</item>
+        <item quantity="other">"Whakaotia nga kaari arotake %1$s e tika ana i tenei ra ma te tukurua mokowhiti, me te whakarite i nga kaari tika me nga kaari hou."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s tūemi, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s tūemi, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s nga mea, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s tūemi, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s nga mea, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s nga mea, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Whakatikahia %1$s nga wa"</item>
+        <item quantity="one">"Whakatikahia %1$s wa"</item>
+        <item quantity="two">"E %1$s nga wa i whakatikaia"</item>
+        <item quantity="few">"E %1$s nga wa i whakatikaia"</item>
+        <item quantity="many">"%1$s nga wa i whakatikaia"</item>
+        <item quantity="other">"%1$s nga wa whakatika"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Tapeke %1$s nga roopu"</item>
+        <item quantity="one">"Tapeke %1$s roopu"</item>
+        <item quantity="two">"Katoa e %1$s nga roopu"</item>
+        <item quantity="few">"Katoa e %1$s nga roopu"</item>
+        <item quantity="many">"Katoa %1$s nga roopu"</item>
+        <item quantity="other">"Katoa %1$s nga roopu"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s tuhipoka"</item>
+        <item quantity="one">"%1$s · %2$s tuhipoka"</item>
+        <item quantity="two">"%1$s · %2$s tuhipoka"</item>
+        <item quantity="few">"%1$s · %2$s tuhipoka"</item>
+        <item quantity="many">"%1$s · %2$s tuhipoka"</item>
+        <item quantity="other">"%1$s · %2$s tuhipoka"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

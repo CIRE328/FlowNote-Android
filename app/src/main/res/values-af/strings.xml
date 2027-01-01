@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; bykomende materiale oor die limiet is in hierdie kategorie saamgevoeg"</string>
     <string name="materialorganize_and">"\"en\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Wolk-oproep vir materiaalorganisering is afgeskakel in Gedetailleerde kenmerkinstellings"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Bespeur %1$s vreemde materiaal (ID: %2$s). Verwerking op die toestel kan nie vertaal nie, so geen Chinese vertaling is gegenereer nie; sleutelwoorde op die toestel en opsommings word verskaf. Aktiveer die wolk vir Chinese opsommings en terminologie."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Bespeur %1$s vreemde materiaal (ID: %2$s). Verwerking op die toestel kan nie vertaal nie, so geen vertaling is gegenereer nie; sleutelwoorde op die toestel en opsommings word verskaf. Aktiveer die wolk vir opsommings en terminologie in jou taal."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Oorskry die 6-kategorie limiet; saamgesmelt in \"Ander Materiale\" deur groepering op die toestel"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Opsomming van buitelandse materiaal · Wolk gegenereer]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Langteks Onttrekkingsopsomming ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct-ontvangs gekanselleer of misluk:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct-ontvangs het misluk:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct-versending het misluk:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Gekalibreerd)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Afgelees, kalibreerbaar)"</string>
+    <string name="profile_summary_full">"Bevestigde %1$s rekords; opgelaaide materiaal: %2$s; sessies: %3$s; dominante voorkeur: %4$s%5$s; primêre kursus van studie: %6$s; hooftoneel: %7$s."</string>
+    <string name="profile_material_evidence_full">"Tel opgelaaide materiaal direk volgens taalmerker; georganiseer %1$s / %2$s lêers; algemene kategorieë: %3$s."</string>
+    <string name="profile_stats_full">"Bevestig %1$s · Materiaal %2$s"</string>
+    <string name="profile_skill_confirm_full">"Die model het versoek om \"%1$s\" (%2$s) te bel, wat werklike bewerkings op hierdie toestel uitvoer. Laat uitvoering toe?"</string>
+    <string name="profile_compact_header">"[Leerderprofiel · Plaaslike momentopname, statistieke op die toestel, nie wolk-gegenereer nie]\nBevestigde rekords: %1$s / opgelaaide materiaal: %2$s; genoegsame voorbeeld: %3$s"</string>
+    <string name="profile_compact_weights">"Dimensiegewigte (aangepas deur gebruikerterugvoer): %1$s"</string>
+    <string name="profile_compact_vark">"Leervoorkeur: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Primêre kursus van studie: %1$s"</string>
+    <string name="profile_compact_scene">"Leertoneel: %1$s (planne moet in die klas / na die klas skei)"</string>
+    <string name="profile_compact_topics">"Toponderwerpe: %1$s"</string>
+    <string name="profile_compact_weak">"Swak areas: %1$s"</string>
+    <string name="profile_compact_study_time">"Hoofstudietyd: %1$s"</string>
+    <string name="profile_compact_material">"Materiaalvoorkeur: %1$s"</string>
+    <string name="profile_compact_user_vark">"Gebruiker-gekalibreerde voorkeur: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Het %1$s notas vanaf \'n ander toestel herstel"</item>
+        <item quantity="one">"Het %1$s nota vanaf \'n ander toestel teruggestel"</item>
+        <item quantity="two">"Het %1$s notas vanaf \'n ander toestel herstel"</item>
+        <item quantity="few">"Het %1$s notas vanaf \'n ander toestel herstel"</item>
+        <item quantity="many">"Het %1$s notas vanaf \'n ander toestel herstel"</item>
+        <item quantity="other">"Het %1$s notas vanaf \'n ander toestel herstel"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Jy het %1$s resensiekaarte om te konsolideer"</item>
+        <item quantity="one">"Jy het %1$s resensiekaart om te konsolideer"</item>
+        <item quantity="two">"Jy het %1$s resensiekaarte om te konsolideer"</item>
+        <item quantity="few">"Jy het %1$s resensiekaarte om te konsolideer"</item>
+        <item quantity="many">"Jy het %1$s resensiekaarte om te konsolideer"</item>
+        <item quantity="other">"Jy het %1$s resensiekaarte om te konsolideer"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Oor %1$s dae"</item>
+        <item quantity="one">"Oor %1$s dag"</item>
+        <item quantity="two">"Oor %1$s dae"</item>
+        <item quantity="few">"Oor %1$s dae"</item>
+        <item quantity="many">"Oor %1$s dae"</item>
+        <item quantity="other">"Oor %1$s dae"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Biblioteek (%1$s stelle)"</item>
+        <item quantity="one">"Biblioteek (%1$s stel)"</item>
+        <item quantity="two">"Biblioteek (%1$s stelle)"</item>
+        <item quantity="few">"Biblioteek (%1$s stelle)"</item>
+        <item quantity="many">"Biblioteek (%1$s stelle)"</item>
+        <item quantity="other">"Biblioteek (%1$s stelle)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Bekyk bestaande %1$s planne"</item>
+        <item quantity="one">"Bekyk bestaande %1$s plan"</item>
+        <item quantity="two">"Bekyk bestaande %1$s planne"</item>
+        <item quantity="few">"Bekyk bestaande %1$s planne"</item>
+        <item quantity="many">"Bekyk bestaande %1$s planne"</item>
+        <item quantity="other">"Bekyk bestaande %1$s planne"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Lees die %1$s materiaal bygevoeg in die afgelope 7 dae; maak aantekeninge en voeg dit by die biblioteek."</item>
+        <item quantity="one">"Lees die %1$s materiaal wat in die afgelope 7 dae bygevoeg is; maak aantekeninge en voeg dit by die biblioteek."</item>
+        <item quantity="two">"Lees die %1$s materiaal wat in die afgelope 7 dae bygevoeg is; maak aantekeninge en voeg dit by die biblioteek."</item>
+        <item quantity="few">"Lees die %1$s materiaal wat in die afgelope 7 dae bygevoeg is; maak aantekeninge en voeg dit by die biblioteek."</item>
+        <item quantity="many">"Lees die %1$s materiaal wat in die afgelope 7 dae bygevoeg is; maak aantekeninge en voeg dit by die biblioteek."</item>
+        <item quantity="other">"Lees die %1$s materiaal wat in die afgelope 7 dae bygevoeg is; maak aantekeninge en voeg dit by die biblioteek."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Voltooi die %1$s hersieningskaarte wat vandag betaalbaar is deur gespasieerde herhaling, prioritiseer verskuldigde kaarte en nuwe kaarte."</item>
+        <item quantity="one">"Voltooi die %1$s hersieningskaart wat vandag betaalbaar is deur gespasieerde herhaling, prioritiseer verskuldigde kaarte en nuwe kaarte."</item>
+        <item quantity="two">"Voltooi die %1$s hersieningskaarte wat vandag betaalbaar is deur gespasieerde herhaling, prioritiseer verskuldigde kaarte en nuwe kaarte."</item>
+        <item quantity="few">"Voltooi die %1$s hersieningskaarte wat vandag betaalbaar is deur gespasieerde herhaling, prioritiseer verskuldigde kaarte en nuwe kaarte."</item>
+        <item quantity="many">"Voltooi die %1$s hersieningskaarte wat vandag betaalbaar is deur gespasieerde herhaling, prioritiseer verskuldigde kaarte en nuwe kaarte."</item>
+        <item quantity="other">"Voltooi die %1$s hersieningskaarte wat vandag betaalbaar is deur gespasieerde herhaling, prioritiseer verskuldigde kaarte en nuwe kaarte."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s items, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s item, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s items, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s items, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s items, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s items, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s keer reggestel"</item>
+        <item quantity="one">"%1$s keer reggestel"</item>
+        <item quantity="two">"%1$s keer reggestel"</item>
+        <item quantity="few">"%1$s keer reggestel"</item>
+        <item quantity="many">"%1$s keer reggestel"</item>
+        <item quantity="other">"%1$s keer reggestel"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Totaal %1$s groepe"</item>
+        <item quantity="one">"Totaal %1$s groep"</item>
+        <item quantity="two">"Totaal %1$s groepe"</item>
+        <item quantity="few">"Totaal %1$s groepe"</item>
+        <item quantity="many">"Totaal %1$s groepe"</item>
+        <item quantity="other">"Totaal %1$s groepe"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s notas"</item>
+        <item quantity="one">"%1$s · %2$s nota"</item>
+        <item quantity="two">"%1$s · %2$s notas"</item>
+        <item quantity="few">"%1$s · %2$s notas"</item>
+        <item quantity="many">"%1$s · %2$s notas"</item>
+        <item quantity="other">"%1$s · %2$s notas"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

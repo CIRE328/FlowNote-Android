@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; मर्यादेपरस चड साहित्य ह्या वर्गांत विलीन केलें"</string>
     <string name="materialorganize_and">"\" आनी \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"सामुग्री संघटीत करपा खातीर मेघ कॉल तपशीलवार वैशिश्ट्य मांडावळींनी बंद केला"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s परकी पदार्थ सोदून काडले (id: %2$s). ऑन-डिव्हायस प्रक्रिया अणकार करूंक शकना, देखून चीनी अणकार तयार जालो ना; ऑन-डिव्हायस कीवर्ड आनी काडपाचे सारांश दिल्ले आसात. चीनी सारांश आनी परिभाषा खातीर मेघ सक्षम करात."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s परकी साहित्य सोदून काडलां (id: %2$s). ऑन-डिव्हायस प्रक्रिया अणकार करूंक शकना, देखून अणकार तयार करूंक ना; ऑन-डिव्हायस कीवर्ड आनी काडपाचे सारांश दिल्ले आसात. तुमच्या भाशेंतल्या सारांश आनी परिभाषा खातीर मेघ सक्षम करात."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-वर्गांची मर्यादा हुंपता; ऑन-डिव्हायस क्लस्टरिंग करून \"हेर साहित्यांत\" विलीन केला"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[विदेशी साहित्याचो सारांश · मेघ निर्माण केल्लो]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[दीर्घ-मजकूर काडपाचो सारांश ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"वाय-फाय डायरेक्ट रिसीव्ह रद्द वा अपयशी:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"वाय-फाय डायरेक्ट रिसीव्ह अपयशी:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"वाय-फाय डायरेक्ट धाडप अपयशी:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(मापन केल्लें)"</string>
+    <string name="profile_calibration_inferred">"\u0020(अनुमानित, मापांकन योग्य)"</string>
+    <string name="profile_summary_full">"पुष्टी केल्यात %1$s रेकॉर्ड; अपलोड केल्ली सामग्री: %2$s; सत्रां: %3$s; प्रबल प्राधान्य: %4$s%5$s; अभ्यासाचो मुळावो अभ्यासक्रम: %6$s; मुखेल दृश्य: %7$s."</string>
+    <string name="profile_material_evidence_full">"भास टॅगा वरवीं अपलोड केल्ली सामग्री थेट मेजता; संघटीत %1$s / %2$s फायली; सामान्य वर्ग: %3$s."</string>
+    <string name="profile_stats_full">"पुष्टी केल्या %1$s · साहित्य %2$s"</string>
+    <string name="profile_skill_confirm_full">"मॉडेलान \"%1$s\" (%2$s) कॉल करपाची विनंती केल्या, जें ह्या डिव्हायसाचेर खरी ऑपरेशनां करता. फांशी दिवपाक परवानगी दिवप?"</string>
+    <string name="profile_compact_header">"[शिकपी प्रोफायल · थळावो स्नॅपशॉट, डिव्हायसाचेर आंकडेवारी, मेघ-निर्मिती ना]\nपुष्टी केल्ले रेकॉर्ड: %1$s / अपलोड केल्ली सामग्री: %2$s; नमुनो पुरेशी: %3$s"</string>
+    <string name="profile_compact_weights">"परिमाण वजन (वापरप्याच्या प्रतिसादा प्रमाण समायोजित): %1$s"</string>
+    <string name="profile_compact_vark">"शिकपाची पसंती: %1$s%2$s"</string>
+    <string name="profile_compact_course">"अभ्यासाचो मुळावो अभ्यासक्रम: %1$s"</string>
+    <string name="profile_compact_scene">"शिकपाचो दृश्य: %1$s (योजना वर्गांत / वर्गा उपरांत वेगळी आसूंक जाय)"</string>
+    <string name="profile_compact_topics">"विशय विशय: %1$s"</string>
+    <string name="profile_compact_weak">"दुबळे वाठार: %1$s"</string>
+    <string name="profile_compact_study_time">"मुखेल अभ्यासाचो वेळ: %1$s"</string>
+    <string name="profile_compact_material">"साहित्य पसंती: %1$s"</string>
+    <string name="profile_compact_user_vark">"वापरप्यान मापांकीत केल्ली पसंती: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"दुसऱ्या डिव्हायसा वयल्यान %1$s नोट्स परतून मेळयल्यात"</item>
+        <item quantity="one">"दुसऱ्या डिव्हायसा वयल्यान %1$s नोट परतून मेळयल्या"</item>
+        <item quantity="two">"दुसऱ्या डिव्हायसा वयल्यान %1$s नोट्स परतून मेळयल्यात"</item>
+        <item quantity="few">"दुसऱ्या डिव्हायसा वयल्यान %1$s नोट्स परतून मेळयल्यात"</item>
+        <item quantity="many">"दुसऱ्या डिव्हायसा वयल्यान %1$s नोंदी परतून मेळयल्यात"</item>
+        <item quantity="other">"दुसऱ्या डिव्हायसा वयल्यान %1$s नोट्स परतून मेळयल्यात"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"तुमचे कडेन एकठांय करपाक %1$s पुनरावलोकन कार्डां आसात"</item>
+        <item quantity="one">"तुमचे कडेन एकठांय करपाक %1$s पुनरावलोकन कार्ड आसा"</item>
+        <item quantity="two">"तुमचे कडेन एकठांय करपाक %1$s पुनरावलोकन कार्डां आसात"</item>
+        <item quantity="few">"तुमचे कडेन एकठांय करपाक %1$s पुनरावलोकन कार्डां आसात"</item>
+        <item quantity="many">"तुमचे कडेन एकठांय करपाक %1$s पुनरावलोकन कार्डां आसात"</item>
+        <item quantity="other">"तुमचे कडेन एकठांय करपाक %1$s पुनरावलोकन कार्डां आसात"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s दिसांत"</item>
+        <item quantity="one">"%1$s दिसांत"</item>
+        <item quantity="two">"%1$s दिसांनी"</item>
+        <item quantity="few">"%1$s दिसांनी"</item>
+        <item quantity="many">"%1$s दिसांनी"</item>
+        <item quantity="other">"%1$s दिसांनी"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"लायब्ररी (%1$s संच) 1.1."</item>
+        <item quantity="one">"लायब्ररी (%1$s सेट) 1.1."</item>
+        <item quantity="two">"लायब्ररी (%1$s संच) 1.1."</item>
+        <item quantity="few">"लायब्ररी (%1$s संच) 1.1."</item>
+        <item quantity="many">"लायब्ररी (%1$s संच) 2."</item>
+        <item quantity="other">"लायब्ररी (%1$s संच) 1.1."</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"सद्याचे %1$s येवजणे पळयात"</item>
+        <item quantity="one">"सद्याचो %1$s येवजण पळयात"</item>
+        <item quantity="two">"सद्याचे %1$s येवजणे पळयात"</item>
+        <item quantity="few">"सद्याचे %1$s येवजणे पळयात"</item>
+        <item quantity="many">"सद्याचे %1$s येवजणे पळयात"</item>
+        <item quantity="other">"सद्याचे %1$s येवजणे पळयात"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"फाटल्या 7 दिसांत जोडिल्लीं %1$s साहित्यां वाचात; नोंदी घेवन तीं लायब्ररींत जोडचीं."</item>
+        <item quantity="one">"फाटल्या 7 दिसांत जोडिल्ली %1$s सामग्री वाचात; नोंदी घेवन ती लायब्ररींत जोडची."</item>
+        <item quantity="two">"फाटल्या 7 दिसांत जोडिल्लीं %1$s साहित्यां वाचात; नोंदी घेवन तीं लायब्ररींत जोडचीं."</item>
+        <item quantity="few">"फाटल्या 7 दिसांत जोडिल्लीं %1$s साहित्यां वाचात; नोंदी घेवन तीं लायब्ररींत जोडचीं."</item>
+        <item quantity="many">"फाटल्या 7 दिसांत जोडिल्लीं %1$s साहित्यां वाचात; नोंदी घेवन तीं लायब्ररींत जोडचीं."</item>
+        <item quantity="other">"फाटल्या 7 दिसांत जोडिल्लीं %1$s साहित्यां वाचात; नोंदी घेवन तीं लायब्ररींत जोडचीं."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"आयज दिवपाचे %1$s पुनरावलोकन कार्ड अंतराचेर पुनरावृत्ती करून, देय कार्ड आनी नव्या कार्डांक प्राधान्य दिवन पुराय करात."</item>
+        <item quantity="one">"आयज दिवपाचें %1$s पुनरावलोकन कार्ड अंतराचेर पुनरावृत्ती करून, देय कार्ड आनी नव्या कार्डांक प्राधान्य दिवन पुराय करचें."</item>
+        <item quantity="two">"आयज दिवपाचे %1$s पुनरावलोकन कार्ड अंतराचेर पुनरावृत्ती करून, देय कार्ड आनी नव्या कार्डांक प्राधान्य दिवन पुराय करात."</item>
+        <item quantity="few">"आयज दिवपाचे %1$s पुनरावलोकन कार्ड अंतराचेर पुनरावृत्ती करून, देय कार्ड आनी नव्या कार्डांक प्राधान्य दिवन पुराय करात."</item>
+        <item quantity="many">"आयज दिवपाचे %1$s पुनरावलोकन कार्ड अंतराचेर पुनरावृत्ती करून, देय कार्ड आनी नव्या कार्डांक प्राधान्य दिवन पुराय करात."</item>
+        <item quantity="other">"आयज दिवपाचे %1$s पुनरावलोकन कार्ड अंतराचेर पुनरावृत्ती करून, देय कार्ड आनी नव्या कार्डांक प्राधान्य दिवन पुराय करात."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s वस्तू, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s आयटम, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s आयटम, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s आयटम, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s वस्तू, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s वस्तू, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s वेळा दुरुस्त केला"</item>
+        <item quantity="one">"%1$s वेळ दुरुस्त केला"</item>
+        <item quantity="two">"%1$s वेळा दुरुस्त केला"</item>
+        <item quantity="few">"%1$s फावटीं दुरुस्त केलें"</item>
+        <item quantity="many">"%1$s फावटीं दुरुस्त केलें"</item>
+        <item quantity="other">"%1$s फावटीं दुरुस्त केलें"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"वट्ट %1$s गट"</item>
+        <item quantity="one">"वट्ट %1$s गट"</item>
+        <item quantity="two">"वट्ट %1$s गट"</item>
+        <item quantity="few">"वट्ट %1$s गट"</item>
+        <item quantity="many">"वट्ट %1$s गट"</item>
+        <item quantity="other">"वट्ट %1$s गट"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s नोंदी"</item>
+        <item quantity="one">"%1$s · %2$s टिप"</item>
+        <item quantity="two">"%1$s · %2$s नोंदी"</item>
+        <item quantity="few">"%1$s · %2$s नोंदी"</item>
+        <item quantity="many">"%1$s · %2$s नोंदी"</item>
+        <item quantity="other">"%1$s · %2$s नोंदी"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

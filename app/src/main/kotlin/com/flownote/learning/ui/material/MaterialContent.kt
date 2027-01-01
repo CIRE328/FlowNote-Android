@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.flownote.learning.R
+import com.flownote.learning.model.LanguageOption
 import com.flownote.learning.model.MaterialBuiltinCategory
 import com.flownote.learning.model.MaterialCategory
 import com.flownote.learning.model.MaterialItem
@@ -55,12 +56,14 @@ import com.flownote.learning.model.SceneUtil
 import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.formatDateTime
 import com.flownote.learning.model.t
+import com.flownote.learning.model.tp
 import com.flownote.learning.ui.AnimatedPlacementColumn
 import com.flownote.learning.ui.BottomSheetBox
 import com.flownote.learning.ui.CardBox
 import com.flownote.learning.ui.FlowButton
 import com.flownote.learning.ui.FlowDialog
 import com.flownote.learning.ui.FlowIconButton
+import com.flownote.learning.ui.FlowLanguageDropdown
 import com.flownote.learning.ui.FlowSegmented
 import com.flownote.learning.ui.FlowTextField
 import com.flownote.learning.ui.FlowWavyProgress
@@ -131,6 +134,7 @@ fun MaterialContent(
             MaterialAddForm(
                 draft = draft,
                 importing = state.importing,
+                languageOptions = state.languageOptions,
                 onPickImportFile = onPickImportFile,
                 onSave = {
                     onAction(
@@ -156,6 +160,7 @@ fun MaterialContent(
                 draft.editMatTitle = item.title
                 draft.editMatContent = item.content
                 draft.editMatCourse = item.course
+                draft.editMatLang = MaterialLang.normalize(item.lang)
                 draft.showEdit = true
             }
         )
@@ -180,6 +185,7 @@ fun MaterialContent(
     if (draft.showEdit) {
         MaterialEditSheet(
             draft = draft,
+            languageOptions = state.languageOptions,
             onCancel = { draft.showEdit = false },
             onSave = {
                 onAction(
@@ -187,7 +193,8 @@ fun MaterialContent(
                         id = draft.editMatId,
                         title = draft.editMatTitle,
                         content = draft.editMatContent,
-                        course = draft.editMatCourse
+                        course = draft.editMatCourse,
+                        lang = draft.editMatLang
                     )
                 )
             }
@@ -214,7 +221,7 @@ private fun MaterialHeaderRow(itemCount: Int, showAdd: Boolean, onToggleAdd: () 
     val c = flowColors()
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
         Text(
-            t(R.string.material_library) + itemCount + t(R.string.material_sets),
+            tp(R.plurals.plural_material_sets, itemCount, itemCount.toString()),
             style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.weight(1f)
         )
         FlowButton(
@@ -229,6 +236,7 @@ private fun MaterialHeaderRow(itemCount: Int, showAdd: Boolean, onToggleAdd: () 
 private fun MaterialAddForm(
     draft: MaterialDraftState,
     importing: Boolean,
+    languageOptions: List<LanguageOption>,
     onPickImportFile: () -> Unit,
     onSave: () -> Unit
 ) {
@@ -241,9 +249,9 @@ private fun MaterialAddForm(
         FlowTextField(draft.content, { draft.content = it }, placeholder = t(R.string.material_paste_material_content), singleLine = false, minHeight = 90.dp, fontSize = 12)
         Spacer(Modifier.height(6.dp))
         Text(t(R.string.apppanels_language), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
-        FlowSegmented(
-            options = listOf(t(R.string.material_chinese) to MaterialLang.ZH, t(R.string.material_english) to MaterialLang.EN, t(R.string.profile_other) to MaterialLang.OTHER),
-            selected = draft.lang,
+        MaterialLanguageDropdown(
+            selectedTag = draft.lang,
+            options = languageOptions,
             onSelect = { draft.lang = it }
         )
         Text(t(R.string.capture_scene), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
@@ -655,10 +663,32 @@ private fun ResultNoteBox(title: String, lines: List<String>, bg: Color, titleCo
     }
 }
 
-/** 编辑资料底部弹窗：标题 / 课程 / 正文 + 取消与保存。 */
+/** 资料语言下拉：复用全局语言目录，当前语言不在目录中（如历史「其他语种」）时回退到本地化标签。 */
+@Composable
+private fun MaterialLanguageDropdown(
+    selectedTag: String,
+    options: List<LanguageOption>,
+    onSelect: (String) -> Unit
+) {
+    val normalized = MaterialLang.normalize(selectedTag)
+    val selectedLabel = options.firstOrNull { it.tag == normalized }?.label ?: MaterialLang.label(normalized)
+    FlowLanguageDropdown(
+        options = options,
+        selectedTag = normalized,
+        selectedLabel = selectedLabel,
+        onSelect = onSelect,
+        searchHint = t(R.string.language_search_hint),
+        noResultText = t(R.string.language_no_results),
+        incompleteBadge = t(R.string.language_incomplete_badge),
+        modifier = Modifier.fillMaxWidth()
+    )
+}
+
+/** 编辑资料底部弹窗：标题 / 课程 / 语言 / 正文 + 取消与保存。 */
 @Composable
 private fun MaterialEditSheet(
     draft: MaterialDraftState,
+    languageOptions: List<LanguageOption>,
     onCancel: () -> Unit,
     onSave: () -> Unit
 ) {
@@ -670,6 +700,12 @@ private fun MaterialEditSheet(
             FlowTextField(draft.editMatTitle, { draft.editMatTitle = it }, placeholder = t(R.string.material_material_title), minHeight = 40.dp, fontSize = 12)
             Text(t(R.string.material_course), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
             FlowTextField(draft.editMatCourse, { draft.editMatCourse = it }, placeholder = t(R.string.capture_course_optional), minHeight = 40.dp, fontSize = 12)
+            Text(t(R.string.apppanels_language), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
+            MaterialLanguageDropdown(
+                selectedTag = draft.editMatLang,
+                options = languageOptions,
+                onSelect = { draft.editMatLang = it }
+            )
             Text(t(R.string.material_content), style = MaterialTheme.typography.labelSmall, color = c.textHint, modifier = Modifier.padding(top = 8.dp, bottom = 4.dp))
             FlowTextField(draft.editMatContent, { draft.editMatContent = it }, placeholder = t(R.string.material_material_content), singleLine = false, minHeight = 180.dp, fontSize = 12)
             Row(modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {

@@ -40,7 +40,9 @@ import com.flownote.learning.model.StudyGoal
 import com.flownote.learning.model.StudyPlan
 import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.formatDateTime
+import com.flownote.learning.model.closingPunctuationFor
 import com.flownote.learning.model.t
+import com.flownote.learning.model.tp
 import com.flownote.learning.ui.AnimatedPlacementColumn
 import com.flownote.learning.ui.CardBox
 import com.flownote.learning.ui.FlowButton
@@ -144,7 +146,7 @@ private fun GoalHeaderRow(
 ) {
     val c = flowColors()
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-        Text(t(R.string.goal_my_goals) + goalCount + "）", style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.weight(1f))
+        Text(t(R.string.goal_my_goals) + goalCount + closingPunctuationFor(t(R.string.goal_my_goals)), style = MaterialTheme.typography.bodyMedium, color = c.text, modifier = Modifier.weight(1f))
         FlowButton(
             if (showAdd) t(R.string.apppanels_collapse) else t(R.string.goal_new_goal), onToggleAdd,
             height = 32.dp, bg = c.primaryLight, fg = c.onPrimaryLight, horizontalPadding = 12.dp
@@ -287,7 +289,7 @@ private fun GoalCard(
         }
         if (plans.isNotEmpty()) {
             FlowButton(
-                if (expanded) t(R.string.goal_collapse_plans) else t(R.string.goal_view_existing) + plans.size + t(R.string.goal_plans),
+                if (expanded) t(R.string.goal_collapse_plans) else tp(R.plurals.plural_goal_existing_plans, plans.size, plans.size.toString()),
                 onToggleExpanded,
                 modifier = Modifier.padding(top = 8.dp), height = 28.dp, radius = 8.dp,
                 bg = c.primaryLight, fg = c.onPrimaryLight, fontSize = 11, horizontalPadding = 10.dp,

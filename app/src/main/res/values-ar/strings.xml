@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; تم دمج المواد الإضافية التي تتجاوز الحد في هذه الفئة"</string>
     <string name="materialorganize_and">"\" و \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"تم إيقاف الاتصال السحابي لتنظيم المواد في إعدادات الميزات التفصيلية"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"تم الكشف عن %1$s مواد غريبة (المعرف: %2$s). لا يمكن ترجمة المعالجة على الجهاز، لذلك لم يتم إنشاء ترجمة باللغة الصينية؛ يتم توفير الكلمات الرئيسية على الجهاز والملخصات الاستخراجية. تمكين السحابة للملخصات والمصطلحات الصينية."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"تم اكتشاف %1$s من المواد الأجنبية (المعرف: %2$s). لا يمكن ترجمة المعالجة على الجهاز، لذلك لم يتم إنشاء أي ترجمة؛ يتم توفير الكلمات الرئيسية على الجهاز والملخصات الاستخراجية. قم بتمكين السحابة للحصول على الملخصات والمصطلحات بلغتك."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"يتجاوز الحد الأقصى للفئات الستة؛ تم دمجها في \"مواد أخرى\" عن طريق التجميع على الجهاز"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[ملخص المواد الأجنبية · إنشاء السحابة]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[ملخص استخراجي للنص الطويل ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"تم إلغاء أو فشل استلام Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"فشل استقبال Wi-Fi Direct:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"فشل الإرسال المباشر عبر Wi-Fi:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(معايرة)"</string>
+    <string name="profile_calibration_inferred">"\u0020(مستدل، قابل للمعايرة)"</string>
+    <string name="profile_summary_full">"تم تأكيد %1$s من السجلات؛ المواد التي تم تحميلها: %2$s; الجلسات: %3$s; التفضيل السائد: %4$s%5$s; الدورة الدراسية الابتدائية: %6$s؛ المشهد الرئيسي: %7$s."</string>
+    <string name="profile_material_evidence_full">"يحسب المواد التي تم تحميلها حسب علامة اللغة مباشرة؛ ملفات %1$s / %2$s منظمة؛ الفئات المشتركة: %3$s."</string>
+    <string name="profile_stats_full">"تم التأكيد %1$s · المواد %2$s"</string>
+    <string name="profile_skill_confirm_full">"النموذج المطلوب الاتصال به \"%1$s\" (%2$s)، والذي يقوم بإجراء عمليات حقيقية على هذا الجهاز. السماح بالتنفيذ؟"</string>
+    <string name="profile_compact_header">"[ملف تعريف المتعلم · لقطة محلية، إحصائيات على الجهاز، غير منشأة في السحابة]\nالسجلات المؤكدة: %1$s / المواد التي تم تحميلها: %2$s؛ عينة كافية: %3$s"</string>
+    <string name="profile_compact_weights">"أوزان الأبعاد (تم تعديلها حسب تعليقات المستخدمين): %1$s"</string>
+    <string name="profile_compact_vark">"تفضيل التعلم: %1$s%2$s"</string>
+    <string name="profile_compact_course">"الدورة الدراسية الأساسية: %1$s"</string>
+    <string name="profile_compact_scene">"المشهد التعليمي: %1$s (يجب أن تكون الخطط منفصلة داخل الفصل الدراسي / بعد الفصل الدراسي)"</string>
+    <string name="profile_compact_topics">"أهم المواضيع: %1$s"</string>
+    <string name="profile_compact_weak">"مناطق الضعف: %1$s"</string>
+    <string name="profile_compact_study_time">"وقت الدراسة الرئيسي: %1$s"</string>
+    <string name="profile_compact_material">"تفضيل المواد: %1$s"</string>
+    <string name="profile_compact_user_vark">"التفضيل الذي تمت معايرته بواسطة المستخدم: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"تمت استعادة %1$s ملاحظات من جهاز آخر"</item>
+        <item quantity="one">"تمت استعادة ملاحظة %1$s من جهاز آخر"</item>
+        <item quantity="two">"تمت استعادة %1$s ملاحظات من جهاز آخر"</item>
+        <item quantity="few">"تمت استعادة %1$s ملاحظات من جهاز آخر"</item>
+        <item quantity="many">"تمت استعادة %1$s ملاحظة من جهاز آخر"</item>
+        <item quantity="other">"تمت استعادة %1$s ملاحظة من جهاز آخر"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"لديك %1$s بطاقات مراجعة لتجميعها"</item>
+        <item quantity="one">"لديك %1$s بطاقة مراجعة لدمجها"</item>
+        <item quantity="two">"لديك %1$s من بطاقات المراجعة لدمجها"</item>
+        <item quantity="few">"لديك %1$s بطاقات مراجعة لتجميعها"</item>
+        <item quantity="many">"لديك %1$s بطاقة مراجعة لتجميعها"</item>
+        <item quantity="other">"لديك %1$s بطاقة مراجعة لتجميعها"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"في %1$s أيام"</item>
+        <item quantity="one">"خلال %1$s يوم"</item>
+        <item quantity="two">"خلال %1$s يوم"</item>
+        <item quantity="few">"في %1$s أيام"</item>
+        <item quantity="many">"في %1$s يوما"</item>
+        <item quantity="other">"في %1$s يوم"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"المكتبة (%1$s مجموعات)"</item>
+        <item quantity="one">"المكتبة (مجموعة %1$s)"</item>
+        <item quantity="two">"المكتبة (%1$s مجموعة)"</item>
+        <item quantity="few">"المكتبة (%1$s مجموعات)"</item>
+        <item quantity="many">"المكتبة (%1$s مجموعة)"</item>
+        <item quantity="other">"المكتبة (%1$s مجموعة)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"عرض %1$s الخطط الموجودة"</item>
+        <item quantity="one">"عرض خطة %1$s الحالية"</item>
+        <item quantity="two">"عرض خطط %1$s الحالية"</item>
+        <item quantity="few">"عرض %1$s خطط الحالية"</item>
+        <item quantity="many">"عرض %1$s خطط موجودة"</item>
+        <item quantity="other">"عرض %1$s خطة موجودة"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"اقرأ المواد %1$s المضافة في آخر 7 أيام؛ تدوين الملاحظات وإضافتها إلى المكتبة."</item>
+        <item quantity="one">"اقرأ المادة %1$s التي تمت إضافتها في آخر 7 أيام؛ تدوين الملاحظات وإضافتها إلى المكتبة."</item>
+        <item quantity="two">"اقرأ المواد %1$s التي تمت إضافتها في آخر 7 أيام؛ تدوين الملاحظات وإضافتها إلى المكتبة."</item>
+        <item quantity="few">"اقرأ المواد %1$s التي تمت إضافتها في آخر 7 أيام؛ تدوين الملاحظات وإضافتها إلى المكتبة."</item>
+        <item quantity="many">"اقرأ المواد الـ %1$s المضافة في آخر 7 أيام؛ تدوين الملاحظات وإضافتها إلى المكتبة."</item>
+        <item quantity="other">"اقرأ %1$s مادة تمت إضافتها في آخر 7 أيام؛ تدوين الملاحظات وإضافتها إلى المكتبة."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"أكمل %1$s بطاقات المراجعة المستحقة اليوم عن طريق التكرار المتباعد، مع إعطاء الأولوية للبطاقات المستحقة والبطاقات الجديدة."</item>
+        <item quantity="one">"أكمل %1$s بطاقة المراجعة المستحقة اليوم عن طريق التكرار المتباعد، مع إعطاء الأولوية للبطاقات المستحقة والبطاقات الجديدة."</item>
+        <item quantity="two">"أكمل %1$s بطاقات المراجعة المستحقة اليوم عن طريق التكرار المتباعد، مع إعطاء الأولوية للبطاقات المستحقة والبطاقات الجديدة."</item>
+        <item quantity="few">"أكمل %1$s بطاقات المراجعة المستحقة اليوم عن طريق التكرار المتباعد، مع إعطاء الأولوية للبطاقات المستحقة والبطاقات الجديدة."</item>
+        <item quantity="many">"أكمل بطاقات المراجعة الـ %1$s المستحقة اليوم عن طريق التكرار المتباعد، مع إعطاء الأولوية للبطاقات المستحقة والبطاقات الجديدة."</item>
+        <item quantity="other">"أكمل %1$s بطاقة مراجعة مستحقة اليوم من خلال التكرار المتباعد، مع إعطاء الأولوية للبطاقات المستحقة والبطاقات الجديدة."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s عنصر، %3$s"</item>
+        <item quantity="one">"%1$s: عنصر %2$s، %3$s"</item>
+        <item quantity="two">"%1$s: %2$s عنصر، %3$s"</item>
+        <item quantity="few">"%1$s: %2$s عناصر، %3$s"</item>
+        <item quantity="many">"%1$s: %2$s عنصرًا، %3$s"</item>
+        <item quantity="other">"%1$s: %2$s عنصر، %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"تم التصحيح %1$s مرات"</item>
+        <item quantity="one">"تم تصحيحه %1$s مرة"</item>
+        <item quantity="two">"تصحيح %1$s مرات"</item>
+        <item quantity="few">"تصحيح %1$s مرات"</item>
+        <item quantity="many">"تم التصحيح %1$s مرة"</item>
+        <item quantity="other">"تم تصحيحه %1$s مرة"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"مجموع %1$s مجموعات"</item>
+        <item quantity="one">"مجموع %1$s مجموعة"</item>
+        <item quantity="two">"إجمالي %1$s مجموعة"</item>
+        <item quantity="few">"مجموع %1$s مجموعات"</item>
+        <item quantity="many">"مجموع %1$s مجموعة"</item>
+        <item quantity="other">"مجموع %1$s مجموعة"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ملاحظات"</item>
+        <item quantity="one">"%1$s · %2$s ملحوظة"</item>
+        <item quantity="two">"%1$s · %2$s ملاحظات"</item>
+        <item quantity="few">"%1$s · %2$s ملاحظات"</item>
+        <item quantity="many">"%1$s · %2$s ملاحظة"</item>
+        <item quantity="other">"%1$s · %2$s ملاحظة"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

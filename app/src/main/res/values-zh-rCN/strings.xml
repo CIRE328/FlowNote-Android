@@ -773,7 +773,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"；另有超出上限的资料并入本类"</string>
     <string name="materialorganize_and">"」与「"</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"资料整理的云端调用已在详细功能设置中关闭"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"检测到 %1$s 份外文资料（id：%2$s）。端侧不具备翻译能力，未生成中文译文；已提供端侧关键词与抽取式摘要，开启云端后可得到中文摘要与术语对照。"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"检测到 %1$s 份外文资料（id：%2$s）。端侧不具备翻译能力，未生成译文；已提供端侧关键词与抽取式摘要，开启云端后可得到当前语言的摘要与术语对照。"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"超出 6 个分类上限，按端侧聚簇结果并入「其他资料」"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"【外文资料摘要 · 云端生成】"</string>
     <string name="materialorganize_long_text_extractive_summary">"【长文本抽取式摘要 ·\u0020"</string>
@@ -1292,4 +1292,117 @@
     <string name="apppanels_language_incomplete_notice">"该语言翻译尚不完善，缺失文案将以英文显示。"</string>
     <string name="capture_translate_to_0">"翻译成 %1$s"</string>
     <string name="capture_translate_to_english">"翻译成英语"</string>
+    <string name="punct_colon">"："</string>
+    <string name="punct_period">"。"</string>
+    <string name="punct_comma">"，"</string>
+    <string name="punct_paren_open">"（"</string>
+    <string name="punct_paren_close">"）"</string>
+    <string name="doubtdiscovery_score_delta">"（+%1$s）"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="profile_calibration_calibrated">"（已校准）"</string>
+    <string name="profile_calibration_inferred">"（推断值，可校准）"</string>
+    <string name="profile_summary_full">"已确认 %1$s 条记录；上传资料 %2$s 份；共 %3$s 个会话；主导学习偏好：%4$s%5$s；主要课程：%6$s；主要场景：%7$s。"</string>
+    <string name="profile_material_evidence_full">"按用户上传资料的语言标记直接计数；已整理 %1$s / %2$s 份资料；常见分类：%3$s。"</string>
+    <string name="profile_stats_full">"已确认 %1$s · 资料 %2$s"</string>
+    <string name="profile_skill_confirm_full">"模型请求调用「%1$s」（%2$s），该操作会在本机执行实际操作，是否允许？"</string>
+    <string name="profile_compact_header">"【学习者画像 · 本机快照，端侧统计，非云端生成】\n已确认记录：%1$s / 上传资料：%2$s；样本充足：%3$s"</string>
+    <string name="profile_compact_weights">"维度权重（按用户反馈调整）：%1$s"</string>
+    <string name="profile_compact_vark">"学习偏好：%1$s%2$s"</string>
+    <string name="profile_compact_course">"主要课程：%1$s"</string>
+    <string name="profile_compact_scene">"学习场景：%1$s（规划须区分课堂内 / 课下）"</string>
+    <string name="profile_compact_topics">"高频知识点：%1$s"</string>
+    <string name="profile_compact_weak">"薄弱环节：%1$s"</string>
+    <string name="profile_compact_study_time">"主要学习时段：%1$s"</string>
+    <string name="profile_compact_material">"资料偏好：%1$s"</string>
+    <string name="profile_compact_user_vark">"用户校准偏好：%1$s"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"已从其他设备恢复 %1$s 条笔记"</item>
+        <item quantity="one">"已从其他设备恢复 %1$s 条笔记"</item>
+        <item quantity="two">"已从其他设备恢复 %1$s 条笔记"</item>
+        <item quantity="few">"已从其他设备恢复 %1$s 条笔记"</item>
+        <item quantity="many">"已从其他设备恢复 %1$s 条笔记"</item>
+        <item quantity="other">"已从其他设备恢复 %1$s 条笔记"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"你有 %1$s 张复习卡待巩固"</item>
+        <item quantity="one">"你有 %1$s 张复习卡待巩固"</item>
+        <item quantity="two">"你有 %1$s 张复习卡待巩固"</item>
+        <item quantity="few">"你有 %1$s 张复习卡待巩固"</item>
+        <item quantity="many">"你有 %1$s 张复习卡待巩固"</item>
+        <item quantity="other">"你有 %1$s 张复习卡待巩固"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s 天后"</item>
+        <item quantity="one">"%1$s 天后"</item>
+        <item quantity="two">"%1$s 天后"</item>
+        <item quantity="few">"%1$s 天后"</item>
+        <item quantity="many">"%1$s 天后"</item>
+        <item quantity="other">"%1$s 天后"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"资料库（%1$s 份）"</item>
+        <item quantity="one">"资料库（%1$s 份）"</item>
+        <item quantity="two">"资料库（%1$s 份）"</item>
+        <item quantity="few">"资料库（%1$s 份）"</item>
+        <item quantity="many">"资料库（%1$s 份）"</item>
+        <item quantity="other">"资料库（%1$s 份）"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"查看已有 %1$s 份计划"</item>
+        <item quantity="one">"查看已有 %1$s 份计划"</item>
+        <item quantity="two">"查看已有 %1$s 份计划"</item>
+        <item quantity="few">"查看已有 %1$s 份计划"</item>
+        <item quantity="many">"查看已有 %1$s 份计划"</item>
+        <item quantity="other">"查看已有 %1$s 份计划"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"阅读近 7 天新增的 %1$s 份资料，摘记要点后可加入资料库整理。"</item>
+        <item quantity="one">"阅读近 7 天新增的 %1$s 份资料，摘记要点后可加入资料库整理。"</item>
+        <item quantity="two">"阅读近 7 天新增的 %1$s 份资料，摘记要点后可加入资料库整理。"</item>
+        <item quantity="few">"阅读近 7 天新增的 %1$s 份资料，摘记要点后可加入资料库整理。"</item>
+        <item quantity="many">"阅读近 7 天新增的 %1$s 份资料，摘记要点后可加入资料库整理。"</item>
+        <item quantity="other">"阅读近 7 天新增的 %1$s 份资料，摘记要点后可加入资料库整理。"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"按间隔重复排程完成今日到期的 %1$s 张复习卡，优先处理已到期/新卡。"</item>
+        <item quantity="one">"按间隔重复排程完成今日到期的 %1$s 张复习卡，优先处理已到期/新卡。"</item>
+        <item quantity="two">"按间隔重复排程完成今日到期的 %1$s 张复习卡，优先处理已到期/新卡。"</item>
+        <item quantity="few">"按间隔重复排程完成今日到期的 %1$s 张复习卡，优先处理已到期/新卡。"</item>
+        <item quantity="many">"按间隔重复排程完成今日到期的 %1$s 张复习卡，优先处理已到期/新卡。"</item>
+        <item quantity="other">"按间隔重复排程完成今日到期的 %1$s 张复习卡，优先处理已到期/新卡。"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s：%2$s 条，%3$s"</item>
+        <item quantity="one">"%1$s：%2$s 条，%3$s"</item>
+        <item quantity="two">"%1$s：%2$s 条，%3$s"</item>
+        <item quantity="few">"%1$s：%2$s 条，%3$s"</item>
+        <item quantity="many">"%1$s：%2$s 条，%3$s"</item>
+        <item quantity="other">"%1$s：%2$s 条，%3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"已修正 %1$s 次"</item>
+        <item quantity="one">"已修正 %1$s 次"</item>
+        <item quantity="two">"已修正 %1$s 次"</item>
+        <item quantity="few">"已修正 %1$s 次"</item>
+        <item quantity="many">"已修正 %1$s 次"</item>
+        <item quantity="other">"已修正 %1$s 次"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"共 %1$s 组"</item>
+        <item quantity="one">"共 %1$s 组"</item>
+        <item quantity="two">"共 %1$s 组"</item>
+        <item quantity="few">"共 %1$s 组"</item>
+        <item quantity="many">"共 %1$s 组"</item>
+        <item quantity="other">"共 %1$s 组"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s 条笔记"</item>
+        <item quantity="one">"%1$s · %2$s 条笔记"</item>
+        <item quantity="two">"%1$s · %2$s 条笔记"</item>
+        <item quantity="few">"%1$s · %2$s 条笔记"</item>
+        <item quantity="many">"%1$s · %2$s 条笔记"</item>
+        <item quantity="other">"%1$s · %2$s 条笔记"</item>
+    </plurals>
+    <string name="punct_quote_open">"「"</string>
+    <string name="punct_quote_close">"」"</string>
 </resources>

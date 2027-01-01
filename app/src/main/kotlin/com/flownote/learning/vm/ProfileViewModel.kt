@@ -259,7 +259,7 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
                                 answer = run.answer,
                                 answerSkills = if (run.calledSkills.isNotEmpty()) {
                                     t(R.string.profile_on_device_skills_used) +
-                                        run.calledSkills.joinToString("、") +
+                                        run.calledSkills.joinToString(t(R.string.edgeskill_k641e74)) +
                                         (if (run.degraded) t(R.string.profile_partially_degraded) else "")
                                 } else {
                                     if (run.degraded) t(R.string.profile_the_model_didn_t_invoke_on_device_skills)

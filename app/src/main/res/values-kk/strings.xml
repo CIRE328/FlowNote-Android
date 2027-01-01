@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; шектен асатын қосымша материалдар осы санатқа біріктірілді"</string>
     <string name="materialorganize_and">"«және»"</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Материалды ұйымдастыруға арналған бұлттық қоңырау Егжей-тегжейлі мүмкіндік параметрлерінде өшірілген"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s бөгде материалдар анықталды (идентификатор: %2$s). Құрылғыдағы өңдеуді аудару мүмкін емес, сондықтан қытай тіліндегі аударма жасалмады; құрылғыдағы кілт сөздер мен экстрактивті қорытындылар берілген. Қытайлық қорытындылар мен терминология үшін бұлтты қосыңыз."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s бөгде материал анықталды (идентификатор: %2$s). Құрылғыдағы өңдеуді аудару мүмкін емес, сондықтан аударма жасалмады; құрылғыдағы кілт сөздер мен экстрактивті қорытындылар берілген. Өз тіліңіздегі қорытындылар мен терминология үшін бұлтты қосыңыз."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-санат шегінен асады; құрылғыдағы кластерлеу арқылы \"Басқа материалдарға\" біріктірілді"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Шетелдік материал туралы қорытынды · Бұлт жасалды]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Ұзын мәтінді жинақтау түйіні ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct қабылдау тоқтатылды немесе сәтсіз аяқталды:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct қабылдау сәтсіз аяқталды:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct жіберу сәтсіз аяқталды:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Калибрленген)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Шығарылатын, калибрленген)"</string>
+    <string name="profile_summary_full">"Расталған %1$s жазба; жүктеп салынған материалдар: %2$s; сеанстар: %3$s; басым артықшылық: %4$s%5$s; негізгі оқу курсы: %6$s; негізгі көрініс: %7$s."</string>
+    <string name="profile_material_evidence_full">"Жүктеп салынған материалдарды тіл тегі бойынша тікелей санайды; ұйымдастырылған %1$s / %2$s файлдар; жалпы санаттар: %3$s."</string>
+    <string name="profile_stats_full">"Расталған %1$s · Материалдар %2$s"</string>
+    <string name="profile_skill_confirm_full">"Модель осы құрылғыда нақты әрекеттерді орындайтын \"%1$s\" (%2$s) қоңырауын сұрады. Орындауға рұқсат беру керек пе?"</string>
+    <string name="profile_compact_header">"[Оқушы профилі · Жергілікті сурет, құрылғыдағы статистика, бұлтта жасалмаған]\nРасталған жазбалар: %1$s / жүктеп салынған материалдар: %2$s; үлгі жеткілікті: %3$s"</string>
+    <string name="profile_compact_weights">"Өлшем салмақтары (пайдаланушы пікірімен реттеледі): %1$s"</string>
+    <string name="profile_compact_vark">"Оқу артықшылығы: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Негізгі оқу курсы: %1$s"</string>
+    <string name="profile_compact_scene">"Оқу сахнасы: %1$s (жоспарлар Сабақта / Сабақтан кейін бөлек болуы керек)"</string>
+    <string name="profile_compact_topics">"Үздік тақырыптар: %1$s"</string>
+    <string name="profile_compact_weak">"Әлсіз жерлер: %1$s"</string>
+    <string name="profile_compact_study_time">"Негізгі оқу уақыты: %1$s"</string>
+    <string name="profile_compact_material">"Материалдық таңдау: %1$s"</string>
+    <string name="profile_compact_user_vark">"Пайдаланушы калибрленген таңдау: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Басқа құрылғыдан %1$s ескертпе қалпына келтірілді"</item>
+        <item quantity="one">"Басқа құрылғыдан %1$s ескертпе қалпына келтірілді"</item>
+        <item quantity="two">"Басқа құрылғыдан %1$s ескертпе қалпына келтірілді"</item>
+        <item quantity="few">"Басқа құрылғыдан %1$s ескертпе қалпына келтірілді"</item>
+        <item quantity="many">"Басқа құрылғыдан %1$s жазба қалпына келтірілді"</item>
+        <item quantity="other">"Басқа құрылғыдан %1$s жазба қалпына келтірілді"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Сізде біріктіруге болатын %1$s шолу картасы бар"</item>
+        <item quantity="one">"Сізде біріктіретін %1$s шолу картасы бар"</item>
+        <item quantity="two">"Сізде біріктіретін %1$s шолу картасы бар"</item>
+        <item quantity="few">"Сізде біріктіретін %1$s шолу картасы бар"</item>
+        <item quantity="many">"Сізде біріктіретін %1$s шолу картасы бар"</item>
+        <item quantity="other">"Сізде біріктіруге болатын %1$s шолу картасы бар"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s күнде"</item>
+        <item quantity="one">"%1$s күнде"</item>
+        <item quantity="two">"%1$s күнде"</item>
+        <item quantity="few">"%1$s күнде"</item>
+        <item quantity="many">"%1$s күнде"</item>
+        <item quantity="other">"%1$s күнде"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Кітапхана (%1$s жинақ)"</item>
+        <item quantity="one">"Кітапхана (%1$s жинақ)"</item>
+        <item quantity="two">"Кітапхана (%1$s жинақ)"</item>
+        <item quantity="few">"Кітапхана (%1$s жинақ)"</item>
+        <item quantity="many">"Кітапхана (%1$s жинақ)"</item>
+        <item quantity="other">"Кітапхана (%1$s жинақ)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Бар %1$s жоспарды қараңыз"</item>
+        <item quantity="one">"Бар %1$s жоспарды көру"</item>
+        <item quantity="two">"Бар %1$s жоспарды қараңыз"</item>
+        <item quantity="few">"Бар %1$s жоспарды қараңыз"</item>
+        <item quantity="many">"Бар %1$s жоспарды қараңыз"</item>
+        <item quantity="other">"Бар %1$s жоспарды қараңыз"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Соңғы 7 күнде қосылған %1$s материалды оқыңыз; жазып алыңыз және оларды кітапханаға қосыңыз."</item>
+        <item quantity="one">"Соңғы 7 күнде қосылған %1$s материалды оқыңыз; жазып алыңыз және оны кітапханаға қосыңыз."</item>
+        <item quantity="two">"Соңғы 7 күнде қосылған %1$s материалды оқыңыз; жазып алыңыз және оларды кітапханаға қосыңыз."</item>
+        <item quantity="few">"Соңғы 7 күнде қосылған %1$s материалды оқыңыз; жазып алыңыз және оларды кітапханаға қосыңыз."</item>
+        <item quantity="many">"Соңғы 7 күнде қосылған %1$s материалды оқыңыз; жазып алыңыз және оларды кітапханаға қосыңыз."</item>
+        <item quantity="other">"Соңғы 7 күнде қосылған %1$s материалды оқыңыз; жазып алыңыз және оларды кітапханаға қосыңыз."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Бүгін төленетін %1$s шолу картасын аралық қайталау арқылы толтырыңыз, төленетін карталар мен жаңа карталарға басымдық беріңіз."</item>
+        <item quantity="one">"Бүгін төленетін %1$s шолу картасын аралық қайталау арқылы толтырыңыз, төленетін карталар мен жаңа карталарға басымдық беріңіз."</item>
+        <item quantity="two">"Бүгін төленетін %1$s шолу картасын аралық қайталау арқылы толтырыңыз, төленетін карталар мен жаңа карталарға басымдық беріңіз."</item>
+        <item quantity="few">"Бүгін төленетін %1$s шолу картасын аралық қайталау арқылы толтырыңыз, төленетін карталар мен жаңа карталарға басымдық беріңіз."</item>
+        <item quantity="many">"Бүгін төленетін %1$s шолу картасын аралық қайталау арқылы толтырыңыз, төленетін карталар мен жаңа карталарға басымдық беріңіз."</item>
+        <item quantity="other">"Бүгін төленетін %1$s шолу картасын аралық қайталау арқылы толтырыңыз, төленетін карталар мен жаңа карталарға басымдық беріңіз."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s элемент, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s элемент, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s элемент, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s элемент, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s элемент, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s элемент, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s рет түзетілді"</item>
+        <item quantity="one">"%1$s рет түзетілді"</item>
+        <item quantity="two">"%1$s рет түзетілді"</item>
+        <item quantity="few">"%1$s рет түзетілді"</item>
+        <item quantity="many">"%1$s рет түзетілді"</item>
+        <item quantity="other">"%1$s рет түзетілді"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Барлығы %1$s топ"</item>
+        <item quantity="one">"Барлығы %1$s топ"</item>
+        <item quantity="two">"Барлығы %1$s топ"</item>
+        <item quantity="few">"Барлығы %1$s топ"</item>
+        <item quantity="many">"Барлығы %1$s топ"</item>
+        <item quantity="other">"Барлығы %1$s топ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ескертпелер"</item>
+        <item quantity="one">"%1$s · %2$s ескертпе"</item>
+        <item quantity="two">"%1$s · %2$s ескертпе"</item>
+        <item quantity="few">"%1$s · %2$s ескертпе"</item>
+        <item quantity="many">"%1$s · %2$s ескертпе"</item>
+        <item quantity="other">"%1$s · %2$s ескертпе"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

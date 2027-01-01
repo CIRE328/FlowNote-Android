@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ସୀମା ଉପରେ ଅତିରିକ୍ତ ସାମଗ୍ରୀ ଏହି ବର୍ଗରେ ମିଶ୍ରିତ ହେଲା |"</string>
     <string name="materialorganize_and">"\"ଏବଂ\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"ସାମଗ୍ରୀକ ଆୟୋଜନ ପାଇଁ କ୍ଲାଉଡ୍ କଲ୍ ବିସ୍ତୃତ ବ Feat ଶିଷ୍ଟ୍ୟ ସେଟିଂରେ ବନ୍ଦ ଅଛି |"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s ବିଦେଶୀ ସାମଗ୍ରୀ (id: %2$s) ଚିହ୍ନଟ | ଅନ୍-ଡିଭାଇସ୍ ପ୍ରକ୍ରିୟାକରଣ ଅନୁବାଦ କରିପାରିବ ନାହିଁ, ତେଣୁ କ Chinese ଣସି ଚାଇନିଜ୍ ଅନୁବାଦ ସୃଷ୍ଟି ହେଲା ନାହିଁ; ଅନ୍-ଡିଭାଇସ୍ କୀ ଶବ୍ଦ ଏବଂ ନିର୍ବାହକାରୀ ସାରାଂଶ ପ୍ରଦାନ କରାଯାଇଛି | ଚାଇନିଜ୍ ସାରାଂଶ ଏବଂ ଶବ୍ଦଗୁଡ଼ିକ ପାଇଁ କ୍ଲାଉଡ୍ ସକ୍ଷମ କର |"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s ବିଦେଶୀ ସାମଗ୍ରୀ (id: %2$s) ଚିହ୍ନଟ | ଅନ୍-ଡିଭାଇସ୍ ପ୍ରକ୍ରିୟାକରଣ ଅନୁବାଦ କରିପାରିବ ନାହିଁ, ତେଣୁ କ translation ଣସି ଅନୁବାଦ ସୃଷ୍ଟି ହେଲା ନାହିଁ; ଅନ୍-ଡିଭାଇସ୍ କୀ ଶବ୍ଦ ଏବଂ ନିର୍ବାହକାରୀ ସାରାଂଶ ପ୍ରଦାନ କରାଯାଇଛି | ତୁମ ଭାଷାରେ ସାରାଂଶ ଏବଂ ଶବ୍ଦଗୁଡ଼ିକ ପାଇଁ କ୍ଲାଉଡ୍ ସକ୍ଷମ କର |"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-ବର୍ଗର ସୀମା ଅତିକ୍ରମ କରେ; ଅନ୍-ଡିଭାଇସ୍ କ୍ଲଷ୍ଟରିଙ୍ଗ ଦ୍ୱାରା “ଅନ୍ୟ ସାମଗ୍ରୀ” ରେ ମିଶ୍ରିତ |"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[ବିଦେଶୀ ସାମଗ୍ରୀ ସାରାଂଶ · ମେଘ ସୃଷ୍ଟି]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[ଲମ୍ବା ପାଠ୍ୟ ଏକ୍ସଟ୍ରାକ୍ଟିଭ୍ ସାରାଂଶ · \u0020 |"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"ୱାଇ-ଫାଇ ସିଧାସଳଖ ଗ୍ରହଣ ବାତିଲ କିମ୍ବା ବିଫଳ: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"ୱାଇ-ଫାଇ ସିଧାସଳଖ ଗ୍ରହଣ ବିଫଳ: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"ୱାଇ-ଫାଇ ସିଧାସଳଖ ପଠାଇବା ବିଫଳ: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020 (କାଲିବ୍ରେଟେଡ୍)"</string>
+    <string name="profile_calibration_inferred">"\u0020 (ଅନୁମାନିତ, କାଲିବ୍ରେଟେବଲ୍)"</string>
+    <string name="profile_summary_full">"ନିଶ୍ଚିତ %1$s ରେକର୍ଡଗୁଡିକ; ଅପଲୋଡ୍ ସାମଗ୍ରୀ: %2$s; ଅଧିବେଶନ: %3$s; ପ୍ରାଧାନ୍ୟ ପସନ୍ଦ: %4$s %5$s; ପ୍ରାଥମିକ ପାଠ୍ୟକ୍ରମ: %6$s; ମୁଖ୍ୟ ଦୃଶ୍ୟ: %7$s |"</string>
+    <string name="profile_material_evidence_full">"ଭାଷା ଟ୍ୟାଗ୍ ଦ୍ୱାରା ସିଧାସଳଖ ଅପଲୋଡ୍ ସାମଗ୍ରୀ ଗଣନା କରେ; ସଂଗଠିତ %1$s / %2$s ଫାଇଲଗୁଡିକ; ସାଧାରଣ ବର୍ଗଗୁଡିକ: %3$s |"</string>
+    <string name="profile_stats_full">"ନିଶ୍ଚିତ %1$s · ସାମଗ୍ରୀ %2$s"</string>
+    <string name="profile_skill_confirm_full">"ଏହି ଡିଭାଇସରେ ପ୍ରକୃତ ଅପରେସନ୍ କରୁଥିବା \"%1$s\" (%2$scall) କୁ କଲ୍ କରିବାକୁ ମଡେଲ୍ ଅନୁରୋଧ କରିଥିଲା ​​| ନିଷ୍ପାଦନକୁ ଅନୁମତି ଦିଅନ୍ତୁ?"</string>
+    <string name="profile_compact_header">"[ଶିକ୍ଷାର୍ଥୀ ପ୍ରୋଫାଇଲ୍ · ସ୍ଥାନୀୟ ସ୍ନାପସଟ୍, ଡିଭାଇସ୍ ପରିସଂଖ୍ୟାନ, କ୍ଲାଉଡ୍ ଉତ୍ପାଦିତ ନୁହେଁ] \nirm ନିଶ୍ଚିତ ହୋଇଥିବା ରେକର୍ଡଗୁଡିକ: %1$s / ଅପଲୋଡ୍ ସାମଗ୍ରୀ: %2$s; ଯଥେଷ୍ଟ ନମୁନା: %3$s"</string>
+    <string name="profile_compact_weights">"ପରିମାପ ଓଜନ (ବ୍ୟବହାରକାରୀ ମତାମତ ଦ୍ୱାରା ସଂଶୋଧିତ): %1$s"</string>
+    <string name="profile_compact_vark">"ଶିକ୍ଷଣ ପସନ୍ଦ: %1$s %2$s"</string>
+    <string name="profile_compact_course">"ଅଧ୍ୟୟନର ପ୍ରାଥମିକ ପାଠ୍ୟକ୍ରମ: %1$s"</string>
+    <string name="profile_compact_scene">"ଶିକ୍ଷଣ ଦୃଶ୍ୟ: %1$s (ଯୋଜନାଗୁଡିକ କ୍ଲାସ୍ / କ୍ଲାସ୍ ପରେ ଅଲଗା ହେବା ଜରୁରୀ) |"</string>
+    <string name="profile_compact_topics">"ଶୀର୍ଷ ବିଷୟଗୁଡିକ: %1$s |"</string>
+    <string name="profile_compact_weak">"ଦୁର୍ବଳ ଅଞ୍ଚଳ: %1$s"</string>
+    <string name="profile_compact_study_time">"ମୁଖ୍ୟ ଅଧ୍ୟୟନ ସମୟ: %1$s"</string>
+    <string name="profile_compact_material">"ସାମଗ୍ରୀ ପସନ୍ଦ: %1$s"</string>
+    <string name="profile_compact_user_vark">"ଉପଯୋଗକର୍ତ୍ତା-କାଲିବ୍ରେଟେଡ୍ ପସନ୍ଦ: %1$s |"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"ଅନ୍ୟ ଏକ ଉପକରଣରୁ %1$s ଟି ନୋଟ୍ ପୁନରୁଦ୍ଧାର କରାଯାଇଛି |"</item>
+        <item quantity="one">"ଅନ୍ୟ ଏକ ଉପକରଣରୁ %1$s ଟି ନୋଟ୍ ପୁନ ored ସ୍ଥାପିତ |"</item>
+        <item quantity="two">"ଅନ୍ୟ ଏକ ଉପକରଣରୁ %1$s ଟି ନୋଟ୍ ପୁନରୁଦ୍ଧାର କରାଯାଇଛି |"</item>
+        <item quantity="few">"ଅନ୍ୟ ଏକ ଉପକରଣରୁ %1$s ଟି ନୋଟ୍ ପୁନରୁଦ୍ଧାର କରାଯାଇଛି |"</item>
+        <item quantity="many">"ଅନ୍ୟ ଏକ ଉପକରଣରୁ %1$s ଟି ନୋଟ୍ ପୁନରୁଦ୍ଧାର କରାଯାଇଛି |"</item>
+        <item quantity="other">"ଅନ୍ୟ ଏକ ଉପକରଣରୁ %1$s ଟି ନୋଟ୍ ପୁନରୁଦ୍ଧାର କରାଯାଇଛି |"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"ଏକତ୍ର କରିବାକୁ ଆପଣଙ୍କର %1$s ସମୀକ୍ଷା କାର୍ଡ ଅଛି |"</item>
+        <item quantity="one">"ଏକତ୍ର କରିବାକୁ ଆପଣଙ୍କର %1$s ଟି ସମୀକ୍ଷା କାର୍ଡ ଅଛି |"</item>
+        <item quantity="two">"ଏକତ୍ର କରିବାକୁ ଆପଣଙ୍କର %1$s ଟି ସମୀକ୍ଷା କାର୍ଡ ଅଛି |"</item>
+        <item quantity="few">"ଏକତ୍ର କରିବାକୁ ଆପଣଙ୍କର %1$s ଟି ସମୀକ୍ଷା କାର୍ଡ ଅଛି |"</item>
+        <item quantity="many">"ଏକତ୍ର କରିବାକୁ ଆପଣଙ୍କର %1$s ଟି ସମୀକ୍ଷା କାର୍ଡ ଅଛି |"</item>
+        <item quantity="other">"ଏକତ୍ର କରିବାକୁ ଆପଣଙ୍କର %1$s ଟି ସମୀକ୍ଷା କାର୍ଡ ଅଛି |"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s ଦିନରେ |"</item>
+        <item quantity="one">"%1$s ଦିନରେ |"</item>
+        <item quantity="two">"%1$s ଦିନରେ |"</item>
+        <item quantity="few">"%1$s ଦିନରେ |"</item>
+        <item quantity="many">"%1$s ଦିନରେ |"</item>
+        <item quantity="other">"%1$s ଦିନରେ |"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ଲାଇବ୍ରେରୀ (%1$s ସେଟ୍)"</item>
+        <item quantity="one">"ଲାଇବ୍ରେରୀ (%1$s ସେଟ୍)"</item>
+        <item quantity="two">"ଲାଇବ୍ରେରୀ (%1$s ସେଟ୍)"</item>
+        <item quantity="few">"ଲାଇବ୍ରେରୀ (%1$s ସେଟ୍)"</item>
+        <item quantity="many">"ଲାଇବ୍ରେରୀ (%1$s ସେଟ୍)"</item>
+        <item quantity="other">"ଲାଇବ୍ରେରୀ (%1$s ସେଟ୍)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"ବିଦ୍ୟମାନ %1$s ଯୋଜନାଗୁଡିକ ଦେଖନ୍ତୁ |"</item>
+        <item quantity="one">"ବିଦ୍ୟମାନ %1$s ଯୋଜନା ଦେଖନ୍ତୁ |"</item>
+        <item quantity="two">"ବିଦ୍ୟମାନ %1$s ଟି ଯୋଜନା ଦେଖନ୍ତୁ |"</item>
+        <item quantity="few">"ବିଦ୍ୟମାନ %1$s ଟି ଯୋଜନା ଦେଖନ୍ତୁ |"</item>
+        <item quantity="many">"ବିଦ୍ୟମାନ %1$s ଟି ଯୋଜନା ଦେଖନ୍ତୁ |"</item>
+        <item quantity="other">"ବିଦ୍ୟମାନ %1$s ଯୋଜନା ଦେଖନ୍ତୁ |"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"ଗତ 7 ଦିନରେ ଯୋଡି ହୋଇଥିବା %1$s ସାମଗ୍ରୀ ପ Read ନ୍ତୁ; ନୋଟ୍ ନିଅ ଏବଂ ସେଗୁଡ଼ିକୁ ଲାଇବ୍ରେରୀରେ ଯୋଡ |"</item>
+        <item quantity="one">"ଗତ 7 ଦିନରେ ଯୋଡି ହୋଇଥିବା %1$s ପଦାର୍ଥ ପ Read ନ୍ତୁ; ନୋଟ୍ ନିଅ ଏବଂ ଏହାକୁ ଲାଇବ୍ରେରୀରେ ଯୋଡ |"</item>
+        <item quantity="two">"ଗତ 7 ଦିନରେ ଯୋଡି ହୋଇଥିବା %1$s ସାମଗ୍ରୀ ପ Read ନ୍ତୁ; ନୋଟ୍ ନିଅ ଏବଂ ସେଗୁଡ଼ିକୁ ଲାଇବ୍ରେରୀରେ ଯୋଡ |"</item>
+        <item quantity="few">"ଗତ 7 ଦିନରେ ଯୋଡି ହୋଇଥିବା %1$s ଟି ସାମଗ୍ରୀ ପ Read ନ୍ତୁ; ନୋଟ୍ ନିଅ ଏବଂ ସେଗୁଡ଼ିକୁ ଲାଇବ୍ରେରୀରେ ଯୋଡ |"</item>
+        <item quantity="many">"ଗତ 7 ଦିନରେ ଯୋଡି ହୋଇଥିବା %1$s ଟି ସାମଗ୍ରୀ ପ Read ନ୍ତୁ; ନୋଟ୍ ନିଅ ଏବଂ ସେଗୁଡ଼ିକୁ ଲାଇବ୍ରେରୀରେ ଯୋଡ |"</item>
+        <item quantity="other">"ଗତ 7 ଦିନରେ ଯୋଡି ହୋଇଥିବା %1$s ସାମଗ୍ରୀ ପ Read ନ୍ତୁ; ନୋଟ୍ ନିଅ ଏବଂ ସେଗୁଡ଼ିକୁ ଲାଇବ୍ରେରୀରେ ଯୋଡ |"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"ଧାର୍ଯ୍ୟ କାର୍ଡ ଏବଂ ନୂତନ କାର୍ଡକୁ ପ୍ରାଥମିକତା ଦେଇ ବ୍ୟବଧାନ ପୁନରାବୃତ୍ତି ଦ୍ୱାରା ଆଜି ଧାର୍ଯ୍ୟ %1$s ସମୀକ୍ଷା କାର୍ଡ ସଂପୂର୍ଣ୍ଣ କରନ୍ତୁ |"</item>
+        <item quantity="one">"ଧାର୍ଯ୍ୟ କାର୍ଡ ଏବଂ ନୂତନ କାର୍ଡକୁ ପ୍ରାଧାନ୍ୟ ଦେଇ ବ୍ୟବଧାନ ପୁନରାବୃତ୍ତି ଦ୍ today ାରା ଆଜି ଧାର୍ଯ୍ୟ %1$s ସମୀକ୍ଷା କାର୍ଡ ସଂପୂର୍ଣ୍ଣ କରନ୍ତୁ |"</item>
+        <item quantity="two">"ଧାର୍ଯ୍ୟ କାର୍ଡ ଏବଂ ନୂତନ କାର୍ଡକୁ ପ୍ରାଧାନ୍ୟ ଦେଇ ବ୍ୟବଧାନ ପୁନରାବୃତ୍ତି ଦ୍ today ାରା ଆଜି %1$s ଟି ସମୀକ୍ଷା କାର୍ଡ ସଂପୂର୍ଣ୍ଣ କରନ୍ତୁ |"</item>
+        <item quantity="few">"ଧାର୍ଯ୍ୟ କାର୍ଡ ଏବଂ ନୂତନ କାର୍ଡକୁ ପ୍ରାଥମିକତା ଦେଇ ବ୍ୟବଧାନିତ ପୁନରାବୃତ୍ତି ଦ୍ୱାରା ଆଜି ଧାର୍ଯ୍ୟ ହୋଇଥିବା %1$s ଟି ସମୀକ୍ଷା କାର୍ଡ ସଂପୂର୍ଣ୍ଣ କରନ୍ତୁ |"</item>
+        <item quantity="many">"ଧାର୍ଯ୍ୟ କାର୍ଡ ଏବଂ ନୂତନ କାର୍ଡକୁ ପ୍ରାଥମିକତା ଦେଇ ସ୍ପେସ୍ ପୁନରାବୃତ୍ତି ଦ୍ୱାରା ଆଜି %1$s ଟି ସମୀକ୍ଷା କାର୍ଡ ସଂପୂର୍ଣ୍ଣ କରନ୍ତୁ |"</item>
+        <item quantity="other">"ଧାର୍ଯ୍ୟ କାର୍ଡ ଏବଂ ନୂତନ କାର୍ଡକୁ ପ୍ରାଥମିକତା ଦେଇ ସ୍ପେସ୍ ପୁନରାବୃତ୍ତି ଦ୍ today ାରା ଆଜି %1$s ଟି ସମୀକ୍ଷା କାର୍ଡ ସଂପୂର୍ଣ୍ଣ କରନ୍ତୁ |"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ଆଇଟମ୍, %3$s |"</item>
+        <item quantity="one">"%1$s: %2$s ଆଇଟମ୍, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ଆଇଟମ୍, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ଆଇଟମ୍, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s ଆଇଟମ୍, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s ଆଇଟମ୍, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s ଥର ସଂଶୋଧିତ |"</item>
+        <item quantity="one">"%1$s ଥର ସଂଶୋଧିତ |"</item>
+        <item quantity="two">"%1$s ଥର ସଂଶୋଧିତ |"</item>
+        <item quantity="few">"%1$s ଥର ସଂଶୋଧିତ |"</item>
+        <item quantity="many">"%1$s ଥର ସଂଶୋଧିତ |"</item>
+        <item quantity="other">"%1$s ଥର ସଂଶୋଧିତ |"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"ସମୁଦାୟ %1$s ଗୋଷ୍ଠୀ |"</item>
+        <item quantity="one">"ସମୁଦାୟ %1$s ଗୋଷ୍ଠୀ |"</item>
+        <item quantity="two">"ସମୁଦାୟ %1$s ଗୋଷ୍ଠୀ |"</item>
+        <item quantity="few">"ସମୁଦାୟ %1$s ଗୋଷ୍ଠୀ |"</item>
+        <item quantity="many">"ସମୁଦାୟ %1$s ଗୋଷ୍ଠୀ |"</item>
+        <item quantity="other">"ସମୁଦାୟ %1$s ଗୋଷ୍ଠୀ |"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ଟିପ୍ପଣୀ |"</item>
+        <item quantity="one">"%1$s · %2$s ଟିପ୍ପଣୀ |"</item>
+        <item quantity="two">"%1$s · %2$s ଟି ନୋଟ୍ |"</item>
+        <item quantity="few">"%1$s · %2$s ଟି ନୋଟ୍ |"</item>
+        <item quantity="many">"%1$s · %2$s ଟି ନୋଟ୍ |"</item>
+        <item quantity="other">"%1$s · %2$s ଟି ନୋଟ୍ |"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

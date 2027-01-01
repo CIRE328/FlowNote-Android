@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; tài liệu bổ sung vượt quá giới hạn đã được sáp nhập vào danh mục này"</string>
     <string name="materialorganize_and">"\" Và \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Cuộc gọi đám mây để sắp xếp tài liệu bị tắt trong Cài đặt tính năng chi tiết"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Đã phát hiện %1$s vật liệu lạ (id: %2$s). Quá trình xử lý trên thiết bị không thể dịch nên không có bản dịch tiếng Trung nào được tạo ra; từ khóa trên thiết bị và bản tóm tắt trích xuất được cung cấp. Kích hoạt đám mây cho các bản tóm tắt và thuật ngữ tiếng Trung."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Đã phát hiện %1$s tài liệu lạ (id: %2$s). Quá trình xử lý trên thiết bị không thể dịch nên không có bản dịch nào được tạo ra; từ khóa trên thiết bị và bản tóm tắt trích xuất được cung cấp. Kích hoạt đám mây để tóm tắt và thuật ngữ bằng ngôn ngữ của bạn."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Vượt quá giới hạn 6 danh mục; được sáp nhập vào \"Vật liệu khác\" bằng cách phân cụm trên thiết bị"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Tóm tắt tài liệu nước ngoài · Tạo đám mây]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Tóm tắt trích xuất văn bản dài ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Việc nhận Wi-Fi Direct bị hủy hoặc không thành công:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Nhận Wi-Fi Direct không thành công:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Gửi Wi-Fi Direct không thành công:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Đã hiệu chỉnh)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Suy ra, có thể hiệu chỉnh)"</string>
+    <string name="profile_summary_full">"Đã xác nhận %1$s bản ghi; tài liệu đã tải lên: %2$s; phiên: %3$s; sở thích chiếm ưu thế: %4$s%5$s; khóa học chính: %6$s; cảnh chính: %7$s."</string>
+    <string name="profile_material_evidence_full">"Đếm trực tiếp các tài liệu được tải lên theo thẻ ngôn ngữ; các tệp %1$s / %2$s được sắp xếp; danh mục phổ biến: %3$s."</string>
+    <string name="profile_stats_full">"Đã xác nhận %1$s · Tài liệu %2$s"</string>
+    <string name="profile_skill_confirm_full">"Mô hình đã yêu cầu gọi \"%1$s\" (%2$s), thực hiện các hoạt động thực tế trên thiết bị này. Cho phép thực thi?"</string>
+    <string name="profile_compact_header">"[Hồ sơ người học · Ảnh chụp nhanh cục bộ, số liệu thống kê trên thiết bị, không phải do đám mây tạo]\nBản ghi đã được xác nhận: %1$s / tài liệu đã tải lên: %2$s; đủ mẫu: %3$s"</string>
+    <string name="profile_compact_weights">"Trọng số thứ nguyên (được điều chỉnh theo phản hồi của người dùng): %1$s"</string>
+    <string name="profile_compact_vark">"Sở thích học tập: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Khóa học sơ cấp: %1$s"</string>
+    <string name="profile_compact_scene">"Cảnh học tập: %1$s (kế hoạch phải tách riêng Trong lớp / Sau giờ học)"</string>
+    <string name="profile_compact_topics">"Chủ đề hàng đầu: %1$s"</string>
+    <string name="profile_compact_weak">"Khu vực yếu: %1$s"</string>
+    <string name="profile_compact_study_time">"Thời gian học chính: %1$s"</string>
+    <string name="profile_compact_material">"Ưu tiên về chất liệu: %1$s"</string>
+    <string name="profile_compact_user_vark">"Tùy chọn do người dùng hiệu chỉnh: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Đã khôi phục %1$s ghi chú từ thiết bị khác"</item>
+        <item quantity="one">"Đã khôi phục %1$s ghi chú từ một thiết bị khác"</item>
+        <item quantity="two">"Đã khôi phục %1$s ghi chú từ một thiết bị khác"</item>
+        <item quantity="few">"Đã khôi phục %1$s ghi chú từ một thiết bị khác"</item>
+        <item quantity="many">"Đã khôi phục %1$s ghi chú từ một thiết bị khác"</item>
+        <item quantity="other">"Đã khôi phục %1$s ghi chú từ một thiết bị khác"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Bạn có %1$s thẻ đánh giá để hợp nhất"</item>
+        <item quantity="one">"Bạn có %1$s thẻ đánh giá để hợp nhất"</item>
+        <item quantity="two">"Bạn có %1$s thẻ đánh giá để hợp nhất"</item>
+        <item quantity="few">"Bạn có %1$s thẻ đánh giá để hợp nhất"</item>
+        <item quantity="many">"Bạn có %1$s thẻ đánh giá để hợp nhất"</item>
+        <item quantity="other">"Bạn có %1$s thẻ đánh giá để hợp nhất"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Trong %1$s ngày"</item>
+        <item quantity="one">"trong %1$s ngày"</item>
+        <item quantity="two">"trong %1$s ngày"</item>
+        <item quantity="few">"trong %1$s ngày"</item>
+        <item quantity="many">"Trong %1$s ngày"</item>
+        <item quantity="other">"trong %1$s ngày"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Thư viện (%1$s bộ)"</item>
+        <item quantity="one">"Thư viện (%1$s bộ)"</item>
+        <item quantity="two">"Thư viện (%1$s bộ)"</item>
+        <item quantity="few">"Thư viện (%1$s bộ)"</item>
+        <item quantity="many">"Thư viện (%1$s bộ)"</item>
+        <item quantity="other">"Thư viện (%1$s bộ)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Xem %1$s gói hiện có"</item>
+        <item quantity="one">"Xem %1$s gói hiện có"</item>
+        <item quantity="two">"Xem %1$s gói hiện có"</item>
+        <item quantity="few">"Xem %1$s gói hiện có"</item>
+        <item quantity="many">"Xem %1$s kế hoạch hiện có"</item>
+        <item quantity="other">"Xem %1$s kế hoạch hiện có"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Đọc %1$s tài liệu được thêm vào trong 7 ngày qua; ghi chú và thêm chúng vào thư viện."</item>
+        <item quantity="one">"Đọc %1$s tài liệu được thêm vào trong 7 ngày qua; ghi chú và thêm nó vào thư viện."</item>
+        <item quantity="two">"Đọc %1$s tài liệu được thêm vào trong 7 ngày qua; ghi chú và thêm chúng vào thư viện."</item>
+        <item quantity="few">"Đọc %1$s tài liệu được thêm vào trong 7 ngày qua; ghi chú và thêm chúng vào thư viện."</item>
+        <item quantity="many">"Đọc %1$s tài liệu được thêm vào trong 7 ngày qua; ghi chú và thêm chúng vào thư viện."</item>
+        <item quantity="other">"Đọc %1$s tài liệu được thêm vào trong 7 ngày qua; ghi chú và thêm chúng vào thư viện."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Hoàn thành %1$s thẻ đánh giá đến hạn hôm nay bằng cách lặp lại cách đều nhau, ưu tiên các thẻ đến hạn và thẻ mới."</item>
+        <item quantity="one">"Hoàn thành %1$s thẻ đánh giá đến hạn hôm nay bằng cách lặp lại cách đều nhau, ưu tiên các thẻ đến hạn và các thẻ mới."</item>
+        <item quantity="two">"Hoàn thành %1$s thẻ đánh giá đến hạn hôm nay bằng cách lặp lại cách đều nhau, ưu tiên các thẻ đến hạn và các thẻ mới."</item>
+        <item quantity="few">"Hoàn thành %1$s thẻ đánh giá đến hạn hôm nay bằng cách lặp lại cách đều nhau, ưu tiên các thẻ đến hạn và các thẻ mới."</item>
+        <item quantity="many">"Hoàn thành %1$s thẻ đánh giá đến hạn hôm nay bằng cách lặp lại cách đều nhau, ưu tiên các thẻ đến hạn và các thẻ mới."</item>
+        <item quantity="other">"Hoàn thành %1$s thẻ đánh giá đến hạn hôm nay bằng cách lặp lại cách đều nhau, ưu tiên các thẻ đến hạn và các thẻ mới."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s mục, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s mục, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s mục, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s mục, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s mục, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s mục, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Đã sửa %1$s lần"</item>
+        <item quantity="one">"Đã sửa %1$s lần"</item>
+        <item quantity="two">"Đã sửa %1$s lần"</item>
+        <item quantity="few">"Đã sửa %1$s lần"</item>
+        <item quantity="many">"Đã sửa %1$s lần"</item>
+        <item quantity="other">"Đã sửa %1$s lần"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Tổng cộng %1$s nhóm"</item>
+        <item quantity="one">"Tổng cộng %1$s nhóm"</item>
+        <item quantity="two">"Tổng cộng %1$s nhóm"</item>
+        <item quantity="few">"Tổng cộng %1$s nhóm"</item>
+        <item quantity="many">"Tổng cộng %1$s nhóm"</item>
+        <item quantity="other">"Tổng cộng %1$s nhóm"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ghi chú"</item>
+        <item quantity="one">"%1$s · %2$s ghi chú"</item>
+        <item quantity="two">"%1$s · %2$s ghi chú"</item>
+        <item quantity="few">"%1$s · %2$s ghi chú"</item>
+        <item quantity="many">"%1$s · %2$s ghi chú"</item>
+        <item quantity="other">"%1$s · %2$s ghi chú"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; Cumascadh ábhair bhreise thar an teorainn leis an gcatagóir seo"</string>
     <string name="materialorganize_and">"\" agus \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Tá néalghlao ar eagrú ábhair múchta i Socruithe Mionsonraithe Gné"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Braite %1$s ábhair eachtracha (id: %2$s). Ní féidir próiseáil ar an ngléas a aistriú, mar sin níor gineadh aon aistriúchán Sínise; soláthraítear eochairfhocail ar an ngléas agus achoimrí eastóscacha. Cumasaigh an scamall le haghaidh achoimrí agus téarmaíocht na Síne."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Braitheadh ​​%1$s ábhar eachtrach (aitheantas: %2$s). Ní féidir le próiseáil ar an ngléas aistriú, mar sin níor gineadh aon aistriúchán; soláthraítear eochairfhocail ar an ngléas agus achoimrí eastóscacha. Cumasaigh an scamall le haghaidh achoimrí agus téarmaíochta i do theanga."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Sáraíonn sé an teorainn 6 chatagóir; chumasc in \"Ábhair Eile\" trí bhraisliú ar an ngléas"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Achoimre ar Ábhar Eachtrach · néal ginte]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Achoimre Eastóscach Téacs Fada ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Cealaíodh fáiltiú Wi-Fi Direct nó theip air: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Theip ar fháil Wi-Fi Direct: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Theip ar sheoladh Wi-Fi Direct: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Calabraithe)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Tátal a bhaint as, in-chalabraithe)"</string>
+    <string name="profile_summary_full">"%1$s taifead deimhnithe; ábhair uaslódáilte: %2$s; seisiúin: %3$s; príomhrogha: %4$s%5$s; príomhchúrsa staidéir: %6$s; príomh radharc: %7$s."</string>
+    <string name="profile_material_evidence_full">"Áireamh go díreach ábhair uaslódáilte de réir chlib teanga; eagraigh %1$s / %2$s comhad; catagóirí coitianta: %3$s."</string>
+    <string name="profile_stats_full">"Deimhnithe %1$s · Ábhair %2$s"</string>
+    <string name="profile_skill_confirm_full">"D\'iarr an tsamhail glaoch ar \"%1$s\" (%2$s), a dhéanann fíoroibríochtaí ar an ngléas seo. Ceadaigh forghníomhú?"</string>
+    <string name="profile_compact_header">"[Próifíl an Fhoghlaimeora · Léargas áitiúil, staitisticí ar an ngléas, ní néalghintear iad]\nTaifid dheimhnithe: %1$s / ábhair uaslódáilte: %2$s; sampla leordhóthanach: %3$s"</string>
+    <string name="profile_compact_weights">"Toisí meáchain (arna choigeartú ag aiseolas úsáideora): %1$s"</string>
+    <string name="profile_compact_vark">"Rogha foghlama: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Príomhchúrsa staidéir: %1$s"</string>
+    <string name="profile_compact_scene">"Radharc foghlama: %1$s (ní mór pleananna a scaradh In Rang / Tar éis Ranga)"</string>
+    <string name="profile_compact_topics">"Topaicí: %1$s"</string>
+    <string name="profile_compact_weak">"Réimsí laga: %1$s"</string>
+    <string name="profile_compact_study_time">"Príomh-am staidéir: %1$s"</string>
+    <string name="profile_compact_material">"Rogha ábhair: %1$s"</string>
+    <string name="profile_compact_user_vark">"Sainrogha calabraithe úsáideora: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Athchóiríodh %1$s nóta ó ghléas eile"</item>
+        <item quantity="one">"Athchóiríodh %1$s nóta ó ghléas eile"</item>
+        <item quantity="two">"Athchóiríodh %1$s nóta ó ghléas eile"</item>
+        <item quantity="few">"Athchóiríodh %1$s nóta ó ghléas eile"</item>
+        <item quantity="many">"Athchóiríodh %1$s nóta ó ghléas eile"</item>
+        <item quantity="other">"Athchóiríodh %1$s nóta ó ghléas eile"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Tá %1$s gcárta athbhreithnithe agat le comhdhlúthú"</item>
+        <item quantity="one">"Tá %1$s chárta athbhreithnithe agat le comhdhlúthú"</item>
+        <item quantity="two">"Tá %1$s chárta athbhreithnithe agat le comhdhlúthú"</item>
+        <item quantity="few">"Tá %1$s chárta athbhreithnithe agat le comhdhlúthú"</item>
+        <item quantity="many">"Tá %1$s chárta athbhreithnithe agat le comhdhlúthú"</item>
+        <item quantity="other">"Tá %1$s cárta athbhreithnithe agat le comhdhlúthú"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"I %1$s lá"</item>
+        <item quantity="one">"I %1$s lá"</item>
+        <item quantity="two">"I %1$s lá"</item>
+        <item quantity="few">"I %1$s lá"</item>
+        <item quantity="many">"I %1$s lá"</item>
+        <item quantity="other">"I %1$s lá"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Leabharlann (%1$s tacair)"</item>
+        <item quantity="one">"Leabharlann (%1$s tacar)"</item>
+        <item quantity="two">"Leabharlann (%1$s shraith)"</item>
+        <item quantity="few">"Leabharlann (%1$s shraith)"</item>
+        <item quantity="many">"Leabharlann (%1$s shraith)"</item>
+        <item quantity="other">"Leabharlann (%1$s tacair)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Féach ar %1$s bplean atá ann cheana féin"</item>
+        <item quantity="one">"Féach ar %1$s phlean atá ann cheana féin"</item>
+        <item quantity="two">"Féach ar an %1$s phlean atá ann cheana féin"</item>
+        <item quantity="few">"Féach ar na %1$s phlean atá ann cheana féin"</item>
+        <item quantity="many">"Féach ar %1$s phlean reatha"</item>
+        <item quantity="other">"Féach ar an %1$s plean atá ann cheana féin"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Léigh na %1$s ábhar a cuireadh leis le 7 lá anuas; nótaí a ghlacadh agus iad a chur leis an leabharlann."</item>
+        <item quantity="one">"Léigh an %1$s ábhar a cuireadh leis le 7 lá anuas; nótaí a ghlacadh agus é a chur leis an leabharlann."</item>
+        <item quantity="two">"Léigh an %1$s ábhar a cuireadh leis le 7 lá anuas; nótaí a ghlacadh agus iad a chur leis an leabharlann."</item>
+        <item quantity="few">"Léigh na %1$s ábhar a cuireadh leis le 7 lá anuas; nótaí a ghlacadh agus iad a chur leis an leabharlann."</item>
+        <item quantity="many">"Léigh na %1$s ábhar a cuireadh leis le 7 lá anuas; nótaí a ghlacadh agus iad a chur leis an leabharlann."</item>
+        <item quantity="other">"Léigh an %1$s ábhar a cuireadh leis le 7 lá anuas; nótaí a ghlacadh agus iad a chur leis an leabharlann."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Críochnaigh na %1$s gcárta athbhreithnithe atá dlite inniu trí athrá spásáilte, ag tabhairt tosaíochta do chártaí dlite agus cártaí nua."</item>
+        <item quantity="one">"Críochnaigh an %1$s chárta athbhreithnithe atá dlite inniu trí athrá spásáilte, ag tabhairt tosaíochta do chártaí dlite agus cártaí nua."</item>
+        <item quantity="two">"Críochnaigh an %1$s chárta athbhreithnithe atá dlite inniu trí athrá spásáilte, ag tabhairt tosaíochta do chártaí dlite agus cártaí nua."</item>
+        <item quantity="few">"Críochnaigh na %1$s chárta athbhreithnithe atá dlite inniu trí athrá spásáilte, ag tabhairt tosaíochta do chártaí dlite agus cártaí nua."</item>
+        <item quantity="many">"Críochnaigh na %1$s chárta athbhreithnithe atá dlite inniu trí athrá spásáilte, ag tabhairt tosaíochta do chártaí dlite agus cártaí nua."</item>
+        <item quantity="other">"Críochnaigh an %1$s cárta athbhreithnithe atá dlite inniu trí athrá spásáilte, ag tabhairt tosaíochta do chártaí dlite agus cártaí nua."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s mír, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s mhír, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s mhír, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s mhír, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s mhír, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s mír, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Ceartaithe %1$s uair"</item>
+        <item quantity="one">"Ceartaithe %1$s uair"</item>
+        <item quantity="two">"Ceartaithe %1$s uair"</item>
+        <item quantity="few">"Ceartaithe %1$s huaire"</item>
+        <item quantity="many">"Ceartaithe %1$s uair"</item>
+        <item quantity="other">"Ceartaithe %1$s uair"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Iomlán %1$s grúpa"</item>
+        <item quantity="one">"Iomlán %1$s ghrúpa"</item>
+        <item quantity="two">"Iomlán %1$s ghrúpa"</item>
+        <item quantity="few">"Iomlán %1$s ghrúpa"</item>
+        <item quantity="many">"Iomlán %1$s ghrúpa"</item>
+        <item quantity="other">"Iomlán %1$s grúpa"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s nóta"</item>
+        <item quantity="one">"%1$s · %2$s nóta"</item>
+        <item quantity="two">"%1$s · %2$s nóta"</item>
+        <item quantity="few">"%1$s · %2$s nóta"</item>
+        <item quantity="many">"%1$s · %2$s nóta"</item>
+        <item quantity="other">"%1$s · %2$s nóta"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; rajan ylittävät lisämateriaalit yhdistettiin tähän luokkaan"</string>
     <string name="materialorganize_and">"\" ja \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Pilvikutsu materiaalin järjestämistä varten on poistettu käytöstä Detailed Feature Settings -kohdassa"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Havaittu %1$s vierasta materiaalia (tunnus: %2$s). Laitteen käsittely ei voi kääntää, joten kiinankielistä käännöstä ei luotu. Laitteessa on avainsanoja ja tiivistelmiä. Ota pilvi käyttöön kiinalaisille tiivistelmille ja terminologialle."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Havaittu %1$s vierasta materiaalia (tunnus: %2$s). Laitteen käsittely ei voi kääntää, joten käännöstä ei luotu. Laitteessa on avainsanoja ja tiivistelmiä. Ota pilvi käyttöön tiivistelmiä ja terminologioita varten omalla kielelläsi."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ylittää 6 luokan rajan; yhdistetty \"Muihin materiaaleihin\" laitteen klusteroinnin avulla"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Ulkomaisen materiaalin yhteenveto · Pilvi luotu]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Pitkän tekstin tiivistelmä ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct -vastaanotto peruttu tai epäonnistui:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct -vastaanotto epäonnistui:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct -lähetys epäonnistui:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibroitu)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Päätelty, kalibroitava)"</string>
+    <string name="profile_summary_full">"Vahvistettu %1$s tietuetta; ladatut materiaalit: %2$s; istunnot: %3$s; hallitseva mieltymys: %4$s%5$s; ensisijainen opintojakso: %6$s; pääkohtaus: %7$s."</string>
+    <string name="profile_material_evidence_full">"Laskee ladatut materiaalit suoraan kielitunnisteen mukaan; järjestetty %1$s / %2$s tiedostoa; yleiset luokat: %3$s."</string>
+    <string name="profile_stats_full">"Vahvistettu %1$s · Materiaalit %2$s"</string>
+    <string name="profile_skill_confirm_full">"Malli pyysi kutsua \"%1$s\" (%2$s), joka suorittaa todellisia toimintoja tällä laitteella. Sallitaanko suoritus?"</string>
+    <string name="profile_compact_header">"[Oppijan profiili · Paikallinen tilannekuva, laitteella olevat tilastot, ei pilvipohjaisesti luotu]\nVahvistetut tietueet: %1$s / ladatut materiaalit: %2$s; näyte riittää: %3$s"</string>
+    <string name="profile_compact_weights">"Mittojen painot (muokattu käyttäjäpalautteen perusteella): %1$s"</string>
+    <string name="profile_compact_vark">"Oppimisasetus: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Ensisijainen opintojakso: %1$s"</string>
+    <string name="profile_compact_scene">"Oppimiskohtaus: %1$s (suunnitelmat on erotettava tunnilla/tunnin jälkeen)"</string>
+    <string name="profile_compact_topics">"Suosituimmat aiheet: %1$s"</string>
+    <string name="profile_compact_weak">"Heikot alueet: %1$s"</string>
+    <string name="profile_compact_study_time">"Pääasiallinen opiskeluaika: %1$s"</string>
+    <string name="profile_compact_material">"Materiaalitoiveet: %1$s"</string>
+    <string name="profile_compact_user_vark">"Käyttäjän kalibroima asetus: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Palautettu %1$s muistiinpanoa toiselta laitteelta"</item>
+        <item quantity="one">"Palautettiin %1$s muistiinpano toiselta laitteelta"</item>
+        <item quantity="two">"Palautettiin %1$s muistiinpanoa toiselta laitteelta"</item>
+        <item quantity="few">"Palautettiin %1$s muistiinpanoa toiselta laitteelta"</item>
+        <item quantity="many">"Palautettu %1$s muistiinpanoa toiselta laitteelta"</item>
+        <item quantity="other">"Palautettu %1$s muistiinpanoa toiselta laitteelta"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Sinulla on %1$s yhdistettävää arvostelukorttia"</item>
+        <item quantity="one">"Sinulla on yhdistettävä %1$s arvostelukortti"</item>
+        <item quantity="two">"Sinulla on yhdistettävät %1$s arvostelukorttia"</item>
+        <item quantity="few">"Sinulla on %1$s tarkistuskorttia yhdistettävänä"</item>
+        <item quantity="many">"Sinulla on yhdistettäväksi %1$s arvostelukorttia"</item>
+        <item quantity="other">"Sinulla on %1$s arviokorttia yhdistettäväksi"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s päivässä"</item>
+        <item quantity="one">"%1$s päivässä"</item>
+        <item quantity="two">"%1$s päivässä"</item>
+        <item quantity="few">"%1$s päivässä"</item>
+        <item quantity="many">"%1$s päivässä"</item>
+        <item quantity="other">"%1$s päivässä"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Kirjasto (%1$s sarjaa)"</item>
+        <item quantity="one">"Kirjasto (%1$s setti)"</item>
+        <item quantity="two">"Kirjasto (%1$s settiä)"</item>
+        <item quantity="few">"Kirjasto (%1$s settiä)"</item>
+        <item quantity="many">"Kirjasto (%1$s settiä)"</item>
+        <item quantity="other">"Kirjasto (%1$s sarjaa)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Näytä nykyiset %1$s suunnitelmaa"</item>
+        <item quantity="one">"Näytä nykyinen %1$s suunnitelma"</item>
+        <item quantity="two">"Katso olemassa olevat %1$s suunnitelmaa"</item>
+        <item quantity="few">"Katso olemassa olevat %1$s suunnitelmaa"</item>
+        <item quantity="many">"Näytä nykyiset %1$s suunnitelmaa"</item>
+        <item quantity="other">"Näytä nykyiset %1$s suunnitelmaa"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Lue %1$s materiaalia, jotka on lisätty viimeisen 7 päivän aikana; tee muistiinpanoja ja lisää ne kirjastoon."</item>
+        <item quantity="one">"Lue %1$s viimeisten 7 päivän aikana lisätty materiaali; tee muistiinpanoja ja lisää se kirjastoon."</item>
+        <item quantity="two">"Lue %1$s viimeisten 7 päivän aikana lisättyä materiaalia; tee muistiinpanoja ja lisää ne kirjastoon."</item>
+        <item quantity="few">"Lue %1$s viimeisten 7 päivän aikana lisättyä materiaalia; tee muistiinpanoja ja lisää ne kirjastoon."</item>
+        <item quantity="many">"Lue %1$s materiaalia, jotka on lisätty viimeisen 7 päivän aikana; tee muistiinpanoja ja lisää ne kirjastoon."</item>
+        <item quantity="other">"Lue %1$s materiaalia, jotka on lisätty viimeisen 7 päivän aikana; tee muistiinpanoja ja lisää ne kirjastoon."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Täydennä tänään erääntyvät %1$s arvostelukorttia toistamalla tietyin välein, priorisoimalla erääntyviä kortteja ja uusia kortteja."</item>
+        <item quantity="one">"Täytä tänään erääntyvä %1$s arvostelukortti toistamalla tietyin välein, priorisoimalla erääntyneet kortit ja uudet kortit."</item>
+        <item quantity="two">"Täydennä %1$s arvostelukorttia, jotka erääntyvät tänään, toistamalla tietyin välein, priorisoimalla eräkortit ja uudet kortit."</item>
+        <item quantity="few">"Täydennä tänään erääntyvät %1$s arvostelukortit toistamalla tietyin välein, priorisoimalla eräkortit ja uudet kortit."</item>
+        <item quantity="many">"Täydennä tänään erääntyvät %1$s arvostelukorttia toistamalla tietyin välein, priorisoimalla eräkortit ja uudet kortit."</item>
+        <item quantity="other">"Täydennä tänään erääntyvät %1$s arvostelukorttia toistamalla tietyin välein, priorisoimalla erääntyneet kortit ja uudet kortit."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s kohdetta, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s kohde, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s kohdetta, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s kohdetta, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s kohdetta, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s kohdetta, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Korjattu %1$s kertaa"</item>
+        <item quantity="one">"Korjattu %1$s kerran"</item>
+        <item quantity="two">"Korjattu %1$s kertaa"</item>
+        <item quantity="few">"Korjattu %1$s kertaa"</item>
+        <item quantity="many">"Korjattu %1$s kertaa"</item>
+        <item quantity="other">"Korjattu %1$s kertaa"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Yhteensä %1$s ryhmää"</item>
+        <item quantity="one">"Yhteensä %1$s ryhmä"</item>
+        <item quantity="two">"Yhteensä %1$s ryhmää"</item>
+        <item quantity="few">"Yhteensä %1$s ryhmää"</item>
+        <item quantity="many">"Yhteensä %1$s ryhmää"</item>
+        <item quantity="other">"Yhteensä %1$s ryhmää"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s muistiinpanoa"</item>
+        <item quantity="one">"%1$s · %2$s huomautus"</item>
+        <item quantity="two">"%1$s · %2$s muistiinpanoa"</item>
+        <item quantity="few">"%1$s · %2$s muistiinpanoa"</item>
+        <item quantity="many">"%1$s · %2$s muistiinpanoa"</item>
+        <item quantity="other">"%1$s · %2$s muistiinpanoa"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; zvimwe zvinhu pamusoro pemuganhu zvakabatanidzwa muchikamu ichi"</string>
     <string name="materialorganize_and">"\"uye\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Cloud call yekuronga zvinhu inodzimwa muDetailed Feature Settings"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Zvaonekwa %1$s zvekune dzimwe nyika (id: %2$s). Kugadziriswa pamudziyo hakugone kuturikira, saka hapana shanduro yechiChinese yagadzirwa; pa-chishandiso keywords uye zvinyorwa zvekuwedzera zvinopihwa. Bvisa gore kuti riite pfupiso uye mazwi echiChinese."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Zvaonekwa %1$s zvekune dzimwe nyika (id: %2$s). Kugadziriswa pamudziyo hakugone kuturikira, saka hapana shanduro yagadzirwa; pa-device keywords uye zvipfupiso zvekuwedzera zvinopihwa. Bvisa gore kuti rive pfupiso uye mazwi mumutauro wako."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Inodarika muganhu we6-category; akabatanidzwa mu \"Zvimwe Zvishandiso\" ne-on-device clustering"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Chidimbu cheKunze · Cloud yakagadzirwa]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Mashoko marefu Anowedzera Pfupiso ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct kugamuchira kwakanzurwa kana kukundikana:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct kugamuchira zvaramba:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Kutumira neWi-Fi Direct kwakundikana:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Yakagadziriswa)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Inferred, calibratable)"</string>
+    <string name="profile_summary_full">"Marekodhi %1$s akasimbiswa; zvinhu zvakaiswa: %2$s; zvikamu: %3$s; zvinonyanya kuda: %4$s%5$s; kosi yekutanga yezvidzidzo: %6$s; chiitiko chikuru: %7$s."</string>
+    <string name="profile_material_evidence_full">"Inoverenga zvinhu zvakaiswa nemutauro tag zvakananga; zvakarongeka %1$s / %2$s mafaira; zvikamu zvakajairika: %3$s."</string>
+    <string name="profile_stats_full">"Zvakasimbiswa %1$s · Zvishandiso %2$s"</string>
+    <string name="profile_skill_confirm_full">"Iyo modhi yakumbirwa kufonera \"%1$s\" (%2$s), inoita mashandisirwo chaiwo pachigadzirwa ichi. Kubvumira kuurayiwa?"</string>
+    <string name="profile_compact_header">"[Nhoroondo yeMudzidzi · Muchidimbu munharaunda, nhamba dzepa-mudziyo, kwete dzakagadzirwa nemakore]\nMarekodhi akasimbiswa: %1$s / zvinhu zvakaiswa: %2$s; muenzaniso wakakwana: %3$s"</string>
+    <string name="profile_compact_weights">"Huremu (zvinogadziriswa nemhinduro yemushandisi): %1$s"</string>
+    <string name="profile_compact_vark">"Zvaunofarira pakudzidza: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Chidzidzo chepuraimari: %1$s"</string>
+    <string name="profile_compact_scene">"Chiitiko chekudzidza: %1$s (zvirongwa zvinofanirwa kupatsanura MuKirasi / Mushure meKirasi)"</string>
+    <string name="profile_compact_topics">"Misoro yepamusoro: %1$s"</string>
+    <string name="profile_compact_weak">"Nzvimbo dzisina simba: %1$s"</string>
+    <string name="profile_compact_study_time">"Nguva huru yekudzidza: %1$s"</string>
+    <string name="profile_compact_material">"Zvaunoda: %1$s"</string>
+    <string name="profile_compact_user_vark">"Zvido zvakaenderana nemushandisi: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Yakadzoreredzwa %1$s manotsi kubva kune imwe mudziyo"</item>
+        <item quantity="one">"Dzadzoreredzwa %1$s kubva kune mumwe mudziyo"</item>
+        <item quantity="two">"Yakadzoreredzwa %1$s manotsi kubva kune imwe mudziyo"</item>
+        <item quantity="few">"Yakadzoreredzwa %1$s manotsi kubva kune imwe mudziyo"</item>
+        <item quantity="many">"Dzadzoreredzwa %1$s manotsi kubva kune mumwe mudziyo"</item>
+        <item quantity="other">"Yakadzoreredza %1$s manotsi kubva kune imwe mudziyo"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Iwe une %1$s makadhi ekuongorora ekubatanidza"</item>
+        <item quantity="one">"Une %1$s kadhi rekuongorora rekubatanidza"</item>
+        <item quantity="two">"Iwe une %1$s makadhi ekuongorora ekubatanidza"</item>
+        <item quantity="few">"Une %1$s makadhi ekuongorora ekubatanidza"</item>
+        <item quantity="many">"Une %1$s makadhi ekuongorora ekubatanidza"</item>
+        <item quantity="other">"Une %1$s makadhi ekuongorora ekubatanidza"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Mumazuva %1$s"</item>
+        <item quantity="one">"Muzuva re%1$s"</item>
+        <item quantity="two">"Mumazuva %1$s"</item>
+        <item quantity="few">"Mumazuva %1$s"</item>
+        <item quantity="many">"Mumazuva %1$s"</item>
+        <item quantity="other">"Mumazuva %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Raibhurari (%1$s seti)"</item>
+        <item quantity="one">"Raibhurari (%1$s set)"</item>
+        <item quantity="two">"Raibhurari (%1$s seti)"</item>
+        <item quantity="few">"Raibhurari (%1$s seti)"</item>
+        <item quantity="many">"Raibhurari (%1$s seti)"</item>
+        <item quantity="other">"Raibhurari (%1$s seti)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Wona %1$s zvirongwa zviripo"</item>
+        <item quantity="one">"Wona iripo %1$s chirongwa"</item>
+        <item quantity="two">"Ona %1$s zvirongwa zviripo"</item>
+        <item quantity="few">"Ona %1$s zvirongwa zviripo"</item>
+        <item quantity="many">"Ona %1$s zvirongwa zviripo"</item>
+        <item quantity="other">"Ona %1$s zvirongwa zviripo"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Verenga zvinhu %1$s zvakawedzerwa mumazuva manomwe apfuura; tora zvinyorwa uye wozviwedzera kuraibhurari."</item>
+        <item quantity="one">"Verenga zvinyorwa zve%1$s zvakawedzerwa mumazuva manomwe apfuura; tora zvinyorwa uye wozviwedzera kuraibhurari."</item>
+        <item quantity="two">"Verenga zvinyorwa zve %1$s zvakawedzerwa mumazuva ekupedzisira e7; tora zvinyorwa uye wozviwedzera kuraibhurari."</item>
+        <item quantity="few">"Verenga zvinyorwa zve %1$s zvakawedzerwa mumazuva ekupedzisira e7; tora zvinyorwa uye wozviwedzera kuraibhurari."</item>
+        <item quantity="many">"Verenga zvinyorwa zve%1$s zvakawedzerwa mumazuva manomwe apfuura; tora zvinyorwa uye wozviwedzera kuraibhurari."</item>
+        <item quantity="other">"Verenga zvinyorwa zve%1$s zvakawedzerwa mumazuva manomwe apfuura; tora zvinyorwa uye wozviwedzera kuraibhurari."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Pedzisa makadhi ekudzokorora %1$s anofanirwa nhasi nekudzokorora kwakasiyana, kuisa pamberi pemakadhi akakodzera uye makadhi matsva."</item>
+        <item quantity="one">"Zadzisa kadhi rekuongorora %1$s rakakodzera nhasi nekudzokorora kwakasiyana, kuisa pamberi pemakadhi akakodzera uye makadhi matsva."</item>
+        <item quantity="two">"Zadzisa %1$s makadhi ekudzokorora anofanirwa kuitwa nhasi nekudzokorora kwakasiyana, kuisa pamberi pemakadhi akakodzera uye makadhi matsva."</item>
+        <item quantity="few">"Zadzisa %1$s makadhi ekudzokorora anofanirwa kuitwa nhasi nekudzokorora kwakasiyana, kuisa pamberi pemakadhi akakodzera uye makadhi matsva."</item>
+        <item quantity="many">"Zadzisa %1$s makadhi ekudzokorora anofanirwa kuitwa nhasi nekudzokorora kwakasiyana, kuisa pamberi pemakadhi akakodzera uye makadhi matsva."</item>
+        <item quantity="other">"Zadzisa %1$s makadhi ekudzokorora anofanirwa kuitwa nhasi nekudzokorora kwakasiyana, kuisa pamberi pemakadhi akakodzera uye makadhi matsva."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s zvinhu, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s chinhu, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s zvinhu, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s zvinhu, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s zvinhu, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s zvinhu, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Yakagadziriswa %1$s nguva"</item>
+        <item quantity="one">"Yakagadziriswa ka%1$s"</item>
+        <item quantity="two">"Yakagadziriswa ka%1$s"</item>
+        <item quantity="few">"Yakagadziriswa %1$s nguva"</item>
+        <item quantity="many">"Yakagadziriswa ka%1$s"</item>
+        <item quantity="other">"Yakagadziriswa ka%1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Zvose %1$s mapoka"</item>
+        <item quantity="one">"Zvose boka %1$s"</item>
+        <item quantity="two">"Zvose %1$s mapoka"</item>
+        <item quantity="few">"Zvose %1$s mapoka"</item>
+        <item quantity="many">"Zvose %1$s mapoka"</item>
+        <item quantity="other">"Zvose %1$s mapoka"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s manotsi"</item>
+        <item quantity="one">"%1$s · %2$s chinyorwa"</item>
+        <item quantity="two">"%1$s · %2$s manotsi"</item>
+        <item quantity="few">"%1$s · %2$s manotsi"</item>
+        <item quantity="many">"%1$s · %2$s manotsi"</item>
+        <item quantity="other">"%1$s · %2$s manotsi"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

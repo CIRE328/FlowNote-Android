@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; лимиттан тахсыбыт эбии матырыйааллар бу категорияҕа холбоспуттара"</string>
     <string name="materialorganize_and">"\" уонна \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Матырыйаалы тэрийиигэ былыт ыҥырыыта Сиһилии функция настройкаларыгар умуллубут"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s тас матырыйааллары буллулар (id: %2$s). Тэриллээҕи оҥоруу тылбаастыыр ​​кыаҕа суох, онон кытай тылбааһа ​​оҥоһуллубатаҕа; тэрилгэ баар тыллар уонна ылыллыбыт түмүктэр бэриллэллэр. Кытай тылын түмүктэрин уонна тиэрминнэрин былыты холбоо."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s атын матырыйааллары буллулар (id: %2$s). Тэрилгэ баар обработка тылбаастыыр ​​кыаҕа суох, онон тылбаас оҥоһуллубатаҕа; тэрилгэ баар тыллар уонна ылыллыбыт түмүктэр бэриллэллэр. Тылгытынан түмүктэри уонна тиэрминнэри оҥорорго былыты үлэлэтиҥ."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6 категория лимитин куоһарар; \"Атын матырыйаалларга\" тэрилгэ баар кластеризация көмөтүнэн холбоспут"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Иностраннай матырыйаал түмүгэ · Былыт оҥоһуллубута]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Уһун тиэкистээх таһаарыылаах түмүк ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct ылыы тохтотуллубут эбэтэр табыллыбатах:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct ылыы табыллыбатаҕа:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct ыытыы табыллыбатаҕа:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Калиброваннай)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Түмүктээх, кээмэйдэнэр)"</string>
+    <string name="profile_summary_full">"Бигэргэммит %1$s бэлиэтээһиннэр; ыытыллыбыт матырыйааллар: %2$s; сессиялар: %3$s; баһыйар сөбүлээһин: %4$s%5$s; үөрэх сүрүн кууруһа: %6$s; сүрүн сцена: %7$s."</string>
+    <string name="profile_material_evidence_full">"Ыытыллыбыт матырыйааллары тыл бэлиэтинэн быһаччы ааҕар; тэрийбит %1$s / %2$s билэлэр; уопсай категориялар: %3$s."</string>
+    <string name="profile_stats_full">"Бигэргэммит %1$s · Матырыйааллар %2$s"</string>
+    <string name="profile_skill_confirm_full">"Модель бу тэрилгэ дьиҥнээх эпэрээссийэлэри толорор \"%1$s\" (%2$s) диэни ыҥырарга көрдөспүтэ. Исполнениены көҥүллүүр дуо?"</string>
+    <string name="profile_compact_header">"[Үөрэнээччи профила · Олохтоох хаартыска, тэрилгэ баар статистика, былыт оҥоһуллубатах]\nБигэргэммит бэлиэтээһиннэр: %1$s / ыытыллыбыт матырыйааллар: %2$s; ситэри холобур: %3$s"</string>
+    <string name="profile_compact_weights">"Кээмэй ыйааһыннара (туһанааччы этиитинэн көннөрүллүбүт): %1$s"</string>
+    <string name="profile_compact_vark">"Үөрэх сөбүлээһинэ: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Сүрүн үөрэх кууруһа: %1$s"</string>
+    <string name="profile_compact_scene">"Үөрэнэр түгэн: %1$s (былааннар Кылаас иһигэр / Кылаас кэнниттэн арахсыахтаахтар)"</string>
+    <string name="profile_compact_topics">"Сүрүн тиэмэлэр: %1$s"</string>
+    <string name="profile_compact_weak">"Мөлтөх сирдэр: %1$s"</string>
+    <string name="profile_compact_study_time">"Сүрүн үөрэх бириэмэтэ: %1$s"</string>
+    <string name="profile_compact_material">"Матырыйаал сөбүлээһинэ: %1$s"</string>
+    <string name="profile_compact_user_vark">"Туһанааччы калиброваннай сөбүлээһинэ: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Атын тэрилтэн %1$s бэлиэтээһини төнүннэрбиттэр"</item>
+        <item quantity="one">"Атын тэрилтэн %1$s бэлиэтээһини төнүннэрбиттэр"</item>
+        <item quantity="two">"Атын тэрилтэн %1$s бэлиэтээһини төнүннэрбиттэр"</item>
+        <item quantity="few">"Атын тэрилтэн %1$s бэлиэтээһини төнүннэрбиттэр"</item>
+        <item quantity="many">"Атын тэрилтэн %1$s бэлиэтээһини төнүннэрбиттэр"</item>
+        <item quantity="other">"Атын тэрилтэн %1$s бэлиэтээһини төнүннэрбиттэр"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Эһиэхэ %1$s ырытыы каартата баар, ону түмүөххүтүн сөп"</item>
+        <item quantity="one">"Эһиэхэ %1$s сыанабыл хаартыската баар, ону түмүөххүтүн сөп"</item>
+        <item quantity="two">"Эһиэхэ %1$s сыанабыл хаартыската баар, ону түмүөххүтүн сөп"</item>
+        <item quantity="few">"Эһиэхэ %1$s сыанабыл хаартыската баар, ону түмүөххүтүн сөп"</item>
+        <item quantity="many">"Эһиэхэ %1$s ырытыы хаартыската баар, ону түмүөххүтүн сөп"</item>
+        <item quantity="other">"Эһиэхэ %1$s ырытыы каартата баар, ону түмүөххүтүн сөп"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s күн иһигэр"</item>
+        <item quantity="one">"%1$s күн иһигэр"</item>
+        <item quantity="two">"%1$s күнүнэн"</item>
+        <item quantity="few">"%1$s күнүнэн"</item>
+        <item quantity="many">"%1$s күн иһигэр"</item>
+        <item quantity="other">"%1$s күн иһигэр"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Библиотека (%1$s набора)"</item>
+        <item quantity="one">"Библиотека (%1$s комплект)"</item>
+        <item quantity="two">"Библиотека (%1$s набора)"</item>
+        <item quantity="few">"Библиотека (%1$s набора)"</item>
+        <item quantity="many">"Библиотека (%1$s комплект)"</item>
+        <item quantity="other">"Библиотека (%1$s комплектов)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Баар %1$s былааны көрүҥ"</item>
+        <item quantity="one">"Баар %1$s былааны көрүҥ"</item>
+        <item quantity="two">"Баар %1$s былааны көрүҥ"</item>
+        <item quantity="few">"Баар %1$s былааны көрүҥ"</item>
+        <item quantity="many">"Баар %1$s былааны көрүҥ"</item>
+        <item quantity="other">"Баар %1$s былааны көрүҥ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Кэнники 7 күн иһигэр эбиллибит %1$s матырыйаалы аах; бэлиэтээһиннэри оҥорон баран бибилэтиэкэҕэ эбэн биэр."</item>
+        <item quantity="one">"Кэнники 7 күн иһигэр эбиллибит %1$s матырыйаалы аах; бэлиэтээн баран бибилэтиэкэҕэ эбэн биэр."</item>
+        <item quantity="two">"Кэнники 7 күн иһигэр эбиллибит %1$s матырыйаалы аах; бэлиэтээһиннэри оҥор уонна бибилэтиэкэҕэ эбэн биэр."</item>
+        <item quantity="few">"Кэнники 7 күн иһигэр эбиллибит %1$s матырыйаалы ааҕыҥ; бэлиэтээһиннэри оҥор уонна бибилэтиэкэҕэ эбэн биэр."</item>
+        <item quantity="many">"Кэнники 7 күн иһигэр эбиллибит %1$s матырыйаалы аах; бэлиэтээһиннэри оҥор уонна бибилэтиэкэҕэ эбэн биэр."</item>
+        <item quantity="other">"Кэнники 7 күн иһигэр эбиллибит %1$s матырыйаалы аах; бэлиэтээһиннэри оҥор уонна бибилэтиэкэҕэ эбэн биэр."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Бүгүн оҥоһуллуохтаах %1$s ырытыы хаартыларын икки ардынан хатылааһынынан толоруҥ, оҥоһуллуохтаах хаартыскалары уонна саҥа хаартыскалары бастакы миэстэҕэ туруоран."</item>
+        <item quantity="one">"Бүгүн оҥоһуллуохтаах %1$s ырытыы карточкатын икки ардынан хатылааһынынан толоруҥ, сөптөөх карточкалары уонна саҥа карточкалары бастакы күөҥҥэ туруоруҥ."</item>
+        <item quantity="two">"Бүгүн оҥоһуллуохтаах %1$s ырытыы хаартыларын икки ардынан хатылааһынынан толоруҥ, оҥоһуллуохтаах хаартыскалары уонна саҥа хаартыскалары бастакы миэстэҕэ туруоран."</item>
+        <item quantity="few">"Бүгүн оҥоһуллуохтаах %1$s ырытыы хаартыларын икки ардынан хатылааһынынан толоруҥ, оҥоһуллуохтаах хаартыскалары уонна саҥа хаартыскалары бастакы миэстэҕэ туруоран."</item>
+        <item quantity="many">"Бүгүн оҥоһуллуохтаах %1$s ырытыы хаартыларын икки ардынан хатылааһынынан толоруҥ, оҥоһуллуохтаах хаартыскалары уонна саҥа хаартыскалары бастакы миэстэҕэ туруоран."</item>
+        <item quantity="other">"Бүгүн оҥоһуллуохтаах %1$s ырытыы хаартыскаларын икки ардынан хатылааһынынан толор, сөптөөх хаартыскалары уонна саҥа хаартыскалары бастакы миэстэҕэ туруоран."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s пууннар, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s пуун, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s пуун, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s пуун, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s пуун, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s пуун, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s төгүл көннөрүллүбүт"</item>
+        <item quantity="one">"%1$s төгүл көннөрүллүбүт"</item>
+        <item quantity="two">"%1$s төгүл көннөрүллүбүт"</item>
+        <item quantity="few">"%1$s төгүл көннөрүллүбүт"</item>
+        <item quantity="many">"%1$s төгүл көннөрүллүбүт"</item>
+        <item quantity="other">"%1$s төгүл көннөрүллүбүт"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Уопсайа %1$s бөлөх"</item>
+        <item quantity="one">"Уопсайа %1$s бөлөх"</item>
+        <item quantity="two">"Уопсайа %1$s бөлөх"</item>
+        <item quantity="few">"Уопсайа %1$s бөлөх"</item>
+        <item quantity="many">"Уопсайа %1$s бөлөх"</item>
+        <item quantity="other">"Уопсайа %1$s бөлөх"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s бэлиэтээһиннэр"</item>
+        <item quantity="one">"%1$s · %2$s бэлиэтээһин"</item>
+        <item quantity="two">"%1$s · %2$s бэлиэтээһин"</item>
+        <item quantity="few">"%1$s · %2$s бэлиэтээһин"</item>
+        <item quantity="many">"%1$s · %2$s бэлиэтээһиннэр"</item>
+        <item quantity="other">"%1$s · %2$s бэлиэтээһин"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

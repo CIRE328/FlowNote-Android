@@ -44,9 +44,11 @@ class VoiceCaptureService : Service() {
         private fun ensureChannel(context: Context) {
             try {
                 val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
-                if (manager.getNotificationChannel(CHANNEL_ID) != null) return
+                val existing = manager.getNotificationChannel(CHANNEL_ID)
+                val importance = existing?.importance ?: NotificationManager.IMPORTANCE_LOW
+                // 重建同 id 渠道以刷新语言切换后的名称与描述；importance 保持用户当前设置。
                 val channel = NotificationChannel(
-                    CHANNEL_ID, t(R.string.voicecapture_voice_capture), NotificationManager.IMPORTANCE_LOW
+                    CHANNEL_ID, t(R.string.voicecapture_voice_capture), importance
                 ).apply {
                     description = t(R.string.voicecapture_ongoing_notification_while_live)
                     setShowBadge(false)
@@ -58,6 +60,11 @@ class VoiceCaptureService : Service() {
                 FlowLog.w("VoiceCaptureService", "swallowed exception", e)
             }
 
+        }
+
+        /** 供语言切换后主动刷新语音采集通知渠道名称与描述。 */
+        fun refreshChannel(context: Context) {
+            ensureChannel(appContext(context))
         }
 
         private fun buildNotification(context: Context, title: String, text: String): Notification {

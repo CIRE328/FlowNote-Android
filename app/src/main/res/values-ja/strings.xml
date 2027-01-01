@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">";制限を超えた追加のマテリアルがこのカテゴリに統合されました"</string>
     <string name="materialorganize_and">"\" そして \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"詳細機能設定で資料整理のためのクラウド呼び出しがオフになっています"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s 異物 (id: %2$s) が検出されました。デバイス上の処理では翻訳できないため、中国語の翻訳は生成されませんでした。デバイス上のキーワードと抽出された要約が提供されます。中国語の要約と用語のクラウドを有効にします。"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s個の異物を検出しました（ID: %2$s）。デバイス上の処理では翻訳できないため、翻訳は生成されませんでした。デバイス上のキーワードと抽出された要約が提供されます。クラウドを有効にして、あなたの言語で概要や用語を表示します。"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6 カテゴリの制限を超えています。オンデバイスクラスタリングにより「その他のマテリアル」に統合される"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"【異物まとめ・クラウド生成】"</string>
     <string name="materialorganize_long_text_extractive_summary">"【長文抜粋要約・\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct 受信がキャンセルまたは失敗しました:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct の受信に失敗しました:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi ダイレクト送信に失敗しました:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(調整済み)"</string>
+    <string name="profile_calibration_inferred">"\u0020(推定、調整可能)"</string>
+    <string name="profile_summary_full">"%1$s 件のレコードを確認しました。アップロードされた素材: %2$s;セッション: %3$s;主要な優先順位: %4$s%5$s;主な学習コース: %6$s;メインシーン: %7$s。"</string>
+    <string name="profile_material_evidence_full">"アップロードされた素材を言語タグごとに直接カウントします。 %1$s / %2$s ファイルを整理しました。共通カテゴリ: %3$s。"</string>
+    <string name="profile_stats_full">"確認済み %1$s · マテリアル %2$s"</string>
+    <string name="profile_skill_confirm_full">"モデルは、このデバイス上で実際の操作を実行する「%1$s」（%2$s）の呼び出しをリクエストしました。実行を許可しますか?"</string>
+    <string name="profile_compact_header">"[学習者プロフィール · ローカル スナップショット、オンデバイス統計、クラウド生成ではない]\n確認された記録: %1$s / アップロードされた資料: %2$s;十分なサンプル: %3$s"</string>
+    <string name="profile_compact_weights">"ディメンションの重み (ユーザーのフィードバックによって調整): %1$s"</string>
+    <string name="profile_compact_vark">"学習の好み: %1$s%2$s"</string>
+    <string name="profile_compact_course">"主な学習コース: %1$s"</string>
+    <string name="profile_compact_scene">"学習シーン: %1$s (計画は授業中と授業後を分けて行う必要があります)"</string>
+    <string name="profile_compact_topics">"人気のトピック: %1$s"</string>
+    <string name="profile_compact_weak">"苦手分野: %1$s"</string>
+    <string name="profile_compact_study_time">"主な学習時間: %1$s"</string>
+    <string name="profile_compact_material">"材質の好み: %1$s"</string>
+    <string name="profile_compact_user_vark">"ユーザーが調整した設定: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">"："</string>
+    <string name="punct_paren_open">"（"</string>
+    <string name="punct_period">"。"</string>
+    <string name="punct_comma">"，"</string>
+    <string name="punct_paren_close">"）"</string>
+    <string name="doubtdiscovery_score_delta">"（+%1$s）"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"別のデバイスから %1$s 個のメモを復元しました"</item>
+        <item quantity="one">"別のデバイスから %1$s つのメモを復元しました"</item>
+        <item quantity="two">"別のデバイスから %1$s つのメモを復元しました"</item>
+        <item quantity="few">"別のデバイスから %1$s つのメモを復元しました"</item>
+        <item quantity="many">"別のデバイスから %1$s 個のノートを復元しました"</item>
+        <item quantity="other">"別のデバイスから %1$s 個のメモを復元しました"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"統合するレビュー カードが %1$s 枚あります"</item>
+        <item quantity="one">"統合するレビュー カードが %1$s 枚あります"</item>
+        <item quantity="two">"統合するレビュー カードが %1$s 枚あります"</item>
+        <item quantity="few">"統合するレビュー カードが %1$s 枚あります"</item>
+        <item quantity="many">"統合するレビュー カードは %1$s 枚あります"</item>
+        <item quantity="other">"統合するレビュー カードが %1$s 枚あります"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s日以内"</item>
+        <item quantity="one">"%1$s日で"</item>
+        <item quantity="two">"%1$s日後"</item>
+        <item quantity="few">"%1$s日以内"</item>
+        <item quantity="many">"%1$s日後"</item>
+        <item quantity="other">"%1$s日以内に"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ライブラリー (%1$s セット)"</item>
+        <item quantity="one">"ライブラリー（%1$sセット）"</item>
+        <item quantity="two">"ライブラリー（%1$sセット）"</item>
+        <item quantity="few">"ライブラリー（%1$sセット）"</item>
+        <item quantity="many">"ライブラリー（%1$sセット）"</item>
+        <item quantity="other">"ライブラリー（%1$sセット）"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"既存の %1$s プランを表示"</item>
+        <item quantity="one">"既存の %1$s つのプランを表示"</item>
+        <item quantity="two">"既存の %1$s つのプランを見る"</item>
+        <item quantity="few">"既存の %1$s つのプランを見る"</item>
+        <item quantity="many">"既存の %1$s プランを表示"</item>
+        <item quantity="other">"既存の %1$s プランを表示する"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"過去 7 日間に追加された %1$s 件のマテリアルを読んでください。メモを取ってライブラリに追加します。"</item>
+        <item quantity="one">"過去 7 日間に追加された %1$s 件の資料を読んでください。メモを取ってライブラリに追加します。"</item>
+        <item quantity="two">"過去 7 日間に追加された %1$s つの資料を読んでください。メモを取ってライブラリに追加します。"</item>
+        <item quantity="few">"過去 7 日間に追加された %1$s つの資料を読んでください。メモを取ってライブラリに追加します。"</item>
+        <item quantity="many">"過去 7 日間に追加された %1$s 個のマテリアルを読んでください。メモを取ってライブラリに追加します。"</item>
+        <item quantity="other">"過去 7 日間に追加された %1$s 件のマテリアルを読んでください。メモを取ってライブラリに追加します。"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"今日期限の %1$s 枚のレビュー カードを間隔をあけて繰り返し、期限のカードと新しいカードを優先して完了します。"</item>
+        <item quantity="one">"今日期限の %1$s 枚のレビュー カードを間隔をあけて繰り返し、期限のカードと新しいカードを優先して完了します。"</item>
+        <item quantity="two">"今日期限の %1$s 枚のレビュー カードを間隔をあけて繰り返し、期限のカードと新しいカードを優先して完了します。"</item>
+        <item quantity="few">"今日期限の %1$s 枚のレビュー カードを間隔をあけて繰り返し、期限のカードと新しいカードを優先して完了させます。"</item>
+        <item quantity="many">"今日期限の %1$s 枚のレビュー カードを間隔をあけて繰り返し、期限のカードと新しいカードを優先して完了させます。"</item>
+        <item quantity="other">"今日期限の %1$s 枚のレビュー カードを間隔をあけて繰り返し、期限のカードと新しいカードを優先して完了します。"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s 個のアイテム、%3$s"</item>
+        <item quantity="one">"%1$s: %2$s アイテム、%3$s"</item>
+        <item quantity="two">"%1$s: %2$s アイテム、%3$s"</item>
+        <item quantity="few">"%1$s: %2$s アイテム、%3$s"</item>
+        <item quantity="many">"%1$s: %2$s アイテム、%3$s"</item>
+        <item quantity="other">"%1$s: %2$s アイテム、%3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"修正回数 %1$s 回"</item>
+        <item quantity="one">"%1$s回修正しました"</item>
+        <item quantity="two">"%1$s回修正しました"</item>
+        <item quantity="few">"%1$s回修正しました"</item>
+        <item quantity="many">"%1$s回修正"</item>
+        <item quantity="other">"%1$s回修正しました"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"合計 %1$s グループ"</item>
+        <item quantity="one">"合計%1$sグループ"</item>
+        <item quantity="two">"合計%1$sグループ"</item>
+        <item quantity="few">"合計%1$sグループ"</item>
+        <item quantity="many">"合計%1$sグループ"</item>
+        <item quantity="other">"合計%1$sグループ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s 個のメモ"</item>
+        <item quantity="one">"%1$s · %2$s 件のノート"</item>
+        <item quantity="two">"%1$s · %2$s 音符"</item>
+        <item quantity="few">"%1$s · %2$s 音符"</item>
+        <item quantity="many">"%1$s · %2$s 音符"</item>
+        <item quantity="other">"%1$s · ノート %2$s 個"</item>
+    </plurals>
+    <string name="punct_quote_open">"「"</string>
+    <string name="punct_quote_close">"」"</string>
 </resources>

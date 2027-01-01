@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AudioFile
 import androidx.compose.material.icons.rounded.CameraAlt
@@ -68,6 +69,7 @@ import androidx.compose.ui.unit.dp
 import com.flownote.learning.R
 import com.flownote.learning.model.LANG_FOLLOW_SYSTEM
 import com.flownote.learning.model.LanguageOption
+import com.flownote.learning.model.LocaleCatalog
 import com.flownote.learning.model.MediaType
 import com.flownote.learning.model.NoteItem
 import com.flownote.learning.model.SceneUtil
@@ -75,6 +77,7 @@ import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VerifyState
 import com.flownote.learning.model.t
+import com.flownote.learning.model.tp
 import com.flownote.learning.ui.CaptureCreatedStat
 import com.flownote.learning.ui.CaptureStat
 import com.flownote.learning.ui.CaptureTile
@@ -83,7 +86,6 @@ import com.flownote.learning.ui.CardBox
 import com.flownote.learning.ui.FlowButton
 import com.flownote.learning.ui.FlowHaptics
 import com.flownote.learning.ui.FlowLanguageDropdown
-import com.flownote.learning.ui.FlowSegmented
 import com.flownote.learning.ui.FlowSwitch
 import com.flownote.learning.ui.FlowTextField
 import com.flownote.learning.ui.RecordingCapturePanel
@@ -300,7 +302,7 @@ fun CaptureContent(
                                                             overflow = TextOverflow.Ellipsis
                                                         )
                                                         Text(
-                                                            SceneUtil.label(s.scene) + " · " + s.noteCount() + t(R.string.capture_notes),
+                                                            tp(R.plurals.plural_scene_notes, s.noteCount(), SceneUtil.label(s.scene), s.noteCount().toString()),
                                                             style = MaterialTheme.typography.labelSmall,
                                                             color = c.textHint
                                                         )
@@ -550,17 +552,42 @@ fun CaptureContent(
                 ) {
                     Column {
                         Spacer(Modifier.height(12.dp))
-                        val targetOptions = state.translateTargets.ifEmpty {
-                            listOf(
-                                com.flownote.learning.ui.capture.TranslateTargetOption("en-US", t(R.string.capture_zh_en)),
-                                com.flownote.learning.ui.capture.TranslateTargetOption("zh-CN", t(R.string.capture_en_zh))
+                        val translateOptions = state.translateLanguageOptions
+                        val sourceSelectedLabel = translateOptions.firstOrNull { it.tag == state.sourceLang }?.label
+                            ?: LocaleCatalog.nativeName(state.sourceLang).ifBlank { state.sourceLang }
+                        val targetSelectedLabel = translateOptions.firstOrNull { it.tag == state.targetLang }?.label
+                            ?: LocaleCatalog.nativeName(state.targetLang).ifBlank { state.targetLang }
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            FlowLanguageDropdown(
+                                options = translateOptions,
+                                selectedTag = state.sourceLang,
+                                selectedLabel = sourceSelectedLabel,
+                                onSelect = { onAction(CaptureAction.SetSourceLang(it)) },
+                                searchHint = t(R.string.language_search_hint),
+                                noResultText = t(R.string.language_no_results),
+                                incompleteBadge = t(R.string.language_incomplete_badge),
+                                modifier = Modifier.weight(1f)
+                            )
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                                contentDescription = null,
+                                tint = c.textSecondary,
+                                modifier = Modifier.padding(horizontal = 8.dp).size(18.dp)
+                            )
+                            FlowLanguageDropdown(
+                                options = translateOptions,
+                                selectedTag = state.targetLang,
+                                selectedLabel = targetSelectedLabel,
+                                onSelect = { onAction(CaptureAction.SetTargetLang(it)) },
+                                searchHint = t(R.string.language_search_hint),
+                                noResultText = t(R.string.language_no_results),
+                                incompleteBadge = t(R.string.language_incomplete_badge),
+                                modifier = Modifier.weight(1f)
                             )
                         }
-                        FlowSegmented(
-                            options = targetOptions.map { it.label to it.tag },
-                            selected = state.targetLang,
-                            onSelect = { onAction(CaptureAction.SetTargetLang(it)) }
-                        )
                     }
                 }
             }

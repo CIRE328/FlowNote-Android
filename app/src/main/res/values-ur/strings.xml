@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; حد سے زیادہ اضافی مواد کو اس زمرے میں ضم کر دیا گیا تھا۔"</string>
     <string name="materialorganize_and">"\"اور\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"تفصیلی خصوصیت کی ترتیبات میں مواد کی تنظیم کے لیے کلاؤڈ کال کو بند کر دیا گیا ہے۔"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s غیر ملکی مواد کا پتہ چلا (id: %2$s)۔ آن ڈیوائس پروسیسنگ ترجمہ نہیں کر سکتی، اس لیے کوئی چینی ترجمہ تیار نہیں کیا گیا۔ آن ڈیوائس کلیدی الفاظ اور ایکسٹریکٹیو سمری فراہم کی گئی ہے۔ چینی خلاصوں اور اصطلاحات کے لیے کلاؤڈ کو فعال کریں۔"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"پتہ چلا %1$s غیر ملکی مواد (id: %2$s)۔ آن ڈیوائس پروسیسنگ ترجمہ نہیں کر سکتی، اس لیے کوئی ترجمہ نہیں بنایا گیا۔ آن ڈیوائس کلیدی الفاظ اور ایکسٹریکٹیو سمری فراہم کی گئی ہے۔ کلاؤڈ کو اپنی زبان میں خلاصے اور اصطلاحات کے لیے فعال کریں۔"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6 زمرہ کی حد سے زیادہ آن ڈیوائس کلسٹرنگ کے ذریعے \"دیگر مواد\" میں ضم کر دیا گیا۔"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[غیر ملکی مواد کا خلاصہ · کلاؤڈ جنریٹڈ]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[طویل متن سے نکالنے والا خلاصہ ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"وائی ​​فائی ڈائریکٹ موصول منسوخ یا ناکام:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"وائی ​​فائی ڈائریکٹ وصول کرنے میں ناکام:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi ڈائریکٹ بھیجنا ناکام ہو گیا:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(کیلیبریٹڈ)"</string>
+    <string name="profile_calibration_inferred">"\u0020(قیاس کیا گیا، قابل حساب)"</string>
+    <string name="profile_summary_full">"تصدیق شدہ %1$s ریکارڈز؛ اپ لوڈ کردہ مواد: %2$s; سیشن: %3$s; غالب ترجیح: %4$s%5$s; مطالعہ کا بنیادی کورس: %6$s; مرکزی منظر: %7$s۔"</string>
+    <string name="profile_material_evidence_full">"براہ راست زبان کے ٹیگ کے ذریعہ اپ لوڈ کردہ مواد کو شمار کرتا ہے۔ منظم %1$s / %2$s فائلیں؛ عام زمرے: %3$s۔"</string>
+    <string name="profile_stats_full">"تصدیق شدہ %1$s · مواد %2$s"</string>
+    <string name="profile_skill_confirm_full">"ماڈل نے \"%1$s\" (%2$s) کو کال کرنے کی درخواست کی، جو اس ڈیوائس پر حقیقی کارروائیاں کرتا ہے۔ پھانسی کی اجازت دیں؟"</string>
+    <string name="profile_compact_header">"[لرنر پروفائل · مقامی سنیپ شاٹ، ڈیوائس کے اعدادوشمار، کلاؤڈ سے تیار کردہ نہیں]\nتصدیق شدہ ریکارڈز: %1$s / اپ لوڈ کردہ مواد: %2$s; کافی نمونہ: %3$s"</string>
+    <string name="profile_compact_weights">"طول و عرض وزن (صارف کے تاثرات سے ایڈجسٹ): %1$s"</string>
+    <string name="profile_compact_vark">"سیکھنے کی ترجیح: %1$s%2$s"</string>
+    <string name="profile_compact_course">"مطالعہ کا بنیادی کورس: %1$s"</string>
+    <string name="profile_compact_scene">"سیکھنے کا منظر: %1$s (منصوبوں کو کلاس میں / کلاس کے بعد الگ کرنا چاہیے)"</string>
+    <string name="profile_compact_topics">"سر فہرست موضوعات: %1$s"</string>
+    <string name="profile_compact_weak">"کمزور علاقے: %1$s"</string>
+    <string name="profile_compact_study_time">"مطالعہ کا اہم وقت: %1$s"</string>
+    <string name="profile_compact_material">"مواد کی ترجیح: %1$s"</string>
+    <string name="profile_compact_user_vark">"صارف کی کیلیبریٹ شدہ ترجیح: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"دوسرے آلے سے %1$s نوٹ بحال کیے گئے۔"</item>
+        <item quantity="one">"دوسرے آلے سے %1$s نوٹ بحال کیا گیا۔"</item>
+        <item quantity="two">"دوسرے آلے سے %1$s نوٹ بحال کیے گئے۔"</item>
+        <item quantity="few">"دوسرے آلے سے %1$s نوٹ بحال کیے گئے۔"</item>
+        <item quantity="many">"دوسرے آلے سے %1$s نوٹ بحال کیے گئے۔"</item>
+        <item quantity="other">"دوسرے آلے سے %1$s کے نوٹ بحال ہوئے۔"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"آپ کے پاس یکجا کرنے کے لیے %1$s ریویو کارڈز ہیں۔"</item>
+        <item quantity="one">"آپ کے پاس یکجا کرنے کے لیے %1$s جائزہ کارڈ ہے۔"</item>
+        <item quantity="two">"آپ کے پاس یکجا کرنے کے لیے %1$s ریویو کارڈز ہیں۔"</item>
+        <item quantity="few">"آپ کے پاس یکجا کرنے کے لیے %1$s ریویو کارڈز ہیں۔"</item>
+        <item quantity="many">"آپ کے پاس یکجا کرنے کے لیے %1$s ریویو کارڈز ہیں۔"</item>
+        <item quantity="other">"آپ کے پاس یکجا کرنے کے لیے %1$s ریویو کارڈز ہیں۔"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s دنوں میں"</item>
+        <item quantity="one">"%1$s دن میں"</item>
+        <item quantity="two">"%1$s دن میں"</item>
+        <item quantity="few">"%1$s دن میں"</item>
+        <item quantity="many">"%1$s دنوں میں"</item>
+        <item quantity="other">"%1$s دنوں میں"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"لائبریری (%1$s سیٹ)"</item>
+        <item quantity="one">"لائبریری (%1$s سیٹ)"</item>
+        <item quantity="two">"لائبریری (%1$s سیٹ)"</item>
+        <item quantity="few">"لائبریری (%1$s سیٹ)"</item>
+        <item quantity="many">"لائبریری (%1$s سیٹ)"</item>
+        <item quantity="other">"لائبریری (%1$s سیٹ)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"موجودہ %1$s منصوبے دیکھیں"</item>
+        <item quantity="one">"موجودہ %1$s پلان دیکھیں"</item>
+        <item quantity="two">"موجودہ %1$s منصوبے دیکھیں"</item>
+        <item quantity="few">"موجودہ %1$s منصوبے دیکھیں"</item>
+        <item quantity="many">"موجودہ %1$s منصوبے دیکھیں"</item>
+        <item quantity="other">"موجودہ %1$s منصوبے دیکھیں"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"پچھلے 7 دنوں میں شامل کیے گئے %1$s مواد کو پڑھیں؛ نوٹ لیں اور انہیں لائبریری میں شامل کریں۔"</item>
+        <item quantity="one">"پچھلے 7 دنوں میں شامل کردہ %1$s مواد کو پڑھیں؛ نوٹ لیں اور اسے لائبریری میں شامل کریں۔"</item>
+        <item quantity="two">"پچھلے 7 دنوں میں شامل کیے گئے %1$s مواد کو پڑھیں؛ نوٹ لیں اور انہیں لائبریری میں شامل کریں۔"</item>
+        <item quantity="few">"پچھلے 7 دنوں میں شامل کیے گئے %1$s مواد کو پڑھیں؛ نوٹ لیں اور انہیں لائبریری میں شامل کریں۔"</item>
+        <item quantity="many">"پچھلے 7 دنوں میں شامل کیے گئے %1$s مواد کو پڑھیں؛ نوٹ لیں اور انہیں لائبریری میں شامل کریں۔"</item>
+        <item quantity="other">"پچھلے 7 دنوں میں شامل کیے گئے %1$s مواد کو پڑھیں؛ نوٹ لیں اور انہیں لائبریری میں شامل کریں۔"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"مقررہ کارڈز اور نئے کارڈز کو ترجیح دیتے ہوئے، وقفہ وقفہ سے دہرائے جانے والے %1$s ریویو کارڈز کو آج مکمل کریں۔"</item>
+        <item quantity="one">"مقررہ کارڈز اور نئے کارڈز کو ترجیح دیتے ہوئے، وقفہ وقفہ سے دہرانے کے ذریعے آج ہی %1$s ریویو کارڈ مکمل کریں۔"</item>
+        <item quantity="two">"مقررہ کارڈز اور نئے کارڈز کو ترجیح دیتے ہوئے، وقفہ وقفہ سے دہرائے جانے والے %1$s ریویو کارڈز کو آج مکمل کریں۔"</item>
+        <item quantity="few">"مقررہ کارڈز اور نئے کارڈز کو ترجیح دیتے ہوئے، وقفہ وقفہ سے دہرائی جانے والی %1$s ریویو کارڈز کو آج مکمل کریں۔"</item>
+        <item quantity="many">"مقررہ کارڈز اور نئے کارڈز کو ترجیح دیتے ہوئے، وقفہ وقفہ سے دہرائے جانے والے %1$s ریویو کارڈز کو آج مکمل کریں۔"</item>
+        <item quantity="other">"مقررہ کارڈز اور نئے کارڈز کو ترجیح دیتے ہوئے، وقفہ وقفہ سے دہرائے جانے والے %1$s ریویو کارڈز کو آج مکمل کریں۔"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s آئٹمز، %3$s"</item>
+        <item quantity="one">"%1$s: %2$s آئٹم، %3$s"</item>
+        <item quantity="two">"%1$s: %2$s آئٹمز، %3$s"</item>
+        <item quantity="few">"%1$s: %2$s آئٹمز، %3$s"</item>
+        <item quantity="many">"%1$s: %2$s آئٹمز، %3$s"</item>
+        <item quantity="other">"%1$s: %2$s آئٹمز، %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s بار درست کیا گیا۔"</item>
+        <item quantity="one">"%1$s بار درست کیا گیا۔"</item>
+        <item quantity="two">"%1$s بار درست کیا گیا۔"</item>
+        <item quantity="few">"%1$s بار درست کیا گیا۔"</item>
+        <item quantity="many">"%1$s بار درست کیا گیا۔"</item>
+        <item quantity="other">"%1$s بار درست کیا گیا۔"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"کل %1$s گروپس"</item>
+        <item quantity="one">"کل %1$s گروپ"</item>
+        <item quantity="two">"کل %1$s گروپس"</item>
+        <item quantity="few">"کل %1$s گروپس"</item>
+        <item quantity="many">"کل %1$s گروپس"</item>
+        <item quantity="other">"کل %1$s گروپس"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s نوٹس"</item>
+        <item quantity="one">"%1$s · %2$s نوٹ"</item>
+        <item quantity="two">"%1$s · %2$s نوٹس"</item>
+        <item quantity="few">"%1$s · %2$s نوٹ"</item>
+        <item quantity="many">"%1$s · %2$s نوٹس"</item>
+        <item quantity="other">"%1$s · %2$s نوٹ"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; materiale suplimentare peste limita au fost comasate în această categorie"</string>
     <string name="materialorganize_and">"\" și \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Apelul în cloud pentru organizarea materialelor este dezactivat în Setări detaliate ale caracteristicilor"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"S-au detectat %1$s materiale străine (id: %2$s). Procesarea de pe dispozitiv nu se poate traduce, așa că nu a fost generată nicio traducere în chineză; Sunt furnizate cuvinte cheie pe dispozitiv și rezumate extractive. Activați cloud-ul pentru rezumate și terminologie chineză."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"S-au detectat %1$s materiale străine (id: %2$s). Procesarea de pe dispozitiv nu se poate traduce, deci nu a fost generată nicio traducere; Sunt furnizate cuvinte cheie pe dispozitiv și rezumate extractive. Activați cloud-ul pentru rezumate și terminologie în limba dvs."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Depășește limita de 6 categorii; fuzionat în „Alte materiale” prin gruparea pe dispozitiv"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Rezumat material străin · Cloud generat]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Rezumat extractiv cu text lung ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Recepție Wi-Fi Direct anulată sau eșuată:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Recepția Wi-Fi Direct a eșuat:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Trimiterea Wi-Fi Direct a eșuat:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(calibrat)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Dedus, calibrabil)"</string>
+    <string name="profile_summary_full">"%1$s înregistrări confirmate; materiale încărcate: %2$s; sesiuni: %3$s; preferință dominantă: %4$s%5$s; curs primar: %6$s; scena principală: %7$s."</string>
+    <string name="profile_material_evidence_full">"Contorizează materialele încărcate în funcție de eticheta de limbă direct; %1$s / %2$s fișiere organizate; categorii comune: %3$s."</string>
+    <string name="profile_stats_full">"Confirmat %1$s · Materiale %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modelul a solicitat să apeleze „%1$s” (%2$s), care efectuează operațiuni reale pe acest dispozitiv. Permiteți execuția?"</string>
+    <string name="profile_compact_header">"[Profil cursant · Instantaneu local, statistici pe dispozitiv, nu sunt generate în cloud]\nÎnregistrări confirmate: %1$s / materiale încărcate: %2$s; eșantion suficient: %3$s"</string>
+    <string name="profile_compact_weights">"Greutățile dimensiunilor (ajustate în funcție de feedbackul utilizatorului): %1$s"</string>
+    <string name="profile_compact_vark">"Preferință de învățare: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Cursul principal de studiu: %1$s"</string>
+    <string name="profile_compact_scene">"Scena de învățare: %1$s (planurile trebuie separate În clasă / După curs)"</string>
+    <string name="profile_compact_topics">"Subiecte de top: %1$s"</string>
+    <string name="profile_compact_weak">"Zone slabe: %1$s"</string>
+    <string name="profile_compact_study_time">"Ora de studiu principală: %1$s"</string>
+    <string name="profile_compact_material">"Preferință de material: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preferință calibrată de utilizator: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"S-au restaurat %1$s note de pe alt dispozitiv"</item>
+        <item quantity="one">"S-a restaurat %1$s notă de pe alt dispozitiv"</item>
+        <item quantity="two">"Au fost restaurate %1$s note de pe alt dispozitiv"</item>
+        <item quantity="few">"S-au restaurat %1$s note de pe alt dispozitiv"</item>
+        <item quantity="many">"S-au restaurat %1$s note de pe alt dispozitiv"</item>
+        <item quantity="other">"S-au restaurat %1$s de note de pe alt dispozitiv"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Aveți %1$s carduri de recenzie de consolidat"</item>
+        <item quantity="one">"Aveți %1$s card de recenzie de consolidat"</item>
+        <item quantity="two">"Aveți %1$s carduri de recenzie de consolidat"</item>
+        <item quantity="few">"Aveți %1$s carduri de recenzie de consolidat"</item>
+        <item quantity="many">"Aveți %1$s carduri de recenzie de consolidat"</item>
+        <item quantity="other">"Aveți %1$s de carduri de recenzie de consolidat"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"In %1$s zile"</item>
+        <item quantity="one">"In %1$s zi"</item>
+        <item quantity="two">"In %1$s zile"</item>
+        <item quantity="few">"In %1$s zile"</item>
+        <item quantity="many">"În %1$s zile"</item>
+        <item quantity="other">"În %1$s de zile"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibliotecă (%1$s seturi)"</item>
+        <item quantity="one">"Biblioteca (%1$s set)"</item>
+        <item quantity="two">"Biblioteca (%1$s seturi)"</item>
+        <item quantity="few">"Biblioteca (%1$s seturi)"</item>
+        <item quantity="many">"Bibliotecă (%1$s seturi)"</item>
+        <item quantity="other">"Biblioteca (%1$s seturi)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Vizualizați %1$s planuri existente"</item>
+        <item quantity="one">"Vedeți %1$s plan existent"</item>
+        <item quantity="two">"Vedeți cele %1$s planuri existente"</item>
+        <item quantity="few">"Vedeți cele %1$s planuri existente"</item>
+        <item quantity="many">"Vedeți cele %1$s planuri existente"</item>
+        <item quantity="other">"Vedeți cele %1$s de planuri existente"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Citiți cele %1$s materiale adăugate în ultimele 7 zile; luați notițe și adăugați-le în bibliotecă."</item>
+        <item quantity="one">"Citiți %1$s material adăugat în ultimele 7 zile; luați notițe și adăugați-l în bibliotecă."</item>
+        <item quantity="two">"Citiți cele %1$s materiale adăugate în ultimele 7 zile; luați notițe și adăugați-le în bibliotecă."</item>
+        <item quantity="few">"Citiți cele %1$s materiale adăugate în ultimele 7 zile; luați notițe și adăugați-le în bibliotecă."</item>
+        <item quantity="many">"Citiți cele %1$s materiale adăugate în ultimele 7 zile; luați notițe și adăugați-le în bibliotecă."</item>
+        <item quantity="other">"Citiți cele %1$s de materiale adăugate în ultimele 7 zile; luați notițe și adăugați-le în bibliotecă."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Completați cele %1$s carduri de revizuire datorate astăzi prin repetare la distanță, acordând prioritate cardurilor scadente și cardurilor noi."</item>
+        <item quantity="one">"Completați %1$s card de revizuire datorat astăzi prin repetare la distanță, acordând prioritate cardurilor scadente și cardurilor noi."</item>
+        <item quantity="two">"Completați cele %1$s cărți de revizuire datorate astăzi prin repetare la distanță, acordând prioritate cărților scadente și cărților noi."</item>
+        <item quantity="few">"Completați cele %1$s cărți de revizuire datorate astăzi prin repetare la distanță, acordând prioritate cărților scadente și cărților noi."</item>
+        <item quantity="many">"Completați cele %1$s carduri de revizuire datorate astăzi prin repetare la distanță, acordând prioritate cardurilor scadente și cardurilor noi."</item>
+        <item quantity="other">"Completați cele %1$s de carduri de revizuire datorate astăzi prin repetare la distanță, acordând prioritate cardurilor scadente și cardurilor noi."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s articole, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s articol, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s articole, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s articole, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s articole, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s de articole, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Corectat de %1$s ori"</item>
+        <item quantity="one">"Corectat %1$s dată"</item>
+        <item quantity="two">"Corectat de %1$s ori"</item>
+        <item quantity="few">"Corectat de %1$s ori"</item>
+        <item quantity="many">"Corectat de %1$s ori"</item>
+        <item quantity="other">"Corectat de %1$s de ori"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Total %1$s grupuri"</item>
+        <item quantity="one">"Total %1$s grup"</item>
+        <item quantity="two">"Total %1$s grupe"</item>
+        <item quantity="few">"Total %1$s grupe"</item>
+        <item quantity="many">"În total %1$s grupuri"</item>
+        <item quantity="other">"Total %1$s de grupuri"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s note"</item>
+        <item quantity="one">"%1$s · %2$s notă"</item>
+        <item quantity="two">"%1$s · %2$s note"</item>
+        <item quantity="few">"%1$s · %2$s note"</item>
+        <item quantity="many">"%1$s · %2$s note"</item>
+        <item quantity="other">"%1$s · %2$s de note"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -46,7 +46,9 @@ import com.flownote.learning.model.StudyScene
 import com.flownote.learning.model.StudySession
 import com.flownote.learning.model.VerifyState
 import com.flownote.learning.model.formatDateTime
+import com.flownote.learning.model.closingPunctuationFor
 import com.flownote.learning.model.t
+import com.flownote.learning.model.tp
 import com.flownote.learning.ui.AnimatedPlacementColumn
 import com.flownote.learning.ui.BottomSheetBox
 import com.flownote.learning.ui.CardBox
@@ -313,7 +315,7 @@ fun NotesContent(
                                 style = MaterialTheme.typography.bodyMedium, color = c.text
                             )
                             Text(
-                                t(R.string.notes_total) + bilingualList.size + t(R.string.notes_groups),
+                                tp(R.plurals.plural_notes_groups, bilingualList.size, bilingualList.size.toString()),
                                 style = MaterialTheme.typography.labelSmall, color = c.textHint,
                                 modifier = Modifier.padding(top = 2.dp)
                             )
@@ -657,7 +659,7 @@ fun NotesContent(
                 FlowDivider()
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    t(R.string.notes_existing_sessions) + sessions.size + "）",
+                    t(R.string.notes_existing_sessions) + sessions.size + closingPunctuationFor(t(R.string.notes_existing_sessions)),
                     style = MaterialTheme.typography.bodySmall,
                     color = c.textSecondary, modifier = Modifier.padding(bottom = 8.dp)
                 )

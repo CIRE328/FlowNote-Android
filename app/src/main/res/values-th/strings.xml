@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; วัสดุเพิ่มเติมที่เกินขีดจำกัดถูกรวมเข้ากับหมวดหมู่นี้"</string>
     <string name="materialorganize_and">"\" และ \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"การเรียกระบบคลาวด์สำหรับการจัดระเบียบวัสดุถูกปิดในการตั้งค่าคุณสมบัติโดยละเอียด"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"ตรวจพบ %1$s วัสดุแปลกปลอม (id: %2$s) การประมวลผลบนอุปกรณ์ไม่สามารถแปลได้ ดังนั้นจึงไม่มีการสร้างการแปลภาษาจีน มีคำสำคัญบนอุปกรณ์และข้อมูลสรุปที่แยกออกมา เปิดใช้งานระบบคลาวด์สำหรับบทสรุปและคำศัพท์ภาษาจีน"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"ตรวจพบวัตถุแปลกปลอม %1$s รายการ (id: %2$s) การประมวลผลบนอุปกรณ์ไม่สามารถแปลได้ ดังนั้นจึงไม่มีการสร้างการแปล มีคำสำคัญบนอุปกรณ์และข้อมูลสรุปที่แยกออกมา เปิดใช้งานระบบคลาวด์สำหรับการสรุปและคำศัพท์ในภาษาของคุณ"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"เกินขีดจำกัด 6 หมวดหมู่ รวมเข้ากับ \"วัสดุอื่นๆ\" โดยการจัดกลุ่มบนอุปกรณ์"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[สรุปวัสดุต่างประเทศ · สร้างคลาวด์]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[สรุปข้อความแบบยาว·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"การรับ Wi-Fi Direct ถูกยกเลิกหรือล้มเหลว:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"การรับ Wi-Fi Direct ล้มเหลว:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"การส่ง Wi-Fi Direct ล้มเหลว:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(ปรับเทียบแล้ว)"</string>
+    <string name="profile_calibration_inferred">"\u0020(อนุมาน ปรับเทียบได้)"</string>
+    <string name="profile_summary_full">"บันทึกที่ยืนยันแล้ว %1$s; สื่อที่อัพโหลด: %2$s; เซสชัน: %3$s; การตั้งค่าที่โดดเด่น: %4$s%5$s; หลักสูตรประถมศึกษา: %6$s; ฉากหลัก: %7$s"</string>
+    <string name="profile_material_evidence_full">"นับเนื้อหาที่อัปโหลดด้วยแท็กภาษาโดยตรง จัดระเบียบไฟล์ %1$s / %2$s; หมวดหมู่ทั่วไป: %3$s"</string>
+    <string name="profile_stats_full">"ยืนยันแล้ว %1$s · วัสดุ %2$s"</string>
+    <string name="profile_skill_confirm_full">"โมเดลร้องขอให้เรียก \"%1$s\" (%2$s) ซึ่งดำเนินการจริงบนอุปกรณ์นี้ อนุญาตให้ดำเนินการ?"</string>
+    <string name="profile_compact_header">"[โปรไฟล์ผู้เรียน · สแนปชอตในเครื่อง สถิติบนอุปกรณ์ ไม่ได้สร้างขึ้นบนคลาวด์]\nบันทึกที่ยืนยันแล้ว: %1$s / สื่อที่อัปโหลด: %2$s; ตัวอย่างเพียงพอ: %3$s"</string>
+    <string name="profile_compact_weights">"น้ำหนักขนาด (ปรับตามความคิดเห็นของผู้ใช้): %1$s"</string>
+    <string name="profile_compact_vark">"การตั้งค่าการเรียนรู้: %1$s%2$s"</string>
+    <string name="profile_compact_course">"หลักสูตรประถมศึกษา: %1$s"</string>
+    <string name="profile_compact_scene">"ฉากการเรียนรู้: %1$s (แผนต้องแยกในชั้นเรียน / หลังเลิกเรียน)"</string>
+    <string name="profile_compact_topics">"หัวข้อยอดนิยม: %1$s"</string>
+    <string name="profile_compact_weak">"พื้นที่อ่อนแอ: %1$s"</string>
+    <string name="profile_compact_study_time">"เวลาเรียนหลัก: %1$s"</string>
+    <string name="profile_compact_material">"ความต้องการวัสดุ: %1$s"</string>
+    <string name="profile_compact_user_vark">"ค่ากำหนดที่ผู้ใช้ปรับเทียบ: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"กู้คืน %1$s โน้ตจากอุปกรณ์อื่น"</item>
+        <item quantity="one">"กู้คืนโน้ต %1$s รายการจากอุปกรณ์อื่น"</item>
+        <item quantity="two">"กู้คืนโน้ต %1$s รายการจากอุปกรณ์อื่น"</item>
+        <item quantity="few">"กู้คืนโน้ต %1$s รายการจากอุปกรณ์อื่น"</item>
+        <item quantity="many">"กู้คืนโน้ต %1$s รายการจากอุปกรณ์อื่น"</item>
+        <item quantity="other">"กู้คืนโน้ต %1$s รายการจากอุปกรณ์อื่น"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"คุณมีการ์ดบทวิจารณ์ %1$s ใบที่จะรวบรวม"</item>
+        <item quantity="one">"คุณมีการ์ดตรวจสอบ %1$s ใบที่จะรวบรวม"</item>
+        <item quantity="two">"คุณมีการ์ดตรวจสอบ %1$s ใบที่จะรวบรวม"</item>
+        <item quantity="few">"คุณมีการ์ดตรวจสอบ %1$s ใบที่จะรวบรวม"</item>
+        <item quantity="many">"คุณมีการ์ดทบทวน %1$s ใบที่จะรวบรวม"</item>
+        <item quantity="other">"คุณมีการ์ดทบทวน %1$s ใบที่จะรวบรวม"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"ใน %1$s วัน"</item>
+        <item quantity="one">"ใน %1$s วัน"</item>
+        <item quantity="two">"ในอีก %1$s วัน"</item>
+        <item quantity="few">"ใน %1$s วัน"</item>
+        <item quantity="many">"ในอีก %1$s วัน"</item>
+        <item quantity="other">"ใน %1$s วัน"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ห้องสมุด (%1$s ชุด)"</item>
+        <item quantity="one">"ห้องสมุด (%1$s ชุด)"</item>
+        <item quantity="two">"ห้องสมุด (%1$s ชุด)"</item>
+        <item quantity="few">"ห้องสมุด (%1$s ชุด)"</item>
+        <item quantity="many">"ห้องสมุด (%1$s ชุด)"</item>
+        <item quantity="other">"ห้องสมุด (%1$s ชุด)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"ดูแผนที่มีอยู่ %1$s รายการ"</item>
+        <item quantity="one">"ดู %1$s แผนที่มีอยู่"</item>
+        <item quantity="two">"ดู %1$s แผนที่มีอยู่"</item>
+        <item quantity="few">"ดู %1$s แผนที่มีอยู่"</item>
+        <item quantity="many">"ดู %1$s แผนที่มีอยู่"</item>
+        <item quantity="other">"ดู %1$s แผนที่มีอยู่"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"อ่านเนื้อหา %1$s รายการที่เพิ่มใน 7 วันที่ผ่านมา จดบันทึกและเพิ่มลงในห้องสมุด"</item>
+        <item quantity="one">"อ่านเนื้อหา %1$s รายการที่เพิ่มใน 7 วันที่ผ่านมา จดบันทึกและเพิ่มลงในห้องสมุด"</item>
+        <item quantity="two">"อ่านเนื้อหา %1$s รายการที่เพิ่มเข้ามาใน 7 วันที่ผ่านมา จดบันทึกและเพิ่มลงในห้องสมุด"</item>
+        <item quantity="few">"อ่านเนื้อหา %1$s รายการที่เพิ่มเข้ามาใน 7 วันที่ผ่านมา จดบันทึกและเพิ่มลงในห้องสมุด"</item>
+        <item quantity="many">"อ่านเนื้อหา %1$s รายการที่เพิ่มเข้ามาใน 7 วันที่ผ่านมา จดบันทึกและเพิ่มลงในห้องสมุด"</item>
+        <item quantity="other">"อ่านเนื้อหา %1$s รายการที่เพิ่มใน 7 วันที่ผ่านมา จดบันทึกและเพิ่มลงในห้องสมุด"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"กรอกการ์ดตรวจสอบ %1$s ใบที่ครบกำหนดในวันนี้โดยเว้นระยะการทำซ้ำ จัดลำดับความสำคัญของการ์ดที่ครบกำหนดและการ์ดใหม่"</item>
+        <item quantity="one">"กรอกการ์ดตรวจสอบ %1$s ใบที่ครบกำหนดในวันนี้โดยเว้นระยะการทำซ้ำ จัดลำดับความสำคัญของการ์ดที่ครบกำหนดและการ์ดใหม่"</item>
+        <item quantity="two">"กรอกการ์ดตรวจสอบ %1$s ใบที่ครบกำหนดในวันนี้โดยเว้นระยะการทำซ้ำ จัดลำดับความสำคัญของการ์ดที่ครบกำหนดและการ์ดใหม่"</item>
+        <item quantity="few">"กรอกการ์ดตรวจสอบ %1$s ใบที่ครบกำหนดในวันนี้โดยเว้นระยะการทำซ้ำ จัดลำดับความสำคัญของการ์ดที่ครบกำหนดและการ์ดใหม่"</item>
+        <item quantity="many">"กรอกการ์ดทบทวน %1$s ใบที่ครบกำหนดในวันนี้โดยเว้นระยะการทำซ้ำ จัดลำดับความสำคัญของการ์ดที่ครบกำหนดและการ์ดใหม่"</item>
+        <item quantity="other">"กรอกการ์ดตรวจสอบครบ %1$s ใบที่ครบกำหนดในวันนี้โดยเว้นระยะการทำซ้ำ จัดลำดับความสำคัญของการ์ดที่ครบกำหนดและการ์ดใหม่"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s รายการ, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s รายการ, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s รายการ, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s รายการ, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s รายการ, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s รายการ, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"แก้ไขแล้ว %1$s ครั้ง"</item>
+        <item quantity="one">"แก้ไขแล้ว %1$s ครั้ง"</item>
+        <item quantity="two">"แก้ไขแล้ว %1$s ครั้ง"</item>
+        <item quantity="few">"แก้ไขแล้ว %1$s ครั้ง"</item>
+        <item quantity="many">"แก้ไขแล้ว %1$s ครั้ง"</item>
+        <item quantity="other">"แก้ไขแล้ว %1$s ครั้ง"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"ทั้งหมด %1$s กลุ่ม"</item>
+        <item quantity="one">"รวม %1$s กลุ่ม"</item>
+        <item quantity="two">"รวม %1$s กลุ่ม"</item>
+        <item quantity="few">"รวม %1$s กลุ่ม"</item>
+        <item quantity="many">"ทั้งหมด %1$s กลุ่ม"</item>
+        <item quantity="other">"รวม %1$s กลุ่ม"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s บันทึกย่อ"</item>
+        <item quantity="one">"%1$s · %2$s บันทึก"</item>
+        <item quantity="two">"%1$s · %2$s บันทึก"</item>
+        <item quantity="few">"%1$s · %2$s บันทึก"</item>
+        <item quantity="many">"%1$s · %2$s บันทึก"</item>
+        <item quantity="other">"%1$s · %2$s บันทึก"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; mati̱riali̱ ti̱ kɔ̱kiɛn ti̱ läny pekdiɛn cua kɛ mat rɛy bunä ɛmɛ"</string>
     <string name="materialorganize_and">"\" kä \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Klaud cɔal kɛ kui̱ riali̱ ŋɔaani̱ i̱kä cua ŋok rɛy Detailed Pi̱e̱e̱ciɛr Thɛttiŋni̱"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Kä ca jiek %1$s ŋɔak tin kɔ̱ŋ (id: %2$s). Kä on-device processing /cɛ luäŋ kɛ luɔ̱c, kɛ kui̱c ɛmɔ cuɛ thiɛl luɔc mi̱ ca la̱t kɛ thok China; kä on-device keywords kɛnɛ ɣɛktraktib thummɛri̱ kɛn cua kɛ ŋun. Enable kä klaud kɛ kui̱ thummɛri̱ ji̱ China kɛnɛ termi̱nölöji̱."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Cuɛ %1$s ŋɔak ti̱ kɔ̱ŋ jiek (id: %2$s). Kä on-device processing /cɛ luäŋ kɛ luɔ̱c, kɛ kui̱c ɛmɔ cuɛ thiɛl luɔ̱c mi̱ ca nööŋ; kä on-device keywords kɛnɛ ɣɛktraktib thummɛri̱ kɛn cua kɛ ŋun. La̱tdɛ cloud kɛ kui̱ ruaacni̱ tin ca lat kɛ thuk kɛnɛ termi̱nölöji̱ rɛy thuɔkdu."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Cuɛ wä ni̱ kä 6-kategori̱ limit; cua mat rɛy \"Matiriali̱ kɔ̱kiɛn\" ɛ on-di̱bai̱ ki̱la̱thtɛriŋ"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Thok ŋɔaani̱ tin te raar · Klaud min ca nööŋ]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Lɔŋ-tɛkth Ɛkthtraktib Tha̱mmari̱ ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Dai̱rɛkt ca jiek ca woc kiɛ ca pën wä:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Dai̱rɛkt cuɛ pa̱k:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Dai̱rɛkt ja̱kdɛ cuɛ pa̱k:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kali̱brɛt)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Kä ca nööŋ, kali̱brɛtɛbɔl)"</string>
+    <string name="profile_summary_full">"Cua %1$s ri̱kɔrdi̱ kɔnpääm; ŋɔak tin ca la̱th nhial: %2$s; thɛciɔni̱: %3$s; min di̱tni̱ jɛn: %4$s%5$s; ŋi̱i̱c in nhiam: %6$s; gua̱a̱th in di̱tni̱ jɛn: %7$s."</string>
+    <string name="profile_material_evidence_full">"Kuɛn ŋɔak tin ca la̱th piny kɛ thok tag ɛ jɔc; ca riali̱kä %1$s / %2$s pai̱li̱; kä tin ŋa̱ckɛ kä dääkdiɛn: %3$s."</string>
+    <string name="profile_stats_full">"Cua ŋa̱c %1$s · Matiriali̱ %2$s"</string>
+    <string name="profile_skill_confirm_full">"Kä mödɛl cuɛ thie̱c i̱ ba cɔl \"%1$s\" (%2$s), min lät öperɛcini̱ ti̱ thuɔ̱ɔ̱k kä di̱bai̱ ɛmɛ. Nhɔkɛ ɣöö ba raan näk?"</string>
+    <string name="profile_compact_header">"[Pröpai̱l Ŋi̱i̱cä · Lökal i̱thnapthɔ̱t, on-di̱bai̱ i̱thtathti̱thtikni̱, /cɛ ca la̱t rɛy klaud]\nRekɔrdni̱ tin ca kɔnpääm: %1$s / ŋɔak tin ca la̱th nhial: %2$s; tha̱mpuɔl mi̱ ro̱ŋ: %3$s"</string>
+    <string name="profile_compact_weights">"Dai̱menciɔn thiɛkni̱ (cua riali̱kä ɛ min ca lar ɛ ram min lät): %1$s"</string>
+    <string name="profile_compact_vark">"Ŋi̱i̱c in nhɔk kɛ: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Ŋi̱i̱c in nhiam: %1$s"</string>
+    <string name="profile_compact_scene">"Gua̱th ŋi̱i̱cä: %1$s (ca̱r ba kɛ dhil da̱a̱k Rɛy Kila̱th / Kɛ kɔr Kila̱th)"</string>
+    <string name="profile_compact_topics">"Ciök tin te nhial: %1$s"</string>
+    <string name="profile_compact_weak">"Gua̱th tin kɔ̱c: %1$s"</string>
+    <string name="profile_compact_study_time">"Gua̱th ŋi̱i̱cä min di̱i̱t: %1$s"</string>
+    <string name="profile_compact_material">"Material min nhɔk: %1$s"</string>
+    <string name="profile_compact_user_vark">"Yuthɛr-kali̱brɛted prepɛrɛn: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Cuɛ %1$s notes luɔ̱c jɔk kä di̱bai̱ dɔ̱diɛn"</item>
+        <item quantity="one">"Cuɛ note %1$s luɔ̱c jɔk kä di̱bai̱ dɔ̱diɛn"</item>
+        <item quantity="two">"Cuɛ %1$s notes luɔ̱c jɔk kä di̱bai̱ dɔ̱diɛn"</item>
+        <item quantity="few">"Cuɛ notethni̱ da̱ŋ %1$s luɔ̱c jɔk kä di̱bai̱ dɔ̱diɛn"</item>
+        <item quantity="many">"Cuɛ notethni̱ %1$s luɔ̱c jɔk kä di̱bai̱ dɔ̱diɛn"</item>
+        <item quantity="other">"Cuɛ notethni̱ ti̱ %1$s luɔ̱c jɔk kä di̱bai̱ dɔ̱diɛn"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Ji̱n tekɛ %1$s ri̱biäw ka̱a̱dni̱ ti̱ ba mat kɛɛl"</item>
+        <item quantity="one">"Ji̱n ti̱i̱ kɛ %1$s ri̱biäw kaad mi̱ deri̱ mat kɛɛl"</item>
+        <item quantity="two">"Ji̱n ti̱i̱ kɛ %1$s ri̱biäw ka̱a̱dni̱ ti̱ ba mat kɛɛl"</item>
+        <item quantity="few">"Ji̱n ti̱i̱ kɛ %1$s ri̱biäw ka̱a̱dni̱ ti̱ ba mat kɛɛl"</item>
+        <item quantity="many">"Ji̱n ti̱i̱ kɛ ka̱a̱dni̱ %1$s ti̱ ba guic ti̱ ba mat kɛɛl"</item>
+        <item quantity="other">"Ji̱n ti̱i̱ kɛ %1$s ri̱biäw ka̱a̱dni̱ ti̱ ba mat kɛɛl"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Rɛy ni̱n ti̱ %1$s"</item>
+        <item quantity="one">"Rɛy %1$s cäŋ"</item>
+        <item quantity="two">"Rɛy %1$s ni̱n"</item>
+        <item quantity="few">"Kɛ ni̱n da̱ŋ %1$s"</item>
+        <item quantity="many">"Kɛ ni̱n da̱ŋ %1$s"</item>
+        <item quantity="other">"Kɛ ni̱n ti %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Library(%1$s thɛtni̱)"</item>
+        <item quantity="one">"Lai̱brɛri̱ (%1$s thɛt)"</item>
+        <item quantity="two">"Lai̱brɛri̱ (%1$s thɛtni̱)"</item>
+        <item quantity="few">"Library (%1$s thɛtni̱)"</item>
+        <item quantity="many">"Lai̱brɛri̱ (%1$s thɛtni̱)"</item>
+        <item quantity="other">"Lai̱brɛri̱ (%1$s thɛtni̱)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Guic tin te thi̱n %1$s pi̱lani̱"</item>
+        <item quantity="one">"Guic min te thi̱n %1$s plan"</item>
+        <item quantity="two">"Guic tin te thi̱n %1$s pi̱lani̱"</item>
+        <item quantity="few">"Guic tin te thi̱n %1$s pi̱lani̱"</item>
+        <item quantity="many">"Guic pi̱lani̱ %1$s tin te thi̱n"</item>
+        <item quantity="other">"Guic pi̱lani̱ ti̱ %1$s tin te thi̱n"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Kuɛn %1$s mati̱riali̱ tin ca mat rɛy ni̱n da̱ŋ 7 tëë ci̱ wä; kämni note kä mat kɛ rɛy library."</item>
+        <item quantity="one">"Kuɛn ruac %1$s min ca mat thi̱n rɛy ni̱ni da̱ŋ 7 tëë ci̱ wä; kämni warɛgakni kä matni jɛ kä library."</item>
+        <item quantity="two">"Kuɛn %1$s ŋɔak tin ca mat rɛy ni̱ni da̱ŋ 7 tëë ci̱ wä; kämni note kä mat kɛ rɛy library."</item>
+        <item quantity="few">"Kuɛn ŋɔak da̱ŋ %1$s tin ca mat rɛy ni̱ni da̱ŋ 7 tëë ci̱ wɔ̱; kämni note kä mat kɛ rɛy library."</item>
+        <item quantity="many">"Kuɛn ŋɔak da̱ŋ %1$s tin ca mat rɛy ni̱ni da̱ŋ 7 tëë ci̱ wɔ̱; kämni note kä mat kɛ rɛy library."</item>
+        <item quantity="other">"Kuɛn ŋɔak ti %1$s tin ca mat thin rɛy ni̱ni da̱ŋ 7 tëë ci wä; kämni note kä mat kɛ rɛy library."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Thuɔ̱k %1$s ri̱biäw ka̱a̱dni̱ tin ba ka̱m raar ɛn walɛ kɛ luɔ̱cdiɛn kɛ gua̱a̱th mi̱ tɔt, la̱thni̱ ka̱a̱dni̱ tin ba ka̱m raar kɛnɛ ka̱a̱dni̱ tin pay ben."</item>
+        <item quantity="one">"Thuɔ̱k %1$s ri̱biäw kaad min ba ka̱m raar ɛn walɛ kɛ luɔ̱cdɛ gua̱a̱th mi̱ ca la̱th thi̱n, la̱thni̱ ka̱a̱dni̱ tin ba ka̱m raar kɛnɛ ka̱a̱dni̱ tin pay ben."</item>
+        <item quantity="two">"Thuɔ̱k %1$s ri̱biäw ka̱a̱dni̱ tin görkɛ ɛn walɛ kɛ luɔ̱cdiɛn kɛ gua̱a̱th mi̱ tɔt, kä la̱th ka̱a̱dni̱ tin görkɛ kɛnɛ ka̱a̱dni̱ tin pay ben."</item>
+        <item quantity="few">"Thuɔ̱k %1$s ri̱biäw ka̱a̱dni̱ tin görkɛ ɛn walɛ kɛ luɔ̱cdiɛn kɛ gua̱a̱th mi̱ tɔt, kä la̱th ka̱a̱dni̱ tin görkɛ kɛnɛ ka̱a̱dni̱ tin pay ben."</item>
+        <item quantity="many">"Thuk ka̱a̱dni̱ %1$s tin ba guic ɛn walɛ kɛ luɔ̱cdiɛn kɛ gua̱a̱th mi̱ tɔt, kä la̱th ka̱a̱dni̱ tin görkɛ kɛnɛ ka̱a̱dni̱ tin pay ben."</item>
+        <item quantity="other">"Thuk ka̱a̱dni̱ %1$s tin ba guic ɛn walɛ kɛ luɔ̱cdiɛn kɛ gua̱a̱th mi̱ tɔt, kä la̱th ka̱a̱dni̱ tin görkɛ kɛnɛ ka̱a̱dni̱ tin pay ben."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ŋɔak, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s duɔ̱ɔ̱r, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s ŋɔak, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s ŋɔak, %3$s"</item>
+        <item quantity="many">"%1$s: ŋɔak da̱ŋ %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: ŋɔak ti̱ %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Cua riali̱kä ni̱ kä %1$s"</item>
+        <item quantity="one">"Cua riali̱kä kä %1$s"</item>
+        <item quantity="two">"Cua riali̱kä ni̱ kä %1$s"</item>
+        <item quantity="few">"Cua riali̱kä ni̱ kä %1$s"</item>
+        <item quantity="many">"Cua riali̱kä ni̱ kä %1$s"</item>
+        <item quantity="other">"Cua riali̱kä ni̱ kä %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Matdɛ kɛɛliw %1$s buɔ̱n"</item>
+        <item quantity="one">"Buɔ̱n %1$s kɛɛliw"</item>
+        <item quantity="two">"Mat buni̱ %1$s"</item>
+        <item quantity="few">"Bun da̱ŋ %1$s kɛɛliw"</item>
+        <item quantity="many">"Bun da̱ŋ %1$s kɛɛliw"</item>
+        <item quantity="other">"Buɔ̱n diaal ɛ %1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ti̱ ca gɔ̱r piny"</item>
+        <item quantity="one">"%1$s · %2$s ŋäc"</item>
+        <item quantity="two">"%1$s · %2$s ti̱ ca gɔ̱r piny"</item>
+        <item quantity="few">"%1$s · %2$s ti̱ ca gɔ̱r piny"</item>
+        <item quantity="many">"%1$s · %2$s ti̱ ca gɔ̱r piny"</item>
+        <item quantity="other">"%1$s · %2$s ti̱ ca gɔ̱r piny"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

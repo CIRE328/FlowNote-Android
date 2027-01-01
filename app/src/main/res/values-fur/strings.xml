@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; materiâi adizionâi sore il limit a son stâts unîts in cheste categorie"</string>
     <string name="materialorganize_and">"\" e \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"La cjamade cloud pe organizazion dal materiâl e je disativade intes Impostazions des funzions detaiadis"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Rilevât %1$s materiâi forescj (id: %2$s). La elaborazion sul dispositîf no pues tradusi, cussì no je stade gjenerade nissune traduzion cinês; a son dâts peraulis clâf sul dispositîf e sintesis estratîfs. Abilî il cloud pai riassunts e la terminologjie cinês."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Rilevât %1$s materiâi forescj (id: %2$s). La elaborazion sul dispositîf no pues tradusi, duncje no je stade gjenerade nissune traduzion; a son dâts peraulis clâf sul dispositîf e riassunts estratîfs. Abilî il cloud par sintesis e terminologjie inte tô lenghe."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Al supere il limit di 6 categoriis; fusionâts in \"Altris materiâi\" midiant di un grup sul dispositîf"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Riassunt dal materiâl forest · Gjenerât in cloud]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Riassunt estratîf di test lunc ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Ricezion direte Wi-Fi cancelade o falide:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Ricezion direte Wi-Fi e je falide:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Inviâ diret Wi-Fi al è falit:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Calibrât)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Dedusût, tarabil)"</string>
+    <string name="profile_summary_full">"Regjistrazions %1$s confermadis; materiâi cjapâts sù: %2$s; sezions: %3$s; preference dominant: %4$s%5$s; cors di studi primari: %6$s; sene principâl: %7$s."</string>
+    <string name="profile_material_evidence_full">"Al cont in mût diret i materiâi cjapâts sù secont la etichete dal lengaç; file organizâts %1$s / %2$s; categoriis comuns: %3$s."</string>
+    <string name="profile_stats_full">"Confermât %1$s · Materiâi %2$s"</string>
+    <string name="profile_skill_confirm_full">"Il model al à domandât di clamâ \"%1$s\" (%2$s), che al eseguìs operazions reâls su chest dispositîf. Permeti la esecuzion?"</string>
+    <string name="profile_compact_header">"[Profil dal student · Istantanee locâl, statistichis sul dispositîf, no gjenerade dal cloud]\nRegjistris confermâts: %1$s / materiâi cjapâts sù: %2$s; esempli avonde: %3$s"</string>
+    <string name="profile_compact_weights">"Pês des dimensions (regolâts secont lis retroazions dal utent): %1$s"</string>
+    <string name="profile_compact_vark">"Preference di aprendiment: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Cors di studi primari: %1$s"</string>
+    <string name="profile_compact_scene">"Sene di aprendiment: %1$s (i plans a àn di separâsi In Classe / Dopo la Classe)"</string>
+    <string name="profile_compact_topics">"Argoments plui impuartants: %1$s"</string>
+    <string name="profile_compact_weak">"Areis debilis: %1$s"</string>
+    <string name="profile_compact_study_time">"Timp di studi principâl: %1$s"</string>
+    <string name="profile_compact_material">"Preference dal materiâl: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preference tarade dal utent: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Restaurât %1$s notis di un altri dispositîf"</item>
+        <item quantity="one">"Restaurât %1$s note di un altri dispositîf"</item>
+        <item quantity="two">"Restaurâts %1$s notis di un altri dispositîf"</item>
+        <item quantity="few">"Restaurâts %1$s notis di un altri dispositîf"</item>
+        <item quantity="many">"Restaurâts %1$s notis di un altri dispositîf"</item>
+        <item quantity="other">"Restaurâts %1$s notis di un altri dispositîf"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"A àn %1$s schedis di revision par consolidâ"</item>
+        <item quantity="one">"A si à une schede di revision %1$s par consolidâ"</item>
+        <item quantity="two">"A àn %1$s schedis di revision di consolidâ"</item>
+        <item quantity="few">"A àn %1$s schedis di revision di consolidâ"</item>
+        <item quantity="many">"A àn %1$s schedis di revision di consolidâ"</item>
+        <item quantity="other">"A àn %1$s schedis di revision di consolidâ"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"In %1$s dîs"</item>
+        <item quantity="one">"In %1$s dì"</item>
+        <item quantity="two">"In %1$s dîs"</item>
+        <item quantity="few">"In %1$s dîs"</item>
+        <item quantity="many">"In %1$s dîs"</item>
+        <item quantity="other">"In %1$s dîs"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Biblioteche (%1$s insiemis)"</item>
+        <item quantity="one">"Biblioteche (%1$s insiemi)"</item>
+        <item quantity="two">"Biblioteche (%1$s insiemis)"</item>
+        <item quantity="few">"Biblioteche (%1$s insiemis)"</item>
+        <item quantity="many">"Biblioteche (%1$s insiemis)"</item>
+        <item quantity="other">"Biblioteche (%1$s insiemis)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Viôt plans %1$s esistents"</item>
+        <item quantity="one">"Viôt il plan %1$s esistent"</item>
+        <item quantity="two">"Viôt %1$s plans esistents"</item>
+        <item quantity="few">"Viôt %1$s plans esistents"</item>
+        <item quantity="many">"Viôt i %1$s progjets esistents"</item>
+        <item quantity="other">"Viôt i %1$s progjets esistents"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Leî i %1$s materiâi zontâts tai ultins 7 dîs; cjapâ apuescj e zontâju inte biblioteche."</item>
+        <item quantity="one">"Ledi l’%1$s materiâl zontât tai ultins 7 dîs; cjapâ apuescj e zontâju ae biblioteche."</item>
+        <item quantity="two">"Leî i %1$s materiâi zontâts tai ultins 7 dîs; cjapâ apuescj e zontâju inte biblioteche."</item>
+        <item quantity="few">"Leî i %1$s materiâi zontâts tai ultins 7 dîs; cjapâ apuescj e zontâju inte biblioteche."</item>
+        <item quantity="many">"Leî i %1$s materiâi zontâts tai ultins 7 dîs; cjapâ apuescj e zontâju inte biblioteche."</item>
+        <item quantity="other">"Leî i %1$s materiâi zontâts tai ultins 7 dîs; cjapâ apuescj e zontâju inte biblioteche."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Completâ lis %1$s schedis di revision dovudis vuê cun ripetizions distanziadis, dant prioritât aes schedis dovudis e aes gnovis schedis."</item>
+        <item quantity="one">"Completâ la %1$s schede di revision dovude vuê cun ripetizions distanziadis, dant prioritât aes schedis dovudis e aes gnovis schedis."</item>
+        <item quantity="two">"Completâ lis schedis di revision %1$s dovudis vuê cun ripetizions distanziadis, dant prioritât aes schedis dovudis e aes gnovis schedis."</item>
+        <item quantity="few">"Completâ lis %1$s schedis di revision dovudis vuê cun ripetizions distanziadis, dant prioritât aes schedis dovudis e aes gnovis schedis."</item>
+        <item quantity="many">"Completâ lis %1$s schedis di revision dovudis vuê cun ripetizions distanziadis, dant prioritât aes schedis dovudis e aes gnovis schedis."</item>
+        <item quantity="other">"Completâ lis %1$s schedis di revision dovudis vuê cun ripetizions distanziadis, dant prioritât aes schedis dovudis e aes gnovis schedis."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: elements %2$s, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ogjet, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s elements, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s elements, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s elements, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s elements, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Coret %1$s voltis"</item>
+        <item quantity="one">"Coret %1$s volte"</item>
+        <item quantity="two">"Coret %1$s voltis"</item>
+        <item quantity="few">"Coret %1$s voltis"</item>
+        <item quantity="many">"Coret %1$s voltis"</item>
+        <item quantity="other">"Coret %1$s voltis"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"In dut %1$s grups"</item>
+        <item quantity="one">"In dut %1$s grup"</item>
+        <item quantity="two">"In dut %1$s grups"</item>
+        <item quantity="few">"In dut %1$s grups"</item>
+        <item quantity="many">"In dut %1$s grups"</item>
+        <item quantity="other">"In dut %1$s grups"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s notis"</item>
+        <item quantity="one">"%1$s · %2$s note"</item>
+        <item quantity="two">"%1$s · %2$s notis"</item>
+        <item quantity="few">"%1$s · %2$s notis"</item>
+        <item quantity="many">"%1$s · %2$s notis"</item>
+        <item quantity="other">"%1$s · %2$s notis"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; د حد څخه زیات اضافي مواد په دې کټګورۍ کې یوځای شوي"</string>
     <string name="materialorganize_and">"\"او\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"د موادو تنظیم کولو لپاره کلاوډ کال په تفصیلي فیچر ترتیباتو کې بند شوی دی"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"کشف شوي %1$s بهرني توکي (id: %2$s). د آلې پراساس پروسس نشي کولی ژباړه وکړي، نو هیڅ چینایي ژباړه نه ده رامینځته شوې؛ په وسیله کې کلیدي کلمې او استخراجي لنډیز چمتو شوي. د چینایي لنډیزونو او اصطلاحاتو لپاره بادل فعال کړئ."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"کشف شوي %1$s بهرني توکي (id: %2$s). په وسیله کې پروسس کول نشي کولی ژباړه وکړي، نو هیڅ ژباړه نه ده رامینځته شوې؛ په وسیله کې کلیدي کلمې او استخراجي لنډیز چمتو شوي. په خپله ژبه کې د لنډیزونو او اصطلاحاتو لپاره بادل فعال کړئ."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"د 6-کټګورۍ حد څخه تجاوز؛ د وسیلې د کلستر کولو په واسطه په \"نورو توکو\" کې یوځای شوی"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[د بهرنیو موادو لنډیز · د بادل تولید]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[اوږده متن استخراجي لنډیز ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"د وای فای مستقیم ترلاسه کول لغوه شوي یا ناکام شوي:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"د Wi-Fi مستقیم ترلاسه کول ناکام شول: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"د وای فای مستقیم لیږل ناکام شول:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(منظم شوی)"</string>
+    <string name="profile_calibration_inferred">"\u0020(مناسب شوی، د حساب وړ)"</string>
+    <string name="profile_summary_full">"تایید شوي %1$s ریکارډونه؛ پورته شوي مواد: %2$s; ناستې: %3$s; غالب غوره توب: %4$s%5$s; د مطالعې لومړنی کورس: %6$s; اصلي صحنه: %7$s."</string>
+    <string name="profile_material_evidence_full">"په مستقیم ډول د ژبې ټګ لخوا اپلوډ شوي توکي شمیرل کیږي؛ منظم %1$s / %2$s فایلونه؛ عام کټګورۍ: %3$s."</string>
+    <string name="profile_stats_full">"تایید شوي %1$s · مواد %2$s"</string>
+    <string name="profile_skill_confirm_full">"موډل غوښتنه کړې چې \"%1$s\" (%2$s) ته زنګ ووهي، کوم چې په دې وسیله اصلي عملیات ترسره کوي. د اعدام اجازه؟"</string>
+    <string name="profile_compact_header">"[د زده کونکي پروفایل · سیمه ایز عکس، د آلې په اړه احصایې، نه د کلاوډ لخوا تولید شوي]\nتایید شوي ریکارډونه: %1$s / پورته شوي مواد: %2$s; کافي نمونه: %3$s"</string>
+    <string name="profile_compact_weights">"د ابعاد وزنونه (د کارونکي فیډبیک لخوا تنظیم شوي): %1$s"</string>
+    <string name="profile_compact_vark">"د زده کړې غوره توب: %1$s%2$s"</string>
+    <string name="profile_compact_course">"د مطالعې لومړنی کورس: %1$s"</string>
+    <string name="profile_compact_scene">"د زده کړې صحنه: %1$s (پلانونه باید په ټولګي کې / له ټولګي وروسته جلا شي)"</string>
+    <string name="profile_compact_topics">"غوره موضوعات: %1$s"</string>
+    <string name="profile_compact_weak">"کمزورې سیمې: %1$s"</string>
+    <string name="profile_compact_study_time">"د مطالعې اصلي وخت: %1$s"</string>
+    <string name="profile_compact_material">"د موادو غوره توب: %1$s"</string>
+    <string name="profile_compact_user_vark">"د کارن لخوا ټاکل شوی غوره توب: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"د بل وسیلې څخه %1$s نوټونه بحال کړل"</item>
+        <item quantity="one">"د بل وسیلې څخه %1$s یادداشت بحال شو"</item>
+        <item quantity="two">"د بل وسیلې څخه %1$s نوټونه بحال کړل"</item>
+        <item quantity="few">"د بل وسیلې څخه %1$s نوټونه بحال کړل"</item>
+        <item quantity="many">"د بل وسیلې څخه %1$s نوټونه بحال کړل"</item>
+        <item quantity="other">"د بل وسیلې څخه %1$s نوټونه بحال کړل"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"تاسو د یوځای کولو لپاره %1$s بیاکتنې کارتونه لرئ"</item>
+        <item quantity="one">"تاسو د یوځای کولو لپاره %1$s بیاکتنې کارت لرئ"</item>
+        <item quantity="two">"تاسو د یوځای کولو لپاره %1$s بیاکتنې کارتونه لرئ"</item>
+        <item quantity="few">"تاسو د یوځای کولو لپاره %1$s بیاکتنې کارتونه لرئ"</item>
+        <item quantity="many">"تاسو د یوځای کولو لپاره %1$s بیاکتنې کارتونه لرئ"</item>
+        <item quantity="other">"تاسو د یوځای کولو لپاره %1$s بیاکتنې کارتونه لرئ"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"په %1$s ورځو کې"</item>
+        <item quantity="one">"په %1$s ورځ کې"</item>
+        <item quantity="two">"په %1$s ورځو کې"</item>
+        <item quantity="few">"په %1$s ورځو کې"</item>
+        <item quantity="many">"په %1$s ورځو کې"</item>
+        <item quantity="other">"په %1$s ورځو کې"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"کتابتون (%1$s سیټونه)"</item>
+        <item quantity="one">"کتابتون (%1$s سیټ)"</item>
+        <item quantity="two">"کتابتون (%1$s سیټونه)"</item>
+        <item quantity="few">"کتابتون (%1$s سیټونه)"</item>
+        <item quantity="many">"کتابتون (%1$s سیټونه)"</item>
+        <item quantity="other">"کتابتون (%1$s سیټونه)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"موجوده %1$s پلانونه وګورئ"</item>
+        <item quantity="one">"موجوده %1$s پلان وګورئ"</item>
+        <item quantity="two">"موجوده %1$s پلانونه وګورئ"</item>
+        <item quantity="few">"موجوده %1$s پلانونه وګورئ"</item>
+        <item quantity="many">"موجوده %1$s پلانونه وګورئ"</item>
+        <item quantity="other">"موجوده %1$s پلانونه وګورئ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"په تیرو 7 ورځو کې اضافه شوي %1$s توکي ولولئ؛ نوټونه واخلئ او کتابتون ته یې اضافه کړئ."</item>
+        <item quantity="one">"په تیرو 7 ورځو کې اضافه شوي %1$s مواد ولولئ؛ نوټونه واخلئ او کتابتون ته یې اضافه کړئ."</item>
+        <item quantity="two">"په تیرو 7 ورځو کې اضافه شوي %1$s توکي ولولئ؛ نوټونه واخلئ او کتابتون ته یې اضافه کړئ."</item>
+        <item quantity="few">"په تیرو 7 ورځو کې اضافه شوي %1$s توکي ولولئ؛ نوټونه واخلئ او کتابتون ته یې اضافه کړئ."</item>
+        <item quantity="many">"په تیرو 7 ورځو کې اضافه شوي %1$s توکي ولولئ؛ نوټونه واخلئ او کتابتون ته یې اضافه کړئ."</item>
+        <item quantity="other">"په تیرو 7 ورځو کې اضافه شوي %1$s توکي ولولئ؛ نوټونه واخلئ او کتابتون ته یې اضافه کړئ."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"د %1$s بیاکتنې کارتونه نن ورځ په فاصله تکرار سره بشپړ کړئ ، د ټاکل شوي کارتونو او نوي کارتونو لومړیتوب ورکولو سره."</item>
+        <item quantity="one">"د %1$s بیاکتنې کارت نن ورځ په فاصله تکرار سره بشپړ کړئ، د ټاکل شوي کارتونو او نوي کارتونو لومړیتوب."</item>
+        <item quantity="two">"د بیاکتنې %1$s کارتونه نن ورځ په فاصله تکرار سره بشپړ کړئ ، د ټاکل شوي کارتونو او نوي کارتونو لومړیتوب ورکولو سره."</item>
+        <item quantity="few">"د بیاکتنې %1$s کارتونه نن ورځ په فاصله تکرار سره بشپړ کړئ، د ټاکل شوي کارتونو او نوي کارتونو لومړیتوب."</item>
+        <item quantity="many">"د %1$s بیاکتنې کارتونه نن ورځ په فاصله تکرار سره بشپړ کړئ، د ټاکل شوي کارتونو او نوي کارتونو لومړیتوب."</item>
+        <item quantity="other">"د %1$s بیاکتنې کارتونه نن ورځ په فاصله تکرار سره بشپړ کړئ، د ټاکل شوي کارتونو او نوي کارتونو لومړیتوب."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s توکي، %3$s"</item>
+        <item quantity="one">"%1$s: %2$s توکي، %3$s"</item>
+        <item quantity="two">"%1$s: %2$s توکي، %3$s"</item>
+        <item quantity="few">"%1$s: %2$s توکي، %3$s"</item>
+        <item quantity="many">"%1$s: %2$s توکي، %3$s"</item>
+        <item quantity="other">"%1$s: %2$s توکي، %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s ځله اصلاح شوی"</item>
+        <item quantity="one">"%1$s ځل اصلاح شوی"</item>
+        <item quantity="two">"%1$s ځله اصلاح شوی"</item>
+        <item quantity="few">"%1$s ځله اصلاح شوی"</item>
+        <item quantity="many">"%1$s ځله اصلاح شوی"</item>
+        <item quantity="other">"%1$s ځله اصلاح شوی"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"ټولټال %1$s ډلې"</item>
+        <item quantity="one">"ټولټال %1$s ډله"</item>
+        <item quantity="two">"ټول %1$s ډلې"</item>
+        <item quantity="few">"ټولټال %1$s ډلې"</item>
+        <item quantity="many">"ټول %1$s ډلې"</item>
+        <item quantity="other">"ټول %1$s ډلې"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s یادښتونه"</item>
+        <item quantity="one">"%1$s · %2$s یادښت"</item>
+        <item quantity="two">"%1$s · %2$s یادښتونه"</item>
+        <item quantity="few">"%1$s · %2$s یادښتونه"</item>
+        <item quantity="many">"%1$s · %2$s یادښتونه"</item>
+        <item quantity="other">"%1$s · %2$s یادښتونه"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

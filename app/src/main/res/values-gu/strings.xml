@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; મર્યાદાથી વધુની વધારાની સામગ્રી આ શ્રેણીમાં મર્જ કરવામાં આવી હતી"</string>
     <string name="materialorganize_and">"\"અને\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"સામગ્રીના આયોજન માટે ક્લાઉડ કૉલ વિગતવાર સુવિધા સેટિંગ્સમાં બંધ છે"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s વિદેશી સામગ્રી મળી (id: %2$s). ઉપકરણ પર પ્રક્રિયા અનુવાદ કરી શકતી નથી, તેથી કોઈ ચાઇનીઝ અનુવાદ જનરેટ થયો નથી; ઑન-ડિવાઈસ કીવર્ડ્સ અને એક્સટ્રેક્ટિવ સારાંશ આપવામાં આવે છે. ચાઇનીઝ સારાંશ અને પરિભાષા માટે ક્લાઉડને સક્ષમ કરો."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"શોધાયેલ %1$s વિદેશી સામગ્રી (id: %2$s). ઉપકરણ પર પ્રક્રિયા અનુવાદ કરી શકતી નથી, તેથી કોઈ અનુવાદ જનરેટ થયો નથી; ઑન-ડિવાઈસ કીવર્ડ્સ અને એક્સટ્રેક્ટિવ સારાંશ આપવામાં આવે છે. તમારી ભાષામાં સારાંશ અને પરિભાષા માટે ક્લાઉડને સક્ષમ કરો."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-કેટેગરીની મર્યાદા ઓળંગે છે; ઑન-ડિવાઈસ ક્લસ્ટરિંગ દ્વારા \"અન્ય સામગ્રી\" માં મર્જ"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[વિદેશી સામગ્રી સારાંશ · ક્લાઉડ જનરેટ કરેલ]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[લાંબા-ટેક્સ્ટ એક્સટ્રેક્ટિવ સારાંશ ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi ડાયરેક્ટ રીસીવ રદ અથવા નિષ્ફળ થયું:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi ડાયરેક્ટ પ્રાપ્ત નિષ્ફળ થયું:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi ડાયરેક્ટ મોકલવાનું નિષ્ફળ થયું:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(માપાંકિત)"</string>
+    <string name="profile_calibration_inferred">"\u0020(અનુમાનિત, માપાંકનયોગ્ય)"</string>
+    <string name="profile_summary_full">"પુષ્ટિ થયેલ %1$s રેકોર્ડ્સ; અપલોડ કરેલી સામગ્રી: %2$s; સત્રો: %3$s; પ્રબળ પસંદગી: %4$s%5$s; અભ્યાસનો પ્રાથમિક અભ્યાસક્રમ: %6$s; મુખ્ય દ્રશ્ય: %7$s."</string>
+    <string name="profile_material_evidence_full">"સીધી ભાષા ટેગ દ્વારા અપલોડ કરેલી સામગ્રીની ગણતરી કરે છે; સંગઠિત %1$s / %2$s ફાઇલો; સામાન્ય શ્રેણીઓ: %3$s."</string>
+    <string name="profile_stats_full">"પુષ્ટિ %1$s · સામગ્રી %2$s"</string>
+    <string name="profile_skill_confirm_full">"મોડેલે \"%1$s\" (%2$s) ને કૉલ કરવાની વિનંતી કરી છે, જે આ ઉપકરણ પર વાસ્તવિક કામગીરી કરે છે. અમલની મંજૂરી આપીએ?"</string>
+    <string name="profile_compact_header">"[લર્નર પ્રોફાઇલ · સ્થાનિક સ્નેપશોટ, ઉપકરણ પરના આંકડા, ક્લાઉડ-જનરેટેડ નહીં]\nપુષ્ટિ કરેલ રેકોર્ડ્સ: %1$s / અપલોડ કરેલી સામગ્રી: %2$s; પર્યાપ્ત નમૂના: %3$s"</string>
+    <string name="profile_compact_weights">"પરિમાણ વજન (વપરાશકર્તા પ્રતિસાદ દ્વારા સમાયોજિત): %1$s"</string>
+    <string name="profile_compact_vark">"શીખવાની પસંદગી: %1$s%2$s"</string>
+    <string name="profile_compact_course">"અભ્યાસનો પ્રાથમિક અભ્યાસક્રમ: %1$s"</string>
+    <string name="profile_compact_scene">"શીખવાનું દ્રશ્ય: %1$s (યોજનાઓ વર્ગમાં / વર્ગ પછી અલગ હોવા જોઈએ)"</string>
+    <string name="profile_compact_topics">"ટોચના વિષયો: %1$s"</string>
+    <string name="profile_compact_weak">"નબળા વિસ્તારો: %1$s"</string>
+    <string name="profile_compact_study_time">"મુખ્ય અભ્યાસ સમય: %1$s"</string>
+    <string name="profile_compact_material">"સામગ્રીની પસંદગી: %1$s"</string>
+    <string name="profile_compact_user_vark">"વપરાશકર્તા દ્વારા માપાંકિત પસંદગી: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"બીજા ઉપકરણમાંથી %1$s નોંધ પુનઃસ્થાપિત કરી"</item>
+        <item quantity="one">"અન્ય ઉપકરણમાંથી %1$s નોંધ પુનઃસ્થાપિત કરી"</item>
+        <item quantity="two">"બીજા ઉપકરણમાંથી %1$s નોંધો પુનઃસ્થાપિત કરી"</item>
+        <item quantity="few">"અન્ય ઉપકરણમાંથી %1$s નોંધો પુનઃસ્થાપિત કરી"</item>
+        <item quantity="many">"અન્ય ઉપકરણમાંથી %1$s નોંધો પુનઃસ્થાપિત કરી"</item>
+        <item quantity="other">"બીજા ઉપકરણમાંથી %1$s નોટ પુનઃસ્થાપિત કરી"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"તમારી પાસે એકીકૃત કરવા માટે %1$s સમીક્ષા કાર્ડ છે"</item>
+        <item quantity="one">"તમારી પાસે એકીકૃત કરવા માટે %1$s સમીક્ષા કાર્ડ છે"</item>
+        <item quantity="two">"તમારી પાસે એકીકૃત કરવા માટે %1$s સમીક્ષા કાર્ડ છે"</item>
+        <item quantity="few">"તમારી પાસે એકીકૃત કરવા માટે %1$s સમીક્ષા કાર્ડ છે"</item>
+        <item quantity="many">"તમારી પાસે એકીકૃત કરવા માટે %1$s સમીક્ષા કાર્ડ છે"</item>
+        <item quantity="other">"તમારી પાસે એકીકૃત કરવા માટે %1$s સમીક્ષા કાર્ડ્સ છે"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s દિવસમાં"</item>
+        <item quantity="one">"%1$s દિવસમાં"</item>
+        <item quantity="two">"%1$s દિવસમાં"</item>
+        <item quantity="few">"%1$s દિવસમાં"</item>
+        <item quantity="many">"%1$s દિવસમાં"</item>
+        <item quantity="other">"%1$s દિવસમાં"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"પુસ્તકાલય (%1$s સેટ)"</item>
+        <item quantity="one">"પુસ્તકાલય (%1$s સેટ)"</item>
+        <item quantity="two">"પુસ્તકાલય (%1$s સેટ)"</item>
+        <item quantity="few">"પુસ્તકાલય (%1$s સેટ)"</item>
+        <item quantity="many">"પુસ્તકાલય (%1$s સેટ)"</item>
+        <item quantity="other">"પુસ્તકાલય (%1$s સેટ)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"હાલની %1$s યોજનાઓ જુઓ"</item>
+        <item quantity="one">"વર્તમાન %1$s પ્લાન જુઓ"</item>
+        <item quantity="two">"હાલની %1$s યોજનાઓ જુઓ"</item>
+        <item quantity="few">"હાલની %1$s યોજનાઓ જુઓ"</item>
+        <item quantity="many">"હાલની %1$s યોજનાઓ જુઓ"</item>
+        <item quantity="other">"હાલની %1$s યોજનાઓ જુઓ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"છેલ્લા 7 દિવસમાં ઉમેરેલી %1$s સામગ્રી વાંચો; નોંધ લો અને તેમને પુસ્તકાલયમાં ઉમેરો."</item>
+        <item quantity="one">"છેલ્લા 7 દિવસમાં ઉમેરેલી %1$s સામગ્રી વાંચો; નોંધ લો અને તેને પુસ્તકાલયમાં ઉમેરો."</item>
+        <item quantity="two">"છેલ્લા 7 દિવસમાં ઉમેરવામાં આવેલી %1$s સામગ્રી વાંચો; નોંધ લો અને તેમને પુસ્તકાલયમાં ઉમેરો."</item>
+        <item quantity="few">"છેલ્લા 7 દિવસમાં ઉમેરવામાં આવેલી %1$s સામગ્રી વાંચો; નોંધ લો અને તેમને પુસ્તકાલયમાં ઉમેરો."</item>
+        <item quantity="many">"છેલ્લા 7 દિવસમાં ઉમેરવામાં આવેલી %1$s સામગ્રી વાંચો; નોંધ લો અને તેમને પુસ્તકાલયમાં ઉમેરો."</item>
+        <item quantity="other">"છેલ્લા 7 દિવસમાં ઉમેરવામાં આવેલી %1$s સામગ્રી વાંચો; નોંધ લો અને તેમને પુસ્તકાલયમાં ઉમેરો."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"નિયત કાર્ડ અને નવા કાર્ડને પ્રાધાન્ય આપીને, અંતરના પુનરાવર્તન દ્વારા આજે નિયત %1$s રિવ્યુ કાર્ડ પૂર્ણ કરો."</item>
+        <item quantity="one">"આજે બાકી રહેલા %1$s રિવ્યુ કાર્ડને પુનરાવર્તિત કરીને, નિયત કાર્ડ અને નવા કાર્ડને પ્રાથમિકતા આપીને પૂર્ણ કરો."</item>
+        <item quantity="two">"નિયત કાર્ડ અને નવા કાર્ડને પ્રાધાન્ય આપીને, અંતરના પુનરાવર્તન દ્વારા આજે બાકી રહેલા %1$s રિવ્યુ કાર્ડને પૂર્ણ કરો."</item>
+        <item quantity="few">"આજે બાકી રહેલા %1$s રિવ્યુ કાર્ડને અંતરના પુનરાવર્તન દ્વારા પૂર્ણ કરો, બાકી કાર્ડ અને નવા કાર્ડને પ્રાથમિકતા આપીને."</item>
+        <item quantity="many">"આજે બાકી રહેલા %1$s રિવ્યુ કાર્ડને અંતરના પુનરાવર્તન દ્વારા પૂર્ણ કરો, બાકી કાર્ડ અને નવા કાર્ડને પ્રાથમિકતા આપીને."</item>
+        <item quantity="other">"આજે બાકી રહેલા %1$s રિવ્યુ કાર્ડને અંતરના પુનરાવર્તન દ્વારા પૂર્ણ કરો, બાકી કાર્ડ અને નવા કાર્ડને પ્રાથમિકતા આપીને."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s વસ્તુઓ, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s આઇટમ, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s વસ્તુઓ, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s વસ્તુઓ, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s વસ્તુઓ, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s વસ્તુઓ, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s વખત સુધારેલ"</item>
+        <item quantity="one">"%1$s વખત સુધારેલ"</item>
+        <item quantity="two">"%1$s વખત સુધારેલ"</item>
+        <item quantity="few">"%1$s વખત સુધારેલ"</item>
+        <item quantity="many">"%1$s વખત સુધારેલ"</item>
+        <item quantity="other">"%1$s વખત સુધારેલ"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"કુલ %1$s જૂથો"</item>
+        <item quantity="one">"કુલ %1$s જૂથ"</item>
+        <item quantity="two">"કુલ %1$s જૂથો"</item>
+        <item quantity="few">"કુલ %1$s જૂથો"</item>
+        <item quantity="many">"કુલ %1$s જૂથો"</item>
+        <item quantity="other">"કુલ %1$s જૂથો"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s નોંધો"</item>
+        <item quantity="one">"%1$s · %2$s નોંધ"</item>
+        <item quantity="two">"%1$s · %2$s નોંધ"</item>
+        <item quantity="few">"%1$s · %2$s નોંધ"</item>
+        <item quantity="many">"%1$s · %2$s નોંધ"</item>
+        <item quantity="other">"%1$s · %2$s નોટ"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

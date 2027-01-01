@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; gik mamoko ma okalo giko ne oketi e kidienyni"</string>
     <string name="materialorganize_and">"\" gi \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Luong mar Cloud mar loso gik moko olor e Sete mag Gik Motudore"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ne oyud %1$s gigo ma oko (id: %2$s). Tiyo gi masin ok nyal loko, omiyo onge loko mar dho China ma ne olosi; weche madongo ma ni e masin kod weche ma ng’ato nyalo ng’eyo machuok, imiyogi. Ket cloud mondo oket weche machuok mag dho China kod weche ma itiyogo."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ne oyud %1$s gigo ma oko (id: %2$s). Tiyo gi masin ok nyal loko dhok, omiyo onge loko ma ne olosi; weche madongo ma ni e masin kod weche ma ng’ato nyalo ng’eyo machuok, imiyogi. Ket cloud mondo oyud weche machuok kod weche e dhok mari."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Okalo giko mar rang’iny mar 6; oriwre e \"Gik mamoko\" kuom ketogi e grup"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Machuok mar Gik Motudore gi Pinje ma Oko · Olosi gi Cloud]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Ndiko mabor ma oting\'o weche machuok ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi ma achiel kachiel ogol kata orem:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi ma ok odhi kare: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Ooro malong\'o mar Wi-Fi orem:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Opim)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Ong\'ere, inyalo pim)"</string>
+    <string name="profile_summary_full">"Rekod mag %1$s ma osesiem; gik ma oket: %2$s; seche: %3$s; dwaro maduong’: %4$s%5$s; kos maduong’ mar somo: %6$s; gik madongo ma timore: %7$s."</string>
+    <string name="profile_material_evidence_full">"Counts uploaded materials by language tag directly; organized %1$s / %2$s files; common categories: %3$s."</string>
+    <string name="profile_stats_full">"Osiem %1$s · Gik mitiyogo %2$s"</string>
+    <string name="profile_skill_confirm_full">"Model nokwayo mondo oluong \"%1$s\" (%2$s), ma timo tije adier e masinni. Be iyiene mondo otho?"</string>
+    <string name="profile_compact_header">"[Profail mar Japuonjre · Picha ma kawo, kwan ma ni e masin, ma ok olosi gi cloud]\nRekod ma osiem: %1$s / gik ma oket: %2$s; ranyisi moromo: %3$s"</string>
+    <string name="profile_compact_weights">"Tich mag pimo (olokore kaluwore gi duoko mar jatiyo): %1$s"</string>
+    <string name="profile_compact_vark">"Dwaro mar somo: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Kos maduong\' mar somo: %1$s"</string>
+    <string name="profile_compact_scene">"Kido mar somo: %1$s (pango nyaka pogore E Klas / Bang\' Klas)"</string>
+    <string name="profile_compact_topics">"Thuon weche madongo: %1$s"</string>
+    <string name="profile_compact_weak">"Kuonde matin: %1$s"</string>
+    <string name="profile_compact_study_time">"Seche madongo mag somo: %1$s"</string>
+    <string name="profile_compact_material">"Gigo ma ihero: %1$s"</string>
+    <string name="profile_compact_user_vark">"Gima jatiyo kode opim: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Odwoko notes %1$s kowuok e masin machielo"</item>
+        <item quantity="one">"Odwoko note %1$s kowuok e masin machielo"</item>
+        <item quantity="two">"Odwoko notes %1$s kowuok e masin machielo"</item>
+        <item quantity="few">"Odwoko notes %1$s kowuok e masin machielo"</item>
+        <item quantity="many">"Odwoko note %1$s kowuok e masin machielo"</item>
+        <item quantity="other">"Odwoko note %1$s kowuok e masin machielo"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Nitie kadi %1$s mag nono ma nyaka iket kanyachiel"</item>
+        <item quantity="one">"Nitie kadi %1$s mar nono ma nyaka iket kanyachiel"</item>
+        <item quantity="two">"Nitie kadi %1$s mag nono ma nyaka iket kanyachiel"</item>
+        <item quantity="few">"Nitie kadi %1$s mag nono ma nyaka iket kanyachiel"</item>
+        <item quantity="many">"Nitie kadi %1$s mag nono ma nyaka iket kanyachiel"</item>
+        <item quantity="other">"Nitie kadi %1$s mag nono ma nyaka iket kanyachiel"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"E ndalo %1$s"</item>
+        <item quantity="one">"E odiechieng\' %1$s"</item>
+        <item quantity="two">"E odiochienge %1$s"</item>
+        <item quantity="few">"E ndalo %1$s"</item>
+        <item quantity="many">"E ndalo %1$s"</item>
+        <item quantity="other">"E ndalo %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Od somo (set %1$s)"</item>
+        <item quantity="one">"Od somo (set %1$s)"</item>
+        <item quantity="two">"Od somo (set %1$s)"</item>
+        <item quantity="few">"Od somo (set %1$s)"</item>
+        <item quantity="many">"Od somo (set %1$s)"</item>
+        <item quantity="other">"Od somo (set %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Neno chenro %1$s ma osebedo"</item>
+        <item quantity="one">"Neno chenro %1$s ma osebedo"</item>
+        <item quantity="two">"Neno chenro ma nitie %1$s"</item>
+        <item quantity="few">"Neno chenro %1$s ma nitie"</item>
+        <item quantity="many">"Neno chenro %1$s ma nitie"</item>
+        <item quantity="other">"Neno chenro %1$s ma osebedo"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Som gik ma %1$s ma omedi e ndalo 7 mosekalo; ng’ado weche kendo imedgi e od somo."</item>
+        <item quantity="one">"Som gik %1$s ma ne omedi e ndalo 7 mosekalo; ng’ado weche kendo imedgi e od somo."</item>
+        <item quantity="two">"Som gik %1$s ma ne omedi e ndalo 7 mosekalo; ng’ado weche kendo imedgi e od somo."</item>
+        <item quantity="few">"Som gik %1$s ma ne omedore e ndalo 7 mosekalo; ng’ado weche kendo imedgi e od somo."</item>
+        <item quantity="many">"Som gik %1$s ma ne omedore e ndalo 7 mosekalo; ng’ado weche kendo imedgi e od somo."</item>
+        <item quantity="other">"Som gik %1$s ma ne omedore e ndalo 7 mosekalo; ng’ado weche kendo imedgi e od somo."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Tiek kadi mag %1$s mag nono ma onego ochul kawuono kuom duoko weche ma opogore opogore, keto kadi ma onego ochul kod kadi manyien obed mokuongo."</item>
+        <item quantity="one">"Tiek kadi %1$s mar nono ma onego ochul kawuono kuom duoko weche ma opogore opogore, keto kadi ma onego ochul kod kadi manyien obed mokuongo."</item>
+        <item quantity="two">"Tiek kadi %1$s mag nono ma onego ochul kawuono kuom duoko weche ma opogore opogore, keto kadi ma onego ochul kod kadi manyien obed mokuongo."</item>
+        <item quantity="few">"Tiek kadi %1$s mag nono ma onego ochul kawuono kuom duoko weche ma opogore opogore, keto kadi ma onego ochul kod kadi manyien obed mokuongo."</item>
+        <item quantity="many">"Tiek kadi %1$s mag nono ma onego ochul kawuono kuom duoko weche ma opogore opogore, ka iketo kadi ma onego ochul kod kadi manyien obed mokuongo."</item>
+        <item quantity="other">"Tiek kadi %1$s mag nono ma onego ochul kawuono kuom duoko weche ma opogore opogore, keto kadi ma onego ochul kod kadi manyien obed mokuongo."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s gikmoko, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s gimoro, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s gikmoko, %3$s"</item>
+        <item quantity="few">"%1$s: Gik moko %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: Gik moko %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: Gik moko %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Oloki nyadi %1$s"</item>
+        <item quantity="one">"Oloki nyadi %1$s"</item>
+        <item quantity="two">"Olosi nyadi %1$s"</item>
+        <item quantity="few">"Ne olose nyadi %1$s"</item>
+        <item quantity="many">"Ne olose nyadi %1$s"</item>
+        <item quantity="other">"Ne olose nyadi %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Grube duto %1$s"</item>
+        <item quantity="one">"Grup %1$s duto"</item>
+        <item quantity="two">"Grube duto %1$s"</item>
+        <item quantity="few">"Grube %1$s duto"</item>
+        <item quantity="many">"Grube %1$s duto"</item>
+        <item quantity="other">"Grube %1$s duto"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s weche"</item>
+        <item quantity="one">"%1$s · %2$s ndiko"</item>
+        <item quantity="two">"%1$s · weche %2$s"</item>
+        <item quantity="few">"%1$s · weche %2$s"</item>
+        <item quantity="many">"%1$s · weche %2$s"</item>
+        <item quantity="other">"%1$s · weche %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; sınırı aşan ilave malzemeler bu kategoride birleştirildi"</string>
     <string name="materialorganize_and">"\" Ve \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Ayrıntılı Özellik Ayarlarında malzeme düzenlemeye yönelik bulut çağrısı kapatıldı"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s yabancı maddeler algılandı (kimlik: %2$s). Cihazdaki işlemler çeviri yapamadığı için Çince çeviri oluşturulmadı; cihaz üzerinde anahtar kelimeler ve çıkarıcı özetler sağlanır. Çince özetler ve terminoloji için bulutu etkinleştirin."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s yabancı madde algılandı (id: %2$s). Cihazdaki işlemler çeviri yapamadığı için çeviri oluşturulmadı; cihaz üzerinde anahtar kelimeler ve çıkarıcı özetler sağlanır. Kendi dilinizde özetler ve terminoloji için bulutu etkinleştirin."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6 kategori sınırını aşıyor; cihaz üzerinde kümeleme yoluyla \"Diğer Malzemeler\" ile birleştirildi"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Yabancı Madde Özeti · Bulut oluşturuldu]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Uzun Metin Çıkarma Özeti ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct alımı iptal edildi veya başarısız oldu:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct alımı başarısız oldu:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct gönderimi başarısız oldu:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibre edildi)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Çıkartılan, kalibre edilebilir)"</string>
+    <string name="profile_summary_full">"Onaylanan %1$s kayıt; yüklenen materyaller: %2$s; oturumlar: %3$s; baskın tercih: %4$s%5$s; temel eğitim kursu: %6$s; ana sahne: %7$s."</string>
+    <string name="profile_material_evidence_full">"Yüklenen materyalleri doğrudan dil etiketine göre sayar; düzenlenmiş %1$s / %2$s dosya; ortak kategoriler: %3$s."</string>
+    <string name="profile_stats_full">"Onaylandı %1$s · Malzemeler %2$s"</string>
+    <string name="profile_skill_confirm_full">"Model, bu cihazda gerçek işlemleri gerçekleştiren \"%1$s\" (%2$s) öğesinin çağrılmasını istedi. Yürütmeye izin verilsin mi?"</string>
+    <string name="profile_compact_header">"[Öğrenci Profili · Yerel anlık görüntü, cihaz içi istatistikler, bulutta oluşturulmamış]\nOnaylanan kayıtlar: %1$s / yüklenen materyaller: %2$s; yeterli örnek: %3$s"</string>
+    <string name="profile_compact_weights">"Boyut ağırlıkları (kullanıcı geri bildirimlerine göre ayarlanmıştır): %1$s"</string>
+    <string name="profile_compact_vark">"Öğrenme tercihi: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Temel eğitim kursu: %1$s"</string>
+    <string name="profile_compact_scene">"Öğrenme sahnesi: %1$s (planlar Sınıf İçi / Ders Sonrası olarak ayrılmalıdır)"</string>
+    <string name="profile_compact_topics">"En önemli konular: %1$s"</string>
+    <string name="profile_compact_weak">"Zayıf alanlar: %1$s"</string>
+    <string name="profile_compact_study_time">"Ana çalışma süresi: %1$s"</string>
+    <string name="profile_compact_material">"Malzeme tercihi: %1$s"</string>
+    <string name="profile_compact_user_vark">"Kullanıcı tarafından kalibre edilen tercih: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Başka bir cihazdan %1$s not geri yüklendi"</item>
+        <item quantity="one">"%1$s not başka bir cihazdan geri yüklendi"</item>
+        <item quantity="two">"Başka bir cihazdan %1$s not geri yüklendi"</item>
+        <item quantity="few">"Başka bir cihazdan %1$s not geri yüklendi"</item>
+        <item quantity="many">"Başka bir cihazdan %1$s not geri yüklendi"</item>
+        <item quantity="other">"Başka bir cihazdan %1$s not geri yüklendi"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Birleştirilecek %1$s inceleme kartınız var"</item>
+        <item quantity="one">"Birleştirilecek %1$s inceleme kartınız var"</item>
+        <item quantity="two">"Birleştirilecek %1$s inceleme kartınız var"</item>
+        <item quantity="few">"Birleştirilecek %1$s inceleme kartınız var"</item>
+        <item quantity="many">"Birleştirilecek %1$s inceleme kartınız var"</item>
+        <item quantity="other">"Birleştirilecek %1$s inceleme kartınız var"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s gün içinde"</item>
+        <item quantity="one">"%1$s gün içinde"</item>
+        <item quantity="two">"%1$s gün içinde"</item>
+        <item quantity="few">"%1$s gün içinde"</item>
+        <item quantity="many">"%1$s gün içinde"</item>
+        <item quantity="other">"%1$s gün içinde"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Kütüphane (%1$s set)"</item>
+        <item quantity="one">"Kütüphane (%1$s takım)"</item>
+        <item quantity="two">"Kütüphane (%1$s set)"</item>
+        <item quantity="few">"Kütüphane (%1$s set)"</item>
+        <item quantity="many">"Kütüphane (%1$s set)"</item>
+        <item quantity="other">"Kütüphane (%1$s set)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Mevcut %1$s planı görüntüle"</item>
+        <item quantity="one">"Mevcut %1$s planı görüntüle"</item>
+        <item quantity="two">"Mevcut %1$s planı görüntüle"</item>
+        <item quantity="few">"Mevcut %1$s planı görüntüle"</item>
+        <item quantity="many">"Mevcut %1$s planı görüntüleyin"</item>
+        <item quantity="other">"Mevcut %1$s planı görüntüleyin"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Son 7 günde eklenen %1$s materyali okuyun; not alın ve bunları kütüphaneye ekleyin."</item>
+        <item quantity="one">"Son 7 günde eklenen %1$s materyali okuyun; not alın ve kütüphaneye ekleyin."</item>
+        <item quantity="two">"Son 7 günde eklenen %1$s materyali okuyun; not alın ve bunları kütüphaneye ekleyin."</item>
+        <item quantity="few">"Son 7 günde eklenen %1$s materyali okuyun; not alın ve bunları kütüphaneye ekleyin."</item>
+        <item quantity="many">"Son 7 günde eklenen %1$s materyali okuyun; not alın ve bunları kütüphaneye ekleyin."</item>
+        <item quantity="other">"Son 7 günde eklenen %1$s materyali okuyun; not alın ve bunları kütüphaneye ekleyin."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Bugün teslim edilmesi gereken %1$s inceleme kartını, vade kartlarına ve yeni kartlara öncelik vererek aralıklı tekrarlarla tamamlayın."</item>
+        <item quantity="one">"Bugün teslim edilmesi gereken %1$s inceleme kartını, vadesi gelen kartlara ve yeni kartlara öncelik vererek aralıklarla tekrar ederek tamamlayın."</item>
+        <item quantity="two">"Bugün teslim edilmesi gereken %1$s inceleme kartını, vadesi gelen kartlara ve yeni kartlara öncelik vererek aralıklarla tekrar ederek tamamlayın."</item>
+        <item quantity="few">"Bugün teslim edilmesi gereken %1$s inceleme kartını, vade kartlarına ve yeni kartlara öncelik vererek aralıklı tekrarlarla tamamlayın."</item>
+        <item quantity="many">"Bugün teslim edilmesi gereken %1$s inceleme kartını, vade kartlarına ve yeni kartlara öncelik vererek aralıklı tekrarlarla tamamlayın."</item>
+        <item quantity="other">"Bugün teslim edilmesi gereken %1$s inceleme kartını, vade kartlarına ve yeni kartlara öncelik vererek aralıklı tekrarlarla tamamlayın."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s öğe, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s öğe, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s öğe, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s öğe, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s öğe, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s öğe, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s kez düzeltildi"</item>
+        <item quantity="one">"%1$s kez düzeltildi"</item>
+        <item quantity="two">"%1$s kez düzeltildi"</item>
+        <item quantity="few">"%1$s kez düzeltildi"</item>
+        <item quantity="many">"%1$s kez düzeltildi"</item>
+        <item quantity="other">"%1$s kez düzeltildi"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Toplam %1$s grup"</item>
+        <item quantity="one">"Toplam %1$s grup"</item>
+        <item quantity="two">"Toplam %1$s grup"</item>
+        <item quantity="few">"Toplam %1$s grup"</item>
+        <item quantity="many">"Toplam %1$s grup"</item>
+        <item quantity="other">"Toplam %1$s grup"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s not"</item>
+        <item quantity="one">"%1$s · %2$s not"</item>
+        <item quantity="two">"%1$s · %2$s not"</item>
+        <item quantity="few">"%1$s · %2$s not"</item>
+        <item quantity="many">"%1$s · %2$s not"</item>
+        <item quantity="other">"%1$s · %2$s not"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

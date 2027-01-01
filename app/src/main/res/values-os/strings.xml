@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ацы категоримæ баиу сты æфтауц æрмæг арæнæй фылдæр"</string>
     <string name="materialorganize_and">"\" æмæ \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Мигъон сидт æрмæг организаци кæнынæн æхгæд у Деталон функциты параметрты"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Сбæрæг кодтой %1$s æддагон æрмæг (id: %2$s). Аппараты куыстæн йæ бон нæу тæлмац кæнын, уымæ гæсгæ китайаг тæлмац нæ сарæзтой; лæвæрд цæуынц ахсджиаг дзырдтæ æмæ хатдзæгтæ. Скусын кæнут мигъ китайаг хатдзæгтæ æмæ терминологийæн."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Сбæрæг кодтой %1$s æддагон æрмæг (id: %2$s). Аппараты куыстæн йæ бон нæу тæлмац кæнын, уымæ гæсгæ тæлмац нæ сарæзтой; лæвæрд цæуынц ахсджиаг дзырдтæ æмæ хатдзæгтæ. Скусын кæнут мигъ хатдзæгтæ æмæ терминологийæн уæ æвзагыл."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-категорийы арæнæй ахызт; баиу сты \"Æндæр æрмæг\"-мæ кусæнгарзы кластеризацийы фæрцы"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Фæсарæйнаг æрмæджы хатдзæг · Мигъ генериргонд]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Дæргъвæтин текстон хатдзæг ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct райст æрцыд æрæхгæд кæнæ нæ рауад:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct райсын нæ рауад:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi комкоммæ æрвыст нæ рауад:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Калибргонд)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Раст, калибровкæгæнæн)"</string>
+    <string name="profile_summary_full">"Бæлвырдгонд %1$s фыстæгтæ; æрбадæттæг æрмæг: %2$s; сеанстæ: %3$s; доминантон уарзондзинад: %4$s%5$s; ахуыры сæйраг курс: %6$s; сæйраг сценæ: %7$s."</string>
+    <string name="profile_material_evidence_full">"Нымайы æрбадæттæг æрмæг æвзаджы нысанмæ гæсгæ комкоммæ; организацигонд %1$s / %2$s файлтæ; иумæйаг категоритæ: %3$s."</string>
+    <string name="profile_stats_full">"Бæлвырдгонд %1$s · Æрмæг %2$s"</string>
+    <string name="profile_skill_confirm_full">"Модель æрдомдта æрбадзурын \"%1$s\" (%2$s), кæцы æххæст кæны реалон операцитæ ацы кусæнгарзыл. Бар раттын æххæст кæнынæн?"</string>
+    <string name="profile_compact_header">"[Ахуыргæнæджы профил · Бынæттон ныв, кусæнгарзы статистикæ, мигъæй нæ арæзт]\nБæлвырдгонд фыстæгтæ: %1$s / æрбадæттæг æрмæг: %2$s; фаг дæнцæг: %3$s"</string>
+    <string name="profile_compact_weights">"Барæнты уæзтæ (пайдагæнæджы фæдæвзарæнмæ гæсгæ): %1$s"</string>
+    <string name="profile_compact_vark">"Ахуыры уарзондзинад: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Primary course of study: %1$s"</string>
+    <string name="profile_compact_scene">"Ахуырадон сценæ: %1$s (пълантæ хъуамæ хицæн кæной къласы / къласы фæстæ)"</string>
+    <string name="profile_compact_topics">"Сæйраг темæтæ: %1$s"</string>
+    <string name="profile_compact_weak">"Лæмæгъ бынæттæ: %1$s"</string>
+    <string name="profile_compact_study_time">"Сæйраг ахуыры рæстæг: %1$s"</string>
+    <string name="profile_compact_material">"Æрмæджы уарзондзинад: %1$s"</string>
+    <string name="profile_compact_user_vark">"Пайдагæнæджы æвæрд уарзондзинад: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Сног кодтой %1$s фыстæджы æндæр кусæнгарзæй"</item>
+        <item quantity="one">"Сноггонд æрцыд %1$s фиппаинаг æндæр кусæнгарзæй"</item>
+        <item quantity="two">"Сног кодтой %1$s фыстæджы æндæр кусæнгарзæй"</item>
+        <item quantity="few">"Сног кодтой %1$s фыстæджы æндæр кусæнгарзæй"</item>
+        <item quantity="many">"Сног кодтой %1$s фыстæджы æндæр кусæнгарзæй"</item>
+        <item quantity="other">"Сног кодтой %1$s фыстæджы æндæр кусæнгарзæй"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Дæуæн ис %1$s æркасты картæйы баиу кæнынæн"</item>
+        <item quantity="one">"Дæуæн ис %1$s æркасты картæ, цæмæй йæ баиу кæнай"</item>
+        <item quantity="two">"Уæм ис %1$s æркасты картæйы, цæмæй сæ баиу кæнат"</item>
+        <item quantity="few">"Дæуæн ис %1$s æркасты картæйы, цæмæй сæ баиу кæнай"</item>
+        <item quantity="many">"Дæуæн ис %1$s æркасты картæйы, цæмæй сæ баиу кæнай"</item>
+        <item quantity="other">"Дæуæн ис %1$s æркасты картæйы, цæмæй сæ баиу кæнай"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s боны фæстæ"</item>
+        <item quantity="one">"%1$s бонмæ"</item>
+        <item quantity="two">"%1$s боны фæстæ"</item>
+        <item quantity="few">"%1$s боны фæстæ"</item>
+        <item quantity="many">"%1$s боны фæстæ"</item>
+        <item quantity="other">"%1$s боны фæстæ"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Библиотекæ (%1$s комплекты)"</item>
+        <item quantity="one">"Библиотекæ (%1$s комплект)"</item>
+        <item quantity="two">"Библиотекæ (%1$s комплекты)"</item>
+        <item quantity="few">"Библиотекæ (%1$s комплекты)"</item>
+        <item quantity="many">"Библиотекæ (%1$s комплекты)"</item>
+        <item quantity="other">"Библиотекæ (%1$s комплекты)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Уæвæг %1$s пълантæ фенын"</item>
+        <item quantity="one">"Уæвæг %1$s пълан фенын"</item>
+        <item quantity="two">"Уæвæг %1$s пъланы фенын"</item>
+        <item quantity="few">"Æркæсут уæвæг %1$s пъланмæ"</item>
+        <item quantity="many">"Уæвæг %1$s пъланы фенын"</item>
+        <item quantity="other">"Æркæсут уæвæг %1$s пъланмæ"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Бакæсут %1$s æрмæджы, кæцытæ бафтыдтой фæстаг 7 боны; фиппаинæгтæ райсын æмæ сæ библиотекæмæ бафтауын."</item>
+        <item quantity="one">"Бакæсын %1$s æрмæг, кæцы бафтыдтой фæстаг 7 боны; фиппаинæгтæ райсын æмæ сæ библиотекæмæ бафтауын."</item>
+        <item quantity="two">"Бакæсын %1$s æрмæджы, кæцытæ бафтыдтой фæстаг 7 боны; фиппаинæгтæ райсын æмæ сæ библиотекæмæ бафтауын."</item>
+        <item quantity="few">"Бакæсын, фæстаг 7 боны цы %1$s æрмæджы бафтыдтой, уыдон; фиппаинæгтæ райсын æмæ сæ библиотекæмæ бафтауын."</item>
+        <item quantity="many">"Бакæсын %1$s æрмæджы, кæцытæ бафтыдтой фæстаг 7 боны; фиппаинæгтæ райсын æмæ сæ библиотекæмæ бафтауын."</item>
+        <item quantity="other">"Бакæсын %1$s æрмæджы, кæцытæ бафтыдтой фæстаг 7 боны; фиппаинæгтæ райсын æмæ сæ библиотекæмæ бафтауын."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Æххæст кæнут %1$s æркасты картæтæ, кæцытæ абон хъуамæ æрцæуой æххæстгонд æмæ æххæстгонд æрцæуой æмбæлон картæтæ æмæ ног картæтæ."</item>
+        <item quantity="one">"Баххæст кæнут %1$s æркасты картæ, кæцы абон хъуамæ æрцæуа æххæстгонд, æмæ æххæст кæнут æмбæлон карточкæтæ æмæ ног карточкæтæ."</item>
+        <item quantity="two">"Баххæст кæнут %1$s æркасты карточкæйы, кæцытæ абон хъуамæ æрцæуой æххæстгонд, æмæ æххæст кæнут æмбæлон карточкæтæ æмæ ног карточкæтæ."</item>
+        <item quantity="few">"Æххæст кæнут %1$s æркасты карточкæйы, кæцытæ абон хъуамæ æрцæуой æххæстгонд, æмæ æххæст кæнут æмбæлон карточкæтæ æмæ ног карточкæтæ."</item>
+        <item quantity="many">"Баххæст кæнут %1$s æркасты карточкæйы, кæцытæ абон хъуамæ æрцæуой æххæстгонд, æмæ æххæст кæнут æмбæлон карточкæтæ æмæ ног карточкæтæ."</item>
+        <item quantity="other">"Баххæст кæнут %1$s æркасты карточкæйы, кæцытæ абон хъуамæ æрцæуой æххæстгонд, æнæмæнгхъæуæг карточкæтæ æмæ ног карточкæтæ æвæргæйæ."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s дзаумæттæ, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s æрмæг, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s дзаумайы, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s дзаумайы, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s дзаумайы, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s дзаумайы, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Рарастгонд %1$s хатты"</item>
+        <item quantity="one">"Рарастгонд %1$s хатт"</item>
+        <item quantity="two">"Рарастгонд %1$s хатты"</item>
+        <item quantity="few">"Рарастгонд æрцыд %1$s хатты"</item>
+        <item quantity="many">"Рарастгонд %1$s хатты"</item>
+        <item quantity="other">"Рарастгонд %1$s хатты"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Æдæппæт %1$s къорды"</item>
+        <item quantity="one">"Æдæппæт %1$s къорд"</item>
+        <item quantity="two">"Æдæппæтæй %1$s къорды"</item>
+        <item quantity="few">"Æдæппæтæй %1$s къорды"</item>
+        <item quantity="many">"Æдæппæтæй %1$s къорды"</item>
+        <item quantity="other">"Æдæппæтæй %1$s къорды"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s фиппаинæгтæ"</item>
+        <item quantity="one">"%1$s · %2$s фиппаинаг"</item>
+        <item quantity="two">"%1$s · %2$s фиппаинаджы"</item>
+        <item quantity="few">"%1$s · %2$s фиппаинаджы"</item>
+        <item quantity="many">"%1$s · %2$s фиппаинæджы"</item>
+        <item quantity="other">"%1$s · %2$s фыстæджы"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ďalšie materiály nad limit boli zlúčené do tejto kategórie"</string>
     <string name="materialorganize_and">"\" a \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Cloudové volanie na organizáciu materiálu je vypnuté v podrobných nastaveniach funkcií"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Zistené %1$s cudzie materiály (id: %2$s). Spracovanie na zariadení nemôže preložiť, takže sa nevygeneroval žiadny čínsky preklad; K dispozícii sú kľúčové slová na zariadení a extrahované súhrny. Povoľte cloud pre čínske súhrny a terminológiu."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Zistilo sa %1$s cudzích materiálov (id: %2$s). Spracovanie na zariadení nemôže preložiť, takže nebol vygenerovaný žiadny preklad; K dispozícii sú kľúčové slová na zariadení a extrahované súhrny. Povoľte cloud pre súhrny a terminológiu vo vašom jazyku."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Prekračuje limit 6 kategórií; zlúčené do \"Iných materiálov\" klastrovaním na zariadení"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Zhrnutie cudzieho materiálu · Vygenerované z cloudu]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Výťah z dlhého textu ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Príjem Wi-Fi Direct bol zrušený alebo zlyhal: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Priamy príjem Wi-Fi zlyhal: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Priame odosielanie Wi-Fi zlyhalo: \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibrované)"</string>
+    <string name="profile_calibration_inferred">"\u0020(odvodené, kalibrovateľné)"</string>
+    <string name="profile_summary_full">"Potvrdených %1$s záznamov; odovzdané materiály: %2$s; relácie: %3$s; dominantná preferencia: %4$s%5$s; primárny kurz: %6$s; hlavná scéna: %7$s."</string>
+    <string name="profile_material_evidence_full">"Počíta nahrané materiály priamo podľa jazykovej značky; usporiadané súbory %1$s / %2$s; bežné kategórie: %3$s."</string>
+    <string name="profile_stats_full">"Potvrdené %1$s · Materiály %2$s"</string>
+    <string name="profile_skill_confirm_full">"Model požadoval volanie „%1$s“ (%2$s), ktoré na tomto zariadení vykonáva skutočné operácie. Povoliť vykonanie?"</string>
+    <string name="profile_compact_header">"[Profil študenta · Miestny prehľad stavu, štatistiky na zariadení, nie generované cloudom]\nPotvrdené záznamy: %1$s / odovzdané materiály: %2$s; dostatočná vzorka: %3$s"</string>
+    <string name="profile_compact_weights">"Váhy rozmerov (upravené na základe spätnej väzby od používateľov): %1$s"</string>
+    <string name="profile_compact_vark">"Predvoľba učenia: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Primárny študijný program: %1$s"</string>
+    <string name="profile_compact_scene">"Učebná scéna: %1$s (plány musia byť oddelené v triede/po triede)"</string>
+    <string name="profile_compact_topics">"Hlavné témy: %1$s"</string>
+    <string name="profile_compact_weak">"Slabé oblasti: %1$s"</string>
+    <string name="profile_compact_study_time">"Hlavná doba štúdia: %1$s"</string>
+    <string name="profile_compact_material">"Predvoľba materiálu: %1$s"</string>
+    <string name="profile_compact_user_vark">"Predvoľba kalibrovaná používateľom: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Obnovených %1$s poznámok z iného zariadenia"</item>
+        <item quantity="one">"Obnovená %1$s poznámka z iného zariadenia"</item>
+        <item quantity="two">"Boli obnovené %1$s poznámky z iného zariadenia"</item>
+        <item quantity="few">"Boli obnovené %1$s poznámky z iného zariadenia"</item>
+        <item quantity="many">"Obnovených %1$s poznámok z iného zariadenia"</item>
+        <item quantity="other">"Obnovených %1$s poznámok z iného zariadenia"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Máte %1$s kontrolných kariet na konsolidáciu"</item>
+        <item quantity="one">"Máte %1$s kontrolnú kartu na konsolidáciu"</item>
+        <item quantity="two">"Máte %1$s kontrolné karty na konsolidáciu"</item>
+        <item quantity="few">"Máte %1$s kontrolné karty na konsolidáciu"</item>
+        <item quantity="many">"Máte %1$s kontrolných kariet na konsolidáciu"</item>
+        <item quantity="other">"Máte %1$s kontrolných kariet na konsolidáciu"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Za %1$s dní"</item>
+        <item quantity="one">"Za %1$s deň"</item>
+        <item quantity="two">"Za %1$s dni"</item>
+        <item quantity="few">"Za %1$s dni"</item>
+        <item quantity="many">"Za %1$s dní"</item>
+        <item quantity="other">"Za %1$s dní"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Knižnica (%1$s sád)"</item>
+        <item quantity="one">"Knižnica (%1$s sada)"</item>
+        <item quantity="two">"Knižnica (%1$s sady)"</item>
+        <item quantity="few">"Knižnica (%1$s sady)"</item>
+        <item quantity="many">"Knižnica (%1$s sád)"</item>
+        <item quantity="other">"Knižnica (%1$s sád)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Zobraziť %1$s existujúcich plánov"</item>
+        <item quantity="one">"Zobraziť %1$s existujúci plán"</item>
+        <item quantity="two">"Pozrite si existujúce %1$s plány"</item>
+        <item quantity="few">"Pozrite si existujúce %1$s plány"</item>
+        <item quantity="many">"Pozrite si existujúcich %1$s plánov"</item>
+        <item quantity="other">"Pozrite si %1$s existujúcich plánov"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Prečítajte si %1$s materiálov pridaných za posledných 7 dní; robiť si poznámky a pridávať ich do knižnice."</item>
+        <item quantity="one">"Prečítajte si %1$s materiál pridaný za posledných 7 dní; robte si poznámky a pridajte ich do knižnice."</item>
+        <item quantity="two">"Prečítajte si %1$s materiály pridané za posledných 7 dní; robiť si poznámky a pridávať ich do knižnice."</item>
+        <item quantity="few">"Prečítajte si %1$s materiály pridané za posledných 7 dní; robiť si poznámky a pridávať ich do knižnice."</item>
+        <item quantity="many">"Prečítajte si %1$s materiálov pridaných za posledných 7 dní; robiť si poznámky a pridávať ich do knižnice."</item>
+        <item quantity="other">"Prečítajte si %1$s materiálov pridaných za posledných 7 dní; robiť si poznámky a pridávať ich do knižnice."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Dokončite %1$s kontrolných kariet splatných dnes opakovaným opakovaním s rozstupom, pričom uprednostňujte splatné karty a nové karty."</item>
+        <item quantity="one">"Dokončite %1$s kontrolnú kartu splatnú dnes opakovaným opakovaním s rozstupom, pričom uprednostňujte splatné karty a nové karty."</item>
+        <item quantity="two">"Dokončite %1$s kontrolné karty, ktoré majú byť dnes splatné, opakovaným opakovaním, uprednostňujte splatné karty a nové karty."</item>
+        <item quantity="few">"Dokončite %1$s kontrolné karty, ktoré majú byť dnes splatné, opakovaním s odstupom, pričom uprednostňujte splatné karty a nové karty."</item>
+        <item quantity="many">"Dokončite %1$s kontrolných kariet splatných dnes opakovaným opakovaním, pričom uprednostňujte splatné karty a nové karty."</item>
+        <item quantity="other">"Doplňte %1$s kontrolných kariet splatných dnes opakovaným opakovaním, pričom uprednostňujte splatné karty a nové karty."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s položiek, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s položka, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s položky, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s položky, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s položiek, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s položiek, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Opravené %1$s-krát"</item>
+        <item quantity="one">"Opravené %1$s krát"</item>
+        <item quantity="two">"Opravené %1$s krát"</item>
+        <item quantity="few">"Opravené %1$s krát"</item>
+        <item quantity="many">"Opravené %1$s-krát"</item>
+        <item quantity="other">"Opravené %1$s-krát"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Celkom %1$s skupín"</item>
+        <item quantity="one">"Celkom %1$s skupina"</item>
+        <item quantity="two">"Spolu %1$s skupiny"</item>
+        <item quantity="few">"Spolu %1$s skupiny"</item>
+        <item quantity="many">"Spolu %1$s skupín"</item>
+        <item quantity="other">"Spolu %1$s skupín"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s poznámky"</item>
+        <item quantity="one">"%1$s · %2$s poznámka"</item>
+        <item quantity="two">"%1$s · %2$s poznámky"</item>
+        <item quantity="few">"%1$s · %2$s poznámky"</item>
+        <item quantity="many">"%1$s · %2$s poznámok"</item>
+        <item quantity="other">"%1$s · %2$s poznámok"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; 한도를 초과하는 추가 자료가 이 카테고리에 병합되었습니다."</string>
     <string name="materialorganize_and">"\" 그리고 \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"세부 기능 설정에서 자료 정리를 위한 클라우드 호출이 꺼졌습니다."</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s 이물질이 감지되었습니다(ID: %2$s). 기기 내 처리는 번역할 수 없으므로 중국어 번역이 생성되지 않았습니다. 온디바이스 키워드 및 추출된 요약이 제공됩니다. 중국어 요약 및 용어에 대해 클라우드를 활성화합니다."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s개의 이물질이 감지되었습니다(ID: %2$s). 기기 내 처리는 번역할 수 없으므로 번역이 생성되지 않았습니다. 온디바이스 키워드 및 추출된 요약이 제공됩니다. 클라우드에서 귀하의 언어로 요약 및 용어를 사용할 수 있습니다."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6개 카테고리 제한을 초과합니다. 온디바이스 클러스터링을 통해 \"기타 재료\"로 병합됨"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[이물질 요약 · 클라우드 생성]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[장문 추출 요약 ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct 수신이 취소되거나 실패했습니다:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct 수신 실패:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct 전송 실패:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(보정됨)"</string>
+    <string name="profile_calibration_inferred">"\u0020(추론, 보정 가능)"</string>
+    <string name="profile_summary_full">"%1$s개의 레코드를 확인했습니다. 업로드된 자료: %2$s; 세션: %3$s; 지배적 선호: %4$s%5$s; 기본 학습 과정: %6$s; 메인 장면: %7$s."</string>
+    <string name="profile_material_evidence_full">"업로드된 자료를 언어 태그별로 직접 계산합니다. %1$s / %2$s 파일 정리; 공통 카테고리: %3$s."</string>
+    <string name="profile_stats_full">"확인됨 %1$s · 자료 %2$s"</string>
+    <string name="profile_skill_confirm_full">"이 기기에서 실제 작업을 수행하는 \"%1$s\"(%2$s) 호출을 요청한 모델입니다. 실행을 허용하시겠습니까?"</string>
+    <string name="profile_compact_header">"[학습자 프로필 · 로컬 스냅샷, 기기 내 통계, 클라우드 생성 아님]\n확인된 기록: %1$s / 업로드된 자료: %2$s; 충분한 샘플: %3$s"</string>
+    <string name="profile_compact_weights">"차원 가중치(사용자 피드백에 따라 조정됨): %1$s"</string>
+    <string name="profile_compact_vark">"학습 선호도: %1$s%2$s"</string>
+    <string name="profile_compact_course">"기본 학습 과정: %1$s"</string>
+    <string name="profile_compact_scene">"학습 장면: %1$s (수업 중/수업 후를 구분해야 함)"</string>
+    <string name="profile_compact_topics">"주요 주제: %1$s"</string>
+    <string name="profile_compact_weak">"약한 영역: %1$s"</string>
+    <string name="profile_compact_study_time">"주요 학습 시간: %1$s"</string>
+    <string name="profile_compact_material">"선호하는 소재: %1$s"</string>
+    <string name="profile_compact_user_vark">"사용자가 보정한 환경설정: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"다른 기기에서 메모 %1$s개를 복원했습니다."</item>
+        <item quantity="one">"다른 기기에서 메모 %1$s개를 복원했습니다."</item>
+        <item quantity="two">"다른 기기에서 메모 %1$s개를 복원했습니다."</item>
+        <item quantity="few">"다른 기기에서 메모 %1$s개를 복원했습니다."</item>
+        <item quantity="many">"다른 기기에서 메모 %1$s개를 복원했습니다."</item>
+        <item quantity="other">"다른 기기에서 메모 %1$s개를 복원했습니다."</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"통합할 리뷰 카드가 %1$s개 있습니다."</item>
+        <item quantity="one">"통합할 리뷰 카드가 %1$s개 있습니다."</item>
+        <item quantity="two">"통합할 리뷰 카드가 %1$s개 있습니다."</item>
+        <item quantity="few">"통합할 리뷰 카드가 %1$s개 있습니다."</item>
+        <item quantity="many">"통합할 리뷰 카드가 %1$s개 있습니다."</item>
+        <item quantity="other">"통합할 리뷰 카드가 %1$s개 있습니다."</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s일 후"</item>
+        <item quantity="one">"%1$s일 후"</item>
+        <item quantity="two">"%1$s일 후"</item>
+        <item quantity="few">"%1$s일 후"</item>
+        <item quantity="many">"%1$s일 후"</item>
+        <item quantity="other">"%1$s일 후"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"라이브러리(%1$s세트)"</item>
+        <item quantity="one">"도서관 (%1$s세트)"</item>
+        <item quantity="two">"도서관(%1$s세트)"</item>
+        <item quantity="few">"도서관 (%1$s 세트)"</item>
+        <item quantity="many">"도서관(%1$s세트)"</item>
+        <item quantity="other">"도서관(%1$s세트)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"기존 %1$s개 계획 보기"</item>
+        <item quantity="one">"기존 계획 %1$s개 보기"</item>
+        <item quantity="two">"기존 %1$s개 요금제 보기"</item>
+        <item quantity="few">"기존 %1$s개 요금제 보기"</item>
+        <item quantity="many">"기존 %1$s개 요금제 보기"</item>
+        <item quantity="other">"기존 %1$s개 계획 보기"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"지난 7일 동안 추가된 자료 %1$s개를 읽어보세요. 메모를 하고 라이브러리에 추가하세요."</item>
+        <item quantity="one">"지난 7일 동안 추가된 자료 %1$s개를 읽어보세요. 메모를 하고 라이브러리에 추가하세요."</item>
+        <item quantity="two">"지난 7일 동안 추가된 자료 %1$s개를 읽어보세요. 메모를 하고 라이브러리에 추가하세요."</item>
+        <item quantity="few">"지난 7일 동안 추가된 %1$s가지 자료를 읽어보세요. 메모를 하고 라이브러리에 추가하세요."</item>
+        <item quantity="many">"지난 7일 동안 추가된 %1$s개 자료를 읽어보세요. 메모를 하고 라이브러리에 추가하세요."</item>
+        <item quantity="other">"지난 7일 동안 추가된 %1$s개의 자료를 읽어보세요. 메모를 하고 라이브러리에 추가하세요."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"오늘 마감인 %1$s개의 리뷰 카드를 간격을 두고 반복하여 완료하고 마감 카드와 새 카드의 우선순위를 정합니다."</item>
+        <item quantity="one">"오늘 마감인 %1$s개의 리뷰 카드를 간격을 두고 반복하여 완료하고 마감 카드와 새 카드의 우선순위를 정합니다."</item>
+        <item quantity="two">"오늘 마감인 %1$s개의 리뷰 카드를 간격을 두고 반복하여 완료하고 마감 카드와 새 카드의 우선순위를 정합니다."</item>
+        <item quantity="few">"오늘 마감인 %1$s개의 리뷰 카드를 간격을 두고 반복하여 완료하고 마감 카드와 새 카드의 우선순위를 정합니다."</item>
+        <item quantity="many">"오늘 마감인 %1$s개의 리뷰 카드를 간격을 두고 반복하여 완료하고 마감 카드와 새 카드의 우선순위를 정합니다."</item>
+        <item quantity="other">"오늘 마감인 %1$s개의 리뷰 카드를 간격을 두고 반복하여 완료하고 마감 카드와 새 카드의 우선순위를 정합니다."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s개 항목, %3$s"</item>
+        <item quantity="one">"%1$s: 항목 %2$s개, %3$s"</item>
+        <item quantity="two">"%1$s: 항목 %2$s개, %3$s"</item>
+        <item quantity="few">"%1$s: 항목 %2$s개, %3$s"</item>
+        <item quantity="many">"%1$s: 항목 %2$s개, %3$s"</item>
+        <item quantity="other">"%1$s: 항목 %2$s개, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s회 수정됨"</item>
+        <item quantity="one">"%1$s회 수정됨"</item>
+        <item quantity="two">"%1$s번수정됨"</item>
+        <item quantity="few">"%1$s번 수정됨"</item>
+        <item quantity="many">"%1$s번 수정됨"</item>
+        <item quantity="other">"%1$s번 수정됨"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"총 %1$s개 그룹"</item>
+        <item quantity="one">"총 %1$s개 그룹"</item>
+        <item quantity="two">"총 %1$s개 그룹"</item>
+        <item quantity="few">"총 %1$s개 그룹"</item>
+        <item quantity="many">"총 %1$s개 그룹"</item>
+        <item quantity="other">"총 %1$s개 그룹"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s개의 메모"</item>
+        <item quantity="one">"%1$s · 메모 %2$s개"</item>
+        <item quantity="two">"%1$s · 메모 %2$s개"</item>
+        <item quantity="few">"%1$s · 메모 %2$s개"</item>
+        <item quantity="many">"%1$s · 메모 %2$s개"</item>
+        <item quantity="other">"%1$s · 메모 %2$s개"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

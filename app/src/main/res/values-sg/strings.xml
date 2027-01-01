@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; a bungbi ambeni ye nde so ahon ndo ti limite ni na yâ ti groupe so ."</string>
     <string name="materialorganize_and">"\" nga na \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"A kanga lege na cloud ti leke aye na yâ ti Paramètres des fonctionnalités détaillées ."</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"A wara %1$s aye ti kodoro wande (id: %2$s). A-appareil so ayeke sara kua na ni alingbi pëpe ti traduire ni, tongaso a sara mbeni traduction ti yanga ti Chinois pëpe; a yeke wara atënë ti kota ngele so ayeke na ndo ti appareil ni nga na atondo ti extraction. Zia si cloud ni aduti na arésumé nga na atënë ti yanga ti Chinois."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"A wara %1$s aye ti kodoro wande (id: %2$s). A-appareil so ayeke sara kua na ni alingbi ti traduire ni pëpe, tongaso a sara mbeni traduction pëpe; a yeke wara atënë ti kota ngele so ayeke na ndo ti appareil ni nga na atondo ti extraction. Zia si cloud ni awara arésumé nga na atënë so ayeke na yanga ti kodoro ti mo."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ahon ti so a zia na yâ ti 6-categorie; a bungbi ni na yâ ti “Ambeni ye nde” na lege ti bungbingo ye na ndo ti appareil ."</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Résumé ti aye ti kodoro wande · A sara ni na nuage]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Akota tënë ti yâ ti ambeti ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct so a zi ni wala so a sara ni pëpe:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi direct so a wara ni pëpe:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi direct tokuango ye na lege ni pëpe:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(A leke ni)"</string>
+    <string name="profile_calibration_inferred">"\u0020(A fa ni, a lingbi ti calibré ni)"</string>
+    <string name="profile_summary_full">"A sû iri ti %1$s na mbeti; aye so a zia na ndo ni: %2$s; abungbi: %3$s; kota ye so mo ye: %4$s%5$s; kozo ye ti manda: %6$s; kota ye so asi: %7$s."</string>
+    <string name="profile_material_evidence_full">"A yeke diko wungo ti aye so a zia na ndo ti site ni na lege ti tag ti yanga ti kodoro ni directement; a leke %1$s / %2$s afichier; abungbi ti azo: %3$s."</string>
+    <string name="profile_stats_full">"A fa ni %1$s · Aye ti kusala %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modèle ni ahunda ti iri \"%1$s\" (%2$s), so ayeke sara atâ kusala na ndo ti appareil so. Zia si a fâ zo?"</string>
+    <string name="profile_compact_header">"[Profil ti awamandango ye · Foto ti ndo ni, wungo ti azo so ayeke na ndo ti appareil, so a sara ni na cloud pëpe]\nA-enregistrement so a confirmé ni: %1$s / aye so a zia na ndo ni: %2$s; tapande so alingbi: %3$s"</string>
+    <string name="profile_compact_weights">"Akota poids (a leke ni na lege ti atënë ti azo so asara kua na ni): %1$s"</string>
+    <string name="profile_compact_vark">"Ye so mo ye ti manda: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Kozo ye ti manda: %1$s"</string>
+    <string name="profile_compact_scene">"Scène ti mandango ye: %1$s (a lingbi aplan akangbi Na yâ ti klase / Na peko ti klase)"</string>
+    <string name="profile_compact_topics">"Akota tënë: %1$s"</string>
+    <string name="profile_compact_weak">"Azo so awoko: %1$s"</string>
+    <string name="profile_compact_study_time">"Kota ngoi ti mandango ye: %1$s"</string>
+    <string name="profile_compact_material">"Ye so mo ye: %1$s"</string>
+    <string name="profile_compact_user_vark">"Ye so zo so asara kua na ni aye: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"A kiri na %1$s note ti mbeni appareil nde ."</item>
+        <item quantity="one">"A kiri a mû note %1$s na mbeni appareil nde ."</item>
+        <item quantity="two">"A kiri a zia ambeni note %1$s na yâ ti mbeni appareil nde ."</item>
+        <item quantity="few">"A kiri a zia ambeni note %1$s na yâ ti mbeni appareil nde ."</item>
+        <item quantity="many">"A kiri a zia ambeni note %1$s na yâ ti mbeni appareil nde ."</item>
+        <item quantity="other">"A kiri a sû ambeti %1$s na yâ ti mbeni appareil nde ."</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Lo yeke na %1$s carte ti revue ti bungbi ."</item>
+        <item quantity="one">"Lo yeke na carte ti revue %1$s ti bungbi ni ."</item>
+        <item quantity="two">"Lo yeke na acarte ti kiringo tënë %1$s ti bungbi ni ."</item>
+        <item quantity="few">"Lo yeke na acarte ti kiringo tënë %1$s ti bungbi ni ."</item>
+        <item quantity="many">"E yeke na acarte ti kiringo tënë %1$s ti bungbi ni ."</item>
+        <item quantity="other">"E yeke na acarte ti kiringo tënë %1$s ti bungbi ni ."</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Na yâ ti lango %1$s"</item>
+        <item quantity="one">"Na yâ ti lango %1$s"</item>
+        <item quantity="two">"Na yâ ti lango %1$s"</item>
+        <item quantity="few">"Na yâ ti lango %1$s"</item>
+        <item quantity="many">"Na yâ ti lango %1$s ."</item>
+        <item quantity="other">"Na yâ ti lango %1$s ."</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibliothèque (%1$s ensembles)"</item>
+        <item quantity="one">"Bibliothèque (%1$s ensemble)"</item>
+        <item quantity="two">"Bibliothèque (%1$s ensembles)"</item>
+        <item quantity="few">"Bibliothèque (%1$s ensembles)"</item>
+        <item quantity="many">"Bibliothèque (abungbi %1$s)"</item>
+        <item quantity="other">"Bibliothèque (abungbi %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Bâ aplan %1$s so ayeke dä awe"</item>
+        <item quantity="one">"Bâ plan %1$s so ayeke dä awe"</item>
+        <item quantity="two">"Bâ aplan %1$s so ayeke dä awe"</item>
+        <item quantity="few">"Bâ aplan %1$s so ayeke dä awe"</item>
+        <item quantity="many">"Bâ aplan %1$s so ayeke dä awe ."</item>
+        <item quantity="other">"Bâ aplan %1$s so ayeke dä awe ."</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Diko %1$s aye so a zia na ndo ni na yâ ti lango 7 so ahon; mû ambeni note na mo zia ni na yâ ti bibliothèque."</item>
+        <item quantity="one">"Diko atënë %1$s so a zia na ndo ni na yâ ti lango 7 so ahon; mû ambeni note na mo zia ni na bibliothèque."</item>
+        <item quantity="two">"Diko aye %1$s so a zia na ndo ni na yâ ti lango 7 so ahon; mû ambeni note na mo zia ni na yâ ti bibliothèque."</item>
+        <item quantity="few">"Diko aye %1$s so a zia na ndo ni na yâ ti lango 7 so ahon; mû ambeni note na mo zia ni na yâ ti bibliothèque."</item>
+        <item quantity="many">"Diko atënë %1$s so a zia na ndo ni na yâ ti lango 7 so ahon; mû ambeni note na mo zia ni na yâ ti bibliothèque."</item>
+        <item quantity="other">"Diko ambeti %1$s so a zia na ndo ni na yâ ti lango 7 so ahon; mû ambeni note na mo zia ni na yâ ti bibliothèque."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Hunzi acarte ti kiringo na ndo ti %1$s so a lingbi mo sara laso na lege ti kiringo na peko ti atënë so ayeke na popo ti ala, ziango na kozo ndo acarte so a lingbi mo sara nga na afini carte."</item>
+        <item quantity="one">"Hunzi carte ti kiringo na ndo ti %1$s so a lingbi mo sara laso na lege ti kiringo na peko ti atënë so ayeke na popo ti ala, ziango na kozo ndo acarte so a lingbi mo sara nga na afini carte."</item>
+        <item quantity="two">"Hunzi acarte ti kiringo na ndo ni %1$s so a lingbi mo sara laso na lege ti kiringo na peko ti atënë so ayeke na popo ti ala, ziango na kozo ndo acarte so a lingbi mo sara nga na afini carte."</item>
+        <item quantity="few">"Hunzi acarte ti kiringo na ndo ti aye %1$s so a lingbi mo sara laso na lege ti kiringo na peko ti atënë so ayeke na popo ti ala, ziango na kozo ndo acarte so a lingbi mo sara nga na afini carte."</item>
+        <item quantity="many">"Hunzi acarte %1$s ti kiringo na ndo ni laso na lege ti kiringo na ndo ti atënë so ayeke na popo ti ala, na ziango na kozo ndo acarte so a lingbi mo sara nga na afini carte."</item>
+        <item quantity="other">"Hunzi acarte ti kiringo na ndo ni %1$s so a lingbi mo diko ni laso na lege ti kiringo na peko ti atënë so ayeke na popo ti ala, na ziango na kozo ndo acarte so a lingbi mo diko ni nga na afini carte."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s aye, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s ye, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s aye, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s aye, %3$s"</item>
+        <item quantity="many">"%1$s: aye %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: aye %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"A leke ni fani %1$s"</item>
+        <item quantity="one">"A leke ni fani %1$s"</item>
+        <item quantity="two">"A leke ni fani %1$s"</item>
+        <item quantity="few">"A leke ni fani %1$s ."</item>
+        <item quantity="many">"A leke ni fani %1$s ."</item>
+        <item quantity="other">"A leke ni fani %1$s ."</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Agroupe %1$s kue"</item>
+        <item quantity="one">"Groupe %1$s kue"</item>
+        <item quantity="two">"A yeke agroupe %1$s kue"</item>
+        <item quantity="few">"A yeke agroupe %1$s kue"</item>
+        <item quantity="many">"A yeke agroupe %1$s kue ."</item>
+        <item quantity="other">"Agroupe ni kue ayeke %1$s ."</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s atondo"</item>
+        <item quantity="one">"%1$s · %2$s tënë"</item>
+        <item quantity="two">"%1$s · Atondo %2$s"</item>
+        <item quantity="few">"%1$s · Atondo %2$s"</item>
+        <item quantity="many">"%1$s · Atondo %2$s"</item>
+        <item quantity="other">"%1$s · Atondo %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

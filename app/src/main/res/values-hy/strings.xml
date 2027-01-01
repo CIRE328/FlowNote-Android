@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; սահմանաչափը գերազանցող լրացուցիչ նյութերը միավորվել են այս կատեգորիայի մեջ"</string>
     <string name="materialorganize_and">"«և»"</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Նյութերի կազմակերպման ամպային զանգն անջատված է «Հատկությունների մանրամասն կարգավորումներում»:"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Հայտնաբերվել է %1$s օտար նյութեր (id՝ %2$s): Սարքի վրա մշակումը չի կարող թարգմանվել, ուստի չինարեն թարգմանություն չի ստեղծվել. Տրամադրվում են սարքի վրա հիմնաբառեր և արդյունահանող ամփոփագրեր: Միացնել ամպը չինական ամփոփագրերի և տերմինաբանության համար:"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Հայտնաբերվել է %1$s օտարերկրյա նյութ (id: %2$s): Սարքի վրա մշակումը չի կարող թարգմանվել, ուստի թարգմանություն չի ստեղծվել. Տրամադրվում են սարքի վրա հիմնաբառեր և արդյունահանող ամփոփագրեր: Միացրեք ամպը ձեր լեզվով ամփոփումների և տերմինաբանության համար:"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Գերազանցում է 6 կատեգորիայի սահմանաչափը; միավորվել է «Այլ նյութերի» մեջ՝ սարքի կլաստերի միջոցով"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Օտարերկրյա նյութերի ամփոփում · Ստեղծվել է ամպ]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Երկար տեքստի արդյունահանման ամփոփում ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct-ի ստացումը չեղարկվել կամ ձախողվել է՝ \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct-ի ստացումը ձախողվեց՝ \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct-ի ուղարկումը ձախողվեց՝ \u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(չափորոշված)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Եզրակացվող, չափաբերելի)"</string>
+    <string name="profile_summary_full">"Հաստատված %1$s գրառում; բեռնված նյութեր՝ %2$s; նիստեր՝ %3$s; գերիշխող նախապատվություն՝ %4$s%5$s; ուսման հիմնական կուրս՝ %6$s; հիմնական տեսարան՝ %7$s։"</string>
+    <string name="profile_material_evidence_full">"Անմիջապես հաշվում է վերբեռնված նյութերը ըստ լեզվական պիտակի. կազմակերպված %1$s / %2$s ֆայլեր; ընդհանուր կատեգորիաներ՝ %3$s:"</string>
+    <string name="profile_stats_full">"Հաստատված է %1$s · Նյութեր %2$s"</string>
+    <string name="profile_skill_confirm_full">"Մոդելը խնդրել է զանգահարել «%1$s» (%2$s), որն իրական գործողություններ է կատարում այս սարքում: Թույլատրե՞լ կատարումը:"</string>
+    <string name="profile_compact_header">"[Սովորողի պրոֆիլը · Տեղական նկար, սարքի վրա վիճակագրություն, ամպի միջոցով չստեղծված]\nՀաստատված գրառումներ՝ %1$s / վերբեռնված նյութեր՝ %2$s; նմուշը բավարար է՝ %3$s"</string>
+    <string name="profile_compact_weights">"Չափերի կշիռները (ճշգրտված՝ օգտատերերի կարծիքներով)՝ %1$s"</string>
+    <string name="profile_compact_vark">"Ուսուցման նախապատվություն՝ %1$s%2$s"</string>
+    <string name="profile_compact_course">"Հիմնական ուսումնական կուրս՝ %1$s"</string>
+    <string name="profile_compact_scene">"Ուսուցման տեսարան՝ %1$s (պլանները պետք է բաժանվեն Դասարանում / Դասից հետո)"</string>
+    <string name="profile_compact_topics">"Հիմնական թեմաները՝ %1$s"</string>
+    <string name="profile_compact_weak">"Թույլ տարածքներ՝ %1$s"</string>
+    <string name="profile_compact_study_time">"Հիմնական ուսումնասիրության ժամանակը՝ %1$s"</string>
+    <string name="profile_compact_material">"Նյութի նախապատվություն՝ %1$s"</string>
+    <string name="profile_compact_user_vark">"Օգտատիրոջ կողմից տրամաչափված նախապատվություն՝ %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Վերականգնվել է %1$s նշում մեկ այլ սարքից"</item>
+        <item quantity="one">"Վերականգնվել է %1$s նշում մեկ այլ սարքից"</item>
+        <item quantity="two">"Վերականգնվել է %1$s նշում մեկ այլ սարքից"</item>
+        <item quantity="few">"Վերականգնվել է %1$s նշում մեկ այլ սարքից"</item>
+        <item quantity="many">"Վերականգնվել է %1$s նշում մեկ այլ սարքից"</item>
+        <item quantity="other">"Վերականգնվել է %1$s նշում մեկ այլ սարքից"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Դուք ունեք %1$s վերանայման քարտ՝ համախմբելու համար"</item>
+        <item quantity="one">"Դուք ունեք %1$s վերանայման քարտ՝ համախմբելու համար"</item>
+        <item quantity="two">"Դուք ունեք %1$s վերանայման քարտ՝ համախմբելու համար"</item>
+        <item quantity="few">"Դուք ունեք %1$s վերանայման քարտ՝ համախմբելու համար"</item>
+        <item quantity="many">"Դուք ունեք %1$s վերանայման քարտեր՝ համախմբելու համար"</item>
+        <item quantity="other">"Դուք ունեք %1$s վերանայման քարտեր՝ համախմբելու համար"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s օրում"</item>
+        <item quantity="one">"%1$s օրում"</item>
+        <item quantity="two">"%1$s օրում"</item>
+        <item quantity="few">"%1$s օրում"</item>
+        <item quantity="many">"%1$s օրում"</item>
+        <item quantity="other">"%1$s օրում"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Գրադարան (%1$s հավաքածու)"</item>
+        <item quantity="one">"Գրադարան (%1$s հավաքածու)"</item>
+        <item quantity="two">"Գրադարան (%1$s հավաքածու)"</item>
+        <item quantity="few">"Գրադարան (%1$s հավաքածու)"</item>
+        <item quantity="many">"Գրադարան (%1$s հավաքածու)"</item>
+        <item quantity="other">"Գրադարան (%1$s հավաքածու)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Դիտեք առկա %1$s պլանները"</item>
+        <item quantity="one">"Դիտեք գոյություն ունեցող %1$s պլանը"</item>
+        <item quantity="two">"Դիտեք առկա %1$s պլանները"</item>
+        <item quantity="few">"Դիտեք առկա %1$s պլանները"</item>
+        <item quantity="many">"Դիտեք առկա %1$s պլանները"</item>
+        <item quantity="other">"Դիտեք առկա %1$s պլանները"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Կարդացեք վերջին 7 օրվա ընթացքում ավելացված %1$s նյութը; գրառումներ կատարել և դրանք ավելացնել գրադարանին:"</item>
+        <item quantity="one">"Կարդացեք վերջին 7 օրվա ընթացքում ավելացված %1$s նյութը; գրառումներ կատարել և ավելացնել գրադարանին:"</item>
+        <item quantity="two">"Կարդացեք վերջին 7 օրվա ընթացքում ավելացված %1$s նյութերը; գրառումներ կատարել և դրանք ավելացնել գրադարանին:"</item>
+        <item quantity="few">"Կարդացեք վերջին 7 օրվա ընթացքում ավելացված %1$s նյութերը; գրառումներ կատարել և դրանք ավելացնել գրադարանին:"</item>
+        <item quantity="many">"Կարդացեք վերջին 7 օրվա ընթացքում ավելացված %1$s նյութերը; գրառումներ կատարել և դրանք ավելացնել գրադարանին:"</item>
+        <item quantity="other">"Կարդացեք վերջին 7 օրվա ընթացքում ավելացված %1$s նյութերը; գրառումներ կատարել և դրանք ավելացնել գրադարանին:"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Լրացրեք %1$s վերանայման քարտերը, որոնք պետք է վճարվեն այսօր, ընդհատված կրկնություններով, առաջնահերթություն տալով համապատասխան քարտերին և նոր քարտերին:"</item>
+        <item quantity="one">"Լրացրեք %1$s վերանայման քարտը, որը պետք է վճարվի այսօր՝ ընդհատված կրկնելով՝ առաջնահերթություն տալով համապատասխան քարտերին և նոր քարտերին:"</item>
+        <item quantity="two">"Լրացրեք %1$s վերանայման քարտերը, որոնք պետք է վճարվեն այսօր, ընդհատված կրկնելով՝ առաջնահերթություն տալով համապատասխան քարտերին և նոր քարտերին:"</item>
+        <item quantity="few">"Լրացրեք %1$s վերանայման քարտերը, որոնք հասանելի են այսօր՝ ընդհատված կրկնելով՝ առաջնահերթություն տալով համապատասխան քարտերին և նոր քարտերին:"</item>
+        <item quantity="many">"Լրացրեք %1$s վերանայման քարտերը, որոնք պետք է վճարվեն այսօր, ընդհատված կրկնություններով, առաջնահերթություն տալով համապատասխան քարտերին և նոր քարտերին:"</item>
+        <item quantity="other">"Լրացրե՛ք %1$s վերանայման քարտերը, որոնք հասանելի են այսօր՝ ընդհատված կրկնելով՝ առաջնահերթություն տալով համապատասխան քարտերին և նոր քարտերին:"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s. %2$s տարր, %3$s"</item>
+        <item quantity="one">"%1$s. %2$s տարր, %3$s"</item>
+        <item quantity="two">"%1$s. %2$s տարր, %3$s"</item>
+        <item quantity="few">"%1$s. %2$s տարր, %3$s"</item>
+        <item quantity="many">"%1$s. %2$s տարր, %3$s"</item>
+        <item quantity="other">"%1$s՝ %2$s տարր, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Ուղղվել է %1$s անգամ"</item>
+        <item quantity="one">"Ուղղվել է %1$s անգամ"</item>
+        <item quantity="two">"Ուղղվել է %1$s անգամ"</item>
+        <item quantity="few">"Ուղղվել է %1$s անգամ"</item>
+        <item quantity="many">"Ուղղվել է %1$s անգամ"</item>
+        <item quantity="other">"Ուղղվել է %1$s անգամ"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Ընդհանուր %1$s խումբ"</item>
+        <item quantity="one">"Ընդամենը %1$s խումբ"</item>
+        <item quantity="two">"Ընդհանուր %1$s խումբ"</item>
+        <item quantity="few">"Ընդհանուր %1$s խումբ"</item>
+        <item quantity="many">"Ընդհանուր %1$s խումբ"</item>
+        <item quantity="other">"Ընդհանուր %1$s խումբ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s նշում"</item>
+        <item quantity="one">"%1$s · %2$s նշում"</item>
+        <item quantity="two">"%1$s · %2$s նշում"</item>
+        <item quantity="few">"%1$s · %2$s նշում"</item>
+        <item quantity="many">"%1$s · %2$s նշում"</item>
+        <item quantity="other">"%1$s · %2$s նշում"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

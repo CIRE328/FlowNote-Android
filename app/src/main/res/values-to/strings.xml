@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; na\'e fakataha\'i \'a e ngaahi naunau kehe \'i he fakangatangata ki he fa\'ahinga ko \'eni"</string>
     <string name="materialorganize_and">"\" mo e \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"\'Oku tamate\'i \'a e ui \'o e \'ao ki hono fokotu\'utu\'u \'o e naunau \'i he Ngaahi Fakatonutonu Fakaikiiki \'o e Feature ."</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Na\'e \'ilo\'i %1$s ngaahi naunau muli (id: %2$s). \'Oku \'ikai lava \'e he ngaue \'i he device \'o liliu, ko ia na\'e \'ikai ke fakatupu ha liliu faka-Siaina; \'oku \'oatu \'a e ngaahi lea mahu\'inga \'i he device mo e ngaahi fakamatala fakanounou extractive. Faka\'ata \'a e \'ao ki he ngaahi fakamatala fakanounou mo e ngaahi fo\'i lea faka-Siaina."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Kuo \'ilo\'i %1$s ngaahi naunau muli (id: %2$s). \'Oku \'ikai lava \'e he ngaue \'i he device \'o liliu, ko ia na\'e \'ikai ke fakatupu ha liliu; \'oku \'oatu \'a e ngaahi lea mahu\'inga \'i he device mo e ngaahi fakamatala fakanounou extractive. Fakaʻatā ʻa e ʻaó ki he ngaahi fakamatala fakanounoú mo e ngaahi foʻi leá ʻi hoʻo leá."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Laka hake ‘i he fakangatangata ‘o e vahenga ‘e 6; fakataha\'i ki he \"Ngaahi naunau kehe\" \'e he clustering \'i he-device"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Fakanounou\'i \'o e Naunau Muli · Fakatupu \'e he \'Ao]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Tohi loloa Fakanounou Fakato\'o ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Ma\'u fakahangatonu kaniseli pe \'ikai lava:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Ma\'u Fakahangatonu \'oku \'ikai lava:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Fakahangatonu \'a e \'ikai lava:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kuo fakafuofua)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Fakafuofua, lava ke fakafuofua\'i)"</string>
+    <string name="profile_summary_full">"Kuo fakapapau\'i \'a e ngaahi lekooti %1$s; ngaahi naunau kuo \'osi \'oatu: %2$s; ngaahi fakataha: %3$s; manakoa \'oku pule: %4$s%5$s; ko e ako tefito: %6$s; fakatātā tefito: %7$s."</string>
+    <string name="profile_material_evidence_full">"Lau \'a e ngaahi naunau kuo \'osi \'oatu \'aki \'a e language tag fakahangatonu; fokotu\'utu\'u %1$s / %2$s ngaahi faile; ngaahi fa\'ahinga angamaheni: %3$s."</string>
+    <string name="profile_stats_full">"Fakapapau\'i %1$s · Ngaahi naunau %2$s"</string>
+    <string name="profile_skill_confirm_full">"Na\'e kole \'e he sipinga ke ui \'a e \"%1$s\" (%2$s), \'a ia \'oku ne fakahoko \'a e ngaahi ngaue mo\'oni \'i he me\'angaue ko \'eni. Fakaʻatā ke fakahoko?"</string>
+    <string name="profile_compact_header">"[Profile \'o e tokotaha ako · Snapshot fakalotofonua, ngaahi fakafuofua \'i he me\'angaue, \'ikai fakatupu \'e he \'ao]\nNgaahi lekooti kuo fakapapau\'i: %1$s / ngaahi naunau kuo \'osi \'oatu: %2$s; sipinga fe\'unga: %3$s"</string>
+    <string name="profile_compact_weights">"Ngaahi mamafa \'o e tafa\'aki (fakatonutonu \'e he fakakaukau \'a e tokotaha ngaue): %1$s"</string>
+    <string name="profile_compact_vark">"Ko e meʻa ʻoku manakoa ʻi he akó: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Ko e ako tefito: %1$s"</string>
+    <string name="profile_compact_scene">"Faka\'ali\'ali ako: %1$s (kuo pau ke mavahe \'a e ngaahi palani \'I he Kalasi / Hili \'a e Kalasi)"</string>
+    <string name="profile_compact_topics">"Ngaahi kaveinga tefito: %1$s"</string>
+    <string name="profile_compact_weak">"Ngaahi feitu\'u vaivai: %1$s"</string>
+    <string name="profile_compact_study_time">"Taimi ako tefito: %1$s"</string>
+    <string name="profile_compact_material">"Naunau manakoa: %1$s"</string>
+    <string name="profile_compact_user_vark">"Fiema\'u \'oku fakafuofua\'i \'e he tokotaha ngaue: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Fakafoki mai \'a e %1$s ngaahi fakamatala mei ha me\'angaue kehe"</item>
+        <item quantity="one">"Fakafoki mai \'a e nota \'e %1$s mei ha me\'angaue kehe ."</item>
+        <item quantity="two">"Fakafoki mai \'a e ngaahi fakamatala \'e %1$s mei ha me\'angaue kehe ."</item>
+        <item quantity="few">"Fakafoki mai \'a e ngaahi fakamatala \'e %1$s mei ha me\'angaue kehe ."</item>
+        <item quantity="many">"Fakafoki mai ha ngaahi nota ʻe %1$s mei ha meʻangāue ʻe taha ."</item>
+        <item quantity="other">"Fakafoki mai ha ngaahi nouti ʻe %1$s mei ha meʻangāue ʻe taha ."</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"\'Oku \'i ai ho\'o kaati vakai\'i \'e %1$s ke fakatahataha\'i ."</item>
+        <item quantity="one">"\'Oku \'i ai ho\'o kaati vakai\'i \'e %1$s ke fakatahataha\'i ."</item>
+        <item quantity="two">"\'Oku \'i ai ho\'o kaati vakai\'i \'e %1$s ke fakatahataha\'i ."</item>
+        <item quantity="few">"\'Oku \'i ai ho\'o kaati vakai\'i \'e %1$s ke fakatahataha\'i ."</item>
+        <item quantity="many">"\'Oku \'i ai ho\'o kaati vakai\'i \'e %1$s ke fakatahataha\'i ."</item>
+        <item quantity="other">"\'Oku \'i ai ho\'o kaati vakai\'i \'e %1$s ke fakatahataha\'i ."</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"\'I he \'aho \'e %1$s"</item>
+        <item quantity="one">"\'I he \'aho \'e %1$s"</item>
+        <item quantity="two">"\'I he \'aho \'e %1$s"</item>
+        <item quantity="few">"\'I he \'aho \'e %1$s"</item>
+        <item quantity="many">"‘I he ‘aho ‘e %1$s ."</item>
+        <item quantity="other">"‘I he ‘aho ‘e %1$s ."</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Laipeli (%1$s seti)"</item>
+        <item quantity="one">"Laipeli (seti ʻe %1$s)"</item>
+        <item quantity="two">"Laipeli (%1$s seti)"</item>
+        <item quantity="few">"Laipeli (seti ʻe %1$s)"</item>
+        <item quantity="many">"Laipeli (seti ʻe %1$s)"</item>
+        <item quantity="other">"Laipeli (seti ʻe %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Vakai ki he ngaahi palani %1$s \'oku lolotonga \'i ai"</item>
+        <item quantity="one">"Vakai ki he palani \'oku lolotonga \'i ai \'e %1$s"</item>
+        <item quantity="two">"Vakai ki he ngaahi palani \'e %1$s \'oku lolotonga \'i ai"</item>
+        <item quantity="few">"Vakai ki he ngaahi palani \'e %1$s \'oku lolotonga \'i ai"</item>
+        <item quantity="many">"Vakai ki he ngaahi palani \'e %1$s \'oku lolotonga \'i ai"</item>
+        <item quantity="other">"Vakai ki he ngaahi palani \'e %1$s \'oku lolotonga \'i ai"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Lau \'a e ngaahi naunau \'e %1$s na\'e tanaki atu \'i he \'aho \'e 7 kuo \'osi; tohiʻi ha ngaahi fakamatala pea tānaki atu ki he laipelí."</item>
+        <item quantity="one">"Lau \'a e naunau \'e %1$s na\'e tanaki atu \'i he \'aho \'e 7 kuo \'osi; tohiʻi ha ngaahi fakamatala pea tānaki atu ki he laipelí."</item>
+        <item quantity="two">"Lau \'a e ngaahi naunau \'e %1$s na\'e tanaki atu \'i he \'aho \'e 7 kuo \'osi; tohiʻi ha ngaahi fakamatala pea tānaki atu ki he laipelí."</item>
+        <item quantity="few">"Lau \'a e ngaahi naunau \'e %1$s na\'e tanaki mai \'i he \'aho \'e 7 kuo \'osi; tohiʻi ha ngaahi fakamatala pea tānaki atu ki he laipelí."</item>
+        <item quantity="many">"Lau ‘a e ngaahi naunau ‘e %1$s na’e tanaki mai ‘i he ‘aho ‘e 7 kuo ‘osi; tohiʻi ha ngaahi fakamatala pea tānaki atu ki he laipelí."</item>
+        <item quantity="other">"Lau ‘a e ngaahi naunau ‘e %1$s na’e tanaki mai ‘i he ‘aho ‘e 7 kuo ‘osi; tohiʻi ha ngaahi fakamatala pea tānaki atu ki he laipelí."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Fakakakato ʻa e ngaahi kaati vakaiʻi ʻe %1$s ʻoku totonu ke totongi he ʻaho ní ʻaki hono toutou fai ʻi he vahaʻataimi, fakamuʻomuʻa ʻa e ngaahi kaati ʻoku totonu ke totongi mo e ngaahi kaati foʻoú."</item>
+        <item quantity="one">"Fakakakato ʻa e kaati vakaiʻi ʻe %1$s ʻoku totonu ke ʻosi ʻi he ʻaho ní ʻaki hono toutou fai ʻi he vahaʻataimi, fakamuʻomuʻa ʻa e ngaahi kaati ʻoku totonu ke ʻosi mo e ngaahi kaati foʻoú."</item>
+        <item quantity="two">"Fakakakato ʻa e kaati vakaiʻi ʻe %1$s ʻoku totonu ke fai he ʻaho ní ʻaki hono toutou fai ʻi he vahaʻataimi, fakamuʻomuʻa ʻa e ngaahi kaati ʻoku totonu ke fai mo e ngaahi kaati foʻoú."</item>
+        <item quantity="few">"Fakakakato ʻa e ngaahi kaati vakaiʻi ʻe %1$s ʻoku totonu ke fai he ʻaho ní ʻaki hono toutou fai ʻi he vahaʻataimi, fakamuʻomuʻa ʻa e ngaahi kaati ʻoku totonu ke fai mo e ngaahi kaati foʻoú."</item>
+        <item quantity="many">"Fakakakato ʻa e ngaahi kaati vakaiʻi ʻe %1$s ʻoku totonu ke fai he ʻaho ní ʻaki hono toutou leaʻaki ʻi he vahaʻataimi, fakamuʻomuʻa ʻa e ngaahi kaati ʻoku totonu ke fai mo e ngaahi kaati foʻoú."</item>
+        <item quantity="other">"Fakakakato ʻa e ngaahi kaati vakaiʻi ʻe %1$s ʻoku totonu ke ʻosi ʻi he ʻaho ní ʻaki hono toutou leaʻaki ʻi he vahaʻataimi, fakamuʻomuʻa ʻa e ngaahi kaati ʻoku totonu ke ʻosi mo e ngaahi kaati foʻoú."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s ngaahi meʻa, %3$s"</item>
+        <item quantity="one">"%1$s: Ko e meʻa ʻe %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: Ngaahi meʻa ʻe %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: Ngaahi meʻa ʻe %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: Ngaahi meʻa ʻe %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: Ngaahi meʻa ʻe %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Fakatonutonu tu\'o %1$s"</item>
+        <item quantity="one">"Fakatonutonu tu\'o %1$s"</item>
+        <item quantity="two">"Fakatonutonu tu\'o %1$s"</item>
+        <item quantity="few">"Fakatonutonu tu\'o %1$s"</item>
+        <item quantity="many">"Fakatonutonu tu\'o %1$s ."</item>
+        <item quantity="other">"Fakatonutonu tu\'o %1$s ."</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Fakakatoa \'o e ngaahi kulupu \'e %1$s"</item>
+        <item quantity="one">"Fakakatoa \'o e kulupu \'e %1$s"</item>
+        <item quantity="two">"Fakakatoa \'o e kulupu \'e %1$s"</item>
+        <item quantity="few">"Fakakatoa \'o e kulupu \'e %1$s"</item>
+        <item quantity="many">"Fakakatoa \'o e ngaahi kulupu \'e %1$s"</item>
+        <item quantity="other">"Fakakatoa \'o e ngaahi kulupu \'e %1$s"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ngaahi fakamatala"</item>
+        <item quantity="one">"%1$s · Fakatokanga ʻe %2$s"</item>
+        <item quantity="two">"%1$s · %2$s ngaahi fakamatala"</item>
+        <item quantity="few">"%1$s · Ngaahi fakamatala ʻe %2$s"</item>
+        <item quantity="many">"%1$s · Ngaahi fakamatala ʻe %2$s"</item>
+        <item quantity="other">"%1$s · Ngaahi fakamatala ʻe %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

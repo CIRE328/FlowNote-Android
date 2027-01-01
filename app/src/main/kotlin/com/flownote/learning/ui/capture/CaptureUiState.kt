@@ -3,10 +3,6 @@ package com.flownote.learning.ui.capture
 import androidx.compose.runtime.Immutable
 import com.flownote.learning.model.LanguageOption
 
-/** 采集后翻译目标语选项：tag 为目标语言 BCP-47 tag，label 走翻译资源。 */
-@Immutable
-data class TranslateTargetOption(val tag: String, val label: String)
-
 /**
  * 采集屏业务态快照：忙态、导入进度文案与转写提示。
  *
@@ -34,12 +30,14 @@ data class CaptureUiState(
     val sessionBusy: Boolean = false,
     /** 采集后自动翻译开关。 */
     val translateEnabled: Boolean = false,
-    /** 采集后翻译目标语言（BCP-47 tag，默认翻译成英语）。 */
+    /** 采集后翻译源语言（BCP-47 tag，默认英语）。 */
+    val sourceLang: String = "en-US",
+    /** 采集后翻译目标语言（BCP-47 tag，默认当前界面语言）。 */
     val targetLang: String = "en-US",
     /** 采集页语音语言下拉目录（设备可用语言，不含「跟随设备语言」项）。 */
     val voiceLanguageOptions: List<LanguageOption> = emptyList(),
-    /** 采集后翻译目标语分段选项（保持既有两段控件形态，按当前界面语言映射目标 tag）。 */
-    val translateTargets: List<TranslateTargetOption> = emptyList()
+    /** 采集后翻译源 / 目标语言下拉目录（与语音语言一致，去掉界面翻译完善度标记）。 */
+    val translateLanguageOptions: List<LanguageOption> = emptyList()
 )
 
 /**

@@ -277,7 +277,7 @@ object DoubtDiscoveryService {
                         add += 0.10
                     }
                     score += add
-                    reasons.add(why + "（+" + "%.2f".format(java.util.Locale.US, add) + "）")
+                    reasons.add(why + t(R.string.doubtdiscovery_score_delta, "%.2f".format(java.util.Locale.US, add)))
                     hasTerm = true
                 }
             }
@@ -292,7 +292,7 @@ object DoubtDiscoveryService {
                     why += t(R.string.doubtdiscovery_ease_factor_below_2_2)
                 }
                 score += add
-                reasons.add(why + "（+" + "%.2f".format(java.util.Locale.US, add) + "）")
+                reasons.add(why + t(R.string.doubtdiscovery_score_delta, "%.2f".format(java.util.Locale.US, add)))
                 hasWeak = true
             }
             if (score > bestSpanScore) {

@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ماددە زیادەکانی سەرووی سنوورەکە لەم پۆلەدا تێکەڵ کران"</string>
     <string name="materialorganize_and">"\" و \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"بانگەوازی هەور بۆ ڕێکخستنی ماددە لە ڕێکخستنەکانی تایبەتمەندی ورددا کوژاوەتەوە"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s مادەی بیانی دۆزراوەتەوە (id: %2$s). پرۆسێسینگ لەسەر ئامێر ناتوانێت وەرگێڕان بکات، بۆیە هیچ وەرگێڕانێکی چینی دروست نەکرا؛ وشەی سەرەکی لەسەر ئامێر و پوختەی دەرهێنان پێشکەش کراون. هەورەکە چالاک بکە بۆ پوختە و زاراوەی چینی."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s مادەی بیانی دۆزراوەتەوە (id: %2$s). پرۆسێسینگ لەسەر ئامێر ناتوانێت وەرگێڕان بکات، بۆیە هیچ وەرگێڕانێک دروست نەکرا؛ وشەی سەرەکی لەسەر ئامێرەکە و پوختەی دەرهێنان پێشکەش کراون. هەورەکە چالاک بکە بۆ پوختە و زاراوە بە زمانەکەت."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"سنووری ٦ پۆلی تێدەپەڕێنێت؛ یەکخراوە بۆ \"مادەکانی تر\" بە کۆکردنەوەی سەر ئامێر"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[پوختەی مادەی بیانی · دروستکراوی هەور]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[پوختەی دەرهێنانی دەقی درێژ ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"وەرگرتنی وای فای ڕاستەوخۆ هەڵوەشایەوە یان شکستی هێنا:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"وەرگرتنی ڕاستەوخۆی وای فای شکستی هێنا:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"وای فای ناردنی ڕاستەوخۆ شکستی هێنا:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(قەبارەکراوە)"</string>
+    <string name="profile_calibration_inferred">"\u0020(دەرئەنجامدراو، قەبارەدانان)"</string>
+    <string name="profile_summary_full">"%1$s تۆمارە پشتڕاستکراوەکان؛ ماددە بارکراوەکان: %2$s; دانیشتنەکان: %3$s؛ پەسەندکردنی باڵادەست: %4$s%5$s؛ خولی سەرەتایی خوێندن: %6$s؛ دیمەنی سەرەکی: %7$s."</string>
+    <string name="profile_material_evidence_full">"ماددە بارکراوەکان بەپێی تاگی زمان ڕاستەوخۆ دەژمێرێت؛ ڕێکخراو %1$s / %2$s فایلەکان؛ پۆلە باوەکان: %3$s."</string>
+    <string name="profile_stats_full">"پشتڕاستکراوەتەوە %1$s · کەرەستە %2$s"</string>
+    <string name="profile_skill_confirm_full">"مۆدێلەکە داوای کردووە بانگی \"%1$s\" (%2$s) بکات، کە کارەکانی ڕاستەقینە لەسەر ئەم ئامێرە ئەنجام دەدات. ڕێگە بدە بە لەسێدارەدان؟"</string>
+    <string name="profile_compact_header">"[پڕۆفایلی فێرخواز · وێنەی خێرا ناوخۆیی، ئاماری سەر ئامێر، نەک لە هەورەوە دروستکراوە]\nتۆمارە پشتڕاستکراوەکان: %1$s / ماددە بارکراوەکان: %2$s; نمونە بەسە: %3$s"</string>
+    <string name="profile_compact_weights">"کێشی ڕەهەندەکان (بە پێی فیدباکەکانی بەکارهێنەر ڕێکدەخرێت): %1$s"</string>
+    <string name="profile_compact_vark">"پەسەندکردنی فێربوون: %1$s%2$s"</string>
+    <string name="profile_compact_course">"خولی سەرەتایی خوێندن: %1$s"</string>
+    <string name="profile_compact_scene">"دیمەنی فێربوون: %1$s (پلانەکان دەبێت جیاببنەوە لە پۆل / دوای پۆل)"</string>
+    <string name="profile_compact_topics">"بابەتەکانی بابەت: %1$s"</string>
+    <string name="profile_compact_weak">"ناوچە لاوازەکان: %1$s"</string>
+    <string name="profile_compact_study_time">"کاتی سەرەکی خوێندن: %1$s"</string>
+    <string name="profile_compact_material">"پەسەندکردنی ماددە: %1$s"</string>
+    <string name="profile_compact_user_vark">"پەسەندکردنی قەبارەکراوی بەکارهێنەر: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"%1$s تێبینی لە ئامێرێکی ترەوە گەڕێنرایەوە"</item>
+        <item quantity="one">"%1$s تێبینی لە ئامێرێکی ترەوە گەڕێنرایەوە"</item>
+        <item quantity="two">"%1$s تێبینی لە ئامێرێکی ترەوە گەڕێنرایەوە"</item>
+        <item quantity="few">"%1$s تێبینی لە ئامێرێکی ترەوە گەڕێنرایەوە"</item>
+        <item quantity="many">"%1$s تێبینی لە ئامێرێکی ترەوە گەڕێنرایەوە"</item>
+        <item quantity="other">"%1$s تێبینی لە ئامێرێکی ترەوە گەڕێنرایەوە"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"%1$s کارتی پێداچوونەوەت هەیە بۆ یەکخستنەوە"</item>
+        <item quantity="one">"%1$s کارتی پێداچوونەوەت هەیە بۆ چەسپاندن"</item>
+        <item quantity="two">"%1$s کارتی پێداچوونەوەت هەیە بۆ یەکخستنەوە"</item>
+        <item quantity="few">"%1$s کارتی پێداچوونەوەت هەیە بۆ یەکخستنەوە"</item>
+        <item quantity="many">"%1$s کارتی پێداچوونەوەت هەیە بۆ یەکخستنەوە"</item>
+        <item quantity="other">"%1$s کارتی پێداچوونەوەت هەیە بۆ یەکخستنەوە"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"لە ماوەی %1$s ڕۆژدا"</item>
+        <item quantity="one">"لە ماوەی %1$s ڕۆژدا"</item>
+        <item quantity="two">"لە ماوەی %1$s ڕۆژدا"</item>
+        <item quantity="few">"لە ماوەی %1$s ڕۆژدا"</item>
+        <item quantity="many">"لە ماوەی %1$s ڕۆژدا"</item>
+        <item quantity="other">"لە %1$s ڕۆژدا"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"کتێبخانە (%1$s کۆمەڵە)"</item>
+        <item quantity="one">"کتێبخانە (%1$s کۆمەڵە)"</item>
+        <item quantity="two">"کتێبخانە (%1$s کۆمەڵە)"</item>
+        <item quantity="few">"کتێبخانە (%1$s کۆمەڵە)"</item>
+        <item quantity="many">"کتێبخانە (%1$s کۆمەڵە)"</item>
+        <item quantity="other">"کتێبخانە (%1$s کۆمەڵە)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"بینینی %1$s پلانی ئێستا"</item>
+        <item quantity="one">"بینینی %1$s پلانی هەبوو"</item>
+        <item quantity="two">"بینینی %1$s پلانی ئێستا"</item>
+        <item quantity="few">"بینینی %1$s پلانی ئێستا"</item>
+        <item quantity="many">"بینینی %1$s پلانی ئێستا"</item>
+        <item quantity="other">"بینینی %1$s پلانی ئێستا"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"ئەو %1$s مادەیەی کە لە 7 ڕۆژی ڕابردوودا زیادکراون بخوێنەرەوە؛ تێبینی بنووسە و زیادیان بکە بۆ کتێبخانەکە."</item>
+        <item quantity="one">"ئەو %1$s مادەیەی لە 7 ڕۆژی ڕابردوودا زیاد کراوە بخوێنەرەوە؛ تێبینی بنووسە و بیخە سەر کتێبخانەکە."</item>
+        <item quantity="two">"ئەو %1$s مادەیەی لە 7 ڕۆژی ڕابردوودا زیاد کراون بخوێنەرەوە؛ تێبینی بنووسە و زیادیان بکە بۆ کتێبخانەکە."</item>
+        <item quantity="few">"ئەو %1$s مادەیەی لە 7 ڕۆژی ڕابردوودا زیادکراون بخوێنەرەوە؛ تێبینی بنووسە و زیادیان بکە بۆ کتێبخانەکە."</item>
+        <item quantity="many">"ئەو %1$s ماددەیە بخوێنەرەوە کە لە ماوەی 7 ڕۆژی ڕابردوودا زیادکراون؛ تێبینی بنووسە و زیادیان بکە بۆ کتێبخانەکە."</item>
+        <item quantity="other">"ئەو %1$s مادەیەی لە ماوەی 7 ڕۆژی ڕابردوودا زیادکراون بخوێنەرەوە؛ تێبینی بنووسە و زیادیان بکە بۆ کتێبخانەکە."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"%1$s کارتی پێداچوونەوە کە ئەمڕۆ دەبێ بدرێت تەواو بکە بە دووبارەکردنەوەی جیاواز، یەکەمایەتیدان بە کارتە کاتیەکان و کارتە نوێیەکان."</item>
+        <item quantity="one">"%1$s کارتی پێداچوونەوە کە بڕیارە ئەمڕۆ بدرێت تەواو بکە بە دووبارەکردنەوەی جیاوازی، یەکەمایەتیدان بە کارتی شایستە و کارتە نوێیەکان."</item>
+        <item quantity="two">"%1$s کارتی پێداچوونەوە کە بڕیارە ئەمڕۆ بدرێت تەواو بکە بە دووبارەکردنەوەی جیاوازی، یەکەمایەتیدان بە کارتە کاتیەکان و کارتە نوێیەکان."</item>
+        <item quantity="few">"%1$s کارتی پێداچوونەوە کە ئەمڕۆ دەبێ بدرێت تەواو بکە بە دووبارەکردنەوەی جیاوازی، یەکەمایەتیدان بە کارتە شایستەییەکان و کارتە نوێیەکان."</item>
+        <item quantity="many">"ئەو %1$s کارتە پێداچوونەوەیەی کە بڕیارە ئەمڕۆ بدرێت تەواو بکە بە دووبارەکردنەوەی جیاوازی، بە یەکەمایەتیدان بە کارتە کاتیەکان و کارتە نوێیەکان."</item>
+        <item quantity="other">"ئەو %1$s کارتە پێداچوونەوەیەی کە بڕیارە ئەمڕۆ بدرێت تەواو بکە بە دووبارەکردنەوەی جیاوازی، بە یەکەمایەتیدان بە کارتە کاتیەکان و کارتە نوێیەکان."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s بابەتی، %3$s"</item>
+        <item quantity="one">"%1$s: %2$s بابەتی، %3$s"</item>
+        <item quantity="two">"%1$s: %2$s بابەتی، %3$s"</item>
+        <item quantity="few">"%1$s: %2$s بابەتی، %3$s"</item>
+        <item quantity="many">"%1$s: %2$s بابەتی، %3$s"</item>
+        <item quantity="other">"%1$s: %2$s بابەتی، %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s جار ڕاست کراوەتەوە"</item>
+        <item quantity="one">"%1$s جار ڕاست کراوەتەوە"</item>
+        <item quantity="two">"%1$s جار ڕاست کراوەتەوە"</item>
+        <item quantity="few">"%1$s جار ڕاست کراوەتەوە"</item>
+        <item quantity="many">"%1$s جار ڕاست کراوەتەوە"</item>
+        <item quantity="other">"%1$s جار ڕاست کراوەتەوە"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"کۆی گشتی %1$s گروپ"</item>
+        <item quantity="one">"کۆی گشتی %1$s گروپ"</item>
+        <item quantity="two">"کۆی گشتی %1$s گروپ"</item>
+        <item quantity="few">"کۆی گشتی %1$s گروپ"</item>
+        <item quantity="many">"کۆی گشتی %1$s گروپ"</item>
+        <item quantity="other">"کۆی گشتی %1$s گروپ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s تێبینی"</item>
+        <item quantity="one">"%1$s · %2$s تێبینی"</item>
+        <item quantity="two">"%1$s · %2$s تێبینی"</item>
+        <item quantity="few">"%1$s · %2$s تێبینی"</item>
+        <item quantity="many">"%1$s · %2$s تێبینی"</item>
+        <item quantity="other">"%1$s · %2$s تێبینی"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

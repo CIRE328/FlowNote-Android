@@ -31,7 +31,10 @@ sealed interface CaptureAction {
     /** 采集后翻译开关。 */
     data class SetTranslateEnabled(val enabled: Boolean) : CaptureAction
 
-    /** 采集后翻译目标语言（"en" 中→英 / "zh" 英→中）。 */
+    /** 采集后翻译源语言（BCP-47 tag，默认 en-US）。 */
+    data class SetSourceLang(val lang: String) : CaptureAction
+
+    /** 采集后翻译目标语言（BCP-47 tag）。 */
     data class SetTargetLang(val lang: String) : CaptureAction
 
     /** 相册选图器已打开（阻塞其它图像入口）。 */

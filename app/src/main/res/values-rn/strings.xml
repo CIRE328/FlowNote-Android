@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; Ibindi bikoresho vy\'inyongera birenze urugero vyashizwe muri iki kiciro"</string>
     <string name="materialorganize_and">"\" kandi \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Ihamagara ry\'igicu ryo gutunganya ibikoresho rizimye mu miterere y\'ibiranga ido n\'ido"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Habonetse %1$s ibikoresho vy’amahanga (id: %2$s). Ivyo gukoresha ku gikoresho ntibishobora guhindura, rero nta mpinduro y’igishinwa yakozwe; amajambo y’ingenzi yo ku gikoresho n’incamake z’ivyo gukuraho biratangwa. Gushoboza igicu ku ncamake z\'igishinwa n\'amajambo."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Ibikoresho vy\'amahanga vyabonetse %1$s (id: %2$s). Ivyo gukoresha ku gikoresho ntibishobora guhindura, rero nta mpinduro yashitseko; amajambo y’ingenzi yo ku gikoresho n’incamake z’ivyo gukuraho biratangwa. Gushoboza igicu ku ncamake n\'amajambo mu rurimi rwawe."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Irenze urugero rw’imigwi 6; yashizwe hamwe mu \"Ibindi bikoresho\" biciye mu gukoranya"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Incamake y\'Ibikoresho vy\'Amahanga · Igicu cavutse]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Inyandiko ndende y\'incamake ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi itanguye kwakira vyasubitswe canke ntivyashobotse:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Ukwakira Wi-Fi ntivyashobotse:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi yohereza ataco ihinduye ntiyashoboye:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Vyatunganijwe)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Vyavuzwe, bishobora gutunganirizwa)"</string>
+    <string name="profile_summary_full">"Ivyemejwe %1$s amakuru; ibikoresho vyashizweko: %2$s; ibiganiro: %3$s; ivyiza bihambaye: %4$s%5$s; inyigisho y\'intango: %6$s; Igishushanyo nyamukuru: %7$s."</string>
+    <string name="profile_material_evidence_full">"Guharura ibikoresho vyashizweko hakurikijwe ururimi ataco ruhinduye; amadosiye yatunganijwe %1$s / %2$s; ivyiciro rusangi: %3$s."</string>
+    <string name="profile_stats_full">"Vyemejwe %1$s · Ibikoresho %2$s"</string>
+    <string name="profile_skill_confirm_full">"Ico kigereranyo casavye guhamagara \"%1$s\" (%2$s), gikora ibikorwa vy\'ukuri kuri iki gikoresho. Kwemera kwicwa?"</string>
+    <string name="profile_compact_header">"[Ivyerekeye umwigishwa · Igishushanyo co mu karere, imibare iri ku gikoresho, itavuye mu gicu]\nIvyanditswe vyemejwe: %1$s / ibikoresho vyashizweko: %2$s; urugero ruhagije: %3$s"</string>
+    <string name="profile_compact_weights">"Ingano y\'uburemere (yahinduwe n\'ibisubizo vy\'abakoresha): %1$s"</string>
+    <string name="profile_compact_vark">"Ivyo wiga ukunda: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Ivyigwa vya mbere: %1$s"</string>
+    <string name="profile_compact_scene">"Ivyigwa: %1$s (imigambi itegerezwa gutandukanywa Mu Kigo / Inyuma y\'Ikigo)"</string>
+    <string name="profile_compact_topics">"Ingingo zihambaye: %1$s"</string>
+    <string name="profile_compact_weak">"Uburebure bugoyagoya: %1$s"</string>
+    <string name="profile_compact_study_time">"Igihe c\'inyigisho nyamukuru: %1$s"</string>
+    <string name="profile_compact_material">"Ibikoresho ukunda: %1$s"</string>
+    <string name="profile_compact_user_vark">"Ihitamwo ry\'ukoresha: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Yagarutse %1$s amajambo avuye ku kindi gikoresho"</item>
+        <item quantity="one">"Inyandiko %1$s yagarutse ivuye ku kindi gikoresho"</item>
+        <item quantity="two">"Yagarutse amajambo %1$s avuye ku kindi gikoresho"</item>
+        <item quantity="few">"Yagarutse amajambo %1$s avuye ku kindi gikoresho"</item>
+        <item quantity="many">"Yagarutse amajambo %1$s avuye ku kindi gikoresho"</item>
+        <item quantity="other">"Yagaruye amajambo %1$s avuye ku kindi gikoresho"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Ufise amakarata %1$s yo gusubiramwo yo gushiramwo"</item>
+        <item quantity="one">"Ufise ikarita %1$s yo gusubiramwo yo gushiramwo"</item>
+        <item quantity="two">"Ufise amakarata %1$s yo gusubiramwo yo gushiramwo"</item>
+        <item quantity="few">"Ufise amakarata %1$s yo gusubiramwo yo gushiramwo"</item>
+        <item quantity="many">"Ufise amakarata %1$s yo gusubiramwo yo gushiramwo"</item>
+        <item quantity="other">"Ufise amakarata %1$s yo gusubiramwo yo gushiramwo"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Mu misi %1$s"</item>
+        <item quantity="one">"Mu %1$s umusi"</item>
+        <item quantity="two">"Mu misi %1$s"</item>
+        <item quantity="few">"Mu misi %1$s"</item>
+        <item quantity="many">"Mu misi %1$s"</item>
+        <item quantity="other">"Mu misi %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Ububiko bw\'ibitabo (ibice %1$s)"</item>
+        <item quantity="one">"Ububiko bw\'ibitabu (%1$s)"</item>
+        <item quantity="two">"Ububiko bw\'ibitabu (ibice %1$s)"</item>
+        <item quantity="few">"Ububiko bw\'ibitabo (ibice %1$s)"</item>
+        <item quantity="many">"Ububiko bw\'ibitabu (ibice %1$s)"</item>
+        <item quantity="other">"Ububiko bw\'ibitabo (ibice %1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Reba imigambi %1$s iriho"</item>
+        <item quantity="one">"Reba umugambi %1$s uriho"</item>
+        <item quantity="two">"Raba imigambi %1$s iriho"</item>
+        <item quantity="few">"Raba imigambi %1$s iriho"</item>
+        <item quantity="many">"Reba imigambi %1$s iriho"</item>
+        <item quantity="other">"Reba imigambi %1$s iriho"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Soma ibikoresho %1$s vyongerewe mu misi 7 iheze; n’ufate amajambo maze uyashire mu bubiko bw’ibitabu."</item>
+        <item quantity="one">"Soma ibintu %1$s vyongerewe mu misi 7 iheze; n’ufate amajambo maze uyashire mu bubiko bw’ibitabu."</item>
+        <item quantity="two">"Soma ibikoresho %1$s vyongerewe mu misi 7 iheze; n’ufate amajambo maze uyashire mu bubiko bw’ibitabu."</item>
+        <item quantity="few">"Soma ibikoresho %1$s vyongerewe mu misi 7 iheze; n’ufate amajambo maze uyashire mu bubiko bw’ibitabu."</item>
+        <item quantity="many">"Soma ibikoresho %1$s vyongerewe mu misi 7 iheze; n’ufate amajambo maze uyashire mu bubiko bw’ibitabu."</item>
+        <item quantity="other">"Soma ibikoresho %1$s vyongerewe mu misi 7 iheze; n’ufate amajambo maze uyashire mu bubiko bw’ibitabu."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Uzuza amakarata y’isubiramwo %1$s akwiye gutangwa uno musi mu gusubiramwo mu bibanza bitandukanye, ushire imbere amakarata akwiye gutangwa n’amakarata mashasha."</item>
+        <item quantity="one">"Uzuza ikarita %1$s yo gusubiramwo ikwiye gusohoka uno musi mu gusubiramwo mu bibanza bitandukanye, ushire imbere amakarata akwiye gusohoka n’amakarata mashasha."</item>
+        <item quantity="two">"Uzuza amakarata %1$s yo gusubiramwo akwiye gutangwa uno musi mu gusubiramwo mu bibanza bitandukanye, ushire imbere amakarata akwiye gutangwa n’amakarata mashasha."</item>
+        <item quantity="few">"Uzuza amakarata %1$s yo gusubiramwo akwiye gutangwa uno musi mu gusubiramwo mu bibanza bitandukanye, ushire imbere amakarata akwiye gutangwa n’amakarata mashasha."</item>
+        <item quantity="many">"Uzuza amakarata %1$s yo gusubiramwo akwiye gutangwa uno musi mu gusubiramwo mu bibanza bitandukanye, ushire imbere amakarata akwiye gutangwa n’amakarata mashasha."</item>
+        <item quantity="other">"Uzuza amakarata %1$s yo gusubiramwo akwiye gutangwa uno musi mu gusubiramwo mu bibanza bitandukanye, ushire imbere amakarata akwiye gutangwa n’amakarata mashasha."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s Ibintu, %3$s"</item>
+        <item quantity="one">"%1$s: Ikintu %2$s, %3$s"</item>
+        <item quantity="two">"%1$s: Ibintu %2$s, %3$s"</item>
+        <item quantity="few">"%1$s: Ibintu %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: Ibintu %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: Ibintu %2$s, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Yakosowe incuro %1$s"</item>
+        <item quantity="one">"Yakosowe incuro %1$s"</item>
+        <item quantity="two">"Yakosowe incuro %1$s"</item>
+        <item quantity="few">"Yakosowe incuro %1$s"</item>
+        <item quantity="many">"Yakosowe incuro %1$s"</item>
+        <item quantity="other">"Yakosowe incuro %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Igitigiri cose c\'amatsinda %1$s"</item>
+        <item quantity="one">"Itsinda %1$s ryose hamwe"</item>
+        <item quantity="two">"Amatsinda %1$s yose hamwe"</item>
+        <item quantity="few">"Itsinda %1$s ryose hamwe"</item>
+        <item quantity="many">"Amatsinda yose hamwe %1$s"</item>
+        <item quantity="other">"Amatsinda %1$s yose hamwe"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s ivyiyumviro"</item>
+        <item quantity="one">"%1$s · Iciyumviro %2$s"</item>
+        <item quantity="two">"%1$s · Ivyiyumviro %2$s"</item>
+        <item quantity="few">"%1$s · Ivyiyumviro %2$s"</item>
+        <item quantity="many">"%1$s · Ivyiyumviro %2$s"</item>
+        <item quantity="other">"%1$s · Ivyiyumviro %2$s"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

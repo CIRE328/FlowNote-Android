@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; נאָך מאַטעריאַלס איבער די שיעור זענען צונויפגיסן אין דעם קאַטעגאָריע"</string>
     <string name="materialorganize_and">"\"און\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"וואָלקן רופן פֿאַר אָרגאַנייזינג מאַטעריאַל איז אויסגעדרייט אַוועק אין דעטאַילעד שטריך סעטטינגס"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"דיטעקטאַד %1$s פרעמד מאַטעריאַלס (שייַן: %2$s). פּראַסעסינג אויף די מיטל קען נישט איבערזעצן, אַזוי קיין כינעזיש איבערזעצונג איז דזשענערייטאַד; טערמינען און עקסטראַקטיוו סאַמעריז אויף די מיטל זענען צוגעשטעלט. געבן די וואָלקן פֿאַר כינעזיש סאַמעריז און טערמינאָלאָגיע."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"דיטעקטיד %1$s פרעמד מאַטעריאַלס (שייַן: %2$s). פּראַסעסינג אויף די מיטל קען נישט איבערזעצן, אַזוי קיין איבערזעצונג איז דזשענערייטאַד; טערמינען און עקסטראַקטיוו סאַמעריז אויף די מיטל זענען צוגעשטעלט. געבן די וואָלקן פֿאַר סאַמעריז און טערמינאָלאָגיע אין דיין שפּראַך."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"יקסידז די 6 קאַטעגאָריע שיעור; צונויפגיסן אין \"אנדערע מאַטעריאַלס\" דורך קלאַסטערינג אויף די מיטל"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[פרעמד מאַטעריאַל קיצער · וואָלקן דזשענערייטאַד]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[לאַנג-טעקסט עקסטראַקטיוו קיצער ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi דירעקט באַקומען קאַנסאַלד אָדער ניט אַנדערש:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi דירעקט באַקומען ניט אַנדערש:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"ווי-פי דירעקט שיקן ניט אַנדערש:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(קאליברירט)"</string>
+    <string name="profile_calibration_inferred">"\u0020(אויסגערעכנט, קאליברירט)"</string>
+    <string name="profile_summary_full">"באשטעטיקט %1$s רעקאָרדס; ופּלאָאַדעד מאַטעריאַלס: %2$s; סעשאַנז: %3$s; דאָמינאַנט ייבערהאַנט: %4$s%5$s; ערשטיק לויף פון לערנען: %6$s; הויפּט סצענע: %7$s."</string>
+    <string name="profile_material_evidence_full">"קאַונץ ופּלאָאַדעד מאַטעריאַלס דורך שפּראַך קוויטל גלייַך; אָרגאַניזירט %1$s / %2$s טעקעס; פּראָסט קאַטעגאָריעס: %3$s."</string>
+    <string name="profile_stats_full">"באשטעטיקט %1$s · מאַטעריאַלס %2$s"</string>
+    <string name="profile_skill_confirm_full">"דער מאָדעל געבעטן צו רופן \"%1$s\" (%2$s), וואָס פּערפאָרמז פאַקטיש אַפּעריישאַנז אויף דעם מיטל. לאָזן דורכפירונג?"</string>
+    <string name="profile_compact_header">"[לערנער פּראָפיל · לאקאלע מאָמענטבילד, סטאַטיסטיק אויף די מיטל, נישט וואָלקן-דזשענערייטאַד] \n באשטעטיקט רעקאָרדס: %1$s / ופּלאָאַדעד מאַטעריאַלס: %2$s; גענוג מוסטער: %3$s"</string>
+    <string name="profile_compact_weights">"ויסמעסטונג ווייץ (אַדזשאַסטיד דורך באַניצער באַמערקונגען): %1$s"</string>
+    <string name="profile_compact_vark">"לערנען ייבערהאַנט: %1$s%2$s"</string>
+    <string name="profile_compact_course">"ערשטיק לויף פון לערנען: %1$s"</string>
+    <string name="profile_compact_scene">"לערנען סצענע: %1$s (פּלאַנז מוזן באַזונדער אין קלאַס / נאָך קלאַס)"</string>
+    <string name="profile_compact_topics">"שפּיץ טעמעס: %1$s"</string>
+    <string name="profile_compact_weak">"שוואכע שטחים: %1$s"</string>
+    <string name="profile_compact_study_time">"הויפּט לערנען צייט: %1$s"</string>
+    <string name="profile_compact_material">"מאַטעריאַל ייבערהאַנט: %1$s"</string>
+    <string name="profile_compact_user_vark">"באַניצער-קאַלאַברייטיד ייבערהאַנט: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"ריסטאָרד %1$s הערות פון אן אנדער מיטל"</item>
+        <item quantity="one">"ריסטאָרד %1$s טאָן פֿון אן אנדער מיטל"</item>
+        <item quantity="two">"ריסטאָרד %1$s הערות פון אן אנדער מיטל"</item>
+        <item quantity="few">"רעסטאָרעד %1$s הערות פֿון אן אנדער מיטל"</item>
+        <item quantity="many">"ריסטאָרד %1$s הערות פֿון אן אנדער מיטל"</item>
+        <item quantity="other">"ריסטאָרד %1$s הערות פֿון אן אנדער מיטל"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"איר האָבן %1$s רעצענזיע קאַרדס צו קאָנסאָלידירן"</item>
+        <item quantity="one">"איר האָבן %1$s רעצענזיע קאָרט צו קאָנסאָלידירן"</item>
+        <item quantity="two">"איר האָבן %1$s רעצענזיע קאַרדס צו קאָנסאָלידירן"</item>
+        <item quantity="few">"איר האָבן %1$s רעצענזיע קאַרדס צו קאָנסאָלידירן"</item>
+        <item quantity="many">"איר האָבן %1$s רעצענזיע קאַרדס צו קאָנסאָלידירן"</item>
+        <item quantity="other">"איר האָבן %1$s רעצענזיע קאַרדס צו קאָנסאָלידירן"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"אין %1$s טעג"</item>
+        <item quantity="one">"אין %1$s טאָג"</item>
+        <item quantity="two">"אין %1$s טעג"</item>
+        <item quantity="few">"אין %1$s טעג"</item>
+        <item quantity="many">"אין %1$s טעג"</item>
+        <item quantity="other">"אין %1$s טעג"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"ביבליאָטעק (%1$s שטעלט)"</item>
+        <item quantity="one">"ביבליאָטעק (%1$s גאַנג)"</item>
+        <item quantity="two">"ביבליאָטעק (%1$s שטעלט)"</item>
+        <item quantity="few">"ביבליאָטעק (%1$s שטעלט)"</item>
+        <item quantity="many">"ביבליאָטעק (%1$s שטעלט)"</item>
+        <item quantity="other">"ביבליאָטעק (%1$s שטעלט)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"זען יגזיסטינג %1$s פּלאַנז"</item>
+        <item quantity="one">"קוק די יגזיסטינג %1$s פּלאַן"</item>
+        <item quantity="two">"זען יגזיסטינג %1$s פּלאַנז"</item>
+        <item quantity="few">"זען יגזיסטינג %1$s פּלאַנז"</item>
+        <item quantity="many">"זען יגזיסטינג %1$s פּלאַנז"</item>
+        <item quantity="other">"זען יגזיסטינג %1$s פּלאַנז"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"לייענען די %1$s מאַטעריאַלס צוגעגעבן אין די לעצטע 7 טעג; נעמען הערות און לייגן זיי צו דער ביבליאָטעק."</item>
+        <item quantity="one">"לייענען די %1$s מאַטעריאַל צוגעגעבן אין די לעצטע 7 טעג; נעמען הערות און לייגן עס צו דער ביבליאָטעק."</item>
+        <item quantity="two">"לייענען די %1$s מאַטעריאַלס צוגעגעבן אין די לעצטע 7 טעג; נעמען הערות און לייגן זיי צו דער ביבליאָטעק."</item>
+        <item quantity="few">"לייענען די %1$s מאַטעריאַלס צוגעגעבן אין די לעצטע 7 טעג; נעמען הערות און לייגן זיי צו דער ביבליאָטעק."</item>
+        <item quantity="many">"לייענען די %1$s מאַטעריאַלס צוגעגעבן אין די לעצטע 7 טעג; נעמען הערות און לייגן זיי צו דער ביבליאָטעק."</item>
+        <item quantity="other">"לייענען די %1$s מאַטעריאַלס צוגעגעבן אין די לעצטע 7 טעג; נעמען הערות און לייגן זיי צו דער ביבליאָטעק."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"פאַרענדיקן די %1$s רעצענזיע קאַרדס רעכט צו הייַנט דורך ספּייסט יבערכאַזערונג, פּרייאָראַטייזינג רעכט קאַרדס און נייַ קאַרדס."</item>
+        <item quantity="one">"פאַרענדיקן די %1$s רעצענזיע קאָרט רעכט צו הייַנט דורך ספּייסט יבערכאַזערונג, פּרייאָראַטייזינג רעכט קאַרדס און נייַ קאַרדס."</item>
+        <item quantity="two">"פאַרענדיקן די %1$s רעצענזיע קאַרדס רעכט צו הייַנט דורך ספּייסט יבערכאַזערונג, פּרייאָראַטייזינג רעכט קאַרדס און נייַ קאַרדס."</item>
+        <item quantity="few">"פאַרענדיקן די %1$s רעצענזיע קאַרדס רעכט צו הייַנט דורך ספּייסט יבערכאַזערונג, פּרייאָראַטייזינג רעכט קאַרדס און נייַ קאַרדס."</item>
+        <item quantity="many">"פאַרענדיקן די %1$s רעצענזיע קאַרדס רעכט צו הייַנט דורך ספּייסט יבערכאַזערונג, פּרייאָראַטייזינג רעכט קאַרדס און נייַ קאַרדס."</item>
+        <item quantity="other">"פאַרענדיקן די %1$s רעצענזיע קאַרדס רעכט צו הייַנט דורך ספּייסט יבערכאַזערונג, פּרייאָראַטייזינג רעכט קאַרדס און נייַ קאַרדס."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s זאכן, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s נומער, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s זאכן, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s זאכן, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s זאכן, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s זאכן, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"קערעקטאַד %1$s מאל"</item>
+        <item quantity="one">"קערעקטאַד %1$s מאָל"</item>
+        <item quantity="two">"קערעקטאַד %1$s מאל"</item>
+        <item quantity="few">"קערעקטאַד %1$s מאל"</item>
+        <item quantity="many">"קערעקטאַד %1$s מאל"</item>
+        <item quantity="other">"קערעקטאַד %1$s מאל"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"גאַנץ %1$s גרופּעס"</item>
+        <item quantity="one">"גאַנץ %1$s גרופּע"</item>
+        <item quantity="two">"גאַנץ %1$s גרופּעס"</item>
+        <item quantity="few">"גאַנץ %1$s גרופּעס"</item>
+        <item quantity="many">"גאַנץ %1$s גרופּעס"</item>
+        <item quantity="other">"גאַנץ %1$s גרופּעס"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s הערות"</item>
+        <item quantity="one">"%1$s · %2$s נאָטיץ"</item>
+        <item quantity="two">"%1$s · %2$s הערות"</item>
+        <item quantity="few">"%1$s · %2$s הערות"</item>
+        <item quantity="many">"%1$s · %2$s הערות"</item>
+        <item quantity="other">"%1$s · %2$s הערות"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

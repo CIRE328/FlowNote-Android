@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; хизаарлалтаһаа дээшэ нэмэлтэ материалнууд энэ бүлэгтэ нэгэдхэгдэһэн байна"</string>
     <string name="materialorganize_and">"\" ба \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Материал эмхидхэхэ үүлэнэй дуудалга Дэлгэрэнгы онсо шэнжэнүүдэй тохиргоонууд соо унтараагдаһан байна"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s хари материалнуудые элирүүлээ (id: %2$s). Түхеэрэлгэ дээрэхи болбосоруулалта оршуулха аргагүй, тиимэһээ хитад оршуулга бүтээгдээгүй; түхеэрэлгэ дээрэхи түлхюур үгэнүүд ба абтаһан тобшололнууд үгтэнэ. Хитадай тобшолол ба нэрэ томьёогой үүлэн нээхэ."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s хари материалнуудые элирүүлээ (id: %2$s). Түхеэрэлгэ дээрэхи болбосоруулалта оршуулха аргагүй, тиимэһээ оршуулга хэгдээгүй; түхеэрэлгэ дээрэхи түлхюур үгэнүүд ба абтаһан тобшололнууд үгтэнэ. Өөрынгөө хэлэн дээрэ тобшолол ба нэрэ томьёонуудые үүлэндэ нээхэ."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"6-дахи шэглэлэй хизаарлалтаһаа дээшэ; түхеэрэлгэ дээрэхи кластеризациар \"Бусад материалнууд\" руу ниилүүлһэн"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Хариин материалай тобшолол · Үүлэн бии болоһон]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Ута бэшэгэй абтаһан тобшолол ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct хүлеэн абаха болюулагдаһан гү, али амжалтагүй:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi шууд хүлеэн абаха амжалтагүй болоо:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi шууд эльгээхэ амжалтагүй болоо:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Шалгаһан)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Түгэсхэгдэһэн, шалгажа болохо)"</string>
+    <string name="profile_summary_full">"%1$s тэмдэглэлнүүдые баталаа; оруулһан материалнууд: %2$s; сессинүүд: %3$s; гол дуратай: %4$s%5$s; юрэнхы һуралсалай курс: %6$s; гол үзэгдэл: %7$s."</string>
+    <string name="profile_material_evidence_full">"Ашаглаһан материалнуудые хэлэнэй тэмдэгээр шууд тоолоно; эмхидхэгдэһэн %1$s / %2$s файлнууд; ниитэ ангилалнууд: %3$s."</string>
+    <string name="profile_stats_full">"Баталагдаһан %1$s · Материалнууд %2$s"</string>
+    <string name="profile_skill_confirm_full">"Загбар энэ түхеэрэлгэ дээрэ бодото үйлэдэлнүүдые гүйсэдхэдэг \"%1$s\" (%2$s) дуудахыень гуйһан байна. Саазалалга зүбшөөхэ гү?"</string>
+    <string name="profile_compact_header">"[Һурагшын мэдээсэл · Нютагай зураг, түхеэрэмжын статистика, үүлэндэ бүтээгдэһэн бэшэ]\nБаталгаатай тэмдэглэлнүүд: %1$s / оруулһан материалнууд: %2$s; жэшээ хангалтатай: %3$s"</string>
+    <string name="profile_compact_weights">"Хэмжээнэй шэгнүүрнүүд (хэрэглэгшын һанамжаар тааруулһан): %1$s"</string>
+    <string name="profile_compact_vark">"Һуралсалай дуратай: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Юрэнхы һуралсалай курс: %1$s"</string>
+    <string name="profile_compact_scene">"Һуралсалай үзэгдэл: %1$s (түсэлнүүд хэшээл соо / хэшээлэй һүүлдэ тусгаарлагдаха ёһотой)"</string>
+    <string name="profile_compact_topics">"Гол сэдэбүүд: %1$s"</string>
+    <string name="profile_compact_weak">"Сула газарнууд: %1$s"</string>
+    <string name="profile_compact_study_time">"Һуралсалай гол саг: %1$s"</string>
+    <string name="profile_compact_material">"Материалай дуратай: %1$s"</string>
+    <string name="profile_compact_user_vark">"Хэрэглэгшын шалгаһан дуратай: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Ондоо түхеэрэлгэһээ %1$s тэмдэглэл һэргээгдэбэ"</item>
+        <item quantity="one">"Ондоо түхеэрэлгэһээ %1$s тэмдэглэл һэргээгдэбэ"</item>
+        <item quantity="two">"Ондоо түхеэрэлгэһээ %1$s тэмдэглэл һэргээгдэбэ"</item>
+        <item quantity="few">"Ондоо түхеэрэлгэһээ %1$s тэмдэглэл һэргээгдэбэ"</item>
+        <item quantity="many">"Ондоо түхеэрэлгэһээ %1$s тэмдэглэл һэргээгдэбэ"</item>
+        <item quantity="other">"Ондоо түхеэрэлгэһээ %1$s тэмдэглэл һэргээбэ"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Танай нэгэдүүлхэ %1$s шүүмжэлэлэй картанууд бии"</item>
+        <item quantity="one">"Танай нэгэдүүлхэ %1$s шүүмжэлэлэй карта бии"</item>
+        <item quantity="two">"Танай %1$s шүүмжэлэлэй картануудые нэгэдхэхэ хэрэгтэй"</item>
+        <item quantity="few">"Танай %1$s шүүмжэлэлэй картануудые нэгэдхэхэ хэрэгтэй"</item>
+        <item quantity="many">"Танай %1$s шүүмжэлэлэй картануудые нэгэдхэхэ хэрэгтэй"</item>
+        <item quantity="other">"Танай %1$s шүүмжэлэлэй картануудые нэгэдхэхэ хэрэгтэй"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s үдэр соо"</item>
+        <item quantity="one">"%1$s үдэр соо"</item>
+        <item quantity="two">"%1$s үдэр соо"</item>
+        <item quantity="few">"%1$s үдэр соо"</item>
+        <item quantity="many">"%1$s үдэр соо"</item>
+        <item quantity="other">"%1$s хоногто"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Номой сан (%1$s багтаамжа)"</item>
+        <item quantity="one">"Номой сан (%1$s багтаамжа)"</item>
+        <item quantity="two">"Номой сан (%1$s багтаамжа)"</item>
+        <item quantity="few">"Номой сан (%1$s багтаамжа)"</item>
+        <item quantity="many">"Номой сан (%1$s багтаамжа)"</item>
+        <item quantity="other">"Номой сан (%1$s багтаамжа)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Байһан %1$s түсэбүүдые хараха"</item>
+        <item quantity="one">"Байһан %1$s түсэб хараха"</item>
+        <item quantity="two">"Байһан %1$s түсэбүүдые хараха"</item>
+        <item quantity="few">"Байһан %1$s түсэбүүдые хараха"</item>
+        <item quantity="many">"Байһан %1$s түсэбүүдые хараха"</item>
+        <item quantity="other">"Байһан %1$s түсэбүүдые хараха"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Һүүлшын 7 үдэр соо нэмэгдэһэн %1$s материалнуудые уншаха; тэмдэглэлнүүдые хэжэ, номой сан руу нэмэхэ."</item>
+        <item quantity="one">"Һүүлшын 7 үдэр соо нэмэгдэһэн %1$s материал уншаха; тэмдэглэл хэжэ, номой сан руу нэмэхэ."</item>
+        <item quantity="two">"Һүүлшын 7 үдэр соо нэмэгдэһэн %1$s материал уншаха; тэмдэглэлнүүдые хэжэ, номой сан руу нэмэхэ."</item>
+        <item quantity="few">"Һүүлшын 7 үдэр соо нэмэгдэһэн %1$s материал уншаха; тэмдэглэлнүүдые хэжэ, номой сан руу нэмэхэ."</item>
+        <item quantity="many">"Һүүлшын 7 үдэр соо нэмэгдэһэн %1$s материалнуудые уншаха; тэмдэглэлнүүдые хэжэ, номой сан руу нэмэхэ."</item>
+        <item quantity="other">"Һүүлшын 7 үдэр соо нэмэгдэһэн %1$s материалнуудые уншаха; тэмдэглэлнүүдые хэжэ, номой сан руу нэмэхэ."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Мүнөөдэр үгтэхэ ёһотой %1$s шүүмжэлэлэй картануудые зайтайгаар дабтажа, үгтэхэ ёһотой картануудые болон шэнэ картануудые түрүүлэн табижа дүүргэгты."</item>
+        <item quantity="one">"Мүнөөдэр үгтэхэ ёһотой %1$s шүүмжэлэлэй карта забһартайгаар дүүргэхэ, үгтэхэ ёһотой картануудые болон шэнэ картануудые түрүүлэн табижа."</item>
+        <item quantity="two">"Мүнөөдэр үгтэхэ ёһотой %1$s шүүмжэлэлэй карточкануудые зайтайгаар дабтажа, үгтэхэ ёһотой карточкануудые болон шэнэ карточкануудые түрүүлэн табижа дүүргэгты."</item>
+        <item quantity="few">"Мүнөөдэр үгтэхэ ёһотой %1$s шүүмжэлэлэй карточкануудые зайтайгаар дабтажа, үгтэхэ ёһотой карточкануудые болон шэнэ карточкануудые түрүүлэн табижа дүүргэгты."</item>
+        <item quantity="many">"Мүнөөдэр үгтэхэ ёһотой %1$s шүүмжэлэлэй карточкануудые зайтайгаар дабтажа, үгтэхэ ёһотой карточкануудые болон шэнэ карточкануудые түрүүлэн табижа дүүргэгты."</item>
+        <item quantity="other">"Мүнөөдэр үгтэхэ ёһотой %1$s шүүмжэлэлэй картануудые зайтайгаар дабтажа, үгтэхэ ёһотой картануудые болон шэнэ картануудые түрүүлэн табижа дүүргэгты."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s зүйлнүүд, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s зүйл, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s зүйл, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s зүйл, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s зүйл, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s зүйл, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s дахин заһабарилагдаа"</item>
+        <item quantity="one">"Заһабарилагдаһан %1$s саг"</item>
+        <item quantity="two">"%1$s дахин заһабарилагдаа"</item>
+        <item quantity="few">"%1$s дахин заһагдаа"</item>
+        <item quantity="many">"%1$s дахин заһабарилагдаа"</item>
+        <item quantity="other">"%1$s дахин заһабарилагдаа"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Дүн хамта %1$s бүлэг"</item>
+        <item quantity="one">"Дүн хамта %1$s бүлэг"</item>
+        <item quantity="two">"Дүн хамта %1$s бүлэг"</item>
+        <item quantity="few">"Дүн хамта %1$s бүлэг"</item>
+        <item quantity="many">"Дүн хамта %1$s бүлэг"</item>
+        <item quantity="other">"Дүн хамта %1$s бүлэг"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s тэмдэглэлнүүд"</item>
+        <item quantity="one">"%1$s · %2$s тэмдэглэл"</item>
+        <item quantity="two">"%1$s · %2$s тэмдэглэл"</item>
+        <item quantity="few">"%1$s · %2$s тэмдэглэл"</item>
+        <item quantity="many">"%1$s · %2$s тэмдэглэл"</item>
+        <item quantity="other">"%1$s · %2$s тэмдэглэл"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

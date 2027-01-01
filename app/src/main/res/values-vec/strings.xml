@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; materiałi adisionałi oltre el limite i xe stai messi in sta categoria"</string>
     <string name="materialorganize_and">"\" e \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Ła ciamada cloud pa l’organixasion del materiałe ła xe disativada inte łe inpostasion dełe funsion detajàe"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Rilevà %1$s materiałi foresti (id: %2$s). L’ełaborasion sul dispoxitivo no ła pol tradure, quindi no xe stà xenerà tradusión in cinexe; łe parołe ciave sul dispoxitivo e i riasunti estrativi i xe fornìi. Ativa el cloud pa i riasunti e ła terminołogia cinexe."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Rilevà %1$s materiałi foresti (id: %2$s). L’ełaborasion sul dispoxitivo no ła pol tradure, quindi no xe stà xenerà tradusión; łe parołe ciave sul dispoxitivo e i riasunti estrativi i xe fornìi. Ativa el cloud pa i riasunti e ła terminołogia inte ła toa łengua."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Supera el limite de 6 categorie; unìo in \"Altri materiałi\" co un clustering sul dispoxitivo"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Foreign Material Summary · Cloud generated]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Riasunto estrativo a testo longo ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Ricevimento Wi-Fi Direct cancełà o falìo:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Ricevimento Wi-Fi Direct falìo:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"L’invio Wi-Fi Direct el xe falìo:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Calibrà)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Inferìo, calibràbiłe)"</string>
+    <string name="profile_summary_full">"%1$s registri confermài; materiałi caricai: %2$s; sesion: %3$s; preferensa dominante: %4$s%5$s; corso de studio primario: %6$s; sena prinsipałe: %7$s."</string>
+    <string name="profile_material_evidence_full">"El conta diretamente i materiałi caricai par tag de łengua; file organixài %1$s / %2$s; categorie comuni: %3$s."</string>
+    <string name="profile_stats_full">"Confermà %1$s · Materiałi %2$s"</string>
+    <string name="profile_skill_confirm_full">"El modèo el ga domandà de ciamar \"%1$s\" (%2$s), che el fa operasion reałi su sto dispositivo. Permeti l’execusion?"</string>
+    <string name="profile_compact_header">"[Learner Profile · Local snapshot, on-device statistics, not cloud-generated]\nRegistri confermài: %1$s / materiałi caricai: %2$s; canpion bastansa: %3$s"</string>
+    <string name="profile_compact_weights">"Pesi dełe dimension (regołai dała feedback de l’utente): %1$s"</string>
+    <string name="profile_compact_vark">"Preferense de aprendimento: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Corso de studio primario: %1$s"</string>
+    <string name="profile_compact_scene">"Sena de aprendimento: %1$s (i piani i ga da separarse In clase / dopo clase)"</string>
+    <string name="profile_compact_topics">"Argomenti prinsipałi: %1$s"</string>
+    <string name="profile_compact_weak">"Aree deboli: %1$s"</string>
+    <string name="profile_compact_study_time">"Ora de studio prinsipałe: %1$s"</string>
+    <string name="profile_compact_material">"Preferensa materiałe: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preferensa calibrà da l’utente: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Ripristinà %1$s note da un altro dispositivo"</item>
+        <item quantity="one">"Ripristinà %1$s nota da un altro dispositivo"</item>
+        <item quantity="two">"Ripristinà %1$s note da n’altro dispositivo"</item>
+        <item quantity="few">"Ripristinà %1$s note da n’altro dispositivo"</item>
+        <item quantity="many">"Ripristinà %1$s note da n’altro dispositivo"</item>
+        <item quantity="other">"Ripristinà %1$s note da n’altro dispositivo"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Te ghè %1$s schede de recension da consolidàr"</item>
+        <item quantity="one">"Te ghè %1$s scheda de recension da consolidàr"</item>
+        <item quantity="two">"Te ghè %1$s schede de recension da métar insieme"</item>
+        <item quantity="few">"Te ghè %1$s schede de recension da métar insieme"</item>
+        <item quantity="many">"Te ghè %1$s schede de recension da métar insieme"</item>
+        <item quantity="other">"Te ghè %1$s schede de recension da métar insieme"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"In %1$s dì"</item>
+        <item quantity="one">"In %1$s dì"</item>
+        <item quantity="two">"In %1$s dì"</item>
+        <item quantity="few">"In %1$s dì"</item>
+        <item quantity="many">"In %1$s dì"</item>
+        <item quantity="other">"In %1$s dì"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Biblioteca (%1$s insiemi)"</item>
+        <item quantity="one">"Biblioteca (%1$s set)"</item>
+        <item quantity="two">"Biblioteca (%1$s set)"</item>
+        <item quantity="few">"Biblioteca (%1$s set)"</item>
+        <item quantity="many">"Biblioteca (%1$s set)"</item>
+        <item quantity="other">"Biblioteca (%1$s set)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Varda i piani %1$s esistenti"</item>
+        <item quantity="one">"Varda %1$s piano che ghe xe"</item>
+        <item quantity="two">"Varda i %1$s piani esistenti"</item>
+        <item quantity="few">"Varda i %1$s piani esistenti"</item>
+        <item quantity="many">"Varda i %1$s piani esistenti"</item>
+        <item quantity="other">"Varda i %1$s piani esistenti"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Leggi i %1$s materiali aggiunti nei ultimi 7 giorni; ciapa apunti e zontarli ała biblioteca."</item>
+        <item quantity="one">"Leggi el %1$s material aggiunto nei ultimi 7 giorni; prende appunti e aggiungelo in biblioteca."</item>
+        <item quantity="two">"Leggi i %1$s materiali aggiunti nei ultimi 7 giorni; ciapa apunti e zontarli ała biblioteca."</item>
+        <item quantity="few">"Leggi i %1$s materiali aggiunti nei ultimi 7 giorni; ciapa apunti e zontarli ała biblioteca."</item>
+        <item quantity="many">"Lesi i %1$s materiałi xontài nei ultimi 7 dì; ciapa apunti e zontarli ała biblioteca."</item>
+        <item quantity="other">"Lesi i %1$s materiałi xontài nei ultimi 7 dì; ciapa apunti e zontarli ała biblioteca."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Completare łe %1$s schede de recension dovùe ancùo co ripetision spasiàe, dando ła priorità ałe schede dovùe e ałe nove schede."</item>
+        <item quantity="one">"Completare ła %1$s carta de recension dovùa ancùo co ła ripetision spasià, dando ła priorità ałe schede dovùe e ałe nove schede."</item>
+        <item quantity="two">"Conpletare łe %1$s schede de recension dovùe ancùo co ripetision spasiàe, dando ła priorità ałe schede dovùe e ałe nove schede."</item>
+        <item quantity="few">"Conpletare łe %1$s schede de recension dovùe ancùo co ripetision spasiàe, dando ła priorità ałe schede dovùe e ałe nove schede."</item>
+        <item quantity="many">"Conpletare łe %1$s schede de recension dovùe ancùo co ripetision spasiàe, dando ła priorità ałe schede dovùe e ałe nove schede."</item>
+        <item quantity="other">"Conpletare łe %1$s schede de recension dovùe ancùo co ripetision spasiàe, dando ła priorità ałe schede dovùe e ałe nove schede."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s voci, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s voce, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s voci, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s voci, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s voci, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s voci, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Coreto %1$s volte"</item>
+        <item quantity="one">"Coreto %1$s volta"</item>
+        <item quantity="two">"Coreto %1$s volte"</item>
+        <item quantity="few">"Coreto %1$s volte"</item>
+        <item quantity="many">"Coreto %1$s volte"</item>
+        <item quantity="other">"Coreto %1$s volte"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"In totałe %1$s grupi"</item>
+        <item quantity="one">"In totałe %1$s grupo"</item>
+        <item quantity="two">"In totałe %1$s grupi"</item>
+        <item quantity="few">"In totałe %1$s grupi"</item>
+        <item quantity="many">"In totałe %1$s grupi"</item>
+        <item quantity="other">"In totałe %1$s grupi"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s note"</item>
+        <item quantity="one">"%1$s · %2$s nota"</item>
+        <item quantity="two">"%1$s · %2$s note"</item>
+        <item quantity="few">"%1$s · %2$s note"</item>
+        <item quantity="many">"%1$s · %2$s note"</item>
+        <item quantity="other">"%1$s · %2$s note"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

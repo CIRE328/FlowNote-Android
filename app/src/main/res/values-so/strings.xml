@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; qalab dheeraad ah oo ka badan xadka ayaa lagu daray qaybtan"</string>
     <string name="materialorganize_and">"\"iyo\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Wicitaanka daruuraha ee abaabulka walxaha waa la damiyay gudaha Dejinta Tilmaamaha Faahfaahinta"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"La ogaaday %1$s alaabo shisheeye (id: %2$s). Habaynta aaladda ma tarjumi karto, sidaa awgeed wax tarjumaad Shiine ah lama dhalin; ereyada muhiimka ah ee qalabka iyo soo koobida wax soo saarka ayaa la bixiyaa. U sahlo daruuraha soo koobida Shiinaha iyo ereybixinta."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"La helay %1$s walxo shisheeye (ID: %2$s). Habaynta aaladda ma tarjumi karto, markaa wax tarjumaad ah lama dhalin; Ereyada muhiimka ah ee qalabka iyo soo koobida wax soo saarka ayaa la bixiyaa. U ogolow daruuraha soo koobida iyo ereybixinta luqadaada."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ka gudbay xadka 6-qaybood; lagu milmay \"Alaabaha kale\" iyadoo la isku ururinayo qalabka"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Kooxda Walxaha Shisheeye · Cloud ayaa la sameeyay]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Qoraalka dheer oo kooban ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Helitaanka Wi-Fi Tooska ah waa la joojiyay ama fashilmay: \u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Helitaanka Wi-Fi Tooska ah ayaa fashilmay:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi dirista tooska ah waa fashilantay:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(la hagaajiyay)"</string>
+    <string name="profile_calibration_inferred">"\u0020(La qiimeeyay, la qiyaasi karo)"</string>
+    <string name="profile_summary_full">"La xaqiijiyay %1$s diiwaanka; alaabta la soo geliyay: %2$s; fadhiyada: %3$s; doorashada ugu weyn: %4$s%5$s; koorsada koowaad ee waxbarashada: %6$s; muuqaalka ugu muhiimsan: %7$s."</string>
+    <string name="profile_material_evidence_full">"Wuxuu si toos ah u tiriyaa agabka la soo geliyay ee luqadda; abaabulan %1$s / %2$s faylasha; qaybaha guud: %3$s."</string>
+    <string name="profile_stats_full">"La xaqiijiyay %1$s · Agabka %2$s"</string>
+    <string name="profile_skill_confirm_full">"Qaabka ayaa codsaday in uu waco \"%1$s\" (%2$s), kaas oo ka shaqeeya qalabkan. Allow dil"</string>
+    <string name="profile_compact_header">"[Profile Barta · Sawir maxalli ah, statistics qalabka, ee aan daruurtu soo saarin]\nDiiwaanada la xaqiijiyay: %1$s / agabka la shubo: %2$s; muunad ku filan: %3$s"</string>
+    <string name="profile_compact_weights">"Miisaanka cabbirka (waxaa hagaajiyay faallo celinta isticmaalaha): %1$s"</string>
+    <string name="profile_compact_vark">"Doorbida waxbarashada: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Koorsada koowaad ee waxbarashada: %1$s"</string>
+    <string name="profile_compact_scene">"Goobta waxbarashada: %1$s (qorshayaashu waa inay ku kala baxaan Fasalka / Fasalka Kadib)"</string>
+    <string name="profile_compact_topics">"Mawduucyada ugu sarreeya: %1$s"</string>
+    <string name="profile_compact_weak">"Meelaha daciifka ah: %1$s"</string>
+    <string name="profile_compact_study_time">"Waqtiga waxbarashada ugu weyn: %1$s"</string>
+    <string name="profile_compact_material">"Dookhyada walxaha: %1$s"</string>
+    <string name="profile_compact_user_vark">"Dookhyada isticmaale-ku-habboon: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Dib loo soo celiyay %1$s qoraalo qalab kale"</item>
+        <item quantity="one">"Soo celiyay %1$s qoraal oo ka yimid qalab kale"</item>
+        <item quantity="two">"Dib loo soo celiyay %1$s qoraalo qalab kale"</item>
+        <item quantity="few">"Soo celiyay %1$s qoraalo qalab kale"</item>
+        <item quantity="many">"Waxa laga soo celiyay %1$s qoraalo qalab kale"</item>
+        <item quantity="other">"Waxa laga soo celiyay %1$s qoraalo qalab kale"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Waxaad haysataa %1$s kaararka dib u eegista si aad isugu geyso"</item>
+        <item quantity="one">"Waxaad haysataa %1$s kaarka dib u eegista si aad isugu geyso"</item>
+        <item quantity="two">"Waxaad haysataa %1$s kaarar oo dib u eegis ah si aad isugu geyso"</item>
+        <item quantity="few">"Waxaad haysataa %1$s kaarar oo dib u eegis ah si aad isugu geyso"</item>
+        <item quantity="many">"Waxaad haysataa %1$s kaarar oo dib u eegis ah si aad isugu geyso"</item>
+        <item quantity="other">"Waxaad haysataa %1$s kaararka dib u eegista si aad isugu geyso"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"%1$s maalmood gudahood"</item>
+        <item quantity="one">"%1$s maalin gudaheed"</item>
+        <item quantity="two">"%1$s maalmood gudahood"</item>
+        <item quantity="few">"%1$s maalmood gudahood"</item>
+        <item quantity="many">"%1$s maalmood gudahood"</item>
+        <item quantity="other">"%1$s maalmood gudahood"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Maktabadda (%1$s qaybood)"</item>
+        <item quantity="one">"Maktabadda (%1$s set)"</item>
+        <item quantity="two">"Maktabadda (%1$s qaybood)"</item>
+        <item quantity="few">"Maktabadda (%1$s qaybood)"</item>
+        <item quantity="many">"Maktabadda (%1$s qaybood)"</item>
+        <item quantity="other">"Maktabadda (%1$s qaybood)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Eeg %1$s qorshayaasha jira"</item>
+        <item quantity="one">"Eeg %1$s qorshe jira"</item>
+        <item quantity="two">"Eeg %1$s qorshe oo jira"</item>
+        <item quantity="few">"Eeg %1$s qorshe oo jira"</item>
+        <item quantity="many">"Eeg %1$s qorshe oo jira"</item>
+        <item quantity="other">"Eeg %1$s qorshe oo jira"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Akhri %1$s walxaha lagu daray 7 maalmood ee la soo dhaafay; qoraal qaado oo ku dar maktabadda."</item>
+        <item quantity="one">"Akhri %1$s walxood oo lagu daray 7 maalmood ee la soo dhaafay; qoraal qaado oo ku dar maktabadda."</item>
+        <item quantity="two">"Akhri %1$s walxood oo lagu daray 7 maalmood ee la soo dhaafay; qoraal qaado oo ku dar maktabadda."</item>
+        <item quantity="few">"Akhri %1$s walxood oo lagu daray 7 maalmood ee la soo dhaafay; qoraal qaado oo ku dar maktabadda."</item>
+        <item quantity="many">"Akhri %1$s-ka agab ee lagu daray 7dii maalmood ee la soo dhaafay; qoraal qaado oo ku dar maktabadda."</item>
+        <item quantity="other">"Akhri %1$ska agab ee lagu daray 7 maalmood ee u dambeeyay; qoraal qaado oo ku dar maktabadda."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Dhammaystir %1$s kaarka dib u eegista ee maanta ku celiska ah, kala hormarinaya kaadhadhka saxda ah iyo kaadhadhka cusub."</item>
+        <item quantity="one">"Buuxi %1$s kaarka dib u eegista ee maanta ku celiska ah, kala hormarinaya kaadhadhka saxda ah iyo kaadhadhka cusub."</item>
+        <item quantity="two">"Dhameystir %1$sda kaarar ee dib u eegista maanta adiga oo ku celcelinaya meel fog, kala hormarinaya kaadhadhka saxda ah iyo kaarar cusub."</item>
+        <item quantity="few">"Dhammeystir %1$sda kaarar ee dib u eegista maanta adiga oo ku celcelinaya meel fog, kala hormarinaya kaadhadhka saxda ah iyo kaarar cusub."</item>
+        <item quantity="many">"Dhameystir %1$s-ka kaarar ee dib u eegista maanta adiga oo ku celcelinaya meel fog, kala hormarinaya kaadhadhka saxda ah iyo kaarar cusub."</item>
+        <item quantity="other">"Buuxi %1$ska kaarar ee dib u eegista maanta adiga oo ku celcelinaya meel fog, kala hormarinaya kaadhadhka saxda ah iyo kaadhadhka cusub."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s walxaha, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s shay, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s shay, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s walxood, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s walxood, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s walxood, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"la saxay %1$s jeer"</item>
+        <item quantity="one">"la saxay %1$s mar"</item>
+        <item quantity="two">"La saxay %1$s jeer"</item>
+        <item quantity="few">"La saxay %1$s jeer"</item>
+        <item quantity="many">"La saxay %1$s jeer"</item>
+        <item quantity="other">"La saxay %1$s jeer"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Wadarta %1$s kooxood"</item>
+        <item quantity="one">"Wadarta %1$s koox"</item>
+        <item quantity="two">"Wadarta %1$s kooxood"</item>
+        <item quantity="few">"Wadarta %1$s kooxood"</item>
+        <item quantity="many">"Wadarta %1$s kooxood"</item>
+        <item quantity="other">"Wadarta %1$s kooxood"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s qoraalo"</item>
+        <item quantity="one">"%1$s · %2$s qoraal"</item>
+        <item quantity="two">"%1$s · %2$s qoraal"</item>
+        <item quantity="few">"%1$s · %2$s qoraal"</item>
+        <item quantity="many">"%1$s · %2$s qoraal"</item>
+        <item quantity="other">"%1$s · %2$s qoraal"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

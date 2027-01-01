@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ytterligare material över gränsen slogs samman i denna kategori"</string>
     <string name="materialorganize_and">"\"och\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Molnsamtal för materialorganisering är avstängt i detaljerade funktionsinställningar"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Upptäckt %1$s främmande material (id: %2$s). Bearbetning på enheten kan inte översättas, så ingen kinesisk översättning genererades; nyckelord på enheten och extraktiva sammanfattningar tillhandahålls. Aktivera molnet för kinesiska sammanfattningar och terminologi."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Upptäckte %1$s främmande material (id: %2$s). Bearbetning på enheten kan inte översättas, så ingen översättning genererades. nyckelord på enheten och extraktiva sammanfattningar tillhandahålls. Aktivera molnet för sammanfattningar och terminologi på ditt språk."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Överskrider gränsen på 6 kategorier; slås samman till \"Andra material\" genom klustring på enheten"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Sammanfattning av utländskt material · Molngenererat]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Långtextextraktiv sammanfattning ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wi-Fi Direct-mottagning avbröts eller misslyckades:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wi-Fi Direct-mottagning misslyckades:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Wi-Fi Direct-sändning misslyckades:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibrerad)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Anledd, kalibrerbar)"</string>
+    <string name="profile_summary_full">"Bekräftade %1$s poster; uppladdat material: %2$s; sessioner: %3$s; dominant preferens: %4$s%5$s; primär kurs: %6$s; huvudscen: %7$s."</string>
+    <string name="profile_material_evidence_full">"Räknar uppladdat material direkt efter språktagg; organiserade %1$s / %2$s filer; vanliga kategorier: %3$s."</string>
+    <string name="profile_stats_full">"Bekräftad %1$s · Material %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modellen begärde att ringa \"%1$s\" (%2$s), som utför verkliga operationer på den här enheten. Tillåta avrättning?"</string>
+    <string name="profile_compact_header">"[Lärarprofil · Lokal ögonblicksbild, statistik på enheten, inte molngenererad]\nBekräftade poster: %1$s / uppladdat material: %2$s; prov tillräckligt: ​​%3$s"</string>
+    <string name="profile_compact_weights">"Måttvikter (justeras av användarfeedback): %1$s"</string>
+    <string name="profile_compact_vark">"Inlärningspreferens: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Primär studiekurs: %1$s"</string>
+    <string name="profile_compact_scene">"Inlärningsscen: %1$s (planerna måste separeras i klassen/efter klassen)"</string>
+    <string name="profile_compact_topics">"Populäraste ämnen: %1$s"</string>
+    <string name="profile_compact_weak">"Svaga områden: %1$s"</string>
+    <string name="profile_compact_study_time">"Huvudstudietid: %1$s"</string>
+    <string name="profile_compact_material">"Materialpreferens: %1$s"</string>
+    <string name="profile_compact_user_vark">"Användarkalibrerad inställning: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Återställd %1$s anteckningar från en annan enhet"</item>
+        <item quantity="one">"Återställd %1$s anteckning från en annan enhet"</item>
+        <item quantity="two">"Återställde %1$s anteckningar från en annan enhet"</item>
+        <item quantity="few">"Återställde %1$s anteckningar från en annan enhet"</item>
+        <item quantity="many">"Återställde %1$s anteckningar från en annan enhet"</item>
+        <item quantity="other">"Återställde %1$s anteckningar från en annan enhet"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Du har %1$s recensionskort att konsolidera"</item>
+        <item quantity="one">"Du har %1$s recensionskort att konsolidera"</item>
+        <item quantity="two">"Du har %1$s recensionskort att konsolidera"</item>
+        <item quantity="few">"Du har %1$s recensionskort att konsolidera"</item>
+        <item quantity="many">"Du har %1$s recensionskort att konsolidera"</item>
+        <item quantity="other">"Du har %1$s granskningskort att konsolidera"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Om %1$s dagar"</item>
+        <item quantity="one">"På %1$s dag"</item>
+        <item quantity="two">"Om %1$s dagar"</item>
+        <item quantity="few">"Om %1$s dagar"</item>
+        <item quantity="many">"Om %1$s dagar"</item>
+        <item quantity="other">"Om %1$s dagar"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Bibliotek (%1$s set)"</item>
+        <item quantity="one">"Bibliotek (%1$s set)"</item>
+        <item quantity="two">"Bibliotek (%1$s set)"</item>
+        <item quantity="few">"Bibliotek (%1$s set)"</item>
+        <item quantity="many">"Bibliotek (%1$s set)"</item>
+        <item quantity="other">"Bibliotek (%1$s set)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Visa befintliga %1$s planer"</item>
+        <item quantity="one">"Visa befintlig %1$s plan"</item>
+        <item quantity="two">"Se befintliga %1$s planer"</item>
+        <item quantity="few">"Se befintliga %1$s planer"</item>
+        <item quantity="many">"Se befintliga %1$s planer"</item>
+        <item quantity="other">"Visa befintliga %1$s planer"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Läs de %1$s material som lagts till under de senaste 7 dagarna; ta anteckningar och lägg till dem i biblioteket."</item>
+        <item quantity="one">"Läs det %1$s materialet som lagts till under de senaste 7 dagarna; ta anteckningar och lägg till det i biblioteket."</item>
+        <item quantity="two">"Läs de %1$s materialen som lagts till under de senaste 7 dagarna; ta anteckningar och lägg till dem i biblioteket."</item>
+        <item quantity="few">"Läs de %1$s materialen som lagts till under de senaste 7 dagarna; ta anteckningar och lägg till dem i biblioteket."</item>
+        <item quantity="many">"Läs de %1$s materialen som lagts till under de senaste 7 dagarna; ta anteckningar och lägg till dem i biblioteket."</item>
+        <item quantity="other">"Läs de %1$s material som lagts till under de senaste 7 dagarna; ta anteckningar och lägg till dem i biblioteket."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Komplettera de %1$s granskningskorten som ska betalas i dag genom att repetera med mellanrum, prioritera förfallna kort och nya kort."</item>
+        <item quantity="one">"Fyll i %1$s recensionskortet som ska betalas idag genom att repetera mellanrum, prioritera förfallokort och nya kort."</item>
+        <item quantity="two">"Fyll i de %1$s granskningskorten som ska betalas i dag genom upprepning med mellanrum, prioritera förfallokort och nya kort."</item>
+        <item quantity="few">"Fyll i de %1$s granskningskorten som ska betalas i dag genom att repetera med mellanrum, prioritera förfallokort och nya kort."</item>
+        <item quantity="many">"Komplettera de %1$s granskningskorten som ska betalas i dag genom upprepning med mellanrum, prioritera förfallokort och nya kort."</item>
+        <item quantity="other">"Komplettera de %1$s granskningskorten som ska betalas i dag genom att repetera med mellanrum, prioritera förfallna kort och nya kort."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s objekt, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s objekt, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s objekt, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s objekt, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s objekt, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s objekt, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Rättad %1$s gånger"</item>
+        <item quantity="one">"Rättad %1$s gång"</item>
+        <item quantity="two">"Rättad %1$s gånger"</item>
+        <item quantity="few">"Rättad %1$s gånger"</item>
+        <item quantity="many">"Rättad %1$s gånger"</item>
+        <item quantity="other">"Rättad %1$s gånger"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Totalt %1$s grupper"</item>
+        <item quantity="one">"Totalt %1$s grupp"</item>
+        <item quantity="two">"Totalt %1$s grupper"</item>
+        <item quantity="few">"Totalt %1$s grupper"</item>
+        <item quantity="many">"Totalt %1$s grupper"</item>
+        <item quantity="other">"Totalt %1$s grupper"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s anteckningar"</item>
+        <item quantity="one">"%1$s · %2$s anteckning"</item>
+        <item quantity="two">"%1$s · %2$s anteckningar"</item>
+        <item quantity="few">"%1$s · %2$s anteckningar"</item>
+        <item quantity="many">"%1$s · %2$s anteckningar"</item>
+        <item quantity="other">"%1$s · %2$s anteckningar"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

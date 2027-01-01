@@ -47,7 +47,7 @@ class MaterialDraftState(
     title: String = "",
     content: String = "",
     course: String = "",
-    lang: String = MaterialLang.ZH,
+    lang: String = MaterialLang.defaultTag(),
     scene: String = StudyScene.IN_CLASS,
     editId: String = "",
     editCategory: String = "",
@@ -56,6 +56,7 @@ class MaterialDraftState(
     editMatTitle: String = "",
     editMatContent: String = "",
     editMatCourse: String = "",
+    editMatLang: String = MaterialLang.ZH,
     query: String = ""
 ) {
     var showAdd by mutableStateOf(showAdd)
@@ -71,6 +72,7 @@ class MaterialDraftState(
     var editMatTitle by mutableStateOf(editMatTitle)
     var editMatContent by mutableStateOf(editMatContent)
     var editMatCourse by mutableStateOf(editMatCourse)
+    var editMatLang by mutableStateOf(editMatLang)
     var query by mutableStateOf(query)
 
     /** 删除确认弹窗的目标资料（保持 remember 语义，不进 Saver）。 */
@@ -86,7 +88,7 @@ private val MaterialDraftSaver: Saver<MaterialDraftState, Any> = listSaver<Mater
             it.showAdd, it.title, it.content, it.course, it.lang, it.scene,
             it.editId, it.editCategory, it.showEdit,
             it.editMatId, it.editMatTitle, it.editMatContent, it.editMatCourse,
-            it.query
+            it.query, it.editMatLang
         )
     },
     restore = {
@@ -104,7 +106,8 @@ private val MaterialDraftSaver: Saver<MaterialDraftState, Any> = listSaver<Mater
             editMatTitle = it[10] as String,
             editMatContent = it[11] as String,
             editMatCourse = it[12] as String,
-            query = it[13] as String
+            query = it[13] as String,
+            editMatLang = it.getOrNull(14) as? String ?: MaterialLang.ZH
         )
     }
 )
@@ -174,6 +177,7 @@ fun MaterialScreen() {
                     draft.title = ""
                     draft.content = ""
                     draft.course = ""
+                    draft.lang = MaterialLang.defaultTag()
                     draft.showAdd = false
                 }
                 MaterialEvent.CategorySaved -> {

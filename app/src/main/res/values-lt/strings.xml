@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; papildomos medžiagos, viršijančios limitą, buvo sujungtos į šią kategoriją"</string>
     <string name="materialorganize_and">"\"ir\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Debesų skambutis, skirtas medžiagai tvarkyti, išjungtas skiltyje Išsamios funkcijos nustatymai"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Aptikta %1$s pašalinių medžiagų (id: %2$s). Įrenginyje apdorotas apdorojimas negali išversti, todėl vertimas į kinų kalbą nebuvo sukurtas; pateikiami įrenginyje esantys raktiniai žodžiai ir išsamios santraukos. Įgalinkite debesį kinų kalbos santraukoms ir terminams."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Aptikta %1$s pašalinių medžiagų (id: %2$s). Apdorojant įrenginyje nepavyksta išversti, todėl vertimas nesukurtas; pateikiami įrenginyje esantys raktiniai žodžiai ir išsamios santraukos. Įgalinkite debesį, kad gautumėte santraukas ir terminus savo kalba."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Viršija 6 kategorijų ribą; sujungta į „Kitas medžiagas“ sugrupuojant įrenginyje"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Užsienio medžiagų suvestinė · Sukurtas debesis]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Ilgo teksto ištraukinė santrauka ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"„Wi-Fi Direct“ priėmimas atšauktas arba nepavyko:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"„Wi-Fi Direct“ priėmimas nepavyko:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"„Wi-Fi Direct“ siuntimas nepavyko:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibruota)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Numatoma, kalibruojama)"</string>
+    <string name="profile_summary_full">"Patvirtinti %1$s įrašai; įkeltos medžiagos: %2$s; seansų: %3$s; dominuojanti pirmenybė: %4$s%5$s; pradinis studijų kursas: %6$s; pagrindinė scena: %7$s."</string>
+    <string name="profile_material_evidence_full">"Tiesiogiai skaičiuoja įkeltas medžiagas pagal kalbos žymą; sutvarkyti %1$s / %2$s failai; bendros kategorijos: %3$s."</string>
+    <string name="profile_stats_full">"Patvirtinta %1$s · Medžiagos %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modelis paprašė skambinti „%1$s“ (%2$s), kuris atlieka tikras operacijas šiame įrenginyje. Leisti vykdyti?"</string>
+    <string name="profile_compact_header">"[Mokinio profilis · Vietinė momentinė nuotrauka, statistika įrenginyje, nesukurta debesyje]\nPatvirtinti įrašai: %1$s / įkelta medžiaga: %2$s; pavyzdžio pakanka: %3$s"</string>
+    <string name="profile_compact_weights">"Matmenų svoriai (koreguojami pagal naudotojų atsiliepimus): %1$s"</string>
+    <string name="profile_compact_vark">"Mokymosi nuostata: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Pagrindinis studijų kursas: %1$s"</string>
+    <string name="profile_compact_scene">"Mokymosi scena: %1$s (planai turi būti atskirti klasėje / po pamokų)"</string>
+    <string name="profile_compact_topics">"Populiariausios temos: %1$s"</string>
+    <string name="profile_compact_weak">"Silpnos vietos: %1$s"</string>
+    <string name="profile_compact_study_time">"Pagrindinis studijų laikas: %1$s"</string>
+    <string name="profile_compact_material">"Medžiagos pasirinkimas: %1$s"</string>
+    <string name="profile_compact_user_vark">"Naudotojo kalibruota nuostata: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Atkurta %1$s pastabų iš kito įrenginio"</item>
+        <item quantity="one">"Atkurtas %1$s užrašas iš kito įrenginio"</item>
+        <item quantity="two">"Atkurti %1$s užrašai iš kito įrenginio"</item>
+        <item quantity="few">"Atkurti %1$s užrašai iš kito įrenginio"</item>
+        <item quantity="many">"Atkurta %1$s užrašų iš kito įrenginio"</item>
+        <item quantity="other">"Atkurta %1$s užrašų iš kito įrenginio"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Turite %1$s apžvalgų kortelių, kurias norite konsoliduoti"</item>
+        <item quantity="one">"Turite %1$s apžvalgos kortelę, kurią norite konsoliduoti"</item>
+        <item quantity="two">"Turite %1$s apžvalgų korteles, kurias norite sujungti"</item>
+        <item quantity="few">"Turite %1$s apžvalgų korteles, kurias norite sujungti"</item>
+        <item quantity="many">"Turite %1$s apžvalgų kortelių, kurias norite konsoliduoti"</item>
+        <item quantity="other">"Turite %1$s apžvalgų kortelių, kurias norite konsoliduoti"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Per %1$s dienų"</item>
+        <item quantity="one">"Per %1$s dieną"</item>
+        <item quantity="two">"Per %1$s dienas"</item>
+        <item quantity="few">"Per %1$s dienas"</item>
+        <item quantity="many">"Per %1$s dienų"</item>
+        <item quantity="other">"Per %1$s dienų"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Biblioteka (%1$s rinkinių)"</item>
+        <item quantity="one">"Biblioteka (%1$s rinkinys)"</item>
+        <item quantity="two">"Biblioteka (%1$s rinkiniai)"</item>
+        <item quantity="few">"Biblioteka (%1$s rinkiniai)"</item>
+        <item quantity="many">"Biblioteka (%1$s rinkinių)"</item>
+        <item quantity="other">"Biblioteka (%1$s rinkinių)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Peržiūrėkite %1$s esamų planų"</item>
+        <item quantity="one">"Peržiūrėkite esamą %1$s planą"</item>
+        <item quantity="two">"Peržiūrėkite esamus %1$s planus"</item>
+        <item quantity="few">"Peržiūrėkite esamus %1$s planus"</item>
+        <item quantity="many">"Peržiūrėkite esamus %1$s planų"</item>
+        <item quantity="other">"Peržiūrėkite %1$s esamų planų"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Skaityti %1$s medžiagų, pridėtų per pastarąsias 7 dienas; užsirašykite ir įtraukite juos į biblioteką."</item>
+        <item quantity="one">"Perskaitykite %1$s medžiagą, pridėtą per pastarąsias 7 dienas; užsirašyk ir pridėkite prie bibliotekos."</item>
+        <item quantity="two">"Perskaitykite %1$s medžiagas, pridėtas per pastarąsias 7 dienas; užsirašykite ir įtraukite juos į biblioteką."</item>
+        <item quantity="few">"Perskaitykite %1$s medžiagas, pridėtas per pastarąsias 7 dienas; užsirašykite ir įtraukite juos į biblioteką."</item>
+        <item quantity="many">"Perskaitykite %1$s medžiagų, pridėtų per pastarąsias 7 dienas; užsirašykite ir įtraukite juos į biblioteką."</item>
+        <item quantity="other">"Perskaitykite %1$s medžiagų, pridėtų per pastarąsias 7 dienas; užsirašykite ir įtraukite juos į biblioteką."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Užpildykite %1$s peržiūrų kortelių, kurios turi būti pateiktos šiandien, kartodami intervalus, pirmenybę teikdami mokėtinoms kortelėms ir naujoms kortelėms."</item>
+        <item quantity="one">"Užpildykite %1$s apžvalgos kortelę, kurią reikia pateikti šiandien, kartodami intervalais, pirmenybę teikdami mokėtinoms kortelėms ir naujoms kortelėms."</item>
+        <item quantity="two">"Užpildykite %1$s peržiūrų korteles, kurias reikia pateikti šiandien, kartodami intervalais, pirmenybę teikdami mokėtinoms kortelėms ir naujoms kortelėms."</item>
+        <item quantity="few">"Užpildykite %1$s apžvalgų korteles, kurios turi būti pateiktos šiandien, kartodami intervalus, pirmenybę teikdami mokėjimo kortelėms ir naujoms kortelėms."</item>
+        <item quantity="many">"Užpildykite %1$s apžvalgų kortelių, kurios turi būti pateiktos šiandien, kartodami intervalus, pirmenybę teikdami mokėjimo kortelėms ir naujoms kortelėms."</item>
+        <item quantity="other">"Užpildykite %1$s peržiūrų kortelių, kurias reikia pateikti šiandien, kartodami intervalais, pirmenybę teikdami mokėtinoms kortelėms ir naujoms kortelėms."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s elementai, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s prekė, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s elementai, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s elementai, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s elementų, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s elementų, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Taisyta %1$s kartų"</item>
+        <item quantity="one">"Taisyta %1$s kartą"</item>
+        <item quantity="two">"Taisyta %1$s kartus"</item>
+        <item quantity="few">"Taisyta %1$s kartus"</item>
+        <item quantity="many">"Taisyta %1$s kartų"</item>
+        <item quantity="other">"Taisyta %1$s kartų"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Iš viso %1$s grupių"</item>
+        <item quantity="one">"Iš viso %1$s grupė"</item>
+        <item quantity="two">"Iš viso %1$s grupės"</item>
+        <item quantity="few">"Iš viso %1$s grupės"</item>
+        <item quantity="many">"Iš viso %1$s grupių"</item>
+        <item quantity="other">"Iš viso %1$s grupių"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s pastabos"</item>
+        <item quantity="one">"%1$s · %2$s pastaba"</item>
+        <item quantity="two">"%1$s · %2$s pastabos"</item>
+        <item quantity="few">"%1$s · %2$s pastabos"</item>
+        <item quantity="many">"%1$s · %2$s pastabų"</item>
+        <item quantity="other">"%1$s · %2$s užrašų"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

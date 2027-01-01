@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; kaɓirɗe ɓeydooje dow keerol ngol kawraama e nder ndeeɗoo cate"</string>
     <string name="materialorganize_and">"\" be \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Noddaango ruulde ngam yuɓɓinde kaɓirɗe ina muumtee e Dottaaɗe Feere laaɓtuɗe"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Yiytaa %1$s kaɓirɗe janane (id: %2$s). Golle e nder kaɓirgal mbaawaa firde, ɗum noon alaa firo Sinuwaa feewnaa ; kelme kuutorteeɗe e kaɓirgal e ciimtol ƴettaangol ina ndokkee. Softina ruulde ngam ciimtol e kelme Sinuwaa."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Jiytaa %1$s geɗe janane (id: %2$s). Golle e nder kaɓirgal mbaawaa firde, ɗum noon alaa firo feewnaa ; kelme kuutorteeɗe e kaɓirgal e ciimtol ƴettaangol ina ndokkee. Softin duule ngam ciimtol e kelme e ɗemngal maa."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ko ɓuri keerol cate 6 ; hawraama e \"Kaɓirɗe goɗɗe\" e njuɓɓudi e nder kaɓirgal"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Cimtol kaɓirɗe janane · Duule peewnaaɗe]."</string>
     <string name="materialorganize_long_text_extractive_summary">"[Cimtol ƴettugol binndol juutngol ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Jaɓɓugol Wi-Fi Direct ustaama walla ŋakki:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Jaɓɓugol Wi-Fi toowngol ŋakki:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Neldugol Wi-Fi toŋngol ŋakki:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalibraama)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Ko ƴettaa, ina waawi kalibraade)"</string>
+    <string name="profile_summary_full">"Binndanɗe %1$s tabitinaaɗe; geɗe jolnaaɗe: %2$s; joɗle: %3$s; ɓural ɓurngal mawnude: %4$s%5$s; jaŋde adannde: %6$s; dingiral mawngal: %7$s."</string>
+    <string name="profile_material_evidence_full">"Limta geɗe jolnaaɗe e tag ɗemngal to bannge laawol; fiilde yuɓɓinaande %1$s / %2$s; cate kuutorteeɗe: %3$s."</string>
+    <string name="profile_stats_full">"Tabitinaama %1$s · Kaɓirɗe %2$s"</string>
+    <string name="profile_skill_confirm_full">"Model oo ɗaɓɓii noddude \"%1$s\" (%2$s), baɗɗo golle goonga e ooɗoo kaɓirgol. Jaɓ warngo?"</string>
+    <string name="profile_compact_header">"[Profaayiil janngoowo · Natal nokkuure, limtooji nder kaɓirgol, ɗi ngalaa e duule]\nWinndanɗe tabitinaaɗe: %1$s / kaɓirɗe neldaaɗe: %2$s; yeru ina heewi: %3$s"</string>
+    <string name="profile_compact_weights">"Teddeendi njaajeendi (toɗɗaa ko e miijooji kuutortooɗo): %1$s"</string>
+    <string name="profile_compact_vark">"Jaŋde ɓurnde yiɗeede: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Jaŋde adannde: %1$s"</string>
+    <string name="profile_compact_scene">"Dingiral janngugol: %1$s (peeje ina poti seertude E nder Janngirde / Caggal Janngirde)"</string>
+    <string name="profile_compact_topics">"Tiitooɗe ɓurɗe teeŋtude: %1$s"</string>
+    <string name="profile_compact_weak">"Nokkuuji lobbi: %1$s"</string>
+    <string name="profile_compact_study_time">"Wakkati janngirde mawnde: %1$s"</string>
+    <string name="profile_compact_material">"Cuɓal kaɓirɗe: %1$s"</string>
+    <string name="profile_compact_user_vark">"Cuɓagol kuutortooɗo: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Note %1$s artiraa e kaɓirgol goɗɗol"</item>
+        <item quantity="one">"Wartirii note %1$s ummoraade e kaɓirgal goɗɗal"</item>
+        <item quantity="two">"Note %1$s artiraa e kaɓirgal goɗɗal"</item>
+        <item quantity="few">"Note %1$s artiraa e kaɓirgal goɗɗal"</item>
+        <item quantity="many">"Wartirii note %1$s ummoraade e kaɓirgal goɗɗal"</item>
+        <item quantity="other">"Wartirde %1$s note ummoraade e kaɓirgal goɗɗal"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Aɗa jogii %1$s kaayitaaji ƴeewndo ngam tiiɗtinde"</item>
+        <item quantity="one">"Aɗa jogii kartal ƴeewndo %1$s ngam tiiɗtinde"</item>
+        <item quantity="two">"Aɗa jogii kaayitaaji %1$s ƴeewndo ngam tiiɗtinde"</item>
+        <item quantity="few">"Aɗa jogii kaayitaaji %1$s ƴeewndo ngam tiiɗtinde"</item>
+        <item quantity="many">"Aɗa jogii kaayitaaji ƴeewndo %1$s ngam tiiɗtinde"</item>
+        <item quantity="other">"Aɗa jogii %1$s kaayitaaji ƴeewndo ngam tiiɗtinde"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"E nder balɗe %1$s"</item>
+        <item quantity="one">"E nder ñalawma %1$s"</item>
+        <item quantity="two">"E nder balɗe %1$s"</item>
+        <item quantity="few">"E nder balɗe %1$s"</item>
+        <item quantity="many">"E nder balɗe %1$s"</item>
+        <item quantity="other">"E nder balɗe %1$s"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Defterdu (%1$s setuuji)"</item>
+        <item quantity="one">"Defterdu (%1$s set)"</item>
+        <item quantity="two">"Defterdu (setuuji %1$s)"</item>
+        <item quantity="few">"Defterdu (setuuji %1$s)"</item>
+        <item quantity="many">"Defterdu (%1$s setuuji)"</item>
+        <item quantity="other">"Defterdu (%1$s set)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Yiylo peeje %1$s gonɗe"</item>
+        <item quantity="one">"Yiytu peeje %1$s gonɗe"</item>
+        <item quantity="two">"Yiylo peeje %1$s gonɗe"</item>
+        <item quantity="few">"Yiylo peeje %1$s gonɗe"</item>
+        <item quantity="many">"Yiylo peeje %1$s goodɗe ɗee"</item>
+        <item quantity="other">"Yiylo peeje %1$s goodɗe ɗee"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Janngu %1$s kaɓirɗe ɓeydaaɗe e balɗe 7 cakkitiiɗe ɗee ; ƴetta binndanɗe ɓeydaa ɗe e defterdu."</item>
+        <item quantity="one">"Janngu %1$s huunde ɓeydaande e balɗe 7 cakkitiiɗe ɗee ; ƴettu note, ɓeydu ɗum e defterdu."</item>
+        <item quantity="two">"Janngu geɗe %1$s ɓeydaaɗe e balɗe 7 cakkitiiɗe ɗee ; ƴetta binndanɗe ɓeydaa ɗe e defterdu."</item>
+        <item quantity="few">"Janngu geɗe %1$s ɓeydaaɗe e balɗe 7 cakkitiiɗe ɗee ; ƴetta binndanɗe ɓeydaa ɗe e defterdu."</item>
+        <item quantity="many">"Janngu geɗe %1$s ɓeydaaɗe e balɗe 7 jawtuɗe ɗee ; ƴetta binndanɗe ɓeydaa ɗe e defterdu."</item>
+        <item quantity="other">"Janngu %1$s kaɓirɗe ɓeydaaɗe e balɗe 7 jawtuɗe ɗee ; ƴetta binndanɗe ɓeydaa ɗe e defterdu."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Timmin kaayitaaji ƴeewndo %1$s potɗi yoɓeede hannde ɗii e ruttorde hakkundeere, teeŋtinde kaayitaaji potɗi yoɓeede ɗii e kaayitaaji kesi."</item>
+        <item quantity="one">"Timmin kaayitaaji %1$s ƴeewndo potɗi yoɓeede hannde ɗii e ruttorde hakkundeere, teeŋtinde kaayitaaji potɗi yoɓeede ɗii e kaayitaaji kesi."</item>
+        <item quantity="two">"Timmin kaayitaaji %1$s ƴeewndo potɗi waɗeede hannde ɗii e ruttorde hakkundeere, teeŋtinde kaayitaaji potɗi waɗeede ɗii e kaayitaaji kesi."</item>
+        <item quantity="few">"Timmin kaayitaaji %1$s ƴeewndo potɗi waɗeede hannde ɗii e ruttaade e nokkuuji, ardineede kaayitaaji potɗi waɗeede ɗii e kaayitaaji kesi."</item>
+        <item quantity="many">"Timmin kaayitaaji %1$s ƴeewndo potɗi waɗeede hannde ɗii e ruttorde hakkundeere, teeŋtinde kaayitaaji potɗi waɗeede ɗii e kaayitaaji kesi."</item>
+        <item quantity="other">"Timmin %1$s kaayitaaji ƴeewndo potɗi yoɓeede hannde ɗii e ruttorde hakkundeere, teeŋtinde kaayitaaji potɗi yoɓeede ɗii e kaayitaaji kesi."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s geɗe, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s huunde, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s geɗe, %3$s"</item>
+        <item quantity="few">"%1$s: geɗe %2$s, %3$s"</item>
+        <item quantity="many">"%1$s: geɗe %2$s, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s geɗe, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Feewnitaama laabi %1$s"</item>
+        <item quantity="one">"Feewnitaama laabi %1$s"</item>
+        <item quantity="two">"Feewnitaama laabi %1$s"</item>
+        <item quantity="few">"Feewnitaama laabi %1$s"</item>
+        <item quantity="many">"Feewnitaama laabi %1$s"</item>
+        <item quantity="other">"Feewnitaama laabi %1$s"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Total %1$s pelle"</item>
+        <item quantity="one">"Total %1$s fedde"</item>
+        <item quantity="two">"Total %1$s pelle"</item>
+        <item quantity="few">"Ko ina tolnoo e pelle %1$s"</item>
+        <item quantity="many">"Ko ina tolnoo e %1$s pelle"</item>
+        <item quantity="other">"Ko ina tolnoo e %1$s fedde"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s teskorɗe"</item>
+        <item quantity="one">"%1$s · %2$s teskorde"</item>
+        <item quantity="two">"%1$s · %2$s teskorɗe"</item>
+        <item quantity="few">"%1$s · Teskorɗe %2$s"</item>
+        <item quantity="many">"%1$s · Teskorɗe %2$s"</item>
+        <item quantity="other">"%1$s · %2$s teskorde"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

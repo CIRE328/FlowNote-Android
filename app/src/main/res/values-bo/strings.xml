@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; ཚད་གཞི་ལས་བརྒལ་བའི་རྒྱུ་ཆ་ཁ་སྣོན་སྡེ་ཚན་འདིའི་ནང་དུ་བསྡུས་ཡོད།"</string>
     <string name="materialorganize_and">"\" དང \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"རྒྱུ་ཆ་སྒྲིག་འཛུགས་བྱེད་པའི་སྤྲིན་པའི་འབོད་སྐུལ་དེ་ཞིབ་ཕྲའི་ཁྱད་ཆོས་སྒྲིག་སྟངས་ནང་ཁ་བརྒྱབ་ཡོད།"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"ཕྱི་རྒྱལ་གྱི་དངོས་རྫས་%1$sཤེས་རྟོགས་བྱུང་། (id: %2$s) ཡོ་ཆས་སྟེང་གི་ལས་སྣོན་གྱིས་སྐད་སྒྱུར་བྱེད་མི་ཐུབ་པས་རྒྱ་ཡིག་གི་སྐད་སྒྱུར་གང་ཡང་བསྐྲུན་མེད། ཐབས་འཕྲུལ་སྟེང་གི་གཙོ་ཚིག་དང་བསྡུ་རུབ་ཀྱི་སྙིང་བསྡུས་སྤྲད་ཡོད། རྒྱ་ཡིག་གི་སྙིང་བསྡུས་དང་ཐ་སྙད་ཀྱི་སྤྲིན་པ་ནུས་ལྡན་བཟོས།"</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"ཕྱི་རྒྱལ་གྱི་རྒྱུ་ཆ་ %1$s ཤེས་རྟོགས་བྱུང་། (id: %2$s) ཡོ་ཆས་སྟེང་གི་ལས་སྣོན་གྱིས་སྐད་སྒྱུར་བྱེད་མི་ཐུབ། དེར་བརྟེན་སྐད་སྒྱུར་གང་ཡང་བསྐྲུན་མེད། ཐབས་འཕྲུལ་སྟེང་གི་གཙོ་ཚིག་དང་བསྡུ་རུབ་ཀྱི་སྙིང་བསྡུས་སྤྲད་ཡོད། ཁྱེད་རང་གི་སྐད་ཡིག་ནང་སྙིང་བསྡུས་དང་ཐ་སྙད་ཀྱི་ཆེད་དུ་སྤྲིན་པ་ལྕོགས་ཅན་བཟོས།"</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"རིགས6གི་ཚད་གཞི་ལས་བརྒལ་བ་དང་། ཡོ་ཆས་སྟེང་གི་ཕྲེང་སྒྲིག་བྱས་ནས་\"རྒྱུ་ཆ་གཞན་པ་\"ལ་མཉམ་བསྲེས་བྱས།"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[ཕྱི་རྒྱལ་གྱི་དངོས་པོའི་ཕྱོགས་བསྡུས། · སྤྲིན་པ་བཟོས་པ།]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[ཡི་གེ་རིང་བའི་བསྡུ་རུབ་སྙིང་བསྡུས། ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"ཝའི་ཕའི་ཐད་ཀར་ལེན་རྒྱུ་ཆ་མེད་དུ་བཏང་བའམ་ཡང་ན་འཐུས་ཤོར་ཕྱིན་འདུག:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"ཝའི་ཕའི་ཐད་ཀར་ལེན་ཐུབ་མ་སོང་།\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"ཝའི་ཕའི་ཐད་ཀར་གཏོང་མ་ཐུབ།\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(ཚད་འཇལ་བྱས།)"</string>
+    <string name="profile_calibration_inferred">"\u0020(ཚོད་དཔག་བྱས་པ་དང་། ཚད་འཇལ་ཐུབ་པ།)"</string>
+    <string name="profile_summary_full">"གཏན་འཁེལ་བྱས་པའི་%1$sདྲན་ཐོ། ཡར་བསྐུར་བྱས་པའི་རྒྱུ་ཆ། %2$s; ཚོགས་ཐུན་: %3$s; དབང་ཤུགས་ཆེ་བའི་དགའ་མོས། %4$s%5$s; གཞི་རིམ་སློབ་སྦྱོང་གི་སློབ་ཚན་: %6$s; མཐོང་སྣང་གཙོ་བོ། %7$s."</string>
+    <string name="profile_material_evidence_full">"སྐད་ཡིག་གི་མིང་རྟགས་བརྒྱུད་ནས་ཡར་བསྐུར་བའི་རྒྱུ་ཆ་ཐད་ཀར་རྩིས་རྒྱག་བྱེད། སྒྲིག་འཛུགས་བྱས་པའི་%1$s / %2$sཡིག་ཆ། སྤྱིར་བཏང་གི་སྡེ་ཚན་: %3$s."</string>
+    <string name="profile_stats_full">"གཏན་འཁེལ་བྱས་པའི་%1$s · རྒྱུ་ཆ་%2$s"</string>
+    <string name="profile_skill_confirm_full">"དཔེ་གཟུགས་ཀྱིས་\"%1$s\" (%2$s) འབོད་སྐུལ་ཞུས་པ་དེས་ཐབས་འཕྲུལ་འདིའི་ཐོག་བཀོལ་སྤྱོད་ངོ་མ་སྒྲུབ་ཀྱི་ཡོད། ལག་བསྟར་བྱེད་ཆོག་གམ།"</string>
+    <string name="profile_compact_header">"[སློབ་མའི་གནས་ཚུལ། · ས་གནས་ཀྱི་པར་རིས། ཐབས་འཕྲུལ་སྟེང་གི་གྲངས་གཞི། སྤྲིན་པས་བཟོས་པ་མ་རེད།]\nགཏན་འཁེལ་བྱས་པའི་ཐོ་འགོད། %1$s / ཡར་བསྐུར་བའི་རྒྱུ་ཆ། %2$s; དཔེ་ཚད་འདང་ངེས་: %3$s"</string>
+    <string name="profile_compact_weights">"རྒྱ་ཁྱོན་གྱི་ལྗིད་ཚད་(བཀོལ་སྤྱོད་པའི་བསམ་འཆར་གྱིས་སྙོམ་སྒྲིག་བྱས་པ)། %1$s"</string>
+    <string name="profile_compact_vark">"སློབ་སྦྱོང་གི་དགའ་ཕྱོགས།%1$s%2$s"</string>
+    <string name="profile_compact_course">"གཞི་རིམ་གྱི་སློབ་ཚན།%1$s།"</string>
+    <string name="profile_compact_scene">"Learning scene: %1$s (plans must separate In Class / After Class)"</string>
+    <string name="profile_compact_topics">"བརྗོད་གཞི་གཙོ་བོ།: %1$s"</string>
+    <string name="profile_compact_weak">"ཞན་ཁུལ།%1$s"</string>
+    <string name="profile_compact_study_time">"སློབ་སྦྱོང་གི་དུས་ཚོད་གཙོ་བོ།%1$s"</string>
+    <string name="profile_compact_material">"རྒྱུ་ཆ་དགའ་མོས།: %1$s"</string>
+    <string name="profile_compact_user_vark">"སྤྱོད་མཁན་གྱིས་ཚད་འཇལ་བྱས་པའི་དགའ་མོས།: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"སྒྲིག་ཆས་གཞན་ཞིག་གི་དྲན་ཐོ་%1$sསླར་གསོ་བྱས།"</item>
+        <item quantity="one">"སྒྲིག་ཆས་གཞན་ཞིག་ནས་དྲན་ཐོ%1$sསླར་གསོ་བྱས།"</item>
+        <item quantity="two">"ཡོ་བྱད་གཞན་ནས་ཟིན་ཐོ་%1$sསླར་གསོ་བྱས།"</item>
+        <item quantity="few">"ཡོ་བྱད་གཞན་ནས་དྲན་ཐོ་%1$sསླར་གསོ་བྱས།"</item>
+        <item quantity="many">"སྒྲིག་ཆས་གཞན་ཞིག་ནས་དྲན་ཐོ་%1$sསླར་གསོ་བྱས།"</item>
+        <item quantity="other">"ཡོ་བྱད་གཞན་ནས་ %1$sདྲན་ཐོ་སླར་གསོ་བྱས།"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"ཁྱེད་ལ་གཅིག་སྒྲིལ་བྱེད་པའི་བསྐྱར་ཞིབ་ཤོག་བྱང་%1$sཡོད།"</item>
+        <item quantity="one">"ཁྱེད་ལ་གཅིག་སྒྲིལ་བྱེད་པའི་བསྐྱར་ཞིབ་བྱང་བུ་%1$sཡོད།"</item>
+        <item quantity="two">"ཁྱེད་ལ་བསྐྱར་ཞིབ་ཤོག་བྱང་%1$sབསྡུ་རུབ་བྱེད་དགོས།"</item>
+        <item quantity="few">"ཁྱེད་ལ་བསྐྱར་ཞིབ་ཤོག་བྱང་%1$sབསྡུ་སྒྲིལ་བྱེད་དགོས།"</item>
+        <item quantity="many">"ཁྱེད་ལ་བསྐྱར་ཞིབ་ཤོག་བྱང་%1$sབསྡུ་སྒྲིལ་བྱེད་དགོས།"</item>
+        <item quantity="other">"ཁྱེད་ལ་བསྐྱར་ཞིབ་ཤོག་བྱང་%1$sགཅིག་སྒྲིལ་བྱེད་དགོས།"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"ཉིན%1$sནང་།"</item>
+        <item quantity="one">"ཉིན་%1$sནང་།"</item>
+        <item quantity="two">"ཉིན%1$sནང་།"</item>
+        <item quantity="few">"ཉིན%1$sནང་།"</item>
+        <item quantity="many">"ཉིན%1$sནང་།"</item>
+        <item quantity="other">"%1$sཉིན་ནང་།"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"དཔེ་མཛོད། (ཆ་ཚན་%1$s)"</item>
+        <item quantity="one">"དཔེ་མཛོད་ཁང་། (ཆ་ཚང་%1$s)"</item>
+        <item quantity="two">"དཔེ་མཛོད། (%1$s ཆ་ཚན།)"</item>
+        <item quantity="few">"དཔེ་མཛོད། (%1$s ཆ་ཚན།)"</item>
+        <item quantity="many">"དཔེ་མཛོད་ཁང་། (ཆ་ཚན་%1$s)"</item>
+        <item quantity="other">"དཔེ་མཛོད་ཁང་། (ཆ་ཚན་%1$s)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"ད་ཡོད་%1$sའཆར་གཞི་ལ་གཟིགས།"</item>
+        <item quantity="one">"ད་ཡོད་ཀྱི་འཆར་གཞི%1$sལ་གཟིགས།"</item>
+        <item quantity="two">"ད་ཡོད་ཀྱི་འཆར་གཞི་%1$sལ་གཟིགས།"</item>
+        <item quantity="few">"ད་ཡོད་ཀྱི་འཆར་གཞི་%1$sལ་གཟིགས།"</item>
+        <item quantity="many">"ད་ཡོད་ཀྱི་འཆར་གཞི་%1$sལ་གཟིགས།"</item>
+        <item quantity="other">"ད་ཡོད་ཀྱི་%1$sའཆར་འགོད་ལ་ལྟ་བ།"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"འདས་པའི་ཉིན་ 7 ནང་ཁ་སྣོན་བྱས་པའི་རྒྱུ་ཆ་ %1$s ཀློག་པ་དང་། དྲན་ཐོ་བྲིས་ནས་དཔེ་མཛོད་ནང་དུ་ཁ་སྣོན་བྱས།"</item>
+        <item quantity="one">"འདས་པའི་ཉིན་ 7 ནང་ཁ་སྣོན་བྱས་པའི་རྒྱུ་ཆ་ %1$s ཀློག་པ་དང་། དྲན་ཐོ་བྲིས་ནས་དཔེ་མཛོད་ནང་དུ་ཁ་སྣོན་བྱས།"</item>
+        <item quantity="two">"འདས་པའི་ཉིན་ 7 ནང་ཁ་སྣོན་བྱས་པའི་རྒྱུ་ཆ་ %1$s ཀློག་པ་དང་། དྲན་ཐོ་བྲིས་ནས་དཔེ་མཛོད་ནང་དུ་ཁ་སྣོན་བྱས།"</item>
+        <item quantity="few">"འདས་པའི་ཉིན་ 7 ནང་ཁ་སྣོན་བྱས་པའི་རྒྱུ་ཆ་ %1$s ཀློག་པ་དང་། དྲན་ཐོ་བྲིས་ནས་དཔེ་མཛོད་ནང་དུ་ཁ་སྣོན་བྱས།"</item>
+        <item quantity="many">"འདས་པའི་ཉིན་ 7 ནང་ཁ་སྣོན་བྱས་པའི་རྒྱུ་ཆ་ %1$s ཀློག་པ་དང་། དྲན་ཐོ་བྲིས་ནས་དཔེ་མཛོད་ནང་དུ་ཁ་སྣོན་བྱས།"</item>
+        <item quantity="other">"འདས་པའི་ཉིན་ 7 ནང་ཁ་སྣོན་བྱས་པའི་རྒྱུ་ཆ་ %1$s ཀློག་པ་དང་། དྲན་ཐོ་བྲིས་ནས་དཔེ་མཛོད་ནང་དུ་ཁ་སྣོན་བྱས།"</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"དེ་རིང་བསྐྱར་ཞིབ་ཀྱི་ཤོག་བྱང་%1$sདེ་བར་ཐག་བསྐྱར་ཟློས་བྱས་ནས་མཇུག་སྒྲིལ་དགོས། ཤོག་བྱང་དང་ཤོག་བྱང་གསར་པ་གཙོ་གནད་དུ་བཟུང་དགོས།"</item>
+        <item quantity="one">"དེ་རིང་བསྐྱར་ཞིབ་བྱེད་དགོས་པའི་ཤོག་བྱང་%1$sདེ་བར་སྟོང་བསྐྱར་ཟློས་བྱས་ནས་མཇུག་སྒྲིལ་དགོས། ཤོག་བྱང་དང་ཤོག་བྱང་གསར་པ་གཙོ་གནད་དུ་བཟུང་དགོས།"</item>
+        <item quantity="two">"དེ་རིང་བསྐྱར་ཞིབ་བྱེད་དགོས་པའི་ཤོག་བྱང་%1$sདེ་བར་སྟོང་བསྐྱར་ཟློས་བྱས་ནས་མཇུག་སྒྲིལ་དགོས། ཤོག་བྱང་དང་ཤོག་བྱང་གསར་པ་གཙོ་གནད་དུ་བཟུང་དགོས།"</item>
+        <item quantity="few">"དེ་རིང་བསྐྱར་ཞིབ་བྱེད་དགོས་པའི་ཤོག་བྱང་%1$sདེ་བར་ཐག་བསྐྱར་ཟློས་བྱས་ནས་མཇུག་སྒྲིལ་དགོས། ཤོག་བྱང་དང་ཤོག་བྱང་གསར་པ་གཙོ་གནད་དུ་བཟུང་དགོས།"</item>
+        <item quantity="many">"དེ་རིང་བསྐྱར་ཞིབ་བྱེད་དགོས་པའི་ཤོག་བྱང་%1$sདེ་བར་ཐག་བསྐྱར་ཟློས་བྱས་ནས་མཇུག་སྒྲིལ་དགོས། ཤོག་བྱང་དང་ཤོག་བྱང་གསར་པ་གཙོ་གནད་དུ་བཟུང་དགོས།"</item>
+        <item quantity="other">"དེ་རིང་བསྐྱར་ཞིབ་བྱེད་པའི་ཤོག་བྱང་%1$sདེ་བར་ཐག་བསྐྱར་ཟློས་བྱས་ནས་མཇུག་སྒྲིལ་དགོས། ཤོག་བྱང་དང་ཤོག་བྱང་གསར་པ་གཙོ་གནད་དུ་བཟུང་དགོས།"</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$sརྣམ་གྲངས།, %3$s"</item>
+        <item quantity="one">"%1$s: རྣམ་གྲངས%2$s, %3$s"</item>
+        <item quantity="two">"%1$s: རྣམ་གྲངས་%2$s, %3$s"</item>
+        <item quantity="few">"%1$s: རྣམ་གྲངས་%2$s, %3$s"</item>
+        <item quantity="many">"%1$s: རྣམ་གྲངས་%2$s, %3$s"</item>
+        <item quantity="other">"%1$s: %2$sརྣམ་གྲངས།, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"ཐེངས་%1$sབཅོས་སྒྲིག་བྱས།"</item>
+        <item quantity="one">"ཐེངས་%1$sལ་ནོར་བཅོས་བྱས།"</item>
+        <item quantity="two">"ཐེངས་%1$sལ་ནོར་བཅོས་བྱས།"</item>
+        <item quantity="few">"ཐེངས་%1$sལ་ནོར་བཅོས་བྱས།"</item>
+        <item quantity="many">"ཐེངས་%1$sབཅོས་སྒྲིག་བྱས།"</item>
+        <item quantity="other">"%1$sཐེངས་ལ་ནོར་བཅོས་བྱས།"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"ཁྱོན་སྡུག%1$s།"</item>
+        <item quantity="one">"ཁྱོན་བསྡོམས་སྡེ་ཚན%1$s།"</item>
+        <item quantity="two">"ཁྱོན་བསྡོམས་སྡེ་ཚན་%1$s།"</item>
+        <item quantity="few">"ཁྱོན་བསྡོམས་སྡེ་ཚན་%1$s།"</item>
+        <item quantity="many">"ཁྱོན་བསྡོམས་སྡེ་ཚན་%1$s།"</item>
+        <item quantity="other">"ཁྱོན་བསྡོམས་%1$sསྡེ་ཚན།"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$sམཆན་འགྲེལ།"</item>
+        <item quantity="one">"%1$s · %2$s མཆན་འགྲེལ།"</item>
+        <item quantity="two">"%1$s · མཆན%2$s"</item>
+        <item quantity="few">"%1$s · མཆན%2$s"</item>
+        <item quantity="many">"%1$s · མཆན%2$s།"</item>
+        <item quantity="other">"%1$s · %2$sམཆན་འགྲེལ།"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

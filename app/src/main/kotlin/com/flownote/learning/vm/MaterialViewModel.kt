@@ -8,6 +8,7 @@ import com.flownote.learning.R
 import com.flownote.learning.di.AppContainer
 import com.flownote.learning.domain.NoteUseCases
 import com.flownote.learning.model.FlowLog
+import com.flownote.learning.model.I18nService
 import com.flownote.learning.model.LLMConfig
 import com.flownote.learning.model.MaterialBuiltinCategory
 import com.flownote.learning.model.MaterialCategory
@@ -95,7 +96,7 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
             MaterialAction.ApplyCategories -> materialApplyCategories()
             is MaterialAction.SaveItemCategory -> materialSaveItemCategory(action.itemId, action.category)
             is MaterialAction.SaveMaterialEdit ->
-                materialSaveEdit(action.id, action.title, action.content, action.course)
+                materialSaveEdit(action.id, action.title, action.content, action.course, action.lang)
             is MaterialAction.RemoveMaterial -> materialRemove(action.item, action.context)
             is MaterialAction.ImportFile -> materialImport(action.context, action.uri, action.course, action.scene)
             is MaterialAction.RenameCategory -> materialRenameCategory(action.index, action.name)
@@ -116,11 +117,12 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
         materialInstanceId = instanceId
         materialEpoch++
         materialCancelOrganize()
-        _materialUiState.value = MaterialUiState()
+        _materialUiState.value = MaterialUiState(languageOptions = materialLanguageOptions())
         val epoch = materialEpoch
         materialObserveJob = viewModelScope.launch {
-            combine(app.sessions, app.dataRev, app.libraryEnterRev) { _, _, _ -> Unit }.collect {
+            combine(app.sessions, app.dataRev, app.libraryEnterRev, app.effectiveLanguage) { _, _, _, _ -> Unit }.collect {
                 if (epoch != materialEpoch) return@collect
+                _materialUiState.update { it.copy(languageOptions = materialLanguageOptions()) }
                 materialEventChannel.trySend(MaterialEvent.ResetCategoryEdit)
                 materialLoadItems()
             }
@@ -198,17 +200,7 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
         return list.firstOrNull { it.id == app.activeId.value }?.course ?: list.firstOrNull()?.course ?: ""
     }
 
-    private fun materialDetectLang(text: String): String {
-        var cjk = 0
-        var latin = 0
-        val n = minOf(text.length, 600)
-        for (i in 0 until n) {
-            val ch = text[i]
-            if (ch.code in 0x4E00..0x9FFF) cjk++
-            else if (ch in 'A'..'Z' || ch in 'a'..'z') latin++
-        }
-        return if (latin > 20 && cjk < latin * 0.3) MaterialLang.EN else MaterialLang.ZH
-    }
+    private fun materialLanguageOptions() = I18nService.languageOptions().map { it.copy(incomplete = false) }
 
     /** 手动新增一条资料：校验 → 写入 → 刷新画像快照 → 回写草稿态 → 重新加载列表。 */
     private fun materialAdd(title: String, content: String, course: String, lang: String, scene: String) {
@@ -227,7 +219,7 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
                     content = content.trim(),
                     course = if (course.trim().isNotEmpty()) course.trim() else materialCurrentCourse(),
                     scene = scene,
-                    lang = lang,
+                    lang = MaterialLang.normalize(lang),
                     origin = MaterialOrigin.PASTE,
                     category = "", summary = "", mediaUri = "",
                     createdAt = System.currentTimeMillis()
@@ -335,11 +327,12 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
      * 已入库笔记镜像在资料库中编辑正文时，同步回写笔记正文与确认库（保留修正历史）；
      * 写入顺序与失败回滚（确认库快照 → 资料库旧值）保持原实现。
      */
-    private fun materialSaveEdit(id: String, title: String, content: String, course: String) {
+    private fun materialSaveEdit(id: String, title: String, content: String, course: String, lang: String) {
         val epoch = materialEpoch
         val trimmedTitle = title.trim()
         val trimmedContent = content.trim()
         val trimmedCourse = course.trim()
+        val normalizedLang = MaterialLang.normalize(lang)
         if (trimmedTitle.isEmpty() || trimmedContent.isEmpty()) {
             materialToast(epoch, t(R.string.material_title_and_content_cannot_be_empty))
             return
@@ -351,7 +344,12 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
                 materialToast(epoch, t(R.string.material_failed_to_save_material_please_try))
                 return@launch
             }
-            val updatedItem = prevItem.copy(title = trimmedTitle, content = trimmedContent, course = trimmedCourse)
+            val updatedItem = prevItem.copy(
+                title = trimmedTitle,
+                content = trimmedContent,
+                course = trimmedCourse,
+                lang = normalizedLang
+            )
             val updatedOk = materialUseCases.updateMaterial(updatedItem)
             if (!updatedOk) {
                 materialToast(epoch, t(R.string.material_failed_to_save_material_please_try))
@@ -526,7 +524,7 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
                             if (suffix == "pdf") {
                                 materialToast(
                                     epoch,
-                                    t(R.string.capture_pdf_recognition_failed) + "：" + parsed.message
+                                    t(R.string.capture_pdf_recognition_failed) + t(R.string.punct_colon) + parsed.message
                                 )
                             } else {
                                 materialToast(epoch, parsed.message)
@@ -555,7 +553,7 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
                     content = text.trim(),
                     course = if (course.trim().isNotEmpty()) course.trim() else materialCurrentCourse(),
                     scene = scene,
-                    lang = materialDetectLang(text),
+                    lang = MaterialLang.detect(text),
                     origin = MaterialOrigin.IMPORT,
                     category = "", summary = "", mediaUri = "",
                     createdAt = System.currentTimeMillis(),

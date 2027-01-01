@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; materyalên zêde yên li ser sînor di vê kategoriyê de hatin yek kirin"</string>
     <string name="materialorganize_and">"\"û\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Banga Cloud ji bo organîzekirina materyalê di Mîhengên Taybetmendiya Berfireh de tê girtin"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"%1$s materyalên biyanî hatin dîtin (id: %2$s). Pêvajoya li ser cîhazê nikare wergerîne, ji ber vê yekê wergera çînî çênebû; peyvên sereke yên li ser cîhazê û kurtenivîsên jêderk têne peyda kirin. Ewr ji bo kurtasî û termînolojiya çînî çalak bike."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Materyalên biyanî %1$s hatin dîtin (nas: %2$s). Pêvajoya li ser cîhazê nikare wergerîne, ji ber vê yekê werger nehat çêkirin; peyvên sereke yên li ser cîhazê û kurtenivîsên jêderk têne peyda kirin. Ewr ji bo kurtasî û termînolojiya bi zimanê xwe çalak bikin."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Ji sînorê 6-kategorî derbas dibe; ji hêla komkirina li ser cîhazê ve di nav \"Materyalên Din\" de hate yek kirin"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Kurteya Materyalên Biyanî · Ewr hatî çêkirin]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Kurtenivîsa Derketî ya Dirêj ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Wergirtina Wi-Fi Direct betal bû an têk çû:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Wergirtina Wi-Fi Direct têk çû:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Şandina Wi-Fi Direct têk çû:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Kalîbrkirin)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Destpêkirin, kalibrkirin)"</string>
+    <string name="profile_summary_full">"Qeydên %1$s piştrast kirin; materyalên barkirî: %2$s; danişîn: %3$s; tercîha serdest: %4$s%5$s; kursa seretayî ya xwendinê: %6$s; dîmena sereke: %7$s."</string>
+    <string name="profile_material_evidence_full">"Materyalên barkirî rasterast li gorî nîşana zimanî dihejmêre; pelên %1$s / %2$s organîze kirin; kategoriyên hevpar: %3$s."</string>
+    <string name="profile_stats_full">"Pejirandin %1$s · Materyal %2$s"</string>
+    <string name="profile_skill_confirm_full">"Modelê daxwaz kir ku gazî \"%1$s\" (%2$s) bike, ku li ser vê cîhazê karûbarên rastîn pêk tîne. Destûrê bide darvekirinê?"</string>
+    <string name="profile_compact_header">"[Profîla Xwendevan · Wêneyek herêmî, statîstîkên li ser cîhazê, ne ji hêla ewr ve hatî çêkirin]\nQeydên pejirandî: %1$s / materyalên barkirî: %2$s; nimûne bes: %3$s"</string>
+    <string name="profile_compact_weights">"Giraniyên pîvanê (ji hêla nerînên bikarhêner ve hatî sererast kirin): %1$s"</string>
+    <string name="profile_compact_vark">"Tercîha hînbûnê: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Kursa seretayî ya xwendinê: %1$s"</string>
+    <string name="profile_compact_scene">"Dîmena fêrbûnê: %1$s (divê plan di polê de / Piştî polê veqetin)"</string>
+    <string name="profile_compact_topics">"Mijarên sereke: %1$s"</string>
+    <string name="profile_compact_weak">"Herêmên qels: %1$s"</string>
+    <string name="profile_compact_study_time">"Dema xwendinê ya sereke: %1$s"</string>
+    <string name="profile_compact_material">"Tercîha materyalê: %1$s"</string>
+    <string name="profile_compact_user_vark">"Vebijêrk ji hêla bikarhêner ve hatî pîvandin: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"%1$s notên ji cîhazek din vegerandin"</item>
+        <item quantity="one">"%1$s têbînî ji amûrek din hate vegerandin"</item>
+        <item quantity="two">"%1$s notên ji amûrek din vegerandin"</item>
+        <item quantity="few">"%1$s notên ji amûrek din vegerandin"</item>
+        <item quantity="many">"%1$s notên ji amûrek din vegerandin"</item>
+        <item quantity="other">"%1$s notên ji amûrek din vegerandin"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"%1$s qertên we yên nirxandinê hene ku hûn yek bikin"</item>
+        <item quantity="one">"We %1$s qerta vekolînê heye ku hûn yek bikin"</item>
+        <item quantity="two">"%1$s qertên we yên nirxandinê hene ku hûn yek bikin"</item>
+        <item quantity="few">"%1$s qertên we yên nirxandinê hene ku hûn yek bikin"</item>
+        <item quantity="many">"%1$s kartên we yên nirxandinê hene ku hûn yek bikin"</item>
+        <item quantity="other">"%1$s qertên we yên nirxandinê hene ku hûn yek bikin"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Di %1$s rojan de"</item>
+        <item quantity="one">"Di %1$s roj de"</item>
+        <item quantity="two">"Di %1$s rojan de"</item>
+        <item quantity="few">"Di %1$s rojan de"</item>
+        <item quantity="many">"Di %1$s rojan de"</item>
+        <item quantity="other">"Di %1$s rojan de"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Pirtûkxane (%1$s set)"</item>
+        <item quantity="one">"Pirtûkxane (%1$s set)"</item>
+        <item quantity="two">"Pirtûkxane (%1$s set)"</item>
+        <item quantity="few">"Pirtûkxane (%1$s kom)"</item>
+        <item quantity="many">"Pirtûkxane (%1$s kom)"</item>
+        <item quantity="other">"Pirtûkxane (%1$s set)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"%1$s planên heyî bibînin"</item>
+        <item quantity="one">"%1$s plana heyî bibînin"</item>
+        <item quantity="two">"%1$s planên heyî bibînin"</item>
+        <item quantity="few">"%1$s planên heyî bibînin"</item>
+        <item quantity="many">"%1$s planên heyî bibînin"</item>
+        <item quantity="other">"%1$s planên heyî bibînin"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"%1$s materyalên ku di 7 rojên dawî de hatine zêdekirin bixwînin; notan bigirin û li pirtûkxaneyê zêde bikin."</item>
+        <item quantity="one">"%1$s materyalên ku di 7 rojên dawî de hatine zêdekirin bixwînin; notan bigire û li pirtûkxaneyê zêde bike."</item>
+        <item quantity="two">"%1$s materyalên ku di 7 rojên dawî de hatine zêdekirin bixwînin; notan bigirin û li pirtûkxaneyê zêde bikin."</item>
+        <item quantity="few">"%1$s materyalên ku di 7 rojên dawî de hatine zêdekirin bixwînin; notan bigirin û li pirtûkxaneyê zêde bikin."</item>
+        <item quantity="many">"%1$s materyalên ku di 7 rojên dawî de hatine zêdekirin bixwînin; notan bigirin û li pirtûkxaneyê zêde bikin."</item>
+        <item quantity="other">"%1$s materyalên ku di 7 rojên dawî de hatine zêdekirin bixwînin; notan bigirin û li pirtûkxaneyê zêde bikin."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Kartên %1$s vekolînê yên ku îro berdest in bi dubarekirina cihêreng, pêşî li qertên beredayî û qertên nû bigirin."</item>
+        <item quantity="one">"Karta %1$s vekolînê ya ku îro tê dayîn bi dubarekirina cihêreng, pêşî li qertên beredayî û kartên nû biqedînin."</item>
+        <item quantity="two">"%1$s qertên vekolînê yên ku îro têne ber çavan bi dubarekirina cihêreng, pêşî li qertên berdest û qertên nû biqedînin."</item>
+        <item quantity="few">"%1$s qertên vekolînê yên ku îro têne dayîn bi dubarekirina cihêreng, pêşî li qertên beredayî û qertên nû bigirin."</item>
+        <item quantity="many">"%1$s qertên vekolînê yên ku îro têne dayîn bi dubarekirina cihêreng, pêşî li qertên beredayî û qertên nû biqedînin."</item>
+        <item quantity="other">"%1$s qertên vekolînê yên ku îro têne ber çavan bi dubarekirina cihêreng, pêşî li qertên beredayî û qertên nû bigirin."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s hêman, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s babet, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s tomar, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s tomar, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s tomar, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s tomar, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"%1$s car hatiye rastkirin"</item>
+        <item quantity="one">"%1$s car rast kirin"</item>
+        <item quantity="two">"%1$s caran rast kirin"</item>
+        <item quantity="few">"%1$s caran rast kirin"</item>
+        <item quantity="many">"%1$s car hatiye rastkirin"</item>
+        <item quantity="other">"%1$s car hatiye rastkirin"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Bi tevahî %1$s kom"</item>
+        <item quantity="one">"Bi tevahî %1$s kom"</item>
+        <item quantity="two">"Bi tevahî %1$s kom"</item>
+        <item quantity="few">"Bi tevahî %1$s kom"</item>
+        <item quantity="many">"Bi tevahî %1$s kom"</item>
+        <item quantity="other">"Bi tevahî %1$s kom"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s têbînî"</item>
+        <item quantity="one">"%1$s · %2$s note"</item>
+        <item quantity="two">"%1$s · %2$s not"</item>
+        <item quantity="few">"%1$s · %2$s not"</item>
+        <item quantity="many">"%1$s · %2$s not"</item>
+        <item quantity="other">"%1$s · %2$s not"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

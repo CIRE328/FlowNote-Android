@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; επιπλέον υλικά πέραν του ορίου συγχωνεύθηκαν σε αυτήν την κατηγορία"</string>
     <string name="materialorganize_and">"\"και\""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Η κλήση cloud για οργάνωση υλικού είναι απενεργοποιημένη στις Ρυθμίσεις λεπτομερειών λειτουργιών"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Εντοπίστηκαν %1$s ξένα υλικά (αναγνωριστικό: %2$s). Η επεξεργασία στη συσκευή δεν μπορεί να μεταφραστεί, επομένως δεν δημιουργήθηκε μετάφραση στα κινέζικα. Παρέχονται λέξεις-κλειδιά στη συσκευή και εξαγωγικές περιλήψεις. Ενεργοποιήστε το σύννεφο για κινεζικές περιλήψεις και ορολογία."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Εντοπίστηκε %1$s ξένο υλικό (αναγνωριστικό: %2$s). Η επεξεργασία στη συσκευή δεν μπορεί να μεταφραστεί, επομένως δεν δημιουργήθηκε μετάφραση. Παρέχονται λέξεις-κλειδιά στη συσκευή και εξαγωγικές περιλήψεις. Ενεργοποιήστε το cloud για περιλήψεις και ορολογία στη γλώσσα σας."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Υπερβαίνει το όριο των 6 κατηγοριών. συγχωνεύτηκαν σε \"Άλλα υλικά\" με ομαδοποίηση στη συσκευή"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Περίληψη ξένου υλικού · Δημιουργήθηκε σύννεφο]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Εξαιρετική σύνοψη μεγάλου κειμένου ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Η λήψη Wi-Fi Direct ακυρώθηκε ή απέτυχε:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Η λήψη Wi-Fi Direct απέτυχε:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Η αποστολή Wi-Fi Direct απέτυχε:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Βαθμονομημένο)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Συναγόμενη, βαθμονομήσιμη)"</string>
+    <string name="profile_summary_full">"Επιβεβαιωμένες %1$s εγγραφές. μεταφορτωμένο υλικό: %2$s; συνεδρίες: %3$s; κυρίαρχη προτίμηση: %4$s%5$s; κύριος κύκλος σπουδών: %6$s; κύρια σκηνή: %7$s."</string>
+    <string name="profile_material_evidence_full">"Μετρά απευθείας το μεταφορτωμένο υλικό ανά ετικέτα γλώσσας. οργανωμένα %1$s / %2$s αρχεία. κοινές κατηγορίες: %3$s."</string>
+    <string name="profile_stats_full">"Επιβεβαιώθηκε %1$s · Υλικά %2$s"</string>
+    <string name="profile_skill_confirm_full">"Το μοντέλο ζήτησε να καλέσει το \"%1$s\" (%2$s), το οποίο εκτελεί πραγματικές λειτουργίες σε αυτήν τη συσκευή. Να επιτρέπεται η εκτέλεση;"</string>
+    <string name="profile_compact_header">"[Προφίλ εκμάθησης · ​​Τοπικό στιγμιότυπο, στατιστικά στοιχεία στη συσκευή, που δεν δημιουργούνται από το cloud]\nΕπιβεβαιωμένα αρχεία: %1$s / μεταφορτωμένο υλικό: %2$s; επαρκές δείγμα: %3$s"</string>
+    <string name="profile_compact_weights">"Βάρη ιδιοτήτων (προσαρμοσμένα από τα σχόλια των χρηστών): %1$s"</string>
+    <string name="profile_compact_vark">"Προτίμηση μάθησης: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Βασικός κύκλος σπουδών: %1$s"</string>
+    <string name="profile_compact_scene">"Σκηνή εκμάθησης: %1$s (τα σχέδια πρέπει να διαχωρίζονται στην τάξη / μετά το μάθημα)"</string>
+    <string name="profile_compact_topics">"Κορυφαία θέματα: %1$s"</string>
+    <string name="profile_compact_weak">"Αδύναμες περιοχές: %1$s"</string>
+    <string name="profile_compact_study_time">"Ώρα κύριας μελέτης: %1$s"</string>
+    <string name="profile_compact_material">"Προτίμηση υλικού: %1$s"</string>
+    <string name="profile_compact_user_vark">"Προτίμηση βαθμονομημένη από χρήστη: %1$s"</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_period">"."</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_paren_close">")"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Έγινε επαναφορά %1$s σημειώσεων από άλλη συσκευή"</item>
+        <item quantity="one">"Έγινε επαναφορά %1$s σημείωσης από άλλη συσκευή"</item>
+        <item quantity="two">"Έγινε επαναφορά %1$s σημειώσεων από άλλη συσκευή"</item>
+        <item quantity="few">"Έγινε επαναφορά %1$s σημειώσεων από άλλη συσκευή"</item>
+        <item quantity="many">"Έγινε επαναφορά %1$s σημειώσεων από άλλη συσκευή"</item>
+        <item quantity="other">"Έγινε επαναφορά %1$s σημειώσεων από άλλη συσκευή"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Έχετε %1$s κάρτες αξιολόγησης για ενοποίηση"</item>
+        <item quantity="one">"Έχετε %1$s κάρτα αξιολόγησης για ενοποίηση"</item>
+        <item quantity="two">"Έχετε %1$s κάρτες αξιολόγησης για ενοποίηση"</item>
+        <item quantity="few">"Έχετε %1$s κάρτες αξιολόγησης για ενοποίηση"</item>
+        <item quantity="many">"Έχετε %1$s κάρτες αξιολόγησης για ενοποίηση"</item>
+        <item quantity="other">"Έχετε %1$s κάρτες αξιολόγησης για ενοποίηση"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Σε %1$s μέρες"</item>
+        <item quantity="one">"Σε %1$s μέρα"</item>
+        <item quantity="two">"Σε %1$s μέρες"</item>
+        <item quantity="few">"Σε %1$s μέρες"</item>
+        <item quantity="many">"Σε %1$s μέρες"</item>
+        <item quantity="other">"Σε %1$s μέρες"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Βιβλιοθήκη (%1$s σετ)"</item>
+        <item quantity="one">"Βιβλιοθήκη (%1$s σετ)"</item>
+        <item quantity="two">"Βιβλιοθήκη (%1$s σετ)"</item>
+        <item quantity="few">"Βιβλιοθήκη (%1$s σετ)"</item>
+        <item quantity="many">"Βιβλιοθήκη (%1$s σετ)"</item>
+        <item quantity="other">"Βιβλιοθήκη (%1$s σετ)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Δείτε %1$s υπάρχοντα σχέδια"</item>
+        <item quantity="one">"Προβολή υπάρχοντος %1$s σχεδίου"</item>
+        <item quantity="two">"Δείτε τα υπάρχοντα %1$s σχέδια"</item>
+        <item quantity="few">"Δείτε τα υπάρχοντα %1$s σχέδια"</item>
+        <item quantity="many">"Δείτε τα υπάρχοντα %1$s σχέδια"</item>
+        <item quantity="other">"Δείτε τα υπάρχοντα %1$s σχέδια"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Διαβάστε τα %1$s υλικά που προστέθηκαν τις τελευταίες 7 ημέρες. κρατήστε σημειώσεις και προσθέστε τις στη βιβλιοθήκη."</item>
+        <item quantity="one">"Διαβάστε το %1$s υλικό που προστέθηκε τις τελευταίες 7 ημέρες. κρατήστε σημειώσεις και προσθέστε το στη βιβλιοθήκη."</item>
+        <item quantity="two">"Διαβάστε τα %1$s υλικά που προστέθηκαν τις τελευταίες 7 ημέρες. κρατήστε σημειώσεις και προσθέστε τις στη βιβλιοθήκη."</item>
+        <item quantity="few">"Διαβάστε τα %1$s υλικά που προστέθηκαν τις τελευταίες 7 ημέρες. κρατήστε σημειώσεις και προσθέστε τις στη βιβλιοθήκη."</item>
+        <item quantity="many">"Διαβάστε τα %1$s υλικά που προστέθηκαν τις τελευταίες 7 ημέρες. κρατήστε σημειώσεις και προσθέστε τις στη βιβλιοθήκη."</item>
+        <item quantity="other">"Διαβάστε τα %1$s υλικά που προστέθηκαν τις τελευταίες 7 ημέρες. κρατήστε σημειώσεις και προσθέστε τις στη βιβλιοθήκη."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Συμπληρώστε τις %1$s κάρτες αναθεώρησης που λήγουν σήμερα με επανάληψη σε απόσταση, δίνοντας προτεραιότητα στις οφειλόμενες κάρτες και τις νέες κάρτες."</item>
+        <item quantity="one">"Ολοκληρώστε την %1$s κάρτα αξιολόγησης που λήγει σήμερα με επανάληψη σε απόσταση, δίνοντας προτεραιότητα στις οφειλόμενες κάρτες και τις νέες κάρτες."</item>
+        <item quantity="two">"Ολοκληρώστε τις %1$s κάρτες αξιολόγησης που λήγουν σήμερα με επαναλήψεις σε απόσταση, δίνοντας προτεραιότητα στις οφειλόμενες κάρτες και τις νέες κάρτες."</item>
+        <item quantity="few">"Ολοκληρώστε τις %1$s κάρτες αξιολόγησης που λήγουν σήμερα με επαναλήψεις σε απόσταση, δίνοντας προτεραιότητα στις οφειλόμενες κάρτες και τις νέες κάρτες."</item>
+        <item quantity="many">"Ολοκληρώστε τις %1$s κάρτες αξιολόγησης που λήγουν σήμερα με επαναλήψεις σε απόσταση, δίνοντας προτεραιότητα στις οφειλόμενες κάρτες και τις νέες κάρτες."</item>
+        <item quantity="other">"Ολοκληρώστε τις %1$s κάρτες αναθεώρησης που λήγουν σήμερα με επαναλήψεις σε απόσταση, δίνοντας προτεραιότητα στις οφειλόμενες κάρτες και τις νέες κάρτες."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s στοιχεία, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s στοιχείο, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s στοιχεία, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s στοιχεία, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s στοιχεία, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s στοιχεία, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Διορθώθηκε %1$s φορές"</item>
+        <item quantity="one">"Διορθώθηκε %1$s φορά"</item>
+        <item quantity="two">"Διορθώθηκε %1$s φορές"</item>
+        <item quantity="few">"Διορθώθηκε %1$s φορές"</item>
+        <item quantity="many">"Διορθώθηκε %1$s φορές"</item>
+        <item quantity="other">"Διορθώθηκε %1$s φορές"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Σύνολο %1$s ομάδες"</item>
+        <item quantity="one">"Σύνολο %1$s ομάδα"</item>
+        <item quantity="two">"Σύνολο %1$s γκρουπ"</item>
+        <item quantity="few">"Σύνολο %1$s γκρουπ"</item>
+        <item quantity="many">"Σύνολο %1$s γκρουπ"</item>
+        <item quantity="other">"Σύνολο %1$s γκρουπ"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s σημειώσεις"</item>
+        <item quantity="one">"%1$s · %2$s σημείωση"</item>
+        <item quantity="two">"%1$s · %2$s σημειώσεις"</item>
+        <item quantity="few">"%1$s · %2$s σημειώσεις"</item>
+        <item quantity="many">"%1$s · %2$s σημειώσεις"</item>
+        <item quantity="other">"%1$s · %2$s σημειώσεις"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>

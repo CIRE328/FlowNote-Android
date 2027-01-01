@@ -781,7 +781,7 @@
     <string name="materialorganize_additional_materials_over_the_limit">"; materjali addizzjonali fuq il-limitu ġew magħquda f\'din il-kategorija"</string>
     <string name="materialorganize_and">"\" u \""</string>
     <string name="materialorganize_cloud_call_for_material_organizing">"Is-sejħa tal-cloud għall-organizzazzjoni tal-materjal hija mitfija f\'Settings Dettaljati tal-Karatteristiċi"</string>
-    <string name="materialorganize_detected_foreign_materials_id_on_device">"Individwat %1$s materjali barranin (id: %2$s). L-ipproċessar fuq l-apparat ma jistax jittraduċi, għalhekk ma ġiet iġġenerata l-ebda traduzzjoni Ċiniża; kliem prinċipali fuq l-apparat u sommarji estrattivi huma pprovduti. Ippermetti l-cloud għal sommarji u terminoloġija Ċiniża."</string>
+    <string name="materialorganize_detected_foreign_materials_id_on_device">"Instabu %1$s materjali barranin (id: %2$s). L-ipproċessar fuq l-apparat ma jistax jittraduċi, għalhekk ma ġiet iġġenerata l-ebda traduzzjoni; kliem prinċipali fuq l-apparat u sommarji estrattivi huma pprovduti. Ippermetti l-cloud għal sommarji u terminoloġija fil-lingwa tiegħek."</string>
     <string name="materialorganize_exceeds_the_category_limit_merged_into">"Jeċċedi l-limitu ta\' 6 kategoriji; magħquda f\'\"Materjali oħra\" permezz ta\' raggruppament fuq l-apparat"</string>
     <string name="materialorganize_foreign_material_summary_cloud_generated">"[Sommarju tal-Materjal Barrani · Cloud iġġenerat]"</string>
     <string name="materialorganize_long_text_extractive_summary">"[Sommarju Estrattiv fit-test ·\u0020"</string>
@@ -1291,4 +1291,117 @@
     <string name="wifidirectrelay_wi_fi_direct_receive_cancelled_or_failed">"Ir-riċeviment Wi-Fi Direct ikkanċellat jew fallut:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_receive_failed">"Ir-riċeviment Wi-Fi Direct fallut:\u0020"</string>
     <string name="wifidirectrelay_wi_fi_direct_send_failed">"Ibgħat Wi-Fi Direct falliet:\u0020"</string>
+    <string name="profile_calibration_calibrated">"\u0020(Ikkalibrat)"</string>
+    <string name="profile_calibration_inferred">"\u0020(Dedott, kalibrabbli)"</string>
+    <string name="profile_summary_full">"%1$s rekords ikkonfermati; materjali mtella\': %2$s; sessjonijiet: %3$s; preferenza dominanti: %4$s%5$s; kors ta\' studju primarju: %6$s; xena ewlenija: %7$s."</string>
+    <string name="profile_material_evidence_full">"Jgħodd il-materjali mtella\' b\'tikketta tal-lingwa direttament; fajls organizzati %1$s / %2$s; kategoriji komuni: %3$s."</string>
+    <string name="profile_stats_full">"Ikkonfermat %1$s · Materjali %2$s"</string>
+    <string name="profile_skill_confirm_full">"Il-mudell talab li jsejjaħ \"%1$s\" (%2$s), li jwettaq operazzjonijiet reali fuq dan l-apparat. Jippermetti l-eżekuzzjoni?"</string>
+    <string name="profile_compact_header">"[Profil tal-Istudenti · Snapshot lokali, statistika fuq l-apparat, mhux iġġenerat mill-cloud]\nReġistri kkonfermati: %1$s / materjali mtellgħin: %2$s; kampjun biżżejjed: %3$s"</string>
+    <string name="profile_compact_weights">"Piżijiet tad-dimensjoni (aġġustati mill-feedback tal-utent): %1$s"</string>
+    <string name="profile_compact_vark">"Preferenza għat-tagħlim: %1$s%2$s"</string>
+    <string name="profile_compact_course">"Kors ta\' studju primarju: %1$s"</string>
+    <string name="profile_compact_scene">"Xena ta\' tagħlim: %1$s (il-pjanijiet iridu jiġu separati Fil-Klassi / Wara l-Klassi)"</string>
+    <string name="profile_compact_topics">"Suġġetti ewlenin: %1$s"</string>
+    <string name="profile_compact_weak">"Żoni dgħajfa: %1$s"</string>
+    <string name="profile_compact_study_time">"Ħin ewlieni tal-istudju: %1$s"</string>
+    <string name="profile_compact_material">"Preferenza tal-materjal: %1$s"</string>
+    <string name="profile_compact_user_vark">"Preferenza kkalibrata mill-utent: %1$s"</string>
+    <string name="doubtdiscovery_score_delta">"\u0020(+%1$s)"</string>
+    <string name="punct_comma">",\u0020"</string>
+    <string name="punct_colon">":\u0020"</string>
+    <string name="punct_period">"."</string>
+    <string name="goalplan_numbered_task">"%1$s. %2$s"</string>
+    <string name="punct_paren_open">"("</string>
+    <string name="punct_paren_close">")"</string>
+    <plurals name="plural_notes_restored">
+        <item quantity="zero">"Irrestawra %1$s noti minn apparat ieħor"</item>
+        <item quantity="one">"Irrestawrat nota %1$s minn apparat ieħor"</item>
+        <item quantity="two">"Irrestawrati %1$s noti minn apparat ieħor"</item>
+        <item quantity="few">"Irrestawrati %1$s noti minn apparat ieħor"</item>
+        <item quantity="many">"Irrestawra %1$s-il nota minn apparat ieħor"</item>
+        <item quantity="other">"Irrestawrati %1$s nota minn apparat ieħor"</item>
+    </plurals>
+    <plurals name="plural_review_cards_notification">
+        <item quantity="zero">"Għandek %1$s karti ta\' reviżjoni biex tikkonsolida"</item>
+        <item quantity="one">"Għandek %1$s karta ta\' reviżjoni biex tikkonsolida"</item>
+        <item quantity="two">"Għandek %1$s karti ta\' reviżjoni biex tikkonsolida"</item>
+        <item quantity="few">"Għandek %1$s karti ta\' reviżjoni biex tikkonsolida"</item>
+        <item quantity="many">"Għandek %1$s-il karta ta\' reviżjoni biex tikkonsolida"</item>
+        <item quantity="other">"Għandek %1$s karta ta \'reviżjoni biex tikkonsolida"</item>
+    </plurals>
+    <plurals name="plural_review_in_days">
+        <item quantity="zero">"Fi %1$s ijiem"</item>
+        <item quantity="one">"F\'ġurnata %1$s"</item>
+        <item quantity="two">"F\'%1$s ijiem"</item>
+        <item quantity="few">"Fi %1$s ijiem"</item>
+        <item quantity="many">"Fi %1$s-il jum"</item>
+        <item quantity="other">"F\'%1$s jum"</item>
+    </plurals>
+    <plurals name="plural_material_sets">
+        <item quantity="zero">"Librerija (%1$s settijiet)"</item>
+        <item quantity="one">"Librerija (sett %1$s)"</item>
+        <item quantity="two">"Librerija (%1$s settijiet)"</item>
+        <item quantity="few">"Librerija (%1$s settijiet)"</item>
+        <item quantity="many">"Librerija (%1$s-il sett)"</item>
+        <item quantity="other">"Librerija (%1$s sett)"</item>
+    </plurals>
+    <plurals name="plural_goal_existing_plans">
+        <item quantity="zero">"Ara %1$s pjanijiet eżistenti"</item>
+        <item quantity="one">"Ara pjan %1$s eżistenti"</item>
+        <item quantity="two">"Ara %1$s pjanijiet eżistenti"</item>
+        <item quantity="few">"Ara %1$s pjanijiet eżistenti"</item>
+        <item quantity="many">"Ara %1$s-il pjan eżistenti"</item>
+        <item quantity="other">"Ara %1$s pjan eżistenti"</item>
+    </plurals>
+    <plurals name="plural_materials_recent">
+        <item quantity="zero">"Aqra l-%1$s materjali miżjuda fl-aħħar 7 ijiem; ħu noti u żidhom mal-librerija."</item>
+        <item quantity="one">"Aqra l-materjal %1$s miżjud fl-aħħar 7 ijiem; ħu noti u żidha mal-librerija."</item>
+        <item quantity="two">"Aqra l-materjali %1$s miżjuda fl-aħħar 7 ijiem; ħu noti u żidhom mal-librerija."</item>
+        <item quantity="few">"Aqra t-%1$s materjali miżjuda fl-aħħar 7 ijiem; ħu noti u żidhom mal-librerija."</item>
+        <item quantity="many">"Aqra l-%1$s-il materjal miżjud fl-aħħar 7 ijiem; ħu noti u żidhom mal-librerija."</item>
+        <item quantity="other">"Aqra l-%1$s materjal miżjud fl-aħħar 7 ijiem; ħu noti u żidhom mal-librerija."</item>
+    </plurals>
+    <plurals name="plural_cards_due_today">
+        <item quantity="zero">"Imla l-%1$s karti ta\' reviżjoni dovuti llum permezz ta\' ripetizzjoni spazjata, billi tipprijoritizza karti dovuti u karti ġodda."</item>
+        <item quantity="one">"Imla l-karta ta\' reviżjoni %1$s li għandha tiġi llum permezz ta\' ripetizzjoni spazjata, billi tipprijoritizza karti dovuti u karti ġodda."</item>
+        <item quantity="two">"Imla l-%1$s kards ta\' reviżjoni dovuti llum permezz ta\' ripetizzjoni spazjata, billi tipprijoritizza kards dovuti u kards ġodda."</item>
+        <item quantity="few">"Imla t-%1$s karti ta\' reviżjoni dovuti llum permezz ta\' ripetizzjoni spazjata, billi tipprijoritizza karti dovuti u karti ġodda."</item>
+        <item quantity="many">"Imla l-%1$s-il karta ta’ reviżjoni dovuta llum permezz ta’ ripetizzjoni spazjata, billi tipprijoritizza karti dovuti u karti ġodda."</item>
+        <item quantity="other">"Imla l-%1$s karta ta’ reviżjoni dovuti llum permezz ta’ ripetizzjoni spazjata, billi tipprijoritizza karti dovuti u karti ġodda."</item>
+    </plurals>
+    <plurals name="plural_profile_slice">
+        <item quantity="zero">"%1$s: %2$s oġġetti, %3$s"</item>
+        <item quantity="one">"%1$s: %2$s oġġett, %3$s"</item>
+        <item quantity="two">"%1$s: %2$s oġġetti, %3$s"</item>
+        <item quantity="few">"%1$s: %2$s oġġetti, %3$s"</item>
+        <item quantity="many">"%1$s: %2$s-il oġġett, %3$s"</item>
+        <item quantity="other">"%1$s: %2$s oġġett, %3$s"</item>
+    </plurals>
+    <plurals name="plural_note_corrections">
+        <item quantity="zero">"Ikkoreġut %1$s darbiet"</item>
+        <item quantity="one">"Ikkoreġut %1$s darba"</item>
+        <item quantity="two">"Ikkoreġut %1$s darbiet"</item>
+        <item quantity="few">"Ikkoreġut %1$s darbiet"</item>
+        <item quantity="many">"Ikkoreġut %1$s-il darba"</item>
+        <item quantity="other">"Ikkoreġut %1$s darba"</item>
+    </plurals>
+    <plurals name="plural_notes_groups">
+        <item quantity="zero">"Total %1$s gruppi"</item>
+        <item quantity="one">"Total %1$s grupp"</item>
+        <item quantity="two">"Total %1$s gruppi"</item>
+        <item quantity="few">"Total %1$s gruppi"</item>
+        <item quantity="many">"Total %1$s-il grupp"</item>
+        <item quantity="other">"Total %1$s grupp"</item>
+    </plurals>
+    <plurals name="plural_scene_notes">
+        <item quantity="zero">"%1$s · %2$s noti"</item>
+        <item quantity="one">"%1$s · %2$s nota"</item>
+        <item quantity="two">"%1$s · %2$s noti"</item>
+        <item quantity="few">"%1$s · %2$s noti"</item>
+        <item quantity="many">"%1$s · %2$s-il nota"</item>
+        <item quantity="other">"%1$s · %2$s nota"</item>
+    </plurals>
+    <string name="punct_quote_open">"\""</string>
+    <string name="punct_quote_close">"\""</string>
 </resources>
